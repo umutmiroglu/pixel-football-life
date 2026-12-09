@@ -1,0 +1,526 @@
+{
+  "_not": "Yoldan gecerken veya mekanlarda ara sira tetiklenen gunluk olaylar (min. 2 gun soguma). mini_cutscene dizisi eklenen olaylar harita ustunde canli animasyon, emote ve kacis kosusuyla oynar. Her secenekte trigger_quest_id ile tam bir yan hikaye de baslatilabilir.",
+  "events": [
+    {
+      "id": "se_cafe_alley_lovers",
+      "title": "Kafe Arkasi Kacamak",
+      "location_trigger": "cafe_back_alley",
+      "zones": ["waterfront"],
+      "required_tags_any": [],
+      "min_fame": 0,
+      "max_fame": 100,
+      "night_only": false,
+      "once_per_save": true,
+      "bark_hook": "Sst, kimse gelmiyor degil mi?",
+      "actors": {
+        "girl": { "name": "Selin", "is_female": true, "style": "casual", "top_color": "#d65a7a", "bottom_color": "#2a2d3d", "hair_idx": 4 },
+        "boy": { "name": "Mert", "is_female": false, "style": "casual", "top_color": "#3c6eb4", "bottom_color": "#262a36", "hair_idx": 1, "beard_idx": 0 }
+      },
+      "mini_cutscene": [
+        { "op": "spawn", "actor": "girl", "at": [-12, -16], "face": "right" },
+        { "op": "spawn", "actor": "boy", "at": [6, -16], "face": "left" },
+        { "op": "camera", "to": [0, -12], "dur": 0.35 },
+        { "op": "emote", "actor": "girl", "kind": "heart", "dur": 0.85, "wait": false },
+        { "op": "emote", "actor": "boy", "kind": "heart", "dur": 0.85, "wait": true },
+        { "op": "walk", "actor": "player", "to": [18, 4], "speed": 52, "wait": true },
+        { "op": "face", "actor": "player", "toward": "boy" },
+        { "op": "face", "actor": "boy", "toward": "player" },
+        { "op": "jump", "actor": "boy", "height": 8 },
+        { "op": "emote", "actor": "boy", "kind": "!!", "dur": 0.85, "wait": true },
+        { "op": "say", "speaker": "boy", "mood": "saskin", "text": "EYVAH!! BABAN GELDI!! BEN KACTIM SELIN, HAKKINI HELAL ET!" },
+        { "op": "sfx", "name": "click" },
+        { "op": "run", "actor": "boy", "to": [-4, 24], "speed": 118, "wait": true },
+        { "op": "face", "actor": "player", "dir": "down" },
+        { "op": "run", "actor": "boy", "to": [300, 26], "speed": 132, "wait": true },
+        { "op": "despawn", "actor": "boy" },
+        { "op": "face", "actor": "player", "dir": "right" },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.85, "wait": true },
+        { "op": "face", "actor": "player", "toward": "girl" },
+        { "op": "face", "actor": "girl", "toward": "player" },
+        { "op": "emote", "actor": "girl", "kind": "...", "dur": 0.95, "wait": true },
+        { "op": "say", "speaker": "girl", "mood": "dusunuyor", "text": "Bir saniye... Sen babam degilsin ki! {club}'daki {player} degil misin? Cocuk iki haftadir babamdan korkup depar rekoru kiriyor!" }
+      ],
+      "choices": [
+        {
+          "label": "Buz gibi baba sesine gir: \"Saat kac oldu kizim, eve cabuk!\"",
+          "mood": "mutlu",
+          "outro_sequence": [
+            { "op": "jump", "actor": "girl", "height": 7 },
+            { "op": "emote", "actor": "girl", "kind": "!!", "dur": 0.8, "wait": true },
+            { "op": "say", "speaker": "girl", "mood": "mutlu", "text": "HAHAHA dur kalbime iniyordu! Bunu Mert'e soyleyecegim, bir hafta sokaga cikamaz utanctan!" }
+          ],
+          "outcome_text": "Selin kahkahalarla gulerek ana caddeye dogru yurudu. Kasabada bugun en iyi performansini saha disinda verdin.",
+          "effects": {
+            "fan_reputation_delta": 2,
+            "stamina_delta": 4,
+            "flags_add": ["se_alley_played_dad"]
+          }
+        },
+        {
+          "label": "Caddenin sonuna bagir: \"Sakin ol oglum, babasi degilim! Geri gel!\"",
+          "mood": "mutlu",
+          "outro_sequence": [
+            { "op": "face", "actor": "player", "dir": "right" },
+            { "op": "wait", "sec": 0.35 },
+            { "op": "spawn", "actor": "boy", "at": [288, 26], "face": "left" },
+            { "op": "run", "actor": "boy", "to": [44, 24], "speed": 96, "wait": true },
+            { "op": "walk", "actor": "boy", "to": [4, 14], "speed": 44, "wait": true },
+            { "op": "face", "actor": "boy", "toward": "player" },
+            { "op": "emote", "actor": "boy", "kind": "...", "dur": 0.85, "wait": true },
+            { "op": "say", "speaker": "boy", "mood": "saskin", "text": "Abi... nabzim hala 180 atiyor... Kusura bakma, karanlikta uzun gorununce bittim sandim. Pazar macinda basarilar!" }
+          ],
+          "outcome_text": "Mert kipkirmizi yuzle nefesini topladi. Iki genc sana gulerek tesekkur etti.",
+          "effects": {
+            "fan_reputation_delta": 3,
+            "stamina_delta": 2,
+            "flags_add": ["se_alley_called_boy_back"]
+          }
+        },
+        {
+          "label": "Ciddi dur: \"Ben hicbir sey gormedim. Iyi aksamlar.\"",
+          "mood": "sakin",
+          "outro_sequence": [
+            { "op": "emote", "actor": "girl", "kind": "...", "dur": 0.8, "wait": true },
+            { "op": "say", "speaker": "girl", "mood": "sakin", "text": "Eyvallah abi, adam gibi adamsin. Ben gidip su korkagi sahilden toplayayim." }
+          ],
+          "outcome_text": "Sifir yorumla arkani donup uzaklastin. Bazen gormemek en buyuk iyiliktir.",
+          "effects": {
+            "stamina_delta": 2,
+            "flags_add": ["se_alley_saw_nothing"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "se_wrong_name_reporter",
+      "title": "Yanlis Futbolcu!",
+      "zones": ["square", "north_avenue", "club_campus"],
+      "required_tags_any": ["cheerful", "arrogant", "nightlife", "fan", "student"],
+      "min_fame": 0,
+      "max_fame": 100,
+      "night_only": false,
+      "once_per_save": true,
+      "bark_hook": "CANLI YAYINDAYIZ! DUR!",
+      "mini_cutscene": [
+        { "op": "face", "actor": "bot", "toward": "player" },
+        { "op": "jump", "actor": "bot", "height": 6 },
+        { "op": "emote", "actor": "bot", "kind": "!", "dur": 0.8, "wait": true },
+        { "op": "sfx", "name": "camera" },
+        { "op": "say", "speaker": "bot", "mood": "mutlu", "text": "ARKADASLAR CANLI YAYINDAYIZ! Yaninda durdugum isim, gecen hafta 35 metreden rovasata atan efsane golcumuz... HAKAN ABI!! Abi o golu nasil attin?!" },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.85, "wait": true },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Hakan mi? Ne rovasatasi kardesim, beni kiminle karistirdin sen?" }
+      ],
+      "choices": [
+        {
+          "label": "Bozma, ciddi ciddi rol yap: \"Idmanda cok calistim, bilekten verdim.\"",
+          "mood": "mutlu",
+          "outro_sequence": [
+            { "op": "emote", "actor": "bot", "kind": "heart", "dur": 0.9, "wait": true },
+            { "op": "say", "speaker": "bot", "mood": "mutlu", "text": "ISTE BUYUK TOPCU TEVAZUSU!! BIZI TAKIP ETMEYI UNUTMAYIN!!" }
+          ],
+          "outcome_text": "Aksam klip kasaba sosyal medyasina dustu. Herkes senin hic bozuntuya vermeden rol kesmene gulmekten kirildi.",
+          "effects": {
+            "media_reputation_delta": 4,
+            "fan_reputation_delta": 2,
+            "flags_add": ["se_trolled_reporter"],
+            "pc_social": {
+              "author": "@KasabaMizah",
+              "tag": "#HakanAbi",
+              "text": "{player} kendisini baska topcuyla karistiran muhabire 35 metrelik hayali rovasatasini anlatti. Efsane sogukkanlilik."
+            }
+          }
+        },
+        {
+          "label": "Duzelt: \"Ben {player}. Rovasata da atmadim, yanlis adam.\"",
+          "mood": "sakin",
+          "outro_sequence": [
+            { "op": "jump", "actor": "bot", "height": 7 },
+            { "op": "emote", "actor": "bot", "kind": "!!", "dur": 0.85, "wait": true },
+            { "op": "say", "speaker": "bot", "mood": "saskin", "text": "H-ha?! Yayini kes! Yayini kes! Pardon abi goruntu dondu galiba!!" },
+            { "op": "run", "actor": "bot", "to": [78, 8], "speed": 115, "wait": true }
+          ],
+          "outcome_text": "Muhabir yayini kapatmaya calisirken neredeyse kaldirim tasina takiliyordu.",
+          "effects": {
+            "fan_reputation_delta": 1,
+            "flags_add": ["se_corrected_reporter"]
+          }
+        },
+        {
+          "label": "Tek kelime etmeden kameraya el salla ve yurumeye devam et.",
+          "mood": "sakin",
+          "outro_sequence": [
+            { "op": "emote", "actor": "bot", "kind": "...", "dur": 0.85, "wait": true }
+          ],
+          "outcome_text": "Gizemli sessizlik. Muhabir ekrana bakakaldi.",
+          "effects": {
+            "media_reputation_delta": 1,
+            "flags_add": ["se_silent_reporter"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "se_rival_scarf_busted",
+      "title": "Kacak Ovguler",
+      "zones": ["square", "waterfront", "residential"],
+      "required_tags_any": ["fan", "local", "aggressive", "loyal", "tactics"],
+      "min_fame": 0,
+      "max_fame": 100,
+      "night_only": false,
+      "once_per_save": true,
+      "bark_hook": "Yok ya, adamlarin forveti daha iyi!",
+      "actors": {
+        "friend": { "name": "Kerem", "is_female": false, "style": "casual", "top_color": "#4f7d58", "bottom_color": "#262a34" }
+      },
+      "mini_cutscene": [
+        { "op": "spawn", "actor": "friend", "at": [20, 0], "face": "left" },
+        { "op": "face", "actor": "bot", "toward": "friend" },
+        { "op": "emote", "actor": "bot", "kind": "angry", "dur": 0.8, "wait": true },
+        { "op": "say", "speaker": "bot", "mood": "kizgin", "text": "Kardesim gercekci ol! Bu hafta karsi takimin on numarasi bizimkini cebinden cikarir, bosuna iddiaya girme!" },
+        { "op": "face", "actor": "friend", "toward": "player" },
+        { "op": "emote", "actor": "friend", "kind": "!", "dur": 0.8, "wait": true },
+        { "op": "say", "speaker": "friend", "mood": "saskin", "text": "Oglum sus... arkana bak..." },
+        { "op": "face", "actor": "bot", "toward": "player" },
+        { "op": "jump", "actor": "bot", "height": 7 },
+        { "op": "emote", "actor": "bot", "kind": "!!", "dur": 0.9, "wait": true },
+        { "op": "say", "speaker": "bot", "mood": "saskin", "text": "AAA {player}!! Biz de tam... sey diyorduk... yani bizimki o adami cebinden cikarir diyorduk! Degil mi Kerem?!" }
+      ],
+      "choices": [
+        {
+          "label": "Gulumse: \"Iddiayi bozma, Pazar gunu statta gorusuruz.\"",
+          "mood": "mutlu",
+          "outro_sequence": [
+            { "op": "emote", "actor": "friend", "kind": "heart", "dur": 0.8, "wait": true },
+            { "op": "say", "speaker": "bot", "mood": "mutlu", "text": "Hemen kuponu bozup {club}'a basiyorum abi, buyuksun!" }
+          ],
+          "outcome_text": "Kerem arkadasina dirsek atip kahkaha atti. Iyi bir gozdagi oldu.",
+          "effects": {
+            "fan_reputation_delta": 3,
+            "stamina_delta": 2,
+            "flags_add": ["se_rival_teased"]
+          }
+        },
+        {
+          "label": "Ciddi sor: \"Neresi daha iyiymis, anlat da onlem alalim.\"",
+          "mood": "dusunuyor",
+          "outro_sequence": [
+            { "op": "emote", "actor": "bot", "kind": "?", "dur": 0.8, "wait": true },
+            { "op": "say", "speaker": "bot", "mood": "sakin", "text": "Valla... sag ayagina cekip uzak koseye vuruyor hep. Gercekten dinledin ha, helal olsun." }
+          ],
+          "outcome_text": "Utangac taraftar bir anda amator scout'a donustu. Egosuz dinlemek hosuna gitti.",
+          "effects": {
+            "fan_reputation_delta": 2,
+            "locker_room_morale_delta": 2,
+            "flags_add": ["se_rival_listened"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "se_ball_over_fence",
+      "title": "Falso Dersi",
+      "zones": ["residential", "north_avenue", "square"],
+      "required_tags_any": ["student", "cheerful", "family", "tactics"],
+      "min_fame": 0,
+      "max_fame": 100,
+      "night_only": false,
+      "once_per_save": true,
+      "bark_hook": "Benden iyi falso veren yok burada!",
+      "actors": {
+        "kid_pal": { "name": "Arda", "is_female": false, "style": "casual", "top_color": "#c98b32", "bottom_color": "#262c38" }
+      },
+      "mini_cutscene": [
+        { "op": "spawn", "actor": "kid_pal", "at": [-18, 2], "face": "right" },
+        { "op": "face", "actor": "bot", "toward": "kid_pal" },
+        { "op": "say", "speaker": "bot", "mood": "mutlu", "text": "Bak yemin ederim {club}'daki o yeni eleman benim kadar falso veremez. Beni alsalar ligi supururum!" },
+        { "op": "face", "actor": "kid_pal", "toward": "player" },
+        { "op": "emote", "actor": "kid_pal", "kind": "...", "dur": 0.85, "wait": true },
+        { "op": "say", "speaker": "kid_pal", "mood": "saskin", "text": "Kanka... bahsettigin yeni eleman tam yaninda duruyor." },
+        { "op": "face", "actor": "bot", "toward": "player" },
+        { "op": "jump", "actor": "bot", "height": 6 },
+        { "op": "emote", "actor": "bot", "kind": "!!", "dur": 0.8, "wait": true }
+      ],
+      "choices": [
+        {
+          "label": "Topu iste ve kisa bir bilek hareketiyle geri gonder.",
+          "mood": "mutlu",
+          "outro_sequence": [
+            { "op": "sfx", "name": "confirm" },
+            { "op": "emote", "actor": "bot", "kind": "heart", "dur": 0.9, "wait": true },
+            { "op": "say", "speaker": "bot", "mood": "mutlu", "text": "OOOOF! Tamam tamam lafimi geri aldim! Bunu bana da ogretir misin bir gun?!" }
+          ],
+          "outcome_text": "Iki genc hayranlikla alkisladi. Mahallede adin bir tik daha seviliyor.",
+          "effects": {
+            "stamina_delta": -2,
+            "fan_reputation_delta": 4,
+            "flags_add": ["se_showed_curve"]
+          }
+        },
+        {
+          "label": "Gulumse: \"Hafta sonu gel kaleye gec, beraber deneyelim.\"",
+          "mood": "sakin",
+          "outro_sequence": [
+            { "op": "emote", "actor": "kid_pal", "kind": "!", "dur": 0.8, "wait": true },
+            { "op": "say", "speaker": "bot", "mood": "mutlu", "text": "Anlastik! Ama sert vurmak yok ha!" }
+          ],
+          "outcome_text": "Kucuk bir mahalle iddiasindan keyifli bir gulumseme cikti.",
+          "effects": {
+            "fan_reputation_delta": 3,
+            "stamina_delta": 2,
+            "flags_add": ["se_invited_kid_keeper"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "se_bitter_bettor",
+      "title": "Yatan Kupon",
+      "zones": ["square", "waterfront", "corner_cafe"],
+      "required_tags_any": ["aggressive", "money", "machiavellian"],
+      "min_fame": 0,
+      "max_fame": 100,
+      "night_only": false,
+      "once_per_save": true,
+      "bark_hook": "Hey! Bir dakika baksana!",
+      "intro_lines": [
+        {
+          "speaker": "bot",
+          "mood": "kizgin",
+          "text": "Sen {club} oyuncusu degil misin? Gecen hafta tek golden yatti benim kupon! 800 liram gitti senin yuzunden!"
+        },
+        {
+          "speaker": "player",
+          "mood": "dusunuyor",
+          "text": "Sakin ol birader, herkes donup bize bakiyor su an."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Sakin kal: \"Kuponu ben yapmadim, sahada bahis icin oynamiyorum.\"",
+          "mood": "sakin",
+          "outcome_text": "{bot_name} bir an duraksadi, diyecek bir sey bulamadan homurdanip uzaklasti. Etraftaki iki kisi saygiyla basini salladi.",
+          "effects": {
+            "fan_reputation_delta": 3,
+            "flags_add": ["se_stoic_bettor"]
+          }
+        },
+        {
+          "label": "Sert cik: \"Parami sen mi veriyorsun da hesap soruyorsun?\"",
+          "mood": "kizgin",
+          "outcome_text": "Sesler yukseldi, kisa bir itis kakisin esiginden donuldu. Ertesi gun kasabada senin ne kadar cabuk parladigin konusuldu.",
+          "effects": {
+            "fan_reputation_delta": -3,
+            "media_reputation_delta": -2,
+            "stamina_delta": -4,
+            "flags_add": ["se_angry_bettor"],
+            "pc_social": {
+              "author": "@KasabaTribun",
+              "tag": "#Gerginlik",
+              "text": "{player} bugun meydanda bir taraftarla tartisti. Sinirler biraz gergin gibi."
+            }
+          }
+        },
+        {
+          "label": "Buz gibi espri yap: \"Bir dahakine karsiya oyna o zaman, belki tutar.\"",
+          "mood": "sakin",
+          "outcome_text": "Yan masadan bir kahkaha koptu. {bot_name} bozulup elini salladi ama ortam yumusadi.",
+          "effects": {
+            "fan_reputation_delta": 2,
+            "media_reputation_delta": 1,
+            "flags_add": ["se_witty_bettor"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "se_old_ex_player",
+      "title": "Eski 10 Numara",
+      "zones": ["residential", "square", "waterfront", "corner_cafe"],
+      "required_tags_any": ["elder", "calm", "stoic", "loyal"],
+      "min_fame": 0,
+      "max_fame": 100,
+      "night_only": false,
+      "once_per_save": true,
+      "bark_hook": "Genc, bir saniye dur...",
+      "intro_lines": [
+        {
+          "speaker": "bot",
+          "mood": "dusunuyor",
+          "text": "Yuruyusunden belli, bacaklarin diri. Ben de 22 yasinda bu formayi giyiyordum. Bir yagmurlu pazar dizim gitti, ertesi hafta kulup panosundan ismimi sildiler."
+        },
+        {
+          "speaker": "bot",
+          "mood": "sakin",
+          "text": "Sana tek bir nasihatim var {player}: bu oyunu sev ama alkisina bagimli olma. Alkis biter, geriye sadece sen kalirsin."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Dinle ve bir cay ismarla.",
+          "mood": "mutlu",
+          "outcome_text": "Yirmi dakika boyunca eski toprak sahalardan, unutulan kaptanlardan konustunuz. Kafan garip bir sekilde berraklasti.",
+          "effects": {
+            "cash_delta": -40,
+            "stamina_delta": 6,
+            "fan_reputation_delta": 2,
+            "flags_add": ["se_listened_old_player"]
+          }
+        },
+        {
+          "label": "\"Benim hikayem oyle bitmeyecek, kendime iyi bakiyorum.\"",
+          "mood": "sakin",
+          "outcome_text": "{bot_name} buruk bir tebessumle basini salladi. \"Umarim evlat. Herkes basta oyle der.\"",
+          "effects": {
+            "stamina_delta": 2,
+            "flags_add": ["se_confident_old_player"]
+          }
+        },
+        {
+          "label": "Saygiyla basini egip yoluna devam et.",
+          "mood": "sakin",
+          "outcome_text": "Hicbir sey abartilmadi. Ikiniz de birbirinizi sessizce anladiniz.",
+          "effects": {
+            "flags_add": ["se_silent_old_player"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "se_fake_influencer",
+      "title": "Bedava Reklam",
+      "zones": ["square", "north_avenue", "gol_cafe", "bistro_cafe", "nightclub"],
+      "required_tags_any": ["arrogant", "cheerful", "nightlife", "money"],
+      "min_fame": 0,
+      "max_fame": 100,
+      "night_only": false,
+      "once_per_save": true,
+      "bark_hook": "Kameraya bak! 10 saniye!",
+      "intro_lines": [
+        {
+          "speaker": "bot",
+          "mood": "mutlu",
+          "text": "Selam dostum! Benim yerel sayfa 40 bin kisi! Su enerji tozunu elinde tutup 'basarimin sirri bu' desene, ikimiz de ucalim!"
+        },
+        {
+          "speaker": "player",
+          "mood": "saskin",
+          "text": "Kutunun ustundeki etiket bile yamuk yapistirilmis... Kayitta mi su an o telefon?"
+        }
+      ],
+      "choices": [
+        {
+          "label": "Reddet: \"Icmedigim seyin reklamini yapmam, kamerayi kapat.\"",
+          "mood": "sakin",
+          "outcome_text": "{bot_name} suratini asip \"Bu kafayla zor buyursun\" dedi. Yine de kendini satmamanin rahatligi ustunde.",
+          "effects": {
+            "fan_reputation_delta": 2,
+            "media_reputation_delta": -1,
+            "flags_add": ["se_refused_fake_ad"]
+          }
+        },
+        {
+          "label": "Pazarlik yap: \"Bedava olmaz, 250 TL ver cekelim.\"",
+          "mood": "sakin",
+          "outcome_text": "Parayi cebine attin, 10 saniyelik yapay bir gulumseme verdin. Aksam internette altina dalga gecen yorumlar doldu.",
+          "effects": {
+            "cash_delta": 250,
+            "fan_reputation_delta": -3,
+            "media_reputation_delta": 3,
+            "flags_add": ["se_took_fake_ad_cash"],
+            "pc_social": {
+              "author": "@FutbolGundem",
+              "tag": "#Sponsor",
+              "text": "{player} mahalle tozunun reklaminda cikti. Paraya cok mu ihtiyac var acaba?"
+            }
+          }
+        },
+        {
+          "label": "Sadece normal bir hatira fotografi cekil, kutuyu geri it.",
+          "mood": "mutlu",
+          "outcome_text": "Reklam kismindan vazgecti ama samimi bir fotograf aldi. Iki taraf da kavga etmeden ayrildi.",
+          "effects": {
+            "fan_reputation_delta": 2,
+            "media_reputation_delta": 1,
+            "flags_add": ["se_photo_only"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "se_shady_tipster",
+      "title": "Kulis Fisiltisi",
+      "zones": ["club_campus", "waterfront", "nightclub", "press_center"],
+      "required_tags_any": ["machiavellian", "money", "nightlife"],
+      "min_fame": 0,
+      "max_fame": 100,
+      "night_only": false,
+      "once_per_save": true,
+      "bark_hook": "Sst... {player}, gel bi.",
+      "intro_lines": [
+        {
+          "speaker": "bot",
+          "mood": "dusunuyor",
+          "text": "Kimse bakmiyor, kisa kesecegim. Hafta sonu oynayacaginiz rakibin sol beki sakatligini sakliyor. 120 TL atarsan hangi kanattan yuklenecegini detayli anlatayim."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Parayi ver, bilgiyi al.",
+          "mood": "dusunuyor",
+          "outcome_text": "Gercekten de rakibin savunma zaafini en ince ayrintisina kadar anlatti. Icine sinmese de bu bilgi ise yarar.",
+          "effects": {
+            "cash_delta": -120,
+            "locker_room_morale_delta": 3,
+            "flags_add": ["se_bought_tipster_info"]
+          }
+        },
+        {
+          "label": "Reddet: \"Sahada ne goruyorsam ona oynarim, kulis lazim degil.\"",
+          "mood": "sakin",
+          "outcome_text": "{bot_name} gulumseyip elini cebine soktu. \"Saf kalmak zor is {player}, bol sans.\"",
+          "effects": {
+            "fan_reputation_delta": 1,
+            "flags_add": ["se_refused_tipster"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "se_late_night_philosopher",
+      "title": "Gece Vardiyasi",
+      "zones": ["any"],
+      "required_tags_any": ["stoic", "introverted", "calm", "elder"],
+      "min_fame": 0,
+      "max_fame": 100,
+      "night_only": true,
+      "once_per_save": true,
+      "bark_hook": "Gece de mi durmuyorsun?",
+      "intro_lines": [
+        {
+          "speaker": "bot",
+          "mood": "sakin",
+          "text": "Sokak lambasinin altinda herkes kendisiyle bas basa kalir {player}. Sorayim sana: bu kadar kosuyorsun ama gercekten sevdigin icin mi, yoksa durmaktan korktugun icin mi?"
+        }
+      ],
+      "choices": [
+        {
+          "label": "\"Top ayagima geldiginde kafamdaki gurultu susuyor. Tek sebep bu.\"",
+          "mood": "sakin",
+          "outcome_text": "{bot_name} yavasca gulumsedi. \"Bunu kaybetmezsen kimse seni yenemez. Iyi geceler.\"",
+          "effects": {
+            "stamina_delta": 5,
+            "flags_add": ["se_night_pure_love"]
+          }
+        },
+        {
+          "label": "\"Bilmiyorum. Sadece daha fazlasini istiyorum.\"",
+          "mood": "dusunuyor",
+          "outcome_text": "\"Daha fazlasi hic bitmez evlat\" dedi ve karanliga dogru yurudu. Sozu aklinin bir kosesinde kaldi.",
+          "effects": {
+            "flags_add": ["se_night_ambition"]
+          }
+        }
+      ]
+    }
+  ]
+}

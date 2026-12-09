@@ -1,0 +1,366 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d2xb0jtpm5fub" path="res://scripts/world/interior_room_scene.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://dyxaw7xndn1su" path="res://scripts/world/interior_interactable.gd" id="2_inter"]
+[ext_resource type="Texture2D" uid="uid://ci4ldvs2to7bt" path="res://assets/sprites/interiors/bistro_cafe_bg.png" id="3_bg_day"]
+[ext_resource type="Texture2D" uid="uid://b2lgl5t7l5f8" path="res://assets/sprites/interiors/bistro_cafe_bg_night.png" id="4_bg_night"]
+[ext_resource type="Texture2D" uid="uid://br7vlhem1c2fi" path="res://assets/sprites/interiors/anim/wall_clock_f1.png" id="5_clock"]
+[ext_resource type="Texture2D" uid="uid://ba2noaqwgo4bk" path="res://assets/sprites/props/cafe_counter.png" id="6_counter"]
+[ext_resource type="Texture2D" uid="uid://5p253sgte4pp" path="res://assets/sprites/props/story/bakery_tray_croissant.png" id="7_croissant"]
+[ext_resource type="Texture2D" uid="uid://csh0sh1u5qweq" path="res://assets/sprites/props/story/flour_notebook.png" id="8_notebook"]
+[ext_resource type="Texture2D" uid="uid://djkuornh63ho0" path="res://assets/sprites/props/cafe_table_cozy.png" id="9_bistro_tbl"]
+[ext_resource type="Texture2D" uid="uid://rebw7fabfs2t" path="res://assets/sprites/props/story/book_open.png" id="10_book"]
+[ext_resource type="Texture2D" uid="uid://40o1u74uk8ed" path="res://assets/sprites/props/office_home/wall/ac_unit.png" id="d2_tex_1"]
+[ext_resource type="Texture2D" uid="uid://crg1ggy1y3lxr" path="res://assets/sprites/props/office_home/wall/exit_sign.png" id="d2_tex_2"]
+[ext_resource type="Texture2D" uid="uid://djyqm1x0awggv" path="res://assets/sprites/pixel16/interiors/painting_forest.png" id="d2_tex_3"]
+[ext_resource type="Texture2D" uid="uid://cu84m4crquuek" path="res://assets/sprites/pixel16/rugs/doormat_brown_h.png" id="d2_tex_4"]
+[ext_resource type="Texture2D" uid="uid://bn5dwsel7avh8" path="res://assets/sprites/props/food_extra/anim/coffee_steaming_f1.png" id="d2_tex_5"]
+[ext_resource type="Texture2D" uid="uid://17ntdes3w072" path="res://assets/sprites/props/food_extra/bakery/waffle.png" id="d2_tex_6"]
+[ext_resource type="Texture2D" uid="uid://bcj6cinknhkqr" path="res://assets/sprites/props/food_extra/bakery/cake_strawberry_slice.png" id="d2_tex_7"]
+[ext_resource type="Texture2D" uid="uid://7371uxcfkxdd" path="res://assets/sprites/props/food_extra/drinks/lemonade.png" id="d2_tex_8"]
+[ext_resource type="Texture2D" uid="uid://coytjhsxkuhf3" path="res://assets/sprites/pixel16/interiors/plant_monstera.png" id="d2_tex_9"]
+[ext_resource type="Texture2D" uid="uid://b3207sjgns60w" path="res://assets/sprites/pixel16/interiors/floor_lamp_cream.png" id="d2_tex_10"]
+
+[sub_resource type="RectangleShape2D" id="Shape_counter"]
+size = Vector2(60, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_bistro_table"]
+size = Vector2(26, 14)
+
+[sub_resource type="CircleShape2D" id="Inter_24"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="Inter_46"]
+radius = 46.0
+
+[sub_resource type="RectangleShape2D" id="Shape_d2_14x10"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_d2_10x8"]
+size = Vector2(10, 8)
+
+[node name="BistroCafe" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_room")
+interior_id = &"bistro_cafe"
+room_size = Vector2(384, 144)
+dividers = Array[Dictionary]([{
+"door_y0": 72.0,
+"door_y1": 118.0,
+"px": 228.0
+}])
+zones = Array[Dictionary]([{
+"name": "Espresso & Pastane Bari",
+"x0": -112.0,
+"x1": 116.0
+}, {
+"name": "Sakin Bistro Salonu",
+"x0": 116.0,
+"x1": 272.0
+}])
+day_bg_texture = ExtResource("3_bg_day")
+night_bg_texture = ExtResource("4_bg_night")
+
+[node name="Visuals" type="Node2D" parent="."]
+z_index = -5
+z_as_relative = false
+
+[node name="RoomBackground" type="Sprite2D" parent="Visuals"]
+texture_filter = 1
+position = Vector2(80, -6)
+texture = ExtResource("3_bg_day")
+metadata/_edit_lock_ = true
+
+[node name="WallClock" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(196, -58)
+texture = ExtResource("5_clock")
+metadata/anim_prefix = "wall_clock"
+metadata/anim_frames = 4
+metadata/anim_fps = 1.5
+metadata/anim_source = "interiors"
+metadata/anim_tag = "wall_clock"
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CafeCounter" type="StaticBody2D" parent="Props"]
+position = Vector2(-10, -30)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/CafeCounter"]
+texture_filter = 1
+texture = ExtResource("6_counter")
+
+[node name="CroissantTrayBase" type="Sprite2D" parent="Props/CafeCounter"]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-14, -5)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("7_croissant")
+
+[node name="NephewBakeryProps" type="Node2D" parent="Props/CafeCounter"]
+visible = false
+metadata/required_flag = "nephew_free_croissant"
+
+[node name="CroissantTrayExtra" type="Sprite2D" parent="Props/CafeCounter/NephewBakeryProps"]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(12, -5)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("7_croissant")
+
+[node name="FlourNotebook" type="Sprite2D" parent="Props/CafeCounter/NephewBakeryProps"]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(28, -3)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("8_notebook")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CafeCounter"]
+shape = SubResource("Shape_counter")
+
+[node name="BistroTable1" type="StaticBody2D" parent="Props"]
+position = Vector2(-24, 16)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/BistroTable1"]
+texture_filter = 1
+texture = ExtResource("9_bistro_tbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BistroTable1"]
+shape = SubResource("Shape_bistro_table")
+
+[node name="BistroTable2" type="StaticBody2D" parent="Props"]
+position = Vector2(56, 16)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/BistroTable2"]
+texture_filter = 1
+texture = ExtResource("9_bistro_tbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BistroTable2"]
+shape = SubResource("Shape_bistro_table")
+
+[node name="BistroTable3" type="StaticBody2D" parent="Props"]
+position = Vector2(198, -14)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/BistroTable3"]
+texture_filter = 1
+texture = ExtResource("9_bistro_tbl")
+
+[node name="BookOpen" type="Sprite2D" parent="Props/BistroTable3"]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -5)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("10_book")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BistroTable3"]
+shape = SubResource("Shape_bistro_table")
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="door" type="Marker2D" parent="Markers"]
+position = Vector2(0, 50)
+
+[node name="center" type="Marker2D" parent="Markers"]
+position = Vector2(0, 10)
+
+[node name="player_spawn" type="Marker2D" parent="Markers"]
+position = Vector2(0, 38)
+
+[node name="bistro_door" type="Marker2D" parent="Markers"]
+position = Vector2(0, 42)
+
+[node name="bistro_player" type="Marker2D" parent="Markers"]
+position = Vector2(4, 8)
+
+[node name="bistro_nephew" type="Marker2D" parent="Markers"]
+position = Vector2(26, -16)
+
+[node name="bistro_host" type="Marker2D" parent="Markers"]
+position = Vector2(-46, -16)
+
+[node name="bistro_cam" type="Marker2D" parent="Markers"]
+position = Vector2(0, -6)
+
+[node name="npc_bistro_host" type="Marker2D" parent="Markers"]
+position = Vector2(-56, -16)
+
+[node name="npc_nephew_baker" type="Marker2D" parent="Markers"]
+position = Vector2(28, -16)
+
+[node name="npc_romance_reporter" type="Marker2D" parent="Markers"]
+position = Vector2(182, 10)
+
+[node name="npc_regular_1" type="Marker2D" parent="Markers"]
+position = Vector2(164, 14)
+
+[node name="npc_regular_2" type="Marker2D" parent="Markers"]
+position = Vector2(234, -10)
+
+[node name="training_clash_spot" type="Marker2D" parent="Markers"]
+position = Vector2(18, 12)
+
+[node name="Interactables" type="Node2D" parent="."]
+visible = false
+
+[node name="ExitDoor" type="Area2D" parent="Interactables"]
+position = Vector2(0, 56)
+script = ExtResource("2_inter")
+action_id = &"exit"
+prompt_text = "[E] Kapidan Kasabaya Cik"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitDoor"]
+shape = SubResource("Inter_24")
+
+[node name="BuyPastry" type="Area2D" parent="Interactables"]
+position = Vector2(-10, -30)
+script = ExtResource("2_inter")
+action_id = &"buy_pastry"
+prompt_text = "[E] Espresso & Kruvasan Al (65 TL -> +24 Stamina)"
+interact_radius = 46.0
+linked_prop = NodePath("../../Props/CafeCounter")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/BuyPastry"]
+shape = SubResource("Inter_46")
+
+[node name="CafeMagazine" type="Area2D" parent="Interactables"]
+position = Vector2(138, -24)
+script = ExtResource("2_inter")
+action_id = &"cafe_magazine"
+prompt_text = "[E] Bulvar Dergisi & Spor Gazetesi Oku (+5 Stamina)"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/CafeMagazine"]
+shape = SubResource("Inter_24")
+
+[node name="BistroACUnit" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(44, -58)
+texture = ExtResource("d2_tex_1")
+metadata/no_shadow = true
+
+[node name="ExitSign" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-58, -58)
+texture = ExtResource("d2_tex_2")
+metadata/no_shadow = true
+
+[node name="BistroForestPainting" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(172, -58)
+texture = ExtResource("d2_tex_3")
+metadata/no_shadow = true
+
+[node name="EntranceMat" type="Sprite2D" parent="Visuals"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, 52)
+texture = ExtResource("d2_tex_4")
+metadata/no_shadow = true
+
+[node name="CounterCoffeeSteaming" type="Sprite2D" parent="Props/CafeCounter"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-2, -6)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("d2_tex_5")
+metadata/anim_prefix = "coffee_steaming"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "food_extra"
+metadata/anim_tag = "coffee_steaming"
+
+[node name="Table1CoffeeSteaming" type="Sprite2D" parent="Props/BistroTable1"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -5)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_5")
+metadata/anim_prefix = "coffee_steaming"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "food_extra"
+metadata/anim_tag = "coffee_steaming"
+
+[node name="Table1Waffle" type="Sprite2D" parent="Props/BistroTable1"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(5, -4)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_6")
+
+[node name="Table2CakeSlice" type="Sprite2D" parent="Props/BistroTable2"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -4)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_7")
+
+[node name="Table2Lemonade" type="Sprite2D" parent="Props/BistroTable2"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(5, -5)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_8")
+
+[node name="Table3CoffeeSteaming" type="Sprite2D" parent="Props/BistroTable3"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(7, -4)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("d2_tex_5")
+metadata/anim_prefix = "coffee_steaming"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "food_extra"
+metadata/anim_tag = "coffee_steaming"
+
+[node name="BistroPlantMonstera" type="StaticBody2D" parent="Props"]
+position = Vector2(-92, 46)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/BistroPlantMonstera"]
+texture_filter = 1
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("d2_tex_9")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BistroPlantMonstera"]
+position = Vector2(0, 8)
+shape = SubResource("Shape_d2_14x10")
+
+[node name="BistroFloorLamp" type="StaticBody2D" parent="Props"]
+position = Vector2(96, 48)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/BistroFloorLamp"]
+texture_filter = 1
+texture = ExtResource("d2_tex_10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BistroFloorLamp"]
+position = Vector2(0, 8)
+shape = SubResource("Shape_d2_10x8")

@@ -1,0 +1,955 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d2xb0jtpm5fub" path="res://scripts/world/interior_room_scene.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://dyxaw7xndn1su" path="res://scripts/world/interior_interactable.gd" id="2_inter"]
+[ext_resource type="Texture2D" uid="uid://bewfljh4v3uvw" path="res://assets/sprites/interiors/gol_cafe_bg.png" id="3_bg_day"]
+[ext_resource type="Texture2D" uid="uid://7d22l0l65k1" path="res://assets/sprites/interiors/gol_cafe_bg_night.png" id="4_bg_night"]
+[ext_resource type="Texture2D" uid="uid://ba2noaqwgo4bk" path="res://assets/sprites/props/cafe_counter.png" id="5_counter"]
+[ext_resource type="Texture2D" uid="uid://dv5e7ywwniukq" path="res://assets/sprites/sprint3/cafe/cafe_table.png" id="6_ctbl"]
+[ext_resource type="Texture2D" uid="uid://cxqho12q1xnfh" path="res://assets/sprites/sprint3/home/chair_down.png" id="7_ch_down"]
+[ext_resource type="Texture2D" uid="uid://by0wsms7ldkcf" path="res://assets/sprites/sprint3/home/chair_left.png" id="8_ch_left"]
+[ext_resource type="Texture2D" uid="uid://b0dqlmeuuufpl" path="res://assets/sprites/sprint3/home/chair_right.png" id="9_ch_right"]
+[ext_resource type="Texture2D" uid="uid://b5l6x7bf885cd" path="res://assets/sprites/sprint3/home/chair_up.png" id="10_ch_up"]
+[ext_resource type="Texture2D" uid="uid://qd5lwdbvcd3k" path="res://assets/sprites/sprint3/food/coffee.png" id="11_coffee"]
+[ext_resource type="Texture2D" uid="uid://k8leffhm0gyl" path="res://assets/sprites/sprint3/food/tea.png" id="12_tea"]
+[ext_resource type="Texture2D" uid="uid://rebw7fabfs2t" path="res://assets/sprites/props/story/book_open.png" id="13_book"]
+[ext_resource type="Texture2D" uid="uid://dx0dsued3pf22" path="res://assets/sprites/sprint3/home/vanity.png" id="14_vanity"]
+[ext_resource type="Texture2D" uid="uid://b0w067jl31b6f" path="res://assets/sprites/sprint3/home/toilet.png" id="15_toilet"]
+[ext_resource type="Texture2D" uid="uid://crg1ggy1y3lxr" path="res://assets/sprites/props/office_home/wall/exit_sign.png" id="d2_tex_1"]
+[ext_resource type="Texture2D" uid="uid://40o1u74uk8ed" path="res://assets/sprites/props/office_home/wall/ac_unit.png" id="d2_tex_2"]
+[ext_resource type="Texture2D" uid="uid://bsd7rkhq6aaw0" path="res://assets/sprites/pixel16/interiors/plant_hanging_vine.png" id="d2_tex_3"]
+[ext_resource type="Texture2D" uid="uid://df48txd2lyt51" path="res://assets/sprites/props/office_home/wall/bath_mirror.png" id="d2_tex_4"]
+[ext_resource type="Texture2D" uid="uid://3hebl5ndeb14" path="res://assets/sprites/pixel16/rugs/doormat_olive_h.png" id="d2_tex_5"]
+[ext_resource type="Texture2D" uid="uid://bvtgfp4wgjbip" path="res://assets/sprites/pixel16/rugs/rug_oval_olive.png" id="d2_tex_6"]
+[ext_resource type="Texture2D" uid="uid://bn5dwsel7avh8" path="res://assets/sprites/props/food_extra/anim/coffee_steaming_f1.png" id="d2_tex_7"]
+[ext_resource type="Texture2D" uid="uid://200mspuwovhv" path="res://assets/sprites/props/food_extra/bakery/croissant.png" id="d2_tex_8"]
+[ext_resource type="Texture2D" uid="uid://ce4atm6pnfrnx" path="res://assets/sprites/props/food_extra/bakery/cake_strawberry.png" id="d2_tex_9"]
+[ext_resource type="Texture2D" uid="uid://u78noed6lwyg" path="res://assets/sprites/props/food_extra/bakery/muffin.png" id="d2_tex_10"]
+[ext_resource type="Texture2D" uid="uid://fl2f86oti8i5" path="res://assets/sprites/props/food_extra/bakery/cake_chocolate_slice.png" id="d2_tex_11"]
+[ext_resource type="Texture2D" uid="uid://dan1fafkxhrub" path="res://assets/sprites/props/food_extra/bakery/cinnamon_roll.png" id="d2_tex_12"]
+[ext_resource type="Texture2D" uid="uid://dx0emvfojwe5g" path="res://assets/sprites/lights/anim/fluorescent_f1.png" id="d2_tex_13"]
+[ext_resource type="Texture2D" uid="uid://dwrgswvvrp2nr" path="res://assets/sprites/pixel16/interiors/plant_pot_fern.png" id="d2_tex_14"]
+
+[sub_resource type="RectangleShape2D" id="Shape_counter"]
+size = Vector2(60, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_table"]
+size = Vector2(20, 13)
+
+[sub_resource type="RectangleShape2D" id="Shape_ch_lr"]
+size = Vector2(7, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_ch_tb"]
+size = Vector2(8, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_10x10"]
+size = Vector2(10, 10)
+
+[sub_resource type="CircleShape2D" id="Inter_24"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="Inter_26"]
+radius = 26.0
+
+[sub_resource type="CircleShape2D" id="Inter_46"]
+radius = 46.0
+
+[sub_resource type="CanvasItemMaterial" id="Mat_d2_LightAdd"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="Shape_d2_10x8"]
+size = Vector2(10, 8)
+
+[node name="GolCafe" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_room")
+interior_id = &"gol_cafe"
+room_size = Vector2(384, 144)
+dividers = Array[Dictionary]([{
+"door_y0": 72.0,
+"door_y1": 118.0,
+"px": 228.0
+}])
+zones = Array[Dictionary]([{
+"name": "Ana Kafe Salonu",
+"x0": -112.0,
+"x1": 116.0
+}, {
+"name": "Kis Bahcesi",
+"x0": 116.0,
+"x1": 226.0
+}, {
+"name": "WC & Lavabo",
+"x0": 226.0,
+"x1": 272.0
+}])
+day_bg_texture = ExtResource("3_bg_day")
+night_bg_texture = ExtResource("4_bg_night")
+
+[node name="Visuals" type="Node2D" parent="."]
+z_index = -5
+z_as_relative = false
+
+[node name="RoomBackground" type="Sprite2D" parent="Visuals"]
+texture_filter = 1
+position = Vector2(80, -6)
+texture = ExtResource("3_bg_day")
+metadata/_edit_lock_ = true
+
+[node name="RestroomEnclosure" type="Node2D" parent="Visuals"]
+position = Vector2(229, -52)
+metadata/_edit_group_ = true
+
+[node name="TileBg" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -4
+z_as_relative = false
+offset_right = 38.0
+offset_bottom = 44.0
+color = Color(0.76, 0.82, 0.86, 0.96)
+
+[node name="GridV1" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -4
+z_as_relative = false
+offset_left = 8.0
+offset_top = 10.0
+offset_right = 9.0
+offset_bottom = 44.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridV2" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -4
+z_as_relative = false
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 17.0
+offset_bottom = 44.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridV3" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -4
+z_as_relative = false
+offset_left = 24.0
+offset_top = 10.0
+offset_right = 25.0
+offset_bottom = 44.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridV4" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -4
+z_as_relative = false
+offset_left = 32.0
+offset_top = 10.0
+offset_right = 33.0
+offset_bottom = 44.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridH1" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -4
+z_as_relative = false
+offset_top = 18.0
+offset_right = 38.0
+offset_bottom = 19.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridH2" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -4
+z_as_relative = false
+offset_top = 26.0
+offset_right = 38.0
+offset_bottom = 27.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridH3" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -4
+z_as_relative = false
+offset_top = 34.0
+offset_right = 38.0
+offset_bottom = 35.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridH4" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -4
+z_as_relative = false
+offset_top = 42.0
+offset_right = 38.0
+offset_bottom = 43.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="BackWall" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -3
+z_as_relative = false
+offset_right = 38.0
+offset_bottom = 10.0
+color = Color(0.22, 0.28, 0.36, 1)
+
+[node name="BackTrim" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -3
+z_as_relative = false
+offset_top = 9.0
+offset_right = 38.0
+offset_bottom = 10.5
+color = Color(0.45, 0.62, 0.74, 0.95)
+
+[node name="LeftWall" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -3
+z_as_relative = false
+offset_right = 3.0
+offset_bottom = 44.0
+color = Color(0.22, 0.28, 0.36, 1)
+
+[node name="RightWall" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -3
+z_as_relative = false
+offset_left = 35.0
+offset_right = 38.0
+offset_bottom = 44.0
+color = Color(0.22, 0.28, 0.36, 1)
+
+[node name="BotWallLeft" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -3
+z_as_relative = false
+offset_top = 41.0
+offset_right = 10.0
+offset_bottom = 44.0
+color = Color(0.22, 0.28, 0.36, 1)
+
+[node name="BotWallRight" type="ColorRect" parent="Visuals/RestroomEnclosure"]
+z_index = -3
+z_as_relative = false
+offset_left = 28.0
+offset_top = 41.0
+offset_right = 38.0
+offset_bottom = 44.0
+color = Color(0.22, 0.28, 0.36, 1)
+
+[node name="WCLabel" type="Label" parent="Visuals/RestroomEnclosure"]
+z_index = 4
+z_as_relative = false
+offset_left = 12.0
+offset_top = 1.0
+offset_right = 28.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.55, 0.96, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.08, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 5
+text = "WC"
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CafeCounter" type="StaticBody2D" parent="Props"]
+position = Vector2(0, -30)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/CafeCounter"]
+texture_filter = 1
+texture = ExtResource("5_counter")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CafeCounter"]
+shape = SubResource("Shape_counter")
+
+[node name="TableGroup1" type="Node2D" parent="Props"]
+y_sort_enabled = true
+position = Vector2(-68, 16)
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TableGroup1"]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup1/ChairLeft"]
+texture_filter = 1
+texture = ExtResource("9_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup1/ChairLeft"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TableGroup1"]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup1/ChairRight"]
+texture_filter = 1
+texture = ExtResource("8_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup1/ChairRight"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TableGroup1"]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup1/Table"]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("6_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup1/Table"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TableGroup1/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("11_coffee")
+
+[node name="TableGroup2" type="Node2D" parent="Props"]
+y_sort_enabled = true
+position = Vector2(-22, 16)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/TableGroup2"]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup2/ChairTop"]
+texture_filter = 1
+texture = ExtResource("7_ch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup2/ChairTop"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TableGroup2"]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup2/ChairLeft"]
+texture_filter = 1
+texture = ExtResource("9_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup2/ChairLeft"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TableGroup2"]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup2/ChairRight"]
+texture_filter = 1
+texture = ExtResource("8_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup2/ChairRight"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TableGroup2"]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup2/Table"]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("6_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup2/Table"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TableGroup2/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("11_coffee")
+
+[node name="Drink2" type="Sprite2D" parent="Props/TableGroup2/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("11_coffee")
+
+[node name="DefaultTableGroup" type="Node2D" parent="Props"]
+y_sort_enabled = true
+position = Vector2(54, 16)
+metadata/variant_tag = &"default"
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/DefaultTableGroup"]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/DefaultTableGroup/ChairTop"]
+texture_filter = 1
+texture = ExtResource("7_ch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/DefaultTableGroup/ChairTop"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/DefaultTableGroup"]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/DefaultTableGroup/ChairLeft"]
+texture_filter = 1
+texture = ExtResource("9_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/DefaultTableGroup/ChairLeft"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/DefaultTableGroup"]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/DefaultTableGroup/ChairRight"]
+texture_filter = 1
+texture = ExtResource("8_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/DefaultTableGroup/ChairRight"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/DefaultTableGroup"]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/DefaultTableGroup/Table"]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("6_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/DefaultTableGroup/Table"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/DefaultTableGroup/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("11_coffee")
+
+[node name="Drink2" type="Sprite2D" parent="Props/DefaultTableGroup/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("11_coffee")
+
+[node name="ChairBottom" type="StaticBody2D" parent="Props/DefaultTableGroup"]
+position = Vector2(0, 15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/DefaultTableGroup/ChairBottom"]
+texture_filter = 1
+texture = ExtResource("10_ch_up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/DefaultTableGroup/ChairBottom"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="RomanceTableGroup" type="Node2D" parent="Props"]
+visible = false
+y_sort_enabled = true
+position = Vector2(54, 16)
+metadata/variant_tag = &"romance"
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/RomanceTableGroup"]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/RomanceTableGroup/ChairLeft"]
+texture_filter = 1
+texture = ExtResource("9_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/RomanceTableGroup/ChairLeft"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/RomanceTableGroup"]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/RomanceTableGroup/ChairRight"]
+texture_filter = 1
+texture = ExtResource("8_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/RomanceTableGroup/ChairRight"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/RomanceTableGroup"]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/RomanceTableGroup/Table"]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("6_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/RomanceTableGroup/Table"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/RomanceTableGroup/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("11_coffee")
+
+[node name="TableGroup4" type="Node2D" parent="Props"]
+y_sort_enabled = true
+position = Vector2(170, -16)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/TableGroup4"]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup4/ChairTop"]
+texture_filter = 1
+texture = ExtResource("7_ch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup4/ChairTop"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TableGroup4"]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup4/ChairLeft"]
+texture_filter = 1
+texture = ExtResource("9_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup4/ChairLeft"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TableGroup4"]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup4/ChairRight"]
+texture_filter = 1
+texture = ExtResource("8_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup4/ChairRight"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TableGroup4"]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup4/Table"]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("6_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup4/Table"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TableGroup4/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("12_tea")
+
+[node name="Drink2" type="Sprite2D" parent="Props/TableGroup4/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("12_tea")
+
+[node name="BookOpen" type="Sprite2D" parent="Props/TableGroup4/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -5)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("13_book")
+
+[node name="TableGroup5" type="Node2D" parent="Props"]
+y_sort_enabled = true
+position = Vector2(172, 28)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/TableGroup5"]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup5/ChairTop"]
+texture_filter = 1
+texture = ExtResource("7_ch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup5/ChairTop"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TableGroup5"]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup5/ChairLeft"]
+texture_filter = 1
+texture = ExtResource("9_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup5/ChairLeft"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TableGroup5"]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup5/ChairRight"]
+texture_filter = 1
+texture = ExtResource("8_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup5/ChairRight"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TableGroup5"]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup5/Table"]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("6_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup5/Table"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TableGroup5/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("11_coffee")
+
+[node name="Drink2" type="Sprite2D" parent="Props/TableGroup5/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("11_coffee")
+
+[node name="ChairBottom" type="StaticBody2D" parent="Props/TableGroup5"]
+position = Vector2(0, 15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TableGroup5/ChairBottom"]
+texture_filter = 1
+texture = ExtResource("10_ch_up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TableGroup5/ChairBottom"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="RestroomVanity" type="StaticBody2D" parent="Props"]
+position = Vector2(239, -35)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/RestroomVanity"]
+texture_filter = 1
+texture = ExtResource("14_vanity")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/RestroomVanity"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_10x10")
+
+[node name="RestroomToilet" type="StaticBody2D" parent="Props"]
+position = Vector2(257, -35)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/RestroomToilet"]
+texture_filter = 1
+texture = ExtResource("15_toilet")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/RestroomToilet"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_10x10")
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="door" type="Marker2D" parent="Markers"]
+position = Vector2(0, 50)
+
+[node name="center" type="Marker2D" parent="Markers"]
+position = Vector2(0, 10)
+
+[node name="player_spawn" type="Marker2D" parent="Markers"]
+position = Vector2(0, 38)
+
+[node name="table_left" type="Marker2D" parent="Markers"]
+position = Vector2(-33, 15)
+
+[node name="table_right" type="Marker2D" parent="Markers"]
+position = Vector2(-11, 15)
+
+[node name="table_lover" type="Marker2D" parent="Markers"]
+position = Vector2(-8, 26)
+
+[node name="side_table" type="Marker2D" parent="Markers"]
+position = Vector2(65, 15)
+
+[node name="side_walk" type="Marker2D" parent="Markers"]
+position = Vector2(36, 30)
+
+[node name="back_corridor" type="Marker2D" parent="Markers"]
+position = Vector2(-88, -14)
+
+[node name="back_corridor_player" type="Marker2D" parent="Markers"]
+position = Vector2(-68, -14)
+
+[node name="cafe_counter_barista" type="Marker2D" parent="Markers"]
+position = Vector2(-46, -16)
+
+[node name="cafe_quiet_barista" type="Marker2D" parent="Markers"]
+position = Vector2(40, 14)
+
+[node name="cafe_quiet_player" type="Marker2D" parent="Markers"]
+position = Vector2(68, 14)
+
+[node name="cafe_snapper" type="Marker2D" parent="Markers"]
+position = Vector2(6, 38)
+
+[node name="cafe_quiet_cam" type="Marker2D" parent="Markers"]
+position = Vector2(46, 8)
+
+[node name="npc_barista_main" type="Marker2D" parent="Markers"]
+position = Vector2(-46, -16)
+
+[node name="npc_regular_1" type="Marker2D" parent="Markers"]
+position = Vector2(-84, 12)
+
+[node name="npc_regular_2" type="Marker2D" parent="Markers"]
+position = Vector2(78, -6)
+
+[node name="npc_regular_3" type="Marker2D" parent="Markers"]
+position = Vector2(146, -14)
+
+[node name="npc_regular_4" type="Marker2D" parent="Markers"]
+position = Vector2(204, 24)
+
+[node name="training_clash_spot" type="Marker2D" parent="Markers"]
+position = Vector2(22, -8)
+
+[node name="Interactables" type="Node2D" parent="."]
+visible = false
+
+[node name="ExitDoor" type="Area2D" parent="Interactables"]
+position = Vector2(0, 56)
+script = ExtResource("2_inter")
+action_id = &"exit"
+prompt_text = "[E] Kapidan Kasabaya Cik"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitDoor"]
+shape = SubResource("Inter_24")
+
+[node name="BuyCoffee" type="Area2D" parent="Interactables"]
+position = Vector2(0, -30)
+script = ExtResource("2_inter")
+action_id = &"buy_coffee"
+prompt_text = "[E] Sicak Kahve Ic (50 TL)"
+interact_radius = 46.0
+linked_prop = NodePath("../../Props/CafeCounter")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/BuyCoffee"]
+shape = SubResource("Inter_46")
+
+[node name="CozyBaristaCoffee" type="Area2D" parent="Interactables"]
+position = Vector2(54, 16)
+script = ExtResource("2_inter")
+action_id = &"cozy_barista_coffee"
+prompt_text = "[E] Futbol Konusulmayan Masa — Sakin Kahve Molasi (Stres -12)"
+interact_radius = 26.0
+variant_tag = &"romance"
+linked_prop = NodePath("../../Props/RomanceTableGroup")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/CozyBaristaCoffee"]
+shape = SubResource("Inter_26")
+
+[node name="CafeMagazine" type="Area2D" parent="Interactables"]
+position = Vector2(132, -36)
+script = ExtResource("2_inter")
+action_id = &"cafe_magazine"
+prompt_text = "[E] Taktik & Futbol Dergisi Oku (+5 Stamina)"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/CafeMagazine"]
+shape = SubResource("Inter_24")
+
+[node name="SideJobCafe" type="Area2D" parent="Interactables"]
+position = Vector2(42, -16)
+script = ExtResource("2_inter")
+action_id = &"side_job_cafe"
+prompt_text = "[E] Yan Is: Kafe / Barista Vardiyasi (12:00-17:00)"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/SideJobCafe"]
+shape = SubResource("Inter_24")
+
+[node name="UseRestroom" type="Area2D" parent="Interactables"]
+position = Vector2(248, -16)
+script = ExtResource("2_inter")
+action_id = &"use_restroom"
+prompt_text = "[E] Kafe WC — Elini Yuzunu Yika & Tazelen"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/UseRestroom"]
+shape = SubResource("Inter_24")
+
+[node name="ExitSign" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-64, -58)
+texture = ExtResource("d2_tex_1")
+metadata/no_shadow = true
+
+[node name="WinterGardenAC" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(165, -58)
+texture = ExtResource("d2_tex_2")
+metadata/no_shadow = true
+
+[node name="WinterGardenVine" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(206, -53)
+texture = ExtResource("d2_tex_3")
+metadata/no_shadow = true
+
+[node name="RestroomMirror" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(237, -45)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("d2_tex_4")
+metadata/no_shadow = true
+
+[node name="EntranceMat" type="Sprite2D" parent="Visuals"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, 52)
+texture = ExtResource("d2_tex_5")
+metadata/no_shadow = true
+
+[node name="WinterGardenOvalRug" type="Sprite2D" parent="Visuals"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(170, -21)
+scale = Vector2(0.8, 0.66)
+texture = ExtResource("d2_tex_6")
+metadata/no_shadow = true
+
+[node name="CounterCoffeeSteaming" type="Sprite2D" parent="Props/CafeCounter"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-16, -6)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("d2_tex_7")
+metadata/anim_prefix = "coffee_steaming"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "food_extra"
+metadata/anim_tag = "coffee_steaming"
+
+[node name="CounterCroissant" type="Sprite2D" parent="Props/CafeCounter"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -6)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("d2_tex_8")
+
+[node name="CounterStrawberryCake" type="Sprite2D" parent="Props/CafeCounter"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(16, -6)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("d2_tex_9")
+
+[node name="Table2Muffin" type="Sprite2D" parent="Props/TableGroup2/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -6)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_10")
+
+[node name="RomanceCoffeeSteaming" type="Sprite2D" parent="Props/RomanceTableGroup/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -4)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_7")
+metadata/anim_prefix = "coffee_steaming"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "food_extra"
+metadata/anim_tag = "coffee_steaming"
+
+[node name="RomanceCakeSlice" type="Sprite2D" parent="Props/RomanceTableGroup/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(5, -3)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_11")
+
+[node name="Table5CinnamonRoll" type="Sprite2D" parent="Props/TableGroup5/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -6)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_12")
+
+[node name="WCLight" type="Sprite2D" parent="Visuals"]
+material = SubResource("Mat_d2_LightAdd")
+modulate = Color(0.9, 0.97, 1, 0.38)
+z_index = 6
+z_as_relative = false
+texture_filter = 2
+position = Vector2(248, -46)
+scale = Vector2(0.18, 0.22)
+texture = ExtResource("d2_tex_13")
+metadata/no_shadow = true
+metadata/anim_prefix = "fluorescent"
+metadata/anim_frames = 12
+metadata/anim_fps = 8
+metadata/anim_source = "lights"
+metadata/anim_tag = "fluorescent"
+
+[node name="CafePlantFern" type="StaticBody2D" parent="Props"]
+position = Vector2(98, 48)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/CafePlantFern"]
+texture_filter = 1
+texture = ExtResource("d2_tex_14")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CafePlantFern"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_d2_10x8")

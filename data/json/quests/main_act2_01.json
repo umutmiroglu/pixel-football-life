@@ -1,0 +1,250 @@
+{
+  "quest_id": "main_act2_01",
+  "title": "Sahte Aclik ve Tek Bir Sacma Gun",
+  "schema_version": "2.0",
+  "category": "main_story",
+  "start_node": "act2_pre_match_machine",
+  "triggers": {
+    "location": "locker_room_pre_match",
+    "player_conditions": {
+      "require_club_tier": "city",
+      "min_weeks_at_club": 2
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "chairman": "{chairman_name} (Baskan)",
+    "agent": "{agent_name} (Menajer)",
+    "coach": "{coach_name}",
+    "tabloid_rep": "{tabloid_name} (Sehir Medyasi)",
+    "barista": "{barista_name}",
+    "father": "{father_name} (Baba)"
+  },
+  "scheduled_events": {
+    "ev_act2_lynch_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "SKANDAL GECE: {club_name} {player_name}'i 1 Mac Kadro Disi Birakti!",
+      "text": "82. dakikadaki pozisyon ve mac sonu gerginligi sehir medyasinda infial yaratti. Sponsor baskisi sonrasi {player_name} kadro disi kaldi."
+    },
+    "ev_act2_lynch_social": {
+      "delivery_channel": "home_pc_social_media",
+      "author": "@MetropolSporTV",
+      "trending_tag": "#BalonPatladi",
+      "text": "Kucuk kasabadan buyuk sehire gelmek kolay degilmis! {player_name} hem maci verdi hem mikrofona patladi!"
+    }
+  },
+  "nodes": {
+    "act2_pre_match_machine": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_player_corner", "face": "left" },
+        { "op": "spawn", "actor": "chairman", "at": "by_chair_start", "face": "right" },
+        { "op": "spawn", "actor": "agent", "at": "locker_capt", "face": "right" },
+        { "op": "camera", "to": "by_cam_corner", "dur": 0.45 },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_talk", "speed": 58.0 },
+        { "op": "face", "actor": "chairman", "toward": "player" },
+        { "op": "emote", "actor": "agent", "kind": "!", "dur": 0.75 },
+        { "op": "say", "speaker": "agent", "mood": "neseli", "text": "Rakamlar harika akiyor {player_name}! Etkilesim grafigin kasaba gunlerinin dort kati. Bugun de vitrinde parlarsan sehir sponsorlari masaya oturacak." },
+        { "op": "say", "speaker": "chairman", "mood": "kibirli", "text": "Burasini eski kucuk kasabana benzetme {player_name}. Bu stadyumda kimse mazeret dinlemez; her hafta kusursuz urun, kusursuz skor isteriz." },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Ben urun degilim baskan, futbolcuyum. Sahaya cikip isimi yapacagim." },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 62.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "despawn", "actor": "agent" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "stress_delta": 8,
+        "match_modifiers": {
+          "absurd_day_82": true
+        },
+        "post_match_locker_node": "act2_post_match_lynch",
+        "flags_add": ["act2_started"]
+      },
+      "is_ending": false,
+      "next": null
+    },
+    "act2_post_match_lynch": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "locker_player", "face": "right" },
+        { "op": "spawn", "actor": "tabloid_rep", "at": "tunnel_exit", "face": "left" },
+        { "op": "spawn", "actor": "chairman", "at": "by_chair_start", "face": "right" },
+        { "op": "camera", "to": "by_cam_center", "dur": 0.45 },
+        { "op": "walk", "actor": "tabloid_rep", "to": "tunnel_exit_2", "speed": 66.0 },
+        { "op": "flash", "color": "white", "in": 0.06, "hold": 0.08, "out": 0.20 },
+        { "op": "emote", "actor": "tabloid_rep", "kind": "!", "dur": 0.8 },
+        { "op": "say", "speaker": "tabloid_rep", "mood": "kibirli", "text": "CANLI YAYINDAYIZ {player_name}! 82. dakikada ayaginin altindaki topu ezdin ve mac gitti! Buyuk sehir gomlegi sana iki beden buyuk mu geldi?!" },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Ne ezmesi?! Cimin kalktigini ve hakemin uydurdugu dudugu gormediniz mi?!" },
+        { "op": "flash", "color": "white", "in": 0.06, "hold": 0.08, "out": 0.20 },
+        { "op": "say", "speaker": "tabloid_rep", "mood": "neseli", "text": "SON DAKIKA! '{player_name} Yenilginin Faturasini Cimlere ve Hakeme Kesti, Taraftara Ozur Borclu!' Tesekkurler!" },
+        { "op": "walk", "actor": "tabloid_rep", "to": "tunnel_exit", "speed": 72.0 },
+        { "op": "despawn", "actor": "tabloid_rep" },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_talk", "speed": 60.0 },
+        { "op": "face", "actor": "player", "toward": "chairman" },
+        { "op": "emote", "actor": "chairman", "kind": "angry", "dur": 0.85 },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "Sosyal medya bes dakikada yangin yerine dondu! Sponsorlar telefonumu kilitledi. Yangini sondurmek icin seni gelecek mac KADRO DISI birakiyorum {player_name}!" }
+      ],
+      "effects": {
+        "suspend_matches": 1,
+        "media_reputation_delta": -10,
+        "schedule_event": {
+          "event_id": "ev_act2_lynch_news",
+          "delay_days": 1
+        }
+      },
+      "choices": [
+        {
+          "label": "\"Korkak vitrininizi de sponsorunuzu da basiniza calin! Gercegi herkes biliyor!\"",
+          "next": "act2_stance_rage",
+          "effects": {
+            "manager_trust_delta": -10,
+            "media_reputation_delta": -12,
+            "fan_reputation_delta": 6,
+            "stress_delta": 14,
+            "sharpness_delta": 6,
+            "flags_add": ["act2_chose_rage"],
+            "schedule_event": {
+              "event_id": "ev_act2_lynch_social",
+              "delay_days": 1
+            },
+            "unlock_trigger": {
+              "node_id": "act2_home_router",
+              "location": "home_interior",
+              "delay_days": 1
+            }
+          }
+        },
+        {
+          "label": "Basini eg: \"Belki de o vurus aninda ayagimi daha saglam basmaliydim... Benim hatam.\"",
+          "next": "act2_stance_collapse",
+          "effects": {
+            "manager_trust_delta": 4,
+            "stress_delta": 22,
+            "sharpness_delta": -8,
+            "flags_add": ["act2_chose_collapse"],
+            "schedule_event": {
+              "event_id": "ev_act2_lynch_social",
+              "delay_days": 1
+            },
+            "unlock_trigger": {
+              "node_id": "act2_home_router",
+              "location": "home_interior",
+              "delay_days": 1
+            }
+          }
+        },
+        {
+          "label": "Hafifce gulumse: \"Bozuk bir cim parcasi butun kariyerimi silecekse buyursun silsin baskan.\"",
+          "next": "act2_stance_stoic",
+          "effects": {
+            "stress_delta": -16,
+            "sharpness_delta": 4,
+            "media_reputation_delta": -4,
+            "flags_add": ["act2_chose_stoic"],
+            "schedule_event": {
+              "event_id": "ev_act2_lynch_social",
+              "delay_days": 1
+            },
+            "unlock_trigger": {
+              "node_id": "act2_home_router",
+              "location": "home_interior",
+              "delay_days": 1
+            }
+          }
+        }
+      ]
+    },
+    "act2_stance_rage": {
+      "sequence": [
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "Evine git ve telefonunu kapat {player_name}! Cezan bitene kadar tesislerin kapisindan girmeyeceksin!" },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 64.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "is_ending": false,
+      "next": null
+    },
+    "act2_stance_collapse": {
+      "sequence": [
+        { "op": "say", "speaker": "chairman", "mood": "ciddi", "text": "En azindan sorumlulugu biliyorsun. Simdi evine git, haftaya tribunde otururken neyi eksik yaptigini dusun." },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 60.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "is_ending": false,
+      "next": null
+    },
+    "act2_stance_stoic": {
+      "sequence": [
+        { "op": "emote", "actor": "chairman", "kind": "?", "dur": 0.75 },
+        { "op": "say", "speaker": "chairman", "mood": "saskin", "text": "Bu sehirde boyle linc yerken gulen ilk topcusun... Git evinde dinlen bakalim." },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 60.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "is_ending": false,
+      "next": null
+    },
+    "act2_home_router": {
+      "redirect_by_flag": [
+        { "romance_in": ["moved_together", "long_distance"], "node_id": "act2_home_barista" },
+        { "forbidden_flag": "baba_forever_broken", "node_id": "act2_home_baba" },
+        { "node_id": "act2_home_alone" }
+      ]
+    },
+    "act2_home_barista": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "home_player", "face": "left" },
+        { "op": "sfx", "name": "knock" },
+        { "op": "wait", "sec": 0.35 },
+        { "op": "spawn", "actor": "barista", "at": "home_door_in", "face": "up" },
+        { "op": "walk", "actor": "barista", "to": "home_baba", "speed": 52.0 },
+        { "op": "face", "actor": "barista", "toward": "player" },
+        { "op": "say", "speaker": "player", "mood": "uzgun", "text": "Dun geceden beri beni goge cikaran menajerler de, sirtima vuran yoneticiler de tek bir mesaj bile atmadi {barista_name}." },
+        { "op": "emote", "actor": "barista", "kind": "heart", "dur": 0.85 },
+        { "op": "say", "speaker": "barista", "mood": "sakin", "text": "Telefonunu ters cevir ve suraya birak. Sana soylemistim: cark sadece donerken alkislar, takildigin an seni tanimaz." },
+        { "op": "say", "speaker": "barista", "mood": "mutlu", "text": "Iki kupa sade kahve yaptim. Bu gece tek kelime futbol yok {player_name} — sadece sen ve ben variz." }
+      ],
+      "effects": {
+        "stress_delta": -24,
+        "barista_affection_delta": 14,
+        "sharpness_delta": 4,
+        "flags_add": ["act2_completed", "act2_visited_by_barista"]
+      },
+      "is_ending": true
+    },
+    "act2_home_baba": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "home_player", "face": "left" },
+        { "op": "sfx", "name": "knock" },
+        { "op": "wait", "sec": 0.45 },
+        { "op": "spawn", "actor": "father", "at": "home_door_in", "face": "up" },
+        { "op": "walk", "actor": "father", "to": "home_baba", "speed": 46.0 },
+        { "op": "face", "actor": "father", "toward": "player" },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.8 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Baba?! Bu saatte kasabadan buraya kadar nasil geldin?" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Aksam trenine atladim. Gazeteleri gordum, telefonunun bu gece hic calmayacagini da bildim." },
+        { "op": "say", "speaker": "player", "mood": "uzgun", "text": "'Sana demistim' demeye mi geldin?" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Hayir evlat. Sadece ocağa su koymaya geldim. Gec otur karsima, iki cay icelim... Carkin disinda da nefes alindigini hatirla." }
+      ],
+      "effects": {
+        "stress_delta": -20,
+        "father_affection_delta": 16,
+        "sharpness_delta": 4,
+        "flags_add": ["act2_completed", "act2_visited_by_baba"]
+      },
+      "is_ending": true
+    },
+    "act2_home_alone": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "home_player", "face": "down" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 1.0 },
+        { "op": "say", "speaker": "player", "mood": "uzgun", "text": "Saat gece yarisi oldu... Ne bir mesaj, ne bir kapi zili." },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Yukselirken geride biraktigim herkes gercekten geride kalmis. Bu genis evde benden baska kimse yok." }
+      ],
+      "effects": {
+        "stress_delta": 10,
+        "flags_add": ["act2_completed", "act2_ended_alone"]
+      },
+      "is_ending": true
+    }
+  }
+}

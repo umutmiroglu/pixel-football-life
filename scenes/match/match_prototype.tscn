@@ -302,10 +302,10 @@ default_color = Color(1, 0.92, 0.2, 0.92)
 [node name="ProceduralCharacter" parent="PitchWorld/Footballers/Player" instance=ExtResource("8_proc_char")]
 
 [node name="NumberLabel" type="Label" parent="PitchWorld/Footballers/Player"]
-offset_left = 12.0
-offset_top = -7.0
-offset_right = 28.0
-offset_bottom = 7.0
+offset_left = -8.0
+offset_top = -21.0
+offset_right = 8.0
+offset_bottom = -7.0
 theme_override_colors/font_color = Color(1, 0.96, 0.55, 1)
 theme_override_font_sizes/font_size = 6
 text = "10"
@@ -340,7 +340,6 @@ shape = SubResource("CircleShape2D_ball")
 
 [node name="MatchCamera" type="Camera2D" parent="."]
 process_callback = 0
-rotation = 1.5708
 zoom = Vector2(0.8, 0.8)
 script = ExtResource("4_camera")
 
@@ -400,34 +399,37 @@ theme_override_constants/separation = 1
 
 [node name="Row1" type="HBoxContainer" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/ScoreboardBox/ScoreVBox"]
 layout_mode = 2
+theme_override_constants/separation = 3
 
 [node name="SimClockLabel" type="Label" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/ScoreboardBox/ScoreVBox/Row1"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 6
 text = "01' [1x]"
 
 [node name="SimScoreLabel" type="Label" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/ScoreboardBox/ScoreVBox/Row1"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 7
 text = "MAVI 0 - 0 KIRMIZI"
 horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="SimRatingLabel" type="Label" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/ScoreboardBox/ScoreVBox/Row1"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "PUAN: 6.0"
 
 [node name="SimStaminaLabel" type="Label" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/ScoreboardBox/ScoreVBox/Row1"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.35, 0.96, 0.5, 1)
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "STAM: %100"
 
 [node name="Row2" type="HBoxContainer" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/ScoreboardBox/ScoreVBox"]
@@ -438,14 +440,16 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.76, 0.84, 0.92, 1)
-theme_override_font_sizes/font_size = 6
-text = "Topa Sahip Olma: %52 - %48 | Sut: 0 - 0"
+theme_override_font_sizes/font_size = 5
+text = "Topa Sahip: %52 - %48 | Sut: 0 - 0"
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="SimCoachLabel" type="Label" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/ScoreboardBox/ScoreVBox/Row2"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.95, 0.72, 1)
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "HOCA (Tiki-Taka): %65"
 
 [node name="BodySplit" type="HBoxContainer" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox"]
@@ -478,46 +482,48 @@ scroll_following = true
 
 [node name="SimControlsRow" type="HBoxContainer" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox"]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 2
 
 [node name="Speed1Btn" type="Button" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/SimControlsRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "1x"
 
 [node name="Speed2Btn" type="Button" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/SimControlsRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "2x"
 
 [node name="Speed4Btn" type="Button" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/SimControlsRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "4x"
 
 [node name="TriggerBtn" type="Button" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/SimControlsRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 6
-text = "Pozisyon Test"
+theme_override_font_sizes/font_size = 5
+text = "Pozisyon"
 
 [node name="SocialBtn" type="Button" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/SimControlsRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 6
-text = "Sosyal / Soyunma"
+theme_override_font_sizes/font_size = 5
+text = "Soyunma"
 
 [node name="HintLbl" type="Label" parent="MatchHUD/RootControl/FMSimOverlay/MainMargin/MainVBox/SimControlsRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.7, 0.78, 0.88, 1)
-theme_override_font_sizes/font_size = 6
-text = "[TAB] Ozellik & Hoca Tarzi Paneli"
+theme_override_font_sizes/font_size = 5
+text = "[V] Efor | [H] Rehber"
 horizontal_alignment = 2
 vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="FullTimePanel" type="PanelContainer" parent="MatchHUD/RootControl/FMSimOverlay"]
 unique_name_in_owner = true
@@ -642,40 +648,42 @@ mouse_filter = 2
 
 [node name="HeaderRow" type="HBoxContainer" parent="MatchHUD/RootControl/TopPanel/TopVBox"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 mouse_filter = 2
 
 [node name="ClockLabel" type="Label" parent="MatchHUD/RootControl/TopPanel/TopVBox/HeaderRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "01'"
 
 [node name="SpeedLabel" type="Label" parent="MatchHUD/RootControl/TopPanel/TopVBox/HeaderRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "[1x]"
 
 [node name="ScoreLabel" type="Label" parent="MatchHUD/RootControl/TopPanel/TopVBox/HeaderRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "MAVI 0 - 0 KIRMIZI"
 horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="RatingLabel" type="Label" parent="MatchHUD/RootControl/TopPanel/TopVBox/HeaderRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "PUAN: 6.0"
 
 [node name="CoachLabel" type="Label" parent="MatchHUD/RootControl/TopPanel/TopVBox/HeaderRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "Tiki-Taka: %65"
 
 [node name="CommentaryLabel" type="Label" parent="MatchHUD/RootControl/TopPanel/TopVBox"]
@@ -710,19 +718,19 @@ offset_right = -6.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 mouse_filter = 2
 
 [node name="BottomActionBar" type="HBoxContainer" parent="MatchHUD/RootControl/BottomPanel/BottomRow"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 3
 mouse_filter = 2
 
 [node name="StaminaBar" type="ProgressBar" parent="MatchHUD/RootControl/BottomPanel/BottomRow/BottomActionBar"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(34, 7)
+custom_minimum_size = Vector2(28, 7)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -742,13 +750,13 @@ show_percentage = false
 [node name="SpinLabel" type="Label" parent="MatchHUD/RootControl/BottomPanel/BottomRow/BottomActionBar"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "DUZ"
 
 [node name="LobLabel" type="Label" parent="MatchHUD/RootControl/BottomPanel/BottomRow/BottomActionBar"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "[YERDEN]"
 
 [node name="ControlsHint" type="Label" parent="MatchHUD/RootControl/BottomPanel/BottomRow"]
@@ -756,10 +764,12 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 0.9)
-theme_override_font_sizes/font_size = 6
-text = "Sol:Sut | Sag/X:Pas | C:AraPasi | Shift:Calim"
+theme_override_font_sizes/font_size = 5
+text = "Oklar:Kos | X:Pas W:Ara D:Orta | A:Sut (Q+A:Asirt C+A:Falso) | C:Calim E:Hiz"
 horizontal_alignment = 2
 vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="BannerLabel" type="Label" parent="MatchHUD/RootControl"]
 unique_name_in_owner = true

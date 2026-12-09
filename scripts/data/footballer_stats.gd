@@ -39,23 +39,69 @@ func get_effective_speed() -> float:
 		penalty = float(physical - 75) * 0.45
 	return clampf(float(speed) - penalty, 15.0, 100.0)
 
+func _norm_stat(val: float) -> float:
+	# 40..100 gercek futbolcu bandini tam oynanis araligina yayar — her +5 artis sahada bariz hissedilir!
+	return clampf((val - 40.0) / 60.0, 0.0, 1.0)
+
 func get_move_speed() -> float:
-	return lerpf(62.0, 98.0, get_effective_speed() / 100.0)
+	var t: float = _norm_stat(get_effective_speed())
+	return lerpf(58.0, 118.0, pow(t, 1.15))
 
 func get_dribble_speed() -> float:
-	return lerpf(55.0, 88.0, (get_effective_speed() * 0.55 + float(dribbling) * 0.45) / 100.0)
+	var t: float = _norm_stat(get_effective_speed() * 0.50 + float(dribbling) * 0.50)
+	return lerpf(50.0, 108.0, pow(t, 1.15))
 
 func get_max_kick_speed() -> float:
-	return lerpf(275.0, 465.0, float(shooting) / 100.0)
+	var t: float = _norm_stat(float(shooting))
+	return lerpf(250.0, 540.0, pow(t, 1.18))
 
 func get_max_spin() -> float:
-	return lerpf(0.65, 1.65, float(curve) / 100.0)
+	var t: float = _norm_stat(float(curve))
+	return lerpf(0.45, 2.35, pow(t, 1.25))
 
 func get_stamina_drain_multiplier() -> float:
-	return lerpf(1.35, 0.65, float(stamina) / 100.0)
+	var t: float = _norm_stat(float(stamina))
+	return lerpf(1.50, 0.52, t)
 
 func get_pass_error_radians() -> float:
-	return lerpf(0.14, 0.01, float(passing) / 100.0)
+	var t: float = _norm_stat(float(passing))
+	return lerpf(0.22, 0.004, pow(t, 1.10))
+
+func get_vision_zoom_multiplier() -> float:
+	# Görüş (Vision) arttıkça kamera sahaya daha yüksekten/genişten bakar (daha küçük zoom = daha geniş görüş!)
+	return lerpf(1.08, 0.78, _norm_stat(float(vision)))
+
+func get_vision_pass_lane_range() -> float:
+	return lerpf(155.0, 385.0, _norm_stat(float(vision)))
+
+func get_sweet_spot_width(fatigue_mult: float = 1.0, on_fire: bool = false) -> float:
+	# Şut statı yükseldikçe salınan güç barındaki yeşil tatlı nokta belirgin büyür!
+	var base_w: float = lerpf(0.08, 0.28, _norm_stat(float(shooting)))
+	var bonus: float = 0.07 if on_fire else 0.0
+	return clampf(base_w * clampf(fatigue_mult, 0.62, 1.0) + bonus, 0.07, 0.36)
+
+func get_power_bar_speed() -> float:
+	# Şut statı yüksek oyuncu güç barını daha sakin/kontrollü okur
+	return lerpf(1.82, 1.08, _norm_stat(float(shooting)))
+
+func get_nss_safe_radius(on_fire: bool = false) -> float:
+	# Büyük NSS topunda (1.0 birim yarıçap) kırmızı ıska kenarının başladığı güvenli çember
+	var base_r: float = lerpf(0.66, 0.92, _norm_stat(float(curve)))
+	return clampf(base_r + (0.05 if on_fire else 0.0), 0.64, 0.96)
+
+func get_nss_pressure_duration(nearest_def_dist: float) -> float:
+	# Yalnızca savunmacı yakındayken (<= 78px) baskı halkası devreye girer; fizik statı süreyi uzatır!
+	var base_sec: float = lerpf(1.30, 2.55, _norm_stat(float(physical)))
+	var dist_mult: float = clampf(nearest_def_dist / 48.0, 0.78, 1.48)
+	return clampf(base_sec * dist_mult, 1.18, 3.4)
+
+func get_volley_window_sec() -> float:
+	# Pozisyon alma yükseldikçe tek dokunuş vole / kafa zamanlama penceresi genişler
+	return lerpf(0.20, 0.48, _norm_stat(float(positioning)))
+
+func get_feint_cooldown_sec() -> float:
+	# Top sürme yükseldikçe çalım bekleme süresi bariz kısalır
+	return lerpf(1.75, 0.72, _norm_stat(float(dribbling)))
 
 static func create_preset(
 	p_speed: int,

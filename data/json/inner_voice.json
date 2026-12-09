@@ -1,0 +1,571 @@
+{
+  "_not": "[IC SES] Gece Aynasi monologlari. Yalnizca kirilma anlarinda uyku oncesi otomatik cikar; ayrica oyuncu evdeki aynadan [E] ile istedigi zaman bakabilir. Degiskenler: {player}, {club}.",
+  "reflections": [
+    {
+      "id": "iv_spiral_loan_fixed",
+      "title": "BEYAZ NOKTADAKI LEKE",
+      "priority": 97,
+      "once": true,
+      "required_flags": ["ls_ended_fixed"],
+      "mood": "uzgun",
+      "lines": [
+        "Borcun sifirlandi, cebinde fazladan bin lira var. Kimse kanitlayamayacak.",
+        "Ama beyaz noktaya topu koydugun o an gozlerin kaleye degil, tribundeki siyah takim elbiseye kaydi.",
+        "Bu aksam aynadaki adam hala futbolcu mu?"
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_spiral_loan_defied",
+      "title": "DOKSANA ASILAN CEVAP",
+      "priority": 97,
+      "once": true,
+      "required_flags": ["ls_ended_defied"],
+      "mood": "sakin",
+      "lines": [
+        "Borcun hala duruyor, hatta ustune ceza bindi. Yarin isin daha da zor olacak.",
+        "Ama top aglarla bulustugunda tribundeki o adamin yuzu dustu. En azindan ayaklarin hala sana ait {player}."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_spiral_nightlife_rebel",
+      "title": "TRIBUNDEKI KOLTUK",
+      "priority": 93,
+      "once": true,
+      "required_flags": ["nl_ended_rebel"],
+      "mood": "dusunuyor",
+      "lines": [
+        "Muzik sustu, alkis sustu, sen de bir hafta boyunca kenardan izledin.",
+        "Sahada olmak icin yillarca ter doktun — iki gecelik gurultu icin kenarda oturmaya deger miydi?"
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_spiral_captain_pure",
+      "title": "TEMIZ PAZUBANDI",
+      "priority": 99,
+      "once": true,
+      "required_flags": ["cc_ended_pure_captain"],
+      "mood": "sakin",
+      "lines": [
+        "Uc bin bes yuz lirayi gozunu kirpmadan ittin. Bu kasabada cok az kisi o masadan elini kirletmeden kalkabilir.",
+        "Gozlerinin ici rahat {player}. Pazubandi bu gece daha agir ama daha gururlu duruyor."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_spiral_captain_corrupt",
+      "title": "PARLAYAN ZARF",
+      "priority": 99,
+      "once": true,
+      "required_flags": ["cc_ended_corrupt_captain"],
+      "mood": "uzgun",
+      "lines": [
+        "Herkes seni ornek kaptan diye alkisliyor. Cebindeki uc bin bes yuz lira ise buz gibi.",
+        "En buyuk yalan, herkesin sana en cok guvendigi gun soylenen yalandir."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_baba_compromise",
+      "title": "AYNADAKI YUZ",
+      "priority": 100,
+      "once": true,
+      "required_flags": ["baba_took_compromise"],
+      "mood": "dusunuyor",
+      "lines": [
+        "Babanin yirmi bes yil once sustugu masaya bu aksam sen oturdun.",
+        "Cebinde fazladan para, kafanda guzel bahaneler var: 'Herkes boyle yapiyor, sistem bu.'",
+        "Peki o zaman aynaya bakarken neden gozlerini kaciriyorsun?"
+      ],
+      "choices": [
+        {
+          "label": "\"Bu oyun boyle oynaniyor. Gucsuz olan elenir.\"",
+          "flag_add": "iv_stance_machine",
+          "reply": "Kendine yalan soylemek ilk seferde zordur. Ikincisinde aliskanlik olur."
+        },
+        {
+          "label": "\"Yanlis yaptim. Bir daha kendimi satmayacagim.\"",
+          "flag_add": "iv_stance_remorse",
+          "reply": "Soz vermek ucuzdur {player}. Bir dahaki teklif daha buyuk oldugunda gorecegiz."
+        }
+      ]
+    },
+    {
+      "id": "iv_baba_refused",
+      "title": "TEMIZ ELLERIN BEDELI",
+      "priority": 98,
+      "once": true,
+      "required_flags": ["baba_refused_compromise"],
+      "mood": "sakin",
+      "lines": [
+        "Bugun baskanin masasini devirmeden masadan kalktin. Gururun simdilik yerinde.",
+        "Ama unutma: sistem kendisine uymayanlari hemen kovmaz, yavasca sogutur.",
+        "Alkis kesildiginde de ayni yerde durabilecek misin?"
+      ],
+      "choices": [
+        {
+          "label": "\"Duracagim. Kendi oyunumu oynuyorum.\"",
+          "flag_add": "iv_stance_autonomous",
+          "reply": "Iyi. O zaman bundan sonra kimse seni alkislamadiginda da sikayet etmeyeceksin."
+        },
+        {
+          "label": "\"Bilmiyorum. Belki de aptallik ettim.\"",
+          "flag_add": "iv_stance_doubt",
+          "reply": "En azindan kendine karsi durustsun. Bu kasabada nadir bir luks."
+        }
+      ]
+    },
+    {
+      "id": "iv_baba_truth",
+      "title": "ESKI GOLGE",
+      "priority": 95,
+      "once": true,
+      "required_flags": ["baba_confessed_truth"],
+      "mood": "uzgun",
+      "lines": [
+        "Yillardir soguk sandigin adam, aslinda kendinden korkan eski bir yirmi iki yasindaki cocukmus.",
+        "Seni futboldan korumaya calismiyordu; kazanmak ugruna ruhunu birakmandan korkuyordu.",
+        "Simdi sira sende: onun yarim biraktigi yerden devam mi edeceksin, yoksa kendi cizgini mi cizeceksin?"
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_nephew_envelope",
+      "title": "IKI BIN LIRALIK SESSIZLIK",
+      "priority": 94,
+      "once": true,
+      "required_flags": ["by_ended_a"],
+      "mood": "dusunuyor",
+      "lines": [
+        "Cebindeki iki bin lira gercek, soyunma odasinda yuzune bakmayan takim arkadaslarinin sessizligi de gercek.",
+        "Ustelik tek hayali hamur yogurmak olan bir cocugu bile yanlislikla futbol carkina yem ettin."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_nephew_own_shot",
+      "title": "KENDI KRAMPONLARIN",
+      "priority": 94,
+      "once": true,
+      "required_flags": ["by_ended_b"],
+      "mood": "sakin",
+      "lines": [
+        "Baskanin isaret ettigi tarafa degil, kalenin kosesine baktin.",
+        "Masada isin zorlasacak belki ama en azindan kramponlarinin kime ait oldugunu herkes gordu."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_nephew_croissant",
+      "title": "ON BESINCI DAKIKA",
+      "priority": 94,
+      "once": true,
+      "required_flags": ["by_ended_c"],
+      "mood": "sakin",
+      "lines": [
+        "Ne baskana boyun egdin ne de cocugu atesin icine attin; kucuk bir beyaz yalanla herkes kendi ait oldugu yere dondu.",
+        "Belki de bu kasabada kazandigin en temiz mac, on besinci dakikada sedyeyle biten o macti."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_uk_tin_trophy",
+      "title": "BANTLANMIS TENEKE KUPA",
+      "priority": 92,
+      "once": true,
+      "required_flags": ["uk_ending_injured"],
+      "mood": "sakin",
+      "lines": [
+        "Baskan hakli: iki haftalik lig macini, dort beceriksiz cocugun teneke kupasina degismek aptallikti.",
+        "Peki o zaman masanin ustundeki bantli kupaya bakarken neden sabahtan beri ilk kez gulumsuyorsun?"
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_uk_safe_ankle",
+      "title": "SAGLAM BILEK",
+      "priority": 92,
+      "once": true,
+      "required_flags": ["uk_ending_pulled_leg"],
+      "mood": "dusunuyor",
+      "lines": [
+        "Bilegin saglam, hocan memnun, sozlesmen guvende. Dogru profesyonel karari verdin.",
+        "Sadece bir daha Carsamba geceleri hali saha isiklarinin yanindan gecerken basini obur tarafa cevireceksin."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_act1_agent_card",
+      "title": "ILK CATLAK",
+      "priority": 90,
+      "once": true,
+      "required_flags": ["act1_met_agent_card"],
+      "mood": "dusunuyor",
+      "lines": [
+        "Daha iki hafta once sadece top oynamak istiyordun.",
+        "Bir kartvizit uzattilar diye simdiden piyasa degerini ve kac para edecegini hesaplamaya basladin.",
+        "Bu acikma gercekten senin mi, yoksa vitrine bakmaktan mi bulasti?"
+      ],
+      "choices": [
+        {
+          "label": "\"Benim. Daha buyuk sahnede oynamak hakkim.\"",
+          "flag_add": "iv_hunger_accepted",
+          "reply": "Guclu bir yakit. Yeter ki motoru yakarken kendini unutma."
+        },
+        {
+          "label": "\"Rakamlar umrumda degil. Sadece sahadaki oyuna bakarim.\"",
+          "flag_add": "iv_hunger_rejected",
+          "reply": "Guzel cumle. Bir sonraki maas pazarliginda hatirlaman dilegiyle."
+        }
+      ]
+    },
+    {
+      "id": "iv_baba_cold_table",
+      "title": "SESSIZ MASA",
+      "priority": 85,
+      "once": true,
+      "required_flags": ["baba_act1_done"],
+      "mood": "dusunuyor",
+      "lines": [
+        "Baban sana bagirmadi bile. Sadece cayini karistirip gozlerinin icine bakti.",
+        "Sana en cok batan sey onun itirazi degil — hakli olma ihtimali."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_stole_wallet",
+      "title": "UC YUZ LIRA",
+      "priority": 82,
+      "once": true,
+      "required_flags": ["se_stole_wallet"],
+      "mood": "uzgun",
+      "lines": [
+        "Sokakta kimse gormedi. Gazeteler yazmadi, taraftar bilmiyor.",
+        "Ama bu gece isigi kapatinca yalnizca aynadaki adamla kaldin.",
+        "Uc yuz lira icin kendi karakterine bicilen fiyat bu muydu?"
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_fake_ad_cash",
+      "title": "ON SANIYELIK VITRIN",
+      "priority": 80,
+      "once": true,
+      "required_flags": ["se_took_fake_ad_cash"],
+      "mood": "dusunuyor",
+      "lines": [
+        "Kameraya gulumsedin, icmedigin tozu ovdun, iki yuz elli lirayi cebine koydun.",
+        "Bir sporcu degil, kiralik pano olmanin ilk provasi hic fena gecmedi."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_angry_bettor",
+      "title": "KISA FITIL",
+      "priority": 78,
+      "once": true,
+      "required_flags": ["se_angry_bettor"],
+      "mood": "kizgin",
+      "lines": [
+        "Kuponu yatan rastgele bir adamin tek cumlesi senin butun dengeni bozdu.",
+        "Kucuk bir lafta bu kadar cabuk parliyor isen, buyuk stadyumda seni tek mansetle devirirler."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_caught_fake_sick",
+      "title": "SAHTE RAPOR",
+      "priority": 94,
+      "once": true,
+      "required_flags": ["caught_fake_sick_once"],
+      "mood": "uzgun",
+      "lines": [
+        "Hocaya 'atesim var' yazip gun ortasinda kasabanin ortasinda yakalandin.",
+        "Kucuk bir yalanla bir gun kazanacagini sandin, ama soyunma odasindaki bakislari aylarca silemezsin."
+      ],
+      "choices": [
+        {
+          "label": "\"Hatayi kabul ediyorum. Bundan sonra bir idman bile kacirmayacagim.\"",
+          "flag_add": "iv_fake_sick_repent",
+          "sharpness_delta": 4,
+          "stress_delta": -6,
+          "reply": "Aynada dik durdun. Kaybedilen guven sadece terle geri alinir."
+        },
+        {
+          "label": "\"Herkes kendi cikarina bakiyor, benim de firsatim vardi.\"",
+          "flag_add": "iv_fake_sick_cynical",
+          "stress_delta": 5,
+          "reply": "Soguk bir gulumseme. Bu zihniyet seni hizli yukseltir ama yalniz birakir."
+        }
+      ]
+    },
+    {
+      "id": "iv_skipped_for_clash",
+      "title": "IDMAN YERINE VITRIN",
+      "priority": 86,
+      "once": true,
+      "required_flags": ["skipped_training_for_clash"],
+      "mood": "dusunuyor",
+      "lines": [
+        "Takim arkadaslarin cimde depar atarken sen saha disindaki bir firsati sectin.",
+        "Bazen dogru hamle budur, bazen de futbolu ikinci plana atmanin ilk adimidir."
+      ],
+      "choices": [
+        {
+          "label": "\"Akilli kariyer sadece sahada degil, masada da kurulur.\"",
+          "flag_add": "iv_clash_pragmatic",
+          "stress_delta": -5,
+          "reply": "Gercekci bir bakis. Yeter ki Pazar gunu bacaklarin da bu kararin altindan kalksin."
+        },
+        {
+          "label": "\"Icim rahat degil. Hafta sonu bunu iki kat kosarak telafi edecegim.\"",
+          "flag_add": "iv_clash_hungry",
+          "sharpness_delta": 5,
+          "stress_delta": 3,
+          "reply": "Icindeki o hirs hala diri. Pazar gunu sahada cevabini vereceksin."
+        }
+      ]
+    },
+    {
+      "id": "iv_echo_mvp_glow",
+      "title": "PAZARTESI ALKISI",
+      "priority": 84,
+      "once": true,
+      "required_flags": ["echo_mvp_fan_signed"],
+      "mood": "mutlu",
+      "lines": [
+        "Dunku macin ardindan sokakta adini bagiran o cocuk, elinde senin imzanla eve kostu.",
+        "Tum stresin, gec saatlerin ve kiralarin ortasinda bu isi neden sectigini hatirladin."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_absurd_day_alone",
+      "title": "SESSIZ DAIRE",
+      "priority": 98,
+      "once": true,
+      "required_flags": ["act2_ended_alone"],
+      "mood": "uzgun",
+      "lines": [
+        "Istedigin her sayi buyudu: maas, stadyum, vitrin. Ve tek bir sacma gunde hepsi sustu.",
+        "Bu gece kapini calacak tek bir insan bile kalmadiysa, satin aldigin sey basari degil — genis metrekareli bir yalnizliktir."
+      ],
+      "choices": [
+        {
+          "label": "\"Kimseye ihtiyacim yok. Kendi basima dustum, kendi basima kalkarim.\"",
+          "flag_add": "iv_alone_hardened",
+          "sharpness_delta": 6,
+          "stress_delta": 6,
+          "reply": "Aynadaki yuz tas gibi sertlesti. Daha keskin olacaksin, ama ev hep bu kadar soguk kalacak."
+        },
+        {
+          "label": "\"Haklisin... Kazanirken neyi kaybettigimi ilk kez bu kadar net goruyorum.\"",
+          "flag_add": "iv_alone_humbled",
+          "stress_delta": -10,
+          "reply": "Uzun sure sonra ilk kez kendine bahane uretmedin. Belki de gercek donus buradan baslar."
+        }
+      ]
+    },
+    {
+      "id": "iv_absurd_day_stoic",
+      "title": "BOZUK CIM PARCASI",
+      "priority": 92,
+      "once": true,
+      "required_flags": ["act2_chose_stoic"],
+      "mood": "sakin",
+      "lines": [
+        "Aylarca her idmani, her uykuyu hesapladin; sonra tek bir camur obegi ve tek bir duduk her seyi devirdi.",
+        "Ve sen bagirmak yerine guldun. Cunku kontrol edemedigin seyin kolesi olmayi biraktigin an ozgursun."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_barista_vitrin_guilt",
+      "title": "IKINCI KEZ VITRIN",
+      "priority": 88,
+      "once": true,
+      "required_flags": ["barista_made_public_vitrin"],
+      "mood": "dusunuyor",
+      "lines": [
+        "Sana en gizli yarasini acti; buyuk sehrin kameralarindan nasil bogularak kactigini anlatti.",
+        "Sen ise ilk flas patladiginda kendi mansetin bozulmasin diye onu o kameranin onune cektin."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_barista_career_cut",
+      "title": "SADE KAHVE KOKUSU",
+      "priority": 87,
+      "once": true,
+      "required_flags": ["barista_ended_for_career"],
+      "mood": "uzgun",
+      "lines": [
+        "Kariyerinin onundeki 'dikkat dagitici' bir puruzu daha temizledin.",
+        "Artik kasabada kac gol attigini umursamayan o tek masa yok. Sadece puanin kadar sevildigin masalar kaldi."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_debt_weight",
+      "title": "BORCUN GOLGESI",
+      "priority": 68,
+      "once": false,
+      "cooldown_days": 1,
+      "require_debt": true,
+      "mood": "dusunuyor",
+      "lines": [
+        "Kira, borc, vade... Eskiden sadece doksan dakikayi dusunurdun, simdi her kurusu hesapliyorsun.",
+        "Cebindeki acik kafanin icinde buyuyor. Yarin bu yukle nasil sahaya cikacaksin?"
+      ],
+      "choices": [
+        {
+          "label": "\"Kacmak yok. Disimi sikip sahada primle kapatacagim.\"",
+          "flag_add": "iv_debt_push",
+          "sharpness_delta": 5,
+          "stress_delta": 4,
+          "reply": "Gozlerin sertlesti. Bu ofke seni sahada keskinlestirir ama omuzlarindaki yuk de hafiflemeyecek."
+        },
+        {
+          "label": "\"Gece gece hesap yapip kendimi yemeyecegim. Bir geceligine sustur.\"",
+          "flag_add": "iv_debt_calm",
+          "stress_delta": -14,
+          "sharpness_delta": -3,
+          "reply": "Derin bir nefes aldin. Zihnin biraz acildi — yarin daha sakin ama biraz daha yumusak uyanacaksin."
+        }
+      ]
+    },
+    {
+      "id": "iv_high_stress_pressure",
+      "title": "GERGIN YANSIMA",
+      "priority": 66,
+      "once": false,
+      "cooldown_days": 1,
+      "min_stress": 65,
+      "mood": "yorgun",
+      "lines": [
+        "Aynadaki yuzun gergin. Omuzlarin kulaklarina kadar kalkmis; saha da kasaba da ustune geliyor gibi.",
+        "Bu baskiyi yarinki oyuna yakit mi yapacaksin, yoksa bu geceligine her seyi kapinin disinda mi birakacaksin?"
+      ],
+      "choices": [
+        {
+          "label": "\"Disini sik. Yarin sahada her seyi topa bosalt.\"",
+          "flag_add": "iv_stance_grind",
+          "sharpness_delta": 5,
+          "stress_delta": 4,
+          "reply": "Aynaya son bir sert bakis attin. Kaslarin hala gergin ama zihnin tek bir hedefe kilitlendi."
+        },
+        {
+          "label": "\"Beklentiyi bir geceligine sustur. Sadece nefes al.\"",
+          "flag_add": "iv_stance_release",
+          "stress_delta": -14,
+          "sharpness_delta": -3,
+          "reply": "Omuzlarin dustu. Bir geceligine kusursuz olmak zorunda degilsin {player}."
+        }
+      ]
+    },
+    {
+      "id": "iv_hangover_night",
+      "title": "AGIR SABAH",
+      "priority": 60,
+      "once": false,
+      "cooldown_days": 4,
+      "require_hangover": true,
+      "mood": "yorgun",
+      "lines": [
+        "Kafan ugulduyor, agzinda bayat bir tat var.",
+        "Bir geceligine gurultuyu susturmak istedin ama sabah ayni masada, daha yorgun uyanacaksin."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_after_loss",
+      "title": "YENILGI SONRASI",
+      "priority": 55,
+      "once": false,
+      "cooldown_days": 4,
+      "require_after_loss": true,
+      "mood": "uzgun",
+      "lines": [
+        "Mac bitti, skor tabelasi degismeyecek.",
+        "Simdi kendine durust ol: gercekten oyunun kotu oldugu icin mi uzgunsun, yoksa baskalarinin ne diyeceginden mi?"
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_after_win_fame",
+      "title": "ALKISIN TADI",
+      "priority": 50,
+      "once": false,
+      "cooldown_days": 5,
+      "require_after_win": true,
+      "min_fame": 52,
+      "mood": "sakin",
+      "lines": [
+        "Bugun adini bagirdilar. Hosuna gitti — inkar etme.",
+        "Sadece sunu unutma: bugun omuzlarda tasiyan kalabalik, uc hafta susunca ilk tasi atan kalabalikla ayni."
+      ],
+      "choices": []
+    },
+    {
+      "id": "iv_first_week_seed",
+      "title": "NEDEN KOSUYORSUN?",
+      "priority": 30,
+      "once": true,
+      "min_day": 3,
+      "mood": "sakin",
+      "lines": [
+        "{club} formasi askida duruyor. Disarida kasaba uyuyor.",
+        "Herkes senden daha hizli, daha guclu, daha pahali olmani istiyor.",
+        "Peki sen sahaya gercekten kimin icin cikiyorsun {player}?"
+      ],
+      "choices": []
+    }
+  ],
+  "mirror_ambient": [
+    {
+      "title": "AYNA KONTROLU",
+      "mood": "sakin",
+      "lines": [
+        "Soguk su yuzune carpinca gurultu biraz azaldi.",
+        "Bugun baskalarinin beklentisini degil, kendi adimini takip et."
+      ]
+    },
+    {
+      "title": "SESSIZLIK",
+      "mood": "dusunuyor",
+      "lines": [
+        "Gozlerinin altinda hafif bir yorgunluk var ama bakisin hala net.",
+        "Rakamlar ve puanlar disarida kalsin; iceride sadece sen varsin."
+      ]
+    },
+    {
+      "title": "SAHA DISI",
+      "mood": "sakin",
+      "lines": [
+        "{club} kasabasinda herkes bir sey konusuyor.",
+        "Kendi sesini baskalarinin tezahuratina bastirtma yeter."
+      ]
+    },
+    {
+      "title": "KISA NEFES",
+      "mood": "sakin",
+      "lines": [
+        "Acelen neye {player}? Kupa da gecer, kontrat da biter.",
+        "Geriye yalnizca bugunu nasil yasadigin kalir."
+      ]
+    }
+  ],
+  "first_morning": {
+    "id": "iv_first_morning_mirror",
+    "title": "ILK SABAH",
+    "once": true,
+    "mood": "sakin",
+    "lines": [
+      "Yeni esofman. 1+0 oda. Yedek kulubesi.",
+      "Simdilik sadece top oynamak istiyorsun {player} — bu yuzu unutma."
+    ],
+    "choices": []
+  }
+}

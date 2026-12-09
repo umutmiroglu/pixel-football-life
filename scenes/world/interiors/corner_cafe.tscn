@@ -1,0 +1,1873 @@
+[gd_scene format=3 uid="uid://bmvprvy6or1y8"]
+
+[ext_resource type="Script" uid="uid://d2xb0jtpm5fub" path="res://scripts/world/interior_room_scene.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://dyxaw7xndn1su" path="res://scripts/world/interior_interactable.gd" id="2_inter"]
+[ext_resource type="Texture2D" uid="uid://p6ld7u32ei2m" path="res://assets/sprites/interiors/corner_cafe_bg.png" id="3_bg_day"]
+[ext_resource type="Texture2D" uid="uid://csvc3qtphor1h" path="res://assets/sprites/interiors/corner_cafe_bg_night.png" id="4_bg_night"]
+[ext_resource type="Texture2D" uid="uid://csfbp5h04psoi" path="res://assets/sprites/interiors/anim/fireplace_f1.png" id="5_fire"]
+[ext_resource type="Texture2D" uid="uid://brcajiee23eyr" path="res://assets/sprites/props/story/framed_vintage_team.png" id="6_photo"]
+[ext_resource type="Texture2D" uid="uid://ba2noaqwgo4bk" path="res://assets/sprites/props/cafe_counter.png" id="7_counter"]
+[ext_resource type="Texture2D" uid="uid://cj6sevl8jqdsf" path="res://assets/sprites/props/card_table.png" id="8_card"]
+[ext_resource type="Texture2D" uid="uid://csg43r31vvmto" path="res://assets/sprites/interiors/anim/tv_stand_f1.png" id="9_tv"]
+[ext_resource type="Texture2D" uid="uid://dx0dsued3pf22" path="res://assets/sprites/sprint3/home/vanity.png" id="10_vanity"]
+[ext_resource type="Texture2D" uid="uid://b0w067jl31b6f" path="res://assets/sprites/sprint3/home/toilet.png" id="11_toilet"]
+[ext_resource type="Texture2D" uid="uid://cbveebj8vgrqg" path="res://assets/sprites/sprint3/cafe/drinks_fridge.png" id="12_fridge"]
+[ext_resource type="Texture2D" uid="uid://k8leffhm0gyl" path="res://assets/sprites/sprint3/food/tea.png" id="13_tea"]
+[ext_resource type="Texture2D" uid="uid://dv5e7ywwniukq" path="res://assets/sprites/sprint3/cafe/cafe_table.png" id="14_ctbl"]
+[ext_resource type="Texture2D" uid="uid://cxqho12q1xnfh" path="res://assets/sprites/sprint3/home/chair_down.png" id="15_ch_down"]
+[ext_resource type="Texture2D" uid="uid://by0wsms7ldkcf" path="res://assets/sprites/sprint3/home/chair_left.png" id="16_ch_left"]
+[ext_resource type="Texture2D" uid="uid://b0dqlmeuuufpl" path="res://assets/sprites/sprint3/home/chair_right.png" id="17_ch_right"]
+[ext_resource type="Texture2D" uid="uid://b5l6x7bf885cd" path="res://assets/sprites/sprint3/home/chair_up.png" id="18_ch_up"]
+[ext_resource type="Texture2D" uid="uid://ceghsaeuqsw8g" path="res://assets/sprites/sprint3/cafe/barrel.png" id="19_barrel"]
+[ext_resource type="Texture2D" uid="uid://dp7in63dn76nw" path="res://assets/sprites/sprint3/home/bar_stool.png" id="20_stool"]
+[ext_resource type="Texture2D" uid="uid://msgjjlen51jh" path="res://assets/sprites/sprint3/food/beer.png" id="21_beer"]
+[ext_resource type="Texture2D" uid="uid://deh3tmpqm0a5e" path="res://assets/sprites/sprint3/food/wine_bottle.png" id="22_wine"]
+[ext_resource type="Texture2D" uid="uid://2qowdvgj715r" path="res://assets/sprites/sprint3/cafe/table_round.png" id="23_tbl_round"]
+[ext_resource type="Texture2D" uid="uid://do2hh4eykrqw7" path="res://assets/sprites/sprint3/cafe/table_long.png" id="24_tbl_long"]
+[ext_resource type="Texture2D" uid="uid://coqg6ge07h4e5" path="res://assets/sprites/sprint3/cafe/wood_chair_down.png" id="25_wch_down"]
+[ext_resource type="Texture2D" uid="uid://dqrkb0l8yjqa8" path="res://assets/sprites/sprint3/cafe/wood_chair_left.png" id="26_wch_left"]
+[ext_resource type="Texture2D" uid="uid://cfj3lhn6b27ss" path="res://assets/sprites/sprint3/cafe/wood_chair_right.png" id="27_wch_right"]
+[ext_resource type="Texture2D" uid="uid://cm3smkaoch6gj" path="res://assets/sprites/sprint3/cafe/wood_chair_up.png" id="28_wch_up"]
+[ext_resource type="Texture2D" uid="uid://duphotxcgvn6" path="res://assets/sprites/props/office_home/wall/menu_board.png" id="d2_tex_1"]
+[ext_resource type="Texture2D" uid="uid://bdy50y4ey2ryg" path="res://assets/sprites/props/office_home/wall/cork_board.png" id="d2_tex_2"]
+[ext_resource type="Texture2D" uid="uid://40o1u74uk8ed" path="res://assets/sprites/props/office_home/wall/ac_unit.png" id="d2_tex_3"]
+[ext_resource type="Texture2D" uid="uid://df48txd2lyt51" path="res://assets/sprites/props/office_home/wall/bath_mirror.png" id="d2_tex_4"]
+[ext_resource type="Texture2D" uid="uid://cu84m4crquuek" path="res://assets/sprites/pixel16/rugs/doormat_brown_h.png" id="d2_tex_5"]
+[ext_resource type="Texture2D" uid="uid://bls2cdhf4bfje" path="res://assets/sprites/lights/anim/fireplace_glow_f1.png" id="d2_tex_6"]
+[ext_resource type="Texture2D" uid="uid://dx0emvfojwe5g" path="res://assets/sprites/lights/anim/fluorescent_f1.png" id="d2_tex_7"]
+[ext_resource type="Texture2D" uid="uid://bn5dwsel7avh8" path="res://assets/sprites/props/food_extra/anim/coffee_steaming_f1.png" id="d2_tex_8"]
+[ext_resource type="Texture2D" uid="uid://cii5wk5gag16g" path="res://assets/sprites/props/food_extra/kitchen/teapot.png" id="d2_tex_9"]
+[ext_resource type="Texture2D" uid="uid://dy5vtuamjncy4" path="res://assets/sprites/props/food_extra/bakery/bun.png" id="d2_tex_10"]
+[ext_resource type="Texture2D" uid="uid://c11r6clfmeu7x" path="res://assets/sprites/pixel16/pub/plate_steak.png" id="d2_tex_11"]
+[ext_resource type="Texture2D" uid="uid://f7y8hkwyrf7e" path="res://assets/sprites/pixel16/pub/bottle_green.png" id="d2_tex_12"]
+
+[sub_resource type="RectangleShape2D" id="Shape_counter"]
+size = Vector2(54, 18)
+
+[sub_resource type="RectangleShape2D" id="Shape_card"]
+size = Vector2(32, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_tv_stand"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_10x10"]
+size = Vector2(10, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_14x14"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_ch_lr"]
+size = Vector2(7, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_table"]
+size = Vector2(20, 13)
+
+[sub_resource type="RectangleShape2D" id="Shape_ch_tb"]
+size = Vector2(8, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x12"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_8x8"]
+size = Vector2(8, 8)
+
+[sub_resource type="CircleShape2D" id="Inter_24"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="Inter_43"]
+radius = 43.0
+
+[sub_resource type="CircleShape2D" id="Inter_32"]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id="Inter_26"]
+radius = 26.0
+
+[sub_resource type="CanvasItemMaterial" id="Mat_d2_LightAdd"]
+blend_mode = 1
+light_mode = 1
+
+[node name="CornerCafe" type="Node2D" unique_id=668115596]
+y_sort_enabled = true
+script = ExtResource("1_room")
+interior_id = &"corner_cafe"
+room_size = Vector2(368, 144)
+dividers = Array[Dictionary]([{
+"door_y0": 72.0,
+"door_y1": 118.0,
+"px": 228.0
+}])
+zones = Array[Dictionary]([{
+"name": "Cay Ocagi & Kahve Masalari",
+"pub_name": "Pub Bari & Masalar",
+"x0": -112.0,
+"x1": 116.0
+}, {
+"name": "Mac TV & Sohbet Salonu",
+"x0": 116.0,
+"x1": 218.0
+}, {
+"name": "WC",
+"x0": 218.0,
+"x1": 256.0
+}])
+day_bg_texture = ExtResource("3_bg_day")
+night_bg_texture = ExtResource("4_bg_night")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1821213263]
+z_index = -5
+z_as_relative = false
+
+[node name="RoomBackground" type="Sprite2D" parent="Visuals" unique_id=1494924734]
+texture_filter = 1
+position = Vector2(72, -6)
+texture = ExtResource("3_bg_day")
+metadata/_edit_lock_ = true
+
+[node name="Fireplace" type="Sprite2D" parent="Visuals" unique_id=103685782]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(6, -56)
+texture = ExtResource("5_fire")
+metadata/anim_prefix = "fireplace"
+metadata/anim_frames = 4
+metadata/anim_fps = 6.0
+metadata/anim_source = "interiors"
+metadata/anim_tag = "fireplace"
+
+[node name="VintagePhoto" type="Sprite2D" parent="Visuals" unique_id=581383399]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(198, -58)
+texture = ExtResource("6_photo")
+
+[node name="RestroomEnclosure" type="Node2D" parent="Visuals" unique_id=2014823033]
+position = Vector2(217, -52)
+metadata/_edit_group_ = true
+
+[node name="TileBg" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=565059702]
+z_index = -4
+z_as_relative = false
+offset_right = 38.0
+offset_bottom = 44.0
+color = Color(0.76, 0.82, 0.86, 0.96)
+
+[node name="GridV1" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=146843914]
+z_index = -4
+z_as_relative = false
+offset_left = 8.0
+offset_top = 10.0
+offset_right = 9.0
+offset_bottom = 44.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridV2" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=795534588]
+z_index = -4
+z_as_relative = false
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 17.0
+offset_bottom = 44.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridV3" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=189090838]
+z_index = -4
+z_as_relative = false
+offset_left = 24.0
+offset_top = 10.0
+offset_right = 25.0
+offset_bottom = 44.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridV4" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=747240868]
+z_index = -4
+z_as_relative = false
+offset_left = 32.0
+offset_top = 10.0
+offset_right = 33.0
+offset_bottom = 44.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridH1" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=637270029]
+z_index = -4
+z_as_relative = false
+offset_top = 18.0
+offset_right = 38.0
+offset_bottom = 19.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridH2" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=1597895234]
+z_index = -4
+z_as_relative = false
+offset_top = 26.0
+offset_right = 38.0
+offset_bottom = 27.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridH3" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=2012991256]
+z_index = -4
+z_as_relative = false
+offset_top = 34.0
+offset_right = 38.0
+offset_bottom = 35.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="GridH4" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=1821427112]
+z_index = -4
+z_as_relative = false
+offset_top = 42.0
+offset_right = 38.0
+offset_bottom = 43.0
+color = Color(0.56, 0.66, 0.74, 0.55)
+
+[node name="BackWall" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=1034706861]
+z_index = -3
+z_as_relative = false
+offset_right = 38.0
+offset_bottom = 10.0
+color = Color(0.22, 0.28, 0.36, 1)
+
+[node name="BackTrim" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=2077513784]
+z_index = -3
+z_as_relative = false
+offset_top = 9.0
+offset_right = 38.0
+offset_bottom = 10.5
+color = Color(0.45, 0.62, 0.74, 0.95)
+
+[node name="LeftWall" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=649164290]
+z_index = -3
+z_as_relative = false
+offset_right = 3.0
+offset_bottom = 44.0
+color = Color(0.22, 0.28, 0.36, 1)
+
+[node name="RightWall" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=293497128]
+z_index = -3
+z_as_relative = false
+offset_left = 35.0
+offset_right = 38.0
+offset_bottom = 44.0
+color = Color(0.22, 0.28, 0.36, 1)
+
+[node name="BotWallLeft" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=339491084]
+z_index = -3
+z_as_relative = false
+offset_top = 41.0
+offset_right = 10.0
+offset_bottom = 44.0
+color = Color(0.22, 0.28, 0.36, 1)
+
+[node name="BotWallRight" type="ColorRect" parent="Visuals/RestroomEnclosure" unique_id=1015983253]
+z_index = -3
+z_as_relative = false
+offset_left = 28.0
+offset_top = 41.0
+offset_right = 38.0
+offset_bottom = 44.0
+color = Color(0.22, 0.28, 0.36, 1)
+
+[node name="WCLabel" type="Label" parent="Visuals/RestroomEnclosure" unique_id=932554053]
+z_index = 4
+z_as_relative = false
+offset_left = 12.0
+offset_top = 1.0
+offset_right = 28.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.55, 0.96, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.08, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 5
+text = "WC"
+
+[node name="Props" type="Node2D" parent="." unique_id=52112815]
+y_sort_enabled = true
+
+[node name="CafeCounter" type="StaticBody2D" parent="Props" unique_id=199318430]
+position = Vector2(-56, -32)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/CafeCounter" unique_id=1252733827]
+texture_filter = 1
+texture = ExtResource("7_counter")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CafeCounter" unique_id=520917820]
+shape = SubResource("Shape_counter")
+
+[node name="CardTable" type="StaticBody2D" parent="Props" unique_id=477097087]
+position = Vector2(64, -20)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/CardTable" unique_id=1294550341]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("8_card")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/CardTable" unique_id=2045339444]
+shape = SubResource("Shape_card")
+
+[node name="MatchTV" type="StaticBody2D" parent="Props" unique_id=1925041993]
+position = Vector2(140, -39)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/MatchTV" unique_id=208957124]
+texture_filter = 1
+texture = ExtResource("9_tv")
+metadata/anim_prefix = "tv_stand"
+metadata/anim_frames = 4
+metadata/anim_fps = 2.6
+metadata/anim_source = "interiors"
+metadata/anim_tag = "match_tv"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/MatchTV" unique_id=800193961]
+position = Vector2(0, 4)
+shape = SubResource("Shape_tv_stand")
+
+[node name="RestroomVanity" type="StaticBody2D" parent="Props" unique_id=1474409739]
+position = Vector2(227, -35)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/RestroomVanity" unique_id=1191697116]
+texture_filter = 1
+texture = ExtResource("10_vanity")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/RestroomVanity" unique_id=389152039]
+position = Vector2(0, 2)
+shape = SubResource("Shape_10x10")
+
+[node name="RestroomToilet" type="StaticBody2D" parent="Props" unique_id=95614921]
+position = Vector2(245, -35)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/RestroomToilet" unique_id=1914167937]
+texture_filter = 1
+texture = ExtResource("11_toilet")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/RestroomToilet" unique_id=1473539396]
+position = Vector2(0, 2)
+shape = SubResource("Shape_10x10")
+
+[node name="TRProps" type="Node2D" parent="Props" unique_id=404880565]
+y_sort_enabled = true
+metadata/variant_tag = &"tr"
+
+[node name="DrinksFridge" type="StaticBody2D" parent="Props/TRProps" unique_id=1300959958]
+position = Vector2(-96, -34)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/DrinksFridge" unique_id=763881208]
+texture_filter = 1
+texture = ExtResource("12_fridge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/DrinksFridge" unique_id=1677660201]
+position = Vector2(0, 2)
+shape = SubResource("Shape_14x14")
+
+[node name="CounterTea" type="Sprite2D" parent="Props/TRProps" unique_id=912277744]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-42, -35)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("13_tea")
+
+[node name="TableGroup1" type="Node2D" parent="Props/TRProps" unique_id=2130484330]
+y_sort_enabled = true
+position = Vector2(-79, 17)
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TRProps/TableGroup1" unique_id=1553799052]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup1/ChairLeft" unique_id=1436152208]
+texture_filter = 1
+texture = ExtResource("17_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup1/ChairLeft" unique_id=1172878798]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TRProps/TableGroup1" unique_id=610328926]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup1/ChairRight" unique_id=679164244]
+texture_filter = 1
+texture = ExtResource("16_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup1/ChairRight" unique_id=1673003846]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TRProps/TableGroup1" unique_id=1064712576]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup1/Table" unique_id=1610807838]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("14_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup1/Table" unique_id=1681491848]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TRProps/TableGroup1/Table" unique_id=647991793]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="TableGroup2" type="Node2D" parent="Props/TRProps" unique_id=2007534989]
+y_sort_enabled = true
+position = Vector2(-28, 17)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/TRProps/TableGroup2" unique_id=239290097]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup2/ChairTop" unique_id=555723171]
+texture_filter = 1
+texture = ExtResource("15_ch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup2/ChairTop" unique_id=1219429682]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TRProps/TableGroup2" unique_id=882289121]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup2/ChairLeft" unique_id=1590073833]
+texture_filter = 1
+texture = ExtResource("17_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup2/ChairLeft" unique_id=10156834]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TRProps/TableGroup2" unique_id=469856434]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup2/ChairRight" unique_id=1065006980]
+texture_filter = 1
+texture = ExtResource("16_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup2/ChairRight" unique_id=1630410627]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TRProps/TableGroup2" unique_id=1049485339]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup2/Table" unique_id=2083755376]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("14_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup2/Table" unique_id=445926280]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TRProps/TableGroup2/Table" unique_id=1508472700]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="Drink2" type="Sprite2D" parent="Props/TRProps/TableGroup2/Table" unique_id=1936397902]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="ChairBottom" type="StaticBody2D" parent="Props/TRProps/TableGroup2" unique_id=1362176684]
+position = Vector2(0, 15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup2/ChairBottom" unique_id=1852023055]
+texture_filter = 1
+texture = ExtResource("18_ch_up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup2/ChairBottom" unique_id=2030987438]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="TableGroup3" type="Node2D" parent="Props/TRProps" unique_id=1676137567]
+y_sort_enabled = true
+position = Vector2(92, 53)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/TRProps/TableGroup3" unique_id=760785635]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup3/ChairTop" unique_id=389988700]
+texture_filter = 1
+texture = ExtResource("15_ch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup3/ChairTop" unique_id=442787040]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TRProps/TableGroup3" unique_id=1113711051]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup3/ChairLeft" unique_id=983126242]
+texture_filter = 1
+texture = ExtResource("17_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup3/ChairLeft" unique_id=585147012]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TRProps/TableGroup3" unique_id=325662141]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup3/ChairRight" unique_id=985059344]
+texture_filter = 1
+texture = ExtResource("16_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup3/ChairRight" unique_id=1941208413]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TRProps/TableGroup3" unique_id=1985891714]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup3/Table" unique_id=678155253]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("14_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup3/Table" unique_id=1895189468]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TRProps/TableGroup3/Table" unique_id=142595955]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="Drink2" type="Sprite2D" parent="Props/TRProps/TableGroup3/Table" unique_id=908969846]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="TableGroup4" type="Node2D" parent="Props/TRProps" unique_id=1406164086]
+y_sort_enabled = true
+position = Vector2(39, 16)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/TRProps/TableGroup4" unique_id=1108498747]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup4/ChairTop" unique_id=1302725700]
+texture_filter = 1
+texture = ExtResource("15_ch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup4/ChairTop" unique_id=1256296240]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TRProps/TableGroup4" unique_id=1629311168]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup4/ChairLeft" unique_id=938125407]
+texture_filter = 1
+texture = ExtResource("17_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup4/ChairLeft" unique_id=1613232521]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TRProps/TableGroup4" unique_id=1203519497]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup4/ChairRight" unique_id=195360246]
+texture_filter = 1
+texture = ExtResource("16_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup4/ChairRight" unique_id=1283372106]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TRProps/TableGroup4" unique_id=1025059263]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup4/Table" unique_id=71506442]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("14_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup4/Table" unique_id=651569238]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TRProps/TableGroup4/Table" unique_id=411585274]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="Drink2" type="Sprite2D" parent="Props/TRProps/TableGroup4/Table" unique_id=1485545854]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="ChairBottom" type="StaticBody2D" parent="Props/TRProps/TableGroup4" unique_id=422375109]
+position = Vector2(0, 15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup4/ChairBottom" unique_id=1557803407]
+texture_filter = 1
+texture = ExtResource("18_ch_up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup4/ChairBottom" unique_id=62673061]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="Table" type="Node2D" parent="Props/TRProps" unique_id=1704039654]
+position = Vector2(15, -19)
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/Table" unique_id=260152555]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("8_card")
+
+[node name="TableGroup5" type="Node2D" parent="Props/TRProps" unique_id=456462195]
+y_sort_enabled = true
+position = Vector2(-46, 52)
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TRProps/TableGroup5" unique_id=2120930694]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup5/ChairLeft" unique_id=1650565556]
+texture_filter = 1
+texture = ExtResource("17_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup5/ChairLeft" unique_id=356294433]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TRProps/TableGroup5" unique_id=1706645622]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup5/ChairRight" unique_id=691657535]
+texture_filter = 1
+texture = ExtResource("16_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup5/ChairRight" unique_id=1730756066]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TRProps/TableGroup5" unique_id=1124251702]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup5/Table" unique_id=646051840]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("14_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup5/Table" unique_id=194507907]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TRProps/TableGroup5/Table" unique_id=1945506592]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="TableGroup6" type="Node2D" parent="Props/TRProps" unique_id=881475054]
+y_sort_enabled = true
+position = Vector2(154, 14)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/TRProps/TableGroup6" unique_id=1694758421]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup6/ChairTop" unique_id=2061367046]
+texture_filter = 1
+texture = ExtResource("15_ch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup6/ChairTop" unique_id=225853049]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TRProps/TableGroup6" unique_id=9987171]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup6/ChairLeft" unique_id=44516579]
+texture_filter = 1
+texture = ExtResource("17_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup6/ChairLeft" unique_id=1929951466]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TRProps/TableGroup6" unique_id=110240021]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup6/ChairRight" unique_id=8513532]
+texture_filter = 1
+texture = ExtResource("16_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup6/ChairRight" unique_id=222731629]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TRProps/TableGroup6" unique_id=832332448]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup6/Table" unique_id=1588365565]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("14_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup6/Table" unique_id=936081131]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TRProps/TableGroup6/Table" unique_id=1888887191]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="Drink2" type="Sprite2D" parent="Props/TRProps/TableGroup6/Table" unique_id=1705609103]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="ChairBottom" type="StaticBody2D" parent="Props/TRProps/TableGroup6" unique_id=143009702]
+position = Vector2(0, 15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup6/ChairBottom" unique_id=1840556766]
+texture_filter = 1
+texture = ExtResource("18_ch_up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup6/ChairBottom" unique_id=1330022161]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="TableGroup7" type="Node2D" parent="Props/TRProps" unique_id=1103027294]
+y_sort_enabled = true
+position = Vector2(231, 14)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/TRProps/TableGroup7" unique_id=1066916047]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup7/ChairTop" unique_id=729431323]
+texture_filter = 1
+texture = ExtResource("15_ch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup7/ChairTop" unique_id=1998859369]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TRProps/TableGroup7" unique_id=1538992029]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup7/ChairLeft" unique_id=1486983169]
+texture_filter = 1
+texture = ExtResource("17_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup7/ChairLeft" unique_id=1466384689]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TRProps/TableGroup7" unique_id=1557340560]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup7/ChairRight" unique_id=1279664668]
+texture_filter = 1
+texture = ExtResource("16_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup7/ChairRight" unique_id=1074956418]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TRProps/TableGroup7" unique_id=1097360884]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup7/Table" unique_id=1313509285]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("14_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup7/Table" unique_id=1075277003]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TRProps/TableGroup7/Table" unique_id=619401297]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="Drink2" type="Sprite2D" parent="Props/TRProps/TableGroup7/Table" unique_id=495850758]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="ChairBottom" type="StaticBody2D" parent="Props/TRProps/TableGroup7" unique_id=2007989339]
+position = Vector2(0, 15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup7/ChairBottom" unique_id=525499074]
+texture_filter = 1
+texture = ExtResource("18_ch_up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup7/ChairBottom" unique_id=1534221003]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="TableGroup8" type="Node2D" parent="Props/TRProps" unique_id=1644063911]
+y_sort_enabled = true
+position = Vector2(146, 50)
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TRProps/TableGroup8" unique_id=536438193]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup8/ChairLeft" unique_id=974838342]
+texture_filter = 1
+texture = ExtResource("17_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup8/ChairLeft" unique_id=1394377233]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TRProps/TableGroup8" unique_id=1957291643]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup8/ChairRight" unique_id=934363765]
+texture_filter = 1
+texture = ExtResource("16_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup8/ChairRight" unique_id=598744635]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TRProps/TableGroup8" unique_id=796919396]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup8/Table" unique_id=164856448]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("14_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup8/Table" unique_id=1982266041]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TRProps/TableGroup8/Table" unique_id=1478698033]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="TableGroup9" type="Node2D" parent="Props/TRProps" unique_id=678749627]
+y_sort_enabled = true
+position = Vector2(194, 50)
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/TRProps/TableGroup9" unique_id=1373532258]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup9/ChairLeft" unique_id=1085591488]
+texture_filter = 1
+texture = ExtResource("17_ch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup9/ChairLeft" unique_id=1891472470]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/TRProps/TableGroup9" unique_id=492898885]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup9/ChairRight" unique_id=1562055823]
+texture_filter = 1
+texture = ExtResource("16_ch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup9/ChairRight" unique_id=792167030]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/TRProps/TableGroup9" unique_id=1374343723]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/TRProps/TableGroup9/Table" unique_id=535973483]
+texture_filter = 1
+scale = Vector2(1.45, 1.3)
+texture = ExtResource("14_ctbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/TRProps/TableGroup9/Table" unique_id=224890961]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/TRProps/TableGroup9/Table" unique_id=1906067059]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_tea")
+
+[node name="PubProps" type="Node2D" parent="Props" unique_id=622615417]
+visible = false
+y_sort_enabled = true
+metadata/variant_tag = &"pub"
+
+[node name="Barrel1" type="StaticBody2D" parent="Props/PubProps" unique_id=1285060518]
+position = Vector2(-96, -34)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/Barrel1" unique_id=1426827149]
+texture_filter = 1
+texture = ExtResource("19_barrel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/Barrel1" unique_id=250059188]
+position = Vector2(0, 2)
+shape = SubResource("Shape_12x12")
+
+[node name="Barrel2" type="StaticBody2D" parent="Props/PubProps" unique_id=991025109]
+position = Vector2(-96, -18)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/Barrel2" unique_id=41321817]
+texture_filter = 1
+texture = ExtResource("19_barrel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/Barrel2" unique_id=69650094]
+position = Vector2(0, 2)
+shape = SubResource("Shape_12x12")
+
+[node name="BarStool1" type="StaticBody2D" parent="Props/PubProps" unique_id=1749380343]
+position = Vector2(-72, -14)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/BarStool1" unique_id=476727376]
+texture_filter = 1
+texture = ExtResource("20_stool")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/BarStool1" unique_id=603755324]
+position = Vector2(0, 2)
+shape = SubResource("Shape_8x8")
+
+[node name="BarStool2" type="StaticBody2D" parent="Props/PubProps" unique_id=1322993821]
+position = Vector2(-56, -14)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/BarStool2" unique_id=1504654606]
+texture_filter = 1
+texture = ExtResource("20_stool")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/BarStool2" unique_id=15473738]
+position = Vector2(0, 2)
+shape = SubResource("Shape_8x8")
+
+[node name="BarStool3" type="StaticBody2D" parent="Props/PubProps" unique_id=638315973]
+position = Vector2(-40, -14)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/BarStool3" unique_id=736330824]
+texture_filter = 1
+texture = ExtResource("20_stool")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/BarStool3" unique_id=1437436809]
+position = Vector2(0, 2)
+shape = SubResource("Shape_8x8")
+
+[node name="CounterBeer" type="Sprite2D" parent="Props/PubProps" unique_id=459319614]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-56, -36)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("21_beer")
+
+[node name="CounterWine" type="Sprite2D" parent="Props/PubProps" unique_id=738632929]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-42, -36)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("22_wine")
+
+[node name="PubTableGroup1" type="Node2D" parent="Props/PubProps" unique_id=164910812]
+y_sort_enabled = true
+position = Vector2(-74, 24)
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/PubProps/PubTableGroup1" unique_id=1411998917]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup1/ChairLeft" unique_id=1469933868]
+texture_filter = 1
+texture = ExtResource("27_wch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup1/ChairLeft" unique_id=1929451454]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/PubProps/PubTableGroup1" unique_id=1166438526]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup1/ChairRight" unique_id=719030135]
+texture_filter = 1
+texture = ExtResource("26_wch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup1/ChairRight" unique_id=1064935695]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/PubProps/PubTableGroup1" unique_id=1347300616]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup1/Table" unique_id=2028210945]
+texture_filter = 1
+scale = Vector2(1.4, 1.28)
+texture = ExtResource("23_tbl_round")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup1/Table" unique_id=1257462783]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/PubProps/PubTableGroup1/Table" unique_id=1408843877]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="PubTableGroup2" type="Node2D" parent="Props/PubProps" unique_id=2046727627]
+y_sort_enabled = true
+position = Vector2(-10, 16)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/PubProps/PubTableGroup2" unique_id=803704481]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup2/ChairTop" unique_id=1122997810]
+texture_filter = 1
+texture = ExtResource("25_wch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup2/ChairTop" unique_id=280611904]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/PubProps/PubTableGroup2" unique_id=377287776]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup2/ChairLeft" unique_id=475887717]
+texture_filter = 1
+texture = ExtResource("27_wch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup2/ChairLeft" unique_id=1745091392]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/PubProps/PubTableGroup2" unique_id=1422233380]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup2/ChairRight" unique_id=1119146890]
+texture_filter = 1
+texture = ExtResource("26_wch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup2/ChairRight" unique_id=1785902708]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/PubProps/PubTableGroup2" unique_id=1682002084]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup2/Table" unique_id=1637983133]
+texture_filter = 1
+texture = ExtResource("24_tbl_long")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup2/Table" unique_id=776646341]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/PubProps/PubTableGroup2/Table" unique_id=1599914992]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="Drink2" type="Sprite2D" parent="Props/PubProps/PubTableGroup2/Table" unique_id=261200230]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="ChairBottom" type="StaticBody2D" parent="Props/PubProps/PubTableGroup2" unique_id=354761408]
+position = Vector2(0, 15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup2/ChairBottom" unique_id=1145555314]
+texture_filter = 1
+texture = ExtResource("28_wch_up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup2/ChairBottom" unique_id=1475310328]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="PubTableGroup3" type="Node2D" parent="Props/PubProps" unique_id=713068999]
+y_sort_enabled = true
+position = Vector2(66, 24)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/PubProps/PubTableGroup3" unique_id=1893833608]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup3/ChairTop" unique_id=1193801043]
+texture_filter = 1
+texture = ExtResource("25_wch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup3/ChairTop" unique_id=1111594839]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/PubProps/PubTableGroup3" unique_id=976759996]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup3/ChairLeft" unique_id=380665189]
+texture_filter = 1
+texture = ExtResource("27_wch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup3/ChairLeft" unique_id=827807231]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/PubProps/PubTableGroup3" unique_id=2010252385]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup3/ChairRight" unique_id=1582157408]
+texture_filter = 1
+texture = ExtResource("26_wch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup3/ChairRight" unique_id=1375847884]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/PubProps/PubTableGroup3" unique_id=1835062492]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup3/Table" unique_id=928930933]
+texture_filter = 1
+scale = Vector2(1.4, 1.28)
+texture = ExtResource("23_tbl_round")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup3/Table" unique_id=935381187]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/PubProps/PubTableGroup3/Table" unique_id=2104233613]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="Drink2" type="Sprite2D" parent="Props/PubProps/PubTableGroup3/Table" unique_id=1457478349]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="PubTableGroup4" type="Node2D" parent="Props/PubProps" unique_id=2008763503]
+y_sort_enabled = true
+position = Vector2(154, 14)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/PubProps/PubTableGroup4" unique_id=1628900018]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup4/ChairTop" unique_id=671042470]
+texture_filter = 1
+texture = ExtResource("25_wch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup4/ChairTop" unique_id=751748985]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/PubProps/PubTableGroup4" unique_id=372396399]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup4/ChairLeft" unique_id=1190542207]
+texture_filter = 1
+texture = ExtResource("27_wch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup4/ChairLeft" unique_id=354689457]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/PubProps/PubTableGroup4" unique_id=289796655]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup4/ChairRight" unique_id=1589144714]
+texture_filter = 1
+texture = ExtResource("26_wch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup4/ChairRight" unique_id=712284523]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/PubProps/PubTableGroup4" unique_id=247034246]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup4/Table" unique_id=896551973]
+texture_filter = 1
+texture = ExtResource("24_tbl_long")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup4/Table" unique_id=353024172]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/PubProps/PubTableGroup4/Table" unique_id=617105519]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="Drink2" type="Sprite2D" parent="Props/PubProps/PubTableGroup4/Table" unique_id=1444078357]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="ChairBottom" type="StaticBody2D" parent="Props/PubProps/PubTableGroup4" unique_id=719420784]
+position = Vector2(0, 15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup4/ChairBottom" unique_id=2099186371]
+texture_filter = 1
+texture = ExtResource("28_wch_up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup4/ChairBottom" unique_id=754174770]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="PubTableGroup5" type="Node2D" parent="Props/PubProps" unique_id=1638749018]
+y_sort_enabled = true
+position = Vector2(-46, 52)
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/PubProps/PubTableGroup5" unique_id=453854002]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup5/ChairLeft" unique_id=1027397978]
+texture_filter = 1
+texture = ExtResource("27_wch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup5/ChairLeft" unique_id=1079568876]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/PubProps/PubTableGroup5" unique_id=1109613773]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup5/ChairRight" unique_id=722500671]
+texture_filter = 1
+texture = ExtResource("26_wch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup5/ChairRight" unique_id=482416318]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/PubProps/PubTableGroup5" unique_id=1047431128]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup5/Table" unique_id=1510780186]
+texture_filter = 1
+scale = Vector2(1.4, 1.28)
+texture = ExtResource("23_tbl_round")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup5/Table" unique_id=691286240]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/PubProps/PubTableGroup5/Table" unique_id=356215169]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="PubTableGroup6" type="Node2D" parent="Props/PubProps" unique_id=739860574]
+y_sort_enabled = true
+position = Vector2(92, 53)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/PubProps/PubTableGroup6" unique_id=953841476]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup6/ChairTop" unique_id=1823672672]
+texture_filter = 1
+texture = ExtResource("25_wch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup6/ChairTop" unique_id=86957992]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/PubProps/PubTableGroup6" unique_id=1316295013]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup6/ChairLeft" unique_id=1898569187]
+texture_filter = 1
+texture = ExtResource("27_wch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup6/ChairLeft" unique_id=256150986]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/PubProps/PubTableGroup6" unique_id=949308088]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup6/ChairRight" unique_id=789009399]
+texture_filter = 1
+texture = ExtResource("26_wch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup6/ChairRight" unique_id=1327223548]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/PubProps/PubTableGroup6" unique_id=356753547]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup6/Table" unique_id=7930985]
+texture_filter = 1
+texture = ExtResource("24_tbl_long")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup6/Table" unique_id=1724792882]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/PubProps/PubTableGroup6/Table" unique_id=1012283530]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="Drink2" type="Sprite2D" parent="Props/PubProps/PubTableGroup6/Table" unique_id=1661906393]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="PubTableGroup7" type="Node2D" parent="Props/PubProps" unique_id=596779502]
+y_sort_enabled = true
+position = Vector2(231, 14)
+
+[node name="ChairTop" type="StaticBody2D" parent="Props/PubProps/PubTableGroup7" unique_id=836179852]
+position = Vector2(0, -15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup7/ChairTop" unique_id=575736921]
+texture_filter = 1
+texture = ExtResource("25_wch_down")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup7/ChairTop" unique_id=864536831]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/PubProps/PubTableGroup7" unique_id=1558138727]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup7/ChairLeft" unique_id=1395343632]
+texture_filter = 1
+texture = ExtResource("27_wch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup7/ChairLeft" unique_id=1821322443]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/PubProps/PubTableGroup7" unique_id=459560747]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup7/ChairRight" unique_id=468639523]
+texture_filter = 1
+texture = ExtResource("26_wch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup7/ChairRight" unique_id=1665603742]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/PubProps/PubTableGroup7" unique_id=153053822]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup7/Table" unique_id=246627868]
+texture_filter = 1
+texture = ExtResource("24_tbl_long")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup7/Table" unique_id=785923059]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/PubProps/PubTableGroup7/Table" unique_id=28928870]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="Drink2" type="Sprite2D" parent="Props/PubProps/PubTableGroup7/Table" unique_id=1270453429]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(4, -3)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="ChairBottom" type="StaticBody2D" parent="Props/PubProps/PubTableGroup7" unique_id=981971437]
+position = Vector2(0, 15)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup7/ChairBottom" unique_id=1749887438]
+texture_filter = 1
+texture = ExtResource("28_wch_up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup7/ChairBottom" unique_id=841296631]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_tb")
+
+[node name="PubTableGroup8" type="Node2D" parent="Props/PubProps" unique_id=2027742535]
+y_sort_enabled = true
+position = Vector2(146, 50)
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/PubProps/PubTableGroup8" unique_id=718603165]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup8/ChairLeft" unique_id=1150616297]
+texture_filter = 1
+texture = ExtResource("27_wch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup8/ChairLeft" unique_id=1850095525]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/PubProps/PubTableGroup8" unique_id=836289274]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup8/ChairRight" unique_id=400865079]
+texture_filter = 1
+texture = ExtResource("26_wch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup8/ChairRight" unique_id=1468495694]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/PubProps/PubTableGroup8" unique_id=1113468096]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup8/Table" unique_id=1454690555]
+texture_filter = 1
+scale = Vector2(1.4, 1.28)
+texture = ExtResource("23_tbl_round")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup8/Table" unique_id=1566676548]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/PubProps/PubTableGroup8/Table" unique_id=723489205]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="PubTableGroup9" type="Node2D" parent="Props/PubProps" unique_id=1025493997]
+y_sort_enabled = true
+position = Vector2(194, 50)
+
+[node name="ChairLeft" type="StaticBody2D" parent="Props/PubProps/PubTableGroup9" unique_id=125729063]
+position = Vector2(-17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup9/ChairLeft" unique_id=1533051485]
+texture_filter = 1
+texture = ExtResource("27_wch_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup9/ChairLeft" unique_id=544352063]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="ChairRight" type="StaticBody2D" parent="Props/PubProps/PubTableGroup9" unique_id=1155199651]
+position = Vector2(17, 0)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup9/ChairRight" unique_id=1606992423]
+texture_filter = 1
+texture = ExtResource("26_wch_left")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup9/ChairRight" unique_id=1117064054]
+position = Vector2(0, 2)
+shape = SubResource("Shape_ch_lr")
+
+[node name="Table" type="StaticBody2D" parent="Props/PubProps/PubTableGroup9" unique_id=221651119]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PubProps/PubTableGroup9/Table" unique_id=1449501046]
+texture_filter = 1
+scale = Vector2(1.4, 1.28)
+texture = ExtResource("23_tbl_round")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PubProps/PubTableGroup9/Table" unique_id=1794243283]
+position = Vector2(0, 2)
+shape = SubResource("Shape_table")
+
+[node name="Drink1" type="Sprite2D" parent="Props/PubProps/PubTableGroup9/Table" unique_id=54800859]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -3.5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("21_beer")
+
+[node name="Markers" type="Node2D" parent="." unique_id=348359766]
+
+[node name="door" type="Marker2D" parent="Markers" unique_id=249839712]
+position = Vector2(0, 50)
+
+[node name="center" type="Marker2D" parent="Markers" unique_id=1861881490]
+position = Vector2(0, 10)
+
+[node name="kahve_baba" type="Marker2D" parent="Markers" unique_id=384754430]
+position = Vector2(142, -8)
+
+[node name="kahve_player" type="Marker2D" parent="Markers" unique_id=1240581314]
+position = Vector2(166, 4)
+
+[node name="kahve_entry" type="Marker2D" parent="Markers" unique_id=1119497839]
+position = Vector2(126, 14)
+
+[node name="kahve_photo" type="Marker2D" parent="Markers" unique_id=844399327]
+position = Vector2(194, -22)
+
+[node name="kahve_host_spot" type="Marker2D" parent="Markers" unique_id=2102208581]
+position = Vector2(148, 4)
+
+[node name="kahve_cam" type="Marker2D" parent="Markers" unique_id=1740799071]
+position = Vector2(154, -4)
+
+[node name="card_player" type="Marker2D" parent="Markers" unique_id=607660613]
+position = Vector2(22, -10)
+
+[node name="card_uncle" type="Marker2D" parent="Markers" unique_id=1603658007]
+position = Vector2(74, -10)
+
+[node name="card_cam" type="Marker2D" parent="Markers" unique_id=2093168431]
+position = Vector2(48, -10)
+
+[node name="player_spawn" type="Marker2D" parent="Markers" unique_id=691784390]
+position = Vector2(0, 38)
+
+[node name="npc_cafe2_host" type="Marker2D" parent="Markers" unique_id=1856164012]
+position = Vector2(-62, -12)
+
+[node name="npc_father_main" type="Marker2D" parent="Markers" unique_id=1470588301]
+position = Vector2(142, -8)
+
+[node name="npc_regular_1" type="Marker2D" parent="Markers" unique_id=660819710]
+position = Vector2(-38, 20)
+
+[node name="npc_regular_2" type="Marker2D" parent="Markers" unique_id=307129279]
+position = Vector2(18, 26)
+
+[node name="npc_regular_3" type="Marker2D" parent="Markers" unique_id=2067931546]
+position = Vector2(204, 16)
+
+[node name="Interactables" type="Node2D" parent="." unique_id=1569598180]
+visible = false
+
+[node name="ExitDoor" type="Area2D" parent="Interactables" unique_id=67918892]
+position = Vector2(0, 56)
+script = ExtResource("2_inter")
+action_id = &"exit"
+prompt_text = "[E] Kapidan Kasabaya Cik"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitDoor" unique_id=1155938449]
+shape = SubResource("Inter_24")
+
+[node name="BuyTea" type="Area2D" parent="Interactables" unique_id=1332305382]
+position = Vector2(-56, -32)
+script = ExtResource("2_inter")
+action_id = &"buy_tea"
+prompt_text = "[E] Sicak Cay Ic (35 TL)"
+interact_radius = 43.0
+linked_prop = NodePath("../../Props/CafeCounter")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/BuyTea" unique_id=1421268898]
+shape = SubResource("Inter_43")
+
+[node name="PlayCards" type="Area2D" parent="Interactables" unique_id=857187068]
+position = Vector2(64, -20)
+script = ExtResource("2_inter")
+action_id = &"play_cards"
+prompt_text = "[E] 21 Iskambil Masasina Otur!"
+interact_radius = 32.0
+linked_prop = NodePath("../../Props/CardTable")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/PlayCards" unique_id=1594051315]
+shape = SubResource("Inter_32")
+
+[node name="SideJobCafe" type="Area2D" parent="Interactables" unique_id=1080142921]
+position = Vector2(-24, -16)
+script = ExtResource("2_inter")
+action_id = &"side_job_cafe"
+prompt_text = "[E] Yan Is: Kafe / Barista Vardiyasi (12:00-17:00)"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/SideJobCafe" unique_id=806756963]
+shape = SubResource("Inter_24")
+
+[node name="WatchMatchTV" type="Area2D" parent="Interactables" unique_id=440353906]
+position = Vector2(166, -34)
+script = ExtResource("2_inter")
+action_id = &"watch_match_tv"
+prompt_text = "[E] Kahve TV'sinden Lig & Rakip Ozetini Izle"
+interact_radius = 26.0
+linked_prop = NodePath("../../Props/MatchTV")
+linked_offset = Vector2(0, 14)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/WatchMatchTV" unique_id=1248597437]
+shape = SubResource("Inter_26")
+
+[node name="InspectVintagePhoto" type="Area2D" parent="Interactables" unique_id=863114238]
+position = Vector2(198, -38)
+script = ExtResource("2_inter")
+action_id = &"inspect_vintage_photo"
+prompt_text = "[E] Duvardaki 25 Yillik Takim Fotografina Bak"
+linked_prop = NodePath("../../Visuals/VintagePhoto")
+linked_offset = Vector2(0, 20)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/InspectVintagePhoto" unique_id=626903418]
+shape = SubResource("Inter_24")
+
+[node name="UseRestroom" type="Area2D" parent="Interactables" unique_id=2002675991]
+position = Vector2(236, -16)
+script = ExtResource("2_inter")
+action_id = &"use_restroom"
+prompt_text = "[E] Kahve WC — Elini Yuzunu Yika & Tazelen"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/UseRestroom" unique_id=1846199654]
+shape = SubResource("Inter_24")
+
+[node name="MenuBoard" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-44, -58)
+texture = ExtResource("d2_tex_1")
+metadata/no_shadow = true
+
+[node name="MatchRoomCorkBoard" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(126, -58)
+texture = ExtResource("d2_tex_2")
+metadata/no_shadow = true
+
+[node name="MatchRoomACUnit" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(176, -58)
+texture = ExtResource("d2_tex_3")
+metadata/no_shadow = true
+
+[node name="RestroomMirror" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(225, -45)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("d2_tex_4")
+metadata/no_shadow = true
+
+[node name="EntranceMat" type="Sprite2D" parent="Visuals"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, 52)
+texture = ExtResource("d2_tex_5")
+metadata/no_shadow = true
+
+[node name="FireplaceGlow" type="Sprite2D" parent="Visuals"]
+material = SubResource("Mat_d2_LightAdd")
+modulate = Color(1, 0.84, 0.6, 0.4)
+z_index = 6
+z_as_relative = false
+texture_filter = 2
+position = Vector2(6, -42)
+scale = Vector2(0.36, 0.3)
+texture = ExtResource("d2_tex_6")
+metadata/no_shadow = true
+metadata/anim_prefix = "fireplace_glow"
+metadata/anim_frames = 8
+metadata/anim_fps = 6
+metadata/anim_source = "lights"
+metadata/anim_tag = "fireplace_glow"
+
+[node name="WCLight" type="Sprite2D" parent="Visuals"]
+material = SubResource("Mat_d2_LightAdd")
+modulate = Color(0.9, 0.97, 1, 0.36)
+z_index = 6
+z_as_relative = false
+texture_filter = 2
+position = Vector2(236, -46)
+scale = Vector2(0.18, 0.22)
+texture = ExtResource("d2_tex_7")
+metadata/no_shadow = true
+metadata/anim_prefix = "fluorescent"
+metadata/anim_frames = 12
+metadata/anim_fps = 8
+metadata/anim_source = "lights"
+metadata/anim_tag = "fluorescent"
+
+[node name="CounterCoffeeSteaming" type="Sprite2D" parent="Props/CafeCounter"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(8, -6)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_8")
+metadata/anim_prefix = "coffee_steaming"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "food_extra"
+metadata/anim_tag = "coffee_steaming"
+
+[node name="CounterTeapot" type="Sprite2D" parent="Props/CafeCounter"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-18, -6)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("d2_tex_9")
+
+[node name="PastryPlate2" type="Sprite2D" parent="Props/TRProps/TableGroup2/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -6)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_10")
+
+[node name="BabaTableSteaming" type="Sprite2D" parent="Props/TRProps/TableGroup6/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -6)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("d2_tex_8")
+metadata/anim_prefix = "coffee_steaming"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "food_extra"
+metadata/anim_tag = "coffee_steaming"
+
+[node name="PubSteakPlate" type="Sprite2D" parent="Props/PubProps/PubTableGroup2/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -6)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("d2_tex_11")
+
+[node name="PubBottle4" type="Sprite2D" parent="Props/PubProps/PubTableGroup4/Table"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -7)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("d2_tex_12")

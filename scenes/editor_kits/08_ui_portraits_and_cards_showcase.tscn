@@ -1,0 +1,3979 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://n8hqbn0gmtqk" path="res://assets/sprites/icons/ui_cozy/arrow_left.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://c2qa37aaw5sl7" path="res://assets/sprites/icons/ui_cozy/arrow_right.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://b7ghns0bi2nn2" path="res://assets/sprites/icons/ui_cozy/autumn.png" id="3_tex"]
+[ext_resource type="Texture2D" uid="uid://c6bj18464qe6f" path="res://assets/sprites/icons/ui_cozy/bag.png" id="4_tex"]
+[ext_resource type="Texture2D" uid="uid://hxt2tcty5nx5" path="res://assets/sprites/icons/ui_cozy/check.png" id="5_tex"]
+[ext_resource type="Texture2D" uid="uid://bke8a6aa0dhcf" path="res://assets/sprites/icons/ui_cozy/close.png" id="6_tex"]
+[ext_resource type="Texture2D" uid="uid://fntbw2s415c0" path="res://assets/sprites/icons/ui_cozy/cloudy.png" id="7_tex"]
+[ext_resource type="Texture2D" uid="uid://cpnqakrv2ul8k" path="res://assets/sprites/icons/ui_cozy/gift.png" id="8_tex"]
+[ext_resource type="Texture2D" uid="uid://chujualgpv0ik" path="res://assets/sprites/icons/ui_cozy/heart_empty.png" id="9_tex"]
+[ext_resource type="Texture2D" uid="uid://c88fxm4wt14t4" path="res://assets/sprites/icons/ui_cozy/heart_half.png" id="10_tex"]
+[ext_resource type="Texture2D" uid="uid://07qwsnjtlll3" path="res://assets/sprites/icons/ui_cozy/journal.png" id="11_tex"]
+[ext_resource type="Texture2D" uid="uid://c3keh5aqmg01r" path="res://assets/sprites/icons/ui_cozy/map.png" id="12_tex"]
+[ext_resource type="Texture2D" uid="uid://blkumudypl3un" path="res://assets/sprites/icons/ui_cozy/minus.png" id="13_tex"]
+[ext_resource type="Texture2D" uid="uid://wltamnbckfq5" path="res://assets/sprites/icons/ui_cozy/mug.png" id="14_tex"]
+[ext_resource type="Texture2D" uid="uid://cfnclavo4s2fy" path="res://assets/sprites/icons/ui_cozy/music.png" id="15_tex"]
+[ext_resource type="Texture2D" uid="uid://gk3oe3xryff8" path="res://assets/sprites/icons/ui_cozy/plus.png" id="16_tex"]
+[ext_resource type="Texture2D" uid="uid://dwjdjhhf4geym" path="res://assets/sprites/icons/ui_cozy/rainy.png" id="17_tex"]
+[ext_resource type="Texture2D" uid="uid://dvx83d6on11bu" path="res://assets/sprites/icons/ui_cozy/settings.png" id="18_tex"]
+[ext_resource type="Texture2D" uid="uid://c3817pnykdd3c" path="res://assets/sprites/icons/ui_cozy/snowy.png" id="19_tex"]
+[ext_resource type="Texture2D" uid="uid://cruvrdlb4iugd" path="res://assets/sprites/icons/ui_cozy/sound.png" id="20_tex"]
+[ext_resource type="Texture2D" uid="uid://bk2b2dd2lji0o" path="res://assets/sprites/icons/ui_cozy/spring.png" id="21_tex"]
+[ext_resource type="Texture2D" uid="uid://b8kh6pm02545j" path="res://assets/sprites/icons/ui_cozy/stormy.png" id="22_tex"]
+[ext_resource type="Texture2D" uid="uid://3lgsmtgcvekv" path="res://assets/sprites/icons/ui_cozy/sun.png" id="23_tex"]
+[ext_resource type="Texture2D" uid="uid://ctm05yhm7nuj1" path="res://assets/sprites/icons/ui_cozy/winter.png" id="24_tex"]
+[ext_resource type="Texture2D" uid="uid://b0ko6jo3yi1lu" path="res://assets/sprites/weather/icons_anim/icon_clear_night.png" id="25_tex"]
+[ext_resource type="Texture2D" uid="uid://u0fr6fuoql0r" path="res://assets/sprites/weather/icons_anim/icon_cloudy.png" id="26_tex"]
+[ext_resource type="Texture2D" uid="uid://cfej60ay37dat" path="res://assets/sprites/weather/icons_anim/icon_cloudy_night.png" id="27_tex"]
+[ext_resource type="Texture2D" uid="uid://bewa10qhkexmg" path="res://assets/sprites/weather/icons_anim/icon_drizzle.png" id="28_tex"]
+[ext_resource type="Texture2D" uid="uid://crlaqhnplxodt" path="res://assets/sprites/weather/icons_anim/icon_fog.png" id="29_tex"]
+[ext_resource type="Texture2D" uid="uid://dpowrma260p7a" path="res://assets/sprites/weather/icons_anim/icon_heavy_rain.png" id="30_tex"]
+[ext_resource type="Texture2D" uid="uid://b83gf5kr60m0k" path="res://assets/sprites/weather/icons_anim/icon_overcast.png" id="31_tex"]
+[ext_resource type="Texture2D" uid="uid://cyu4nqgmttgwt" path="res://assets/sprites/weather/icons_anim/icon_partly_cloudy.png" id="32_tex"]
+[ext_resource type="Texture2D" uid="uid://ddnx8kv2t0qet" path="res://assets/sprites/weather/icons_anim/icon_rain.png" id="33_tex"]
+[ext_resource type="Texture2D" uid="uid://bp8lhfba8181x" path="res://assets/sprites/weather/icons_anim/icon_rainbow.png" id="34_tex"]
+[ext_resource type="Texture2D" uid="uid://bv7t3aetahgkq" path="res://assets/sprites/weather/icons_anim/icon_rainy_night.png" id="35_tex"]
+[ext_resource type="Texture2D" uid="uid://bvfqxytmi6hjs" path="res://assets/sprites/weather/icons_anim/icon_season_autumn.png" id="36_tex"]
+[ext_resource type="Texture2D" uid="uid://dbha24d2c6jlm" path="res://assets/sprites/weather/icons_anim/icon_season_spring.png" id="37_tex"]
+[ext_resource type="Texture2D" uid="uid://bv18va5tvtkdc" path="res://assets/sprites/weather/icons_anim/icon_season_summer.png" id="38_tex"]
+[ext_resource type="Texture2D" uid="uid://nujn0hpch3sp" path="res://assets/sprites/weather/icons_anim/icon_season_winter.png" id="39_tex"]
+[ext_resource type="Texture2D" uid="uid://h4u4q3rgdeg7" path="res://assets/sprites/weather/icons_anim/icon_snow.png" id="40_tex"]
+[ext_resource type="Texture2D" uid="uid://cjhfg83jt242t" path="res://assets/sprites/weather/icons_anim/icon_sunny.png" id="41_tex"]
+[ext_resource type="Texture2D" uid="uid://d7puw8d7xd47" path="res://assets/sprites/weather/icons_anim/icon_sunrise.png" id="42_tex"]
+[ext_resource type="Texture2D" uid="uid://dtvb44chtkdl2" path="res://assets/sprites/weather/icons_anim/icon_sunset.png" id="43_tex"]
+[ext_resource type="Texture2D" uid="uid://d3ulntr1ln2ql" path="res://assets/sprites/weather/icons_anim/icon_thunderstorm.png" id="44_tex"]
+[ext_resource type="Texture2D" uid="uid://i5kthrpw5an1" path="res://assets/sprites/weather/icons_anim/icon_windy.png" id="45_tex"]
+[ext_resource type="Texture2D" uid="uid://b2jar63a5o5a6" path="res://assets/sprites/portraits/layers/accessory/acc_bandage_beige.png" id="46_tex"]
+[ext_resource type="Texture2D" uid="uid://davf3w6a2srgu" path="res://assets/sprites/portraits/layers/accessory/acc_scar_red.png" id="47_tex"]
+[ext_resource type="Texture2D" uid="uid://c613ulyxgps52" path="res://assets/sprites/portraits/layers/accessory/acc_earrings_gold.png" id="48_tex"]
+[ext_resource type="Texture2D" uid="uid://n3baenij7d1g" path="res://assets/sprites/portraits/layers/accessory/acc_earrings_silver.png" id="49_tex"]
+[ext_resource type="Texture2D" uid="uid://coi610eucxobv" path="res://assets/sprites/portraits/layers/accessory/acc_monocle_gold.png" id="50_tex"]
+[ext_resource type="Texture2D" uid="uid://cdw6uhm30jt85" path="res://assets/sprites/portraits/layers/accessory/acc_eyepatch_black.png" id="51_tex"]
+[ext_resource type="Texture2D" uid="uid://c8lk5wy4mx6dn" path="res://assets/sprites/portraits/layers/headwear/head_bandana_black.png" id="52_tex"]
+[ext_resource type="Texture2D" uid="uid://l7t8pheru2qs" path="res://assets/sprites/portraits/layers/headwear/head_bandana_blue.png" id="53_tex"]
+[ext_resource type="Texture2D" uid="uid://bwu7ij6hogs5d" path="res://assets/sprites/portraits/layers/headwear/head_bandana_red.png" id="54_tex"]
+[ext_resource type="Texture2D" uid="uid://cv3n82ufc7ae2" path="res://assets/sprites/portraits/layers/headwear/head_beanie_green.png" id="55_tex"]
+[ext_resource type="Texture2D" uid="uid://drxdyj4ie1bef" path="res://assets/sprites/portraits/layers/headwear/head_beanie_grey.png" id="56_tex"]
+[ext_resource type="Texture2D" uid="uid://dg6p5flf7lo6c" path="res://assets/sprites/portraits/layers/headwear/head_beanie_navy.png" id="57_tex"]
+[ext_resource type="Texture2D" uid="uid://dj6lxndnh3gri" path="res://assets/sprites/portraits/layers/headwear/head_beanie_red.png" id="58_tex"]
+[ext_resource type="Texture2D" uid="uid://cqoy242fu1puv" path="res://assets/sprites/portraits/layers/headwear/head_cap_black.png" id="59_tex"]
+[ext_resource type="Texture2D" uid="uid://j0xpms30571g" path="res://assets/sprites/portraits/layers/headwear/head_cap_blue.png" id="60_tex"]
+[ext_resource type="Texture2D" uid="uid://br5ubf7x3207q" path="res://assets/sprites/portraits/layers/headwear/head_cap_red.png" id="61_tex"]
+[ext_resource type="Texture2D" uid="uid://6ysa6nmijikc" path="res://assets/sprites/portraits/layers/headwear/head_chef_hat_white.png" id="62_tex"]
+[ext_resource type="Texture2D" uid="uid://nkyb1cf3vgb8" path="res://assets/sprites/portraits/layers/headwear/head_hardhat_orange.png" id="63_tex"]
+[ext_resource type="Texture2D" uid="uid://yalkde47d44l" path="res://assets/sprites/portraits/layers/headwear/head_hardhat_yellow.png" id="64_tex"]
+[ext_resource type="Texture2D" uid="uid://dq1yqbe1jjqnp" path="res://assets/sprites/portraits/layers/headwear/head_headset_black.png" id="65_tex"]
+[ext_resource type="Texture2D" uid="uid://bnynbld0botmx" path="res://assets/sprites/portraits/layers/headwear/head_headset_white.png" id="66_tex"]
+[ext_resource type="Texture2D" uid="uid://cnxpym24yax0v" path="res://assets/sprites/portraits/layers/headwear/head_police_cap_navy.png" id="67_tex"]
+[ext_resource type="Texture2D" uid="uid://cy1cjqqubihs5" path="res://assets/sprites/portraits/layers/outfit/outfit_labcoat_white.png" id="68_tex"]
+[ext_resource type="Texture2D" uid="uid://cb6uvt8sde66o" path="res://assets/sprites/portraits/layers/outfit/outfit_chef_white.png" id="69_tex"]
+[ext_resource type="Texture2D" uid="uid://cwkao4xstraad" path="res://assets/sprites/portraits/layers/outfit/outfit_chef_black.png" id="70_tex"]
+[ext_resource type="Texture2D" uid="uid://xdpt72enxsta" path="res://assets/sprites/portraits/layers/outfit/outfit_suit_brown.png" id="71_tex"]
+[ext_resource type="Texture2D" uid="uid://du68rmenv4mcr" path="res://assets/sprites/portraits/layers/outfit/outfit_shirt_tie_blue_navy.png" id="72_tex"]
+[ext_resource type="Texture2D" uid="uid://v73tx6e17vfp" path="res://assets/sprites/portraits/layers/outfit/outfit_shirt_tie_white_black.png" id="73_tex"]
+[ext_resource type="Texture2D" uid="uid://15wflyv1cfc7" path="res://assets/sprites/portraits/layers/outfit/outfit_police_navy.png" id="74_tex"]
+[ext_resource type="Texture2D" uid="uid://cc8dcws8jmpve" path="res://assets/sprites/portraits/layers/outfit/outfit_tshirt_black.png" id="75_tex"]
+[ext_resource type="Texture2D" uid="uid://btljihwomxb4i" path="res://assets/sprites/portraits/layers/outfit/outfit_tshirt_green.png" id="76_tex"]
+[ext_resource type="Texture2D" uid="uid://cb8x12fxsqsi6" path="res://assets/sprites/portraits/layers/outfit/outfit_tshirt_yellow.png" id="77_tex"]
+[ext_resource type="Texture2D" uid="uid://cew67rnudsosc" path="res://assets/sprites/portraits/layers/outfit/outfit_uniform_grey.png" id="78_tex"]
+[ext_resource type="Texture2D" uid="uid://d03f7th1lrtkm" path="res://assets/sprites/portraits/layers/outfit/outfit_uniform_navy.png" id="79_tex"]
+[ext_resource type="Texture2D" uid="uid://dn6puhdw1k7oa" path="res://assets/sprites/portraits/layers/outfit/outfit_uniform_red.png" id="80_tex"]
+[ext_resource type="Texture2D" uid="uid://dkricmomdobfr" path="res://assets/sprites/portraits/layers/outfit/outfit_uniform_teal.png" id="81_tex"]
+[ext_resource type="Texture2D" uid="uid://b8hbthyy34a3s" path="res://assets/sprites/playing_cards/backs/back_checker_black.png" id="82_tex"]
+[ext_resource type="Texture2D" uid="uid://d1nmlaftkrv2o" path="res://assets/sprites/playing_cards/backs/back_checker_blue.png" id="83_tex"]
+[ext_resource type="Texture2D" uid="uid://kh317aqegfhn" path="res://assets/sprites/playing_cards/backs/back_checker_green.png" id="84_tex"]
+[ext_resource type="Texture2D" uid="uid://bepew6m63kdeq" path="res://assets/sprites/playing_cards/backs/back_checker_orange.png" id="85_tex"]
+[ext_resource type="Texture2D" uid="uid://cmrvt4fi5upy6" path="res://assets/sprites/playing_cards/backs/back_checker_purple.png" id="86_tex"]
+[ext_resource type="Texture2D" uid="uid://dpt8142v0pvbk" path="res://assets/sprites/playing_cards/backs/back_checker_red.png" id="87_tex"]
+[ext_resource type="Texture2D" uid="uid://dm0vo1pjhidp5" path="res://assets/sprites/playing_cards/backs/back_dots_black.png" id="88_tex"]
+[ext_resource type="Texture2D" uid="uid://cl6hd476yyd2s" path="res://assets/sprites/playing_cards/backs/back_dots_blue.png" id="89_tex"]
+[ext_resource type="Texture2D" uid="uid://cgml5rcfltmg3" path="res://assets/sprites/playing_cards/backs/back_dots_green.png" id="90_tex"]
+[ext_resource type="Texture2D" uid="uid://cnn65q17fsnb8" path="res://assets/sprites/playing_cards/backs/back_dots_orange.png" id="91_tex"]
+[ext_resource type="Texture2D" uid="uid://sfdegv41ne75" path="res://assets/sprites/playing_cards/backs/back_dots_purple.png" id="92_tex"]
+[ext_resource type="Texture2D" uid="uid://bdgppe8d7puj1" path="res://assets/sprites/playing_cards/backs/back_dots_red.png" id="93_tex"]
+[ext_resource type="Texture2D" uid="uid://dnavpt3wimm88" path="res://assets/sprites/playing_cards/chips/chip_value_1_white.png" id="94_tex"]
+[ext_resource type="Texture2D" uid="uid://10550nlqxul8" path="res://assets/sprites/playing_cards/chips/chip_value_5_red.png" id="95_tex"]
+[ext_resource type="Texture2D" uid="uid://77kk45ilsgkn" path="res://assets/sprites/playing_cards/chips/chip_value_10_blue.png" id="96_tex"]
+[ext_resource type="Texture2D" uid="uid://b4rmfltxjtf17" path="res://assets/sprites/playing_cards/chips/chip_value_25_green.png" id="97_tex"]
+[ext_resource type="Texture2D" uid="uid://b48otxlo61d2i" path="res://assets/sprites/playing_cards/chips/chip_value_50_orange.png" id="98_tex"]
+[ext_resource type="Texture2D" uid="uid://7ieg8buoufmw" path="res://assets/sprites/playing_cards/chips/chip_value_100_black.png" id="99_tex"]
+[ext_resource type="Texture2D" uid="uid://dnindsrt226ie" path="res://assets/sprites/playing_cards/chips/chip_value_500_purple.png" id="100_tex"]
+[ext_resource type="Texture2D" uid="uid://dantru1e548ge" path="res://assets/sprites/playing_cards/chips/chip_value_1K_yellow.png" id="101_tex"]
+[ext_resource type="Texture2D" uid="uid://fmoh3qyix056" path="res://assets/sprites/playing_cards/chips/chip_stack_red_8.png" id="102_tex"]
+[ext_resource type="Texture2D" uid="uid://bgw4xvbrfasu6" path="res://assets/sprites/playing_cards/chips/chip_stack_green_8.png" id="103_tex"]
+[ext_resource type="Texture2D" uid="uid://wabjdyly75r0" path="res://assets/sprites/playing_cards/chips/chip_stack_yellow_8.png" id="104_tex"]
+[ext_resource type="Texture2D" uid="uid://2hlat6kgnvbv" path="res://assets/sprites/playing_cards/chips/chip_stack_purple_8.png" id="105_tex"]
+[ext_resource type="Texture2D" uid="uid://r2126porrp3y" path="res://assets/sprites/playing_cards/tables/button_dealer.png" id="106_tex"]
+[ext_resource type="Texture2D" uid="uid://dwfvkh04bgi1e" path="res://assets/sprites/playing_cards/tables/felt_green.png" id="107_tex"]
+[ext_resource type="Texture2D" uid="uid://dcsob1e6nks81" path="res://assets/sprites/playing_cards/tables/felt_red.png" id="108_tex"]
+[ext_resource type="Texture2D" uid="uid://cisaeu2gv2hbi" path="res://assets/sprites/playing_cards/tables/felt_blue.png" id="109_tex"]
+[ext_resource type="Texture2D" uid="uid://dyh3o5p5duxtn" path="res://assets/sprites/playing_cards/tables/felt_charcoal.png" id="110_tex"]
+[ext_resource type="Texture2D" uid="uid://cb0i7jdv0u1ha" path="res://assets/sprites/playing_cards/dice/d6_small_white_1.png" id="111_tex"]
+[ext_resource type="Texture2D" uid="uid://g57xww4w5bmy" path="res://assets/sprites/playing_cards/dice/d6_small_white_6.png" id="112_tex"]
+[ext_resource type="Texture2D" uid="uid://dq4hbt1f3ivh5" path="res://assets/sprites/playing_cards/dice/d6_small_red_5.png" id="113_tex"]
+[ext_resource type="Texture2D" uid="uid://dtjh7umytfl4l" path="res://assets/sprites/playing_cards/dice/d6_small_black_6.png" id="114_tex"]
+[ext_resource type="Texture2D" uid="uid://dqc3pav65jr2a" path="res://assets/sprites/card_ui/frames/card_attack_common.png" id="115_tex"]
+[ext_resource type="Texture2D" uid="uid://c2bv1h1s0guf6" path="res://assets/sprites/card_ui/frames/card_attack_rare.png" id="116_tex"]
+[ext_resource type="Texture2D" uid="uid://oybxotvrlyhh" path="res://assets/sprites/card_ui/frames/card_attack_epic.png" id="117_tex"]
+[ext_resource type="Texture2D" uid="uid://ekm1nu4jf20b" path="res://assets/sprites/card_ui/frames/card_attack_legendary.png" id="118_tex"]
+[ext_resource type="Texture2D" uid="uid://cvf3eiyf3s5tx" path="res://assets/sprites/card_ui/frames/card_skill_common.png" id="119_tex"]
+[ext_resource type="Texture2D" uid="uid://dkecwe25kgr5d" path="res://assets/sprites/card_ui/frames/card_skill_rare.png" id="120_tex"]
+[ext_resource type="Texture2D" uid="uid://bghm3e2ncyq8s" path="res://assets/sprites/card_ui/frames/card_skill_epic.png" id="121_tex"]
+[ext_resource type="Texture2D" uid="uid://dsr4w4b872sm0" path="res://assets/sprites/card_ui/frames/card_skill_legendary.png" id="122_tex"]
+[ext_resource type="Texture2D" uid="uid://bx3rn13myn0rp" path="res://assets/sprites/card_ui/frames/card_power_common.png" id="123_tex"]
+[ext_resource type="Texture2D" uid="uid://dqnp443q5kn4h" path="res://assets/sprites/card_ui/frames/card_power_rare.png" id="124_tex"]
+[ext_resource type="Texture2D" uid="uid://bvd2cnlo7df6a" path="res://assets/sprites/card_ui/frames/card_power_epic.png" id="125_tex"]
+[ext_resource type="Texture2D" uid="uid://dx80hp1x8c0ah" path="res://assets/sprites/card_ui/frames/card_power_legendary.png" id="126_tex"]
+[ext_resource type="Texture2D" uid="uid://cf8tl5hiv36hu" path="res://assets/sprites/card_ui/frames/card_curse_common.png" id="127_tex"]
+[ext_resource type="Texture2D" uid="uid://uyxumx6uwst7" path="res://assets/sprites/card_ui/frames/card_curse_rare.png" id="128_tex"]
+[ext_resource type="Texture2D" uid="uid://or5brlhus3rx" path="res://assets/sprites/card_ui/frames/card_back.png" id="129_tex"]
+[ext_resource type="Texture2D" uid="uid://c8pvhesmmc6u0" path="res://assets/sprites/card_ui/relics/relic_bell.png" id="130_tex"]
+[ext_resource type="Texture2D" uid="uid://8p1awcu632l5" path="res://assets/sprites/card_ui/relics/relic_chalice.png" id="131_tex"]
+[ext_resource type="Texture2D" uid="uid://djthf1opneisx" path="res://assets/sprites/card_ui/relics/relic_coin_purse.png" id="132_tex"]
+[ext_resource type="Texture2D" uid="uid://08pccyng7jmv" path="res://assets/sprites/card_ui/relics/relic_compass.png" id="133_tex"]
+[ext_resource type="Texture2D" uid="uid://shwdjox5vpy4" path="res://assets/sprites/card_ui/relics/relic_crown.png" id="134_tex"]
+[ext_resource type="Texture2D" uid="uid://b60s5obirqns2" path="res://assets/sprites/card_ui/relics/relic_die.png" id="135_tex"]
+[ext_resource type="Texture2D" uid="uid://cof7lagigt30q" path="res://assets/sprites/card_ui/relics/relic_hourglass.png" id="136_tex"]
+[ext_resource type="Texture2D" uid="uid://c0vcxxpjlu5bv" path="res://assets/sprites/card_ui/relics/relic_mask.png" id="137_tex"]
+[ext_resource type="Texture2D" uid="uid://whbbx3qta2hd" path="res://assets/sprites/card_ui/relics/relic_mirror.png" id="138_tex"]
+[ext_resource type="Texture2D" uid="uid://eajkosxfr04t" path="res://assets/sprites/card_ui/relics/relic_ring.png" id="139_tex"]
+[ext_resource type="Texture2D" uid="uid://cqvrpj2j3xaqd" path="res://assets/sprites/card_ui/relics/relic_teacup.png" id="140_tex"]
+[ext_resource type="Texture2D" uid="uid://ja3umplnr7eb" path="res://assets/sprites/card_ui/relics/relic_whistle.png" id="141_tex"]
+
+[node name="KitUIPortraitsAndCardsShowcase" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Backdrop" type="Node2D" parent="."]
+z_index = -10
+z_as_relative = false
+metadata/_edit_lock_ = true
+
+[node name="CanvasBg" type="ColorRect" parent="Backdrop"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 768
+offset_bottom = 1618
+color = Color(0.11, 0.13, 0.18, 1)
+metadata/_edit_lock_ = true
+
+[node name="BannerBar" type="ColorRect" parent="Backdrop"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 756
+offset_bottom = 52.0
+color = Color(0.16, 0.22, 0.32, 1)
+metadata/_edit_lock_ = true
+
+[node name="BannerTitle" type="Label" parent="Backdrop"]
+offset_left = 20.0
+offset_top = 13.0
+offset_right = 748
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.89, 0.56, 1)
+theme_override_font_sizes/font_size = 10
+text = "KIT 08 — COZY UI, HAVA IKONLARI, PORTRE KATMANLARI & KART/ZAR VITRINI (1.3)"
+metadata/_edit_lock_ = true
+
+[node name="BannerNote" type="Label" parent="Backdrop"]
+offset_left = 20.0
+offset_top = 33.0
+offset_right = 748
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(0.76, 0.84, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "Secim & inceleme vitrini: Dosyalar assets/sprites/ altina aktarildi (kod degisikligi yok, istedigin zaman baglayabilirsin)."
+metadata/_edit_lock_ = true
+
+[node name="SecBar_0" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 66
+offset_right = 748
+offset_bottom = 86
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_0" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 69
+offset_right = 744
+offset_bottom = 85
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "1. COZY UI IKONLARI (24 Adet — assets/sprites/icons/ui_cozy/)  —  map, journal, settings, sound, music, bag, gift, close, check vb."
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 94
+offset_right = 94
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 127
+offset_right = 93
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "arrow_left"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 94
+offset_right = 166
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 127
+offset_right = 165
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "arrow_right"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 94
+offset_right = 238
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 127
+offset_right = 237
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "autumn"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 94
+offset_right = 310
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 127
+offset_right = 309
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bag"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 94
+offset_right = 382
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 127
+offset_right = 381
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "check"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 94
+offset_right = 454
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 127
+offset_right = 453
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "close"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 94
+offset_right = 526
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 127
+offset_right = 525
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cloudy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 94
+offset_right = 598
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 127
+offset_right = 597
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "gift"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 94
+offset_right = 670
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 127
+offset_right = 669
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "heart_empty"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 94
+offset_right = 742
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 127
+offset_right = 741
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "heart_half"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 146
+offset_right = 94
+offset_bottom = 194
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 179
+offset_right = 93
+offset_bottom = 194
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "journal"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 146
+offset_right = 166
+offset_bottom = 194
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 179
+offset_right = 165
+offset_bottom = 194
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "map"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 146
+offset_right = 238
+offset_bottom = 194
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 179
+offset_right = 237
+offset_bottom = 194
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "minus"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 146
+offset_right = 310
+offset_bottom = 194
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 179
+offset_right = 309
+offset_bottom = 194
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "mug"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 146
+offset_right = 382
+offset_bottom = 194
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 179
+offset_right = 381
+offset_bottom = 194
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "music"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 146
+offset_right = 454
+offset_bottom = 194
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 179
+offset_right = 453
+offset_bottom = 194
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plus"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_16" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 146
+offset_right = 526
+offset_bottom = 194
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_16" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 179
+offset_right = 525
+offset_bottom = 194
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rainy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_17" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 146
+offset_right = 598
+offset_bottom = 194
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_17" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 179
+offset_right = 597
+offset_bottom = 194
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "settings"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_18" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 146
+offset_right = 670
+offset_bottom = 194
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_18" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 179
+offset_right = 669
+offset_bottom = 194
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "snowy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_19" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 146
+offset_right = 742
+offset_bottom = 194
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_19" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 179
+offset_right = 741
+offset_bottom = 194
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sound"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_20" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 198
+offset_right = 94
+offset_bottom = 246
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_20" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 231
+offset_right = 93
+offset_bottom = 246
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "spring"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_21" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 198
+offset_right = 166
+offset_bottom = 246
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_21" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 231
+offset_right = 165
+offset_bottom = 246
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "stormy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_22" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 198
+offset_right = 238
+offset_bottom = 246
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_22" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 231
+offset_right = 237
+offset_bottom = 246
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sun"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_23" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 198
+offset_right = 310
+offset_bottom = 246
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_23" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 231
+offset_right = 309
+offset_bottom = 246
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "winter"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_1" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 270
+offset_right = 748
+offset_bottom = 290
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_1" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 273
+offset_right = 744
+offset_bottom = 289
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "2. 8 KARE ANIMASYONLU HAVA IKONLARI (21 Serit — weather/icons_anim/)  —  Her biri hframes=8 serit (ilk kare onizlemesi)"
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 298
+offset_right = 94
+offset_bottom = 356
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 341
+offset_right = 93
+offset_bottom = 356
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "clear_night"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 298
+offset_right = 166
+offset_bottom = 356
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 341
+offset_right = 165
+offset_bottom = 356
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cloudy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 298
+offset_right = 238
+offset_bottom = 356
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 341
+offset_right = 237
+offset_bottom = 356
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cloudy_night"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 298
+offset_right = 310
+offset_bottom = 356
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 341
+offset_right = 309
+offset_bottom = 356
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "drizzle"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 298
+offset_right = 382
+offset_bottom = 356
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 341
+offset_right = 381
+offset_bottom = 356
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "fog"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 298
+offset_right = 454
+offset_bottom = 356
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 341
+offset_right = 453
+offset_bottom = 356
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "heavy_rain"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 298
+offset_right = 526
+offset_bottom = 356
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 341
+offset_right = 525
+offset_bottom = 356
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "overcast"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 298
+offset_right = 598
+offset_bottom = 356
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 341
+offset_right = 597
+offset_bottom = 356
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "partly_cloudy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 298
+offset_right = 670
+offset_bottom = 356
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 341
+offset_right = 669
+offset_bottom = 356
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rain"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 298
+offset_right = 742
+offset_bottom = 356
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 341
+offset_right = 741
+offset_bottom = 356
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rainbow"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 360
+offset_right = 94
+offset_bottom = 418
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 403
+offset_right = 93
+offset_bottom = 418
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rainy_night"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 360
+offset_right = 166
+offset_bottom = 418
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 403
+offset_right = 165
+offset_bottom = 418
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "season_autumn"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 360
+offset_right = 238
+offset_bottom = 418
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 403
+offset_right = 237
+offset_bottom = 418
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "season_spring"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 360
+offset_right = 310
+offset_bottom = 418
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 403
+offset_right = 309
+offset_bottom = 418
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "season_summer"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 360
+offset_right = 382
+offset_bottom = 418
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 403
+offset_right = 381
+offset_bottom = 418
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "season_winter"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 360
+offset_right = 454
+offset_bottom = 418
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 403
+offset_right = 453
+offset_bottom = 418
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "snow"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_16" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 360
+offset_right = 526
+offset_bottom = 418
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_16" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 403
+offset_right = 525
+offset_bottom = 418
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sunny"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_17" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 360
+offset_right = 598
+offset_bottom = 418
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_17" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 403
+offset_right = 597
+offset_bottom = 418
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sunrise"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_18" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 360
+offset_right = 670
+offset_bottom = 418
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_18" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 403
+offset_right = 669
+offset_bottom = 418
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sunset"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_19" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 360
+offset_right = 742
+offset_bottom = 418
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_19" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 403
+offset_right = 741
+offset_bottom = 418
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "thunderstorm"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_20" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 422
+offset_right = 94
+offset_bottom = 480
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_20" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 465
+offset_right = 93
+offset_bottom = 480
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "windy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_2" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 504
+offset_right = 748
+offset_bottom = 524
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_2" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 507
+offset_right = 744
+offset_bottom = 523
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "3. YENI PORTRE AKSESUAR & SAPKALARI (22 Adet — portraits/layers/)  —  Yara bandi, yuz izi, kupe, bere, sapka, kulaklik, ascilik, baret"
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 532
+offset_right = 94
+offset_bottom = 597
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 582
+offset_right = 93
+offset_bottom = 597
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bandage_beige"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 532
+offset_right = 166
+offset_bottom = 597
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 582
+offset_right = 165
+offset_bottom = 597
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "scar_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 532
+offset_right = 238
+offset_bottom = 597
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 582
+offset_right = 237
+offset_bottom = 597
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "earrings_gold"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 532
+offset_right = 310
+offset_bottom = 597
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 582
+offset_right = 309
+offset_bottom = 597
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "earrings_silver"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 532
+offset_right = 382
+offset_bottom = 597
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 582
+offset_right = 381
+offset_bottom = 597
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "monocle_gold"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 532
+offset_right = 454
+offset_bottom = 597
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 582
+offset_right = 453
+offset_bottom = 597
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "eyepatch_black"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 532
+offset_right = 526
+offset_bottom = 597
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 582
+offset_right = 525
+offset_bottom = 597
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bandana_black"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 532
+offset_right = 598
+offset_bottom = 597
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 582
+offset_right = 597
+offset_bottom = 597
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bandana_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 532
+offset_right = 670
+offset_bottom = 597
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 582
+offset_right = 669
+offset_bottom = 597
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bandana_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 532
+offset_right = 742
+offset_bottom = 597
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 582
+offset_right = 741
+offset_bottom = 597
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "beanie_green"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 601
+offset_right = 94
+offset_bottom = 666
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 651
+offset_right = 93
+offset_bottom = 666
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "beanie_grey"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 601
+offset_right = 166
+offset_bottom = 666
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 651
+offset_right = 165
+offset_bottom = 666
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "beanie_navy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 601
+offset_right = 238
+offset_bottom = 666
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 651
+offset_right = 237
+offset_bottom = 666
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "beanie_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 601
+offset_right = 310
+offset_bottom = 666
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 651
+offset_right = 309
+offset_bottom = 666
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cap_black"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 601
+offset_right = 382
+offset_bottom = 666
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 651
+offset_right = 381
+offset_bottom = 666
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cap_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 601
+offset_right = 454
+offset_bottom = 666
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 651
+offset_right = 453
+offset_bottom = 666
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cap_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_16" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 601
+offset_right = 526
+offset_bottom = 666
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_16" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 651
+offset_right = 525
+offset_bottom = 666
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "chef_hat_white"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_17" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 601
+offset_right = 598
+offset_bottom = 666
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_17" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 651
+offset_right = 597
+offset_bottom = 666
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "hardhat_orange"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_18" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 601
+offset_right = 670
+offset_bottom = 666
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_18" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 651
+offset_right = 669
+offset_bottom = 666
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "hardhat_yellow"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_19" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 601
+offset_right = 742
+offset_bottom = 666
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_19" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 651
+offset_right = 741
+offset_bottom = 666
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "headset_black"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_20" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 670
+offset_right = 94
+offset_bottom = 735
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_20" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 720
+offset_right = 93
+offset_bottom = 735
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "headset_white"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_21" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 670
+offset_right = 166
+offset_bottom = 735
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_21" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 720
+offset_right = 165
+offset_bottom = 735
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "police_cap_navy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_3" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 759
+offset_right = 748
+offset_bottom = 779
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_3" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 762
+offset_right = 744
+offset_bottom = 778
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "4. YENI PORTRE KIYAFETLERI (14 Adet — portraits/layers/outfit/)  —  Doktor onlugu, asci, polis, yeni takim/tisort/uniforma (+30 sac & 6 sakal klasorde)"
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 787
+offset_right = 94
+offset_bottom = 852
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 837
+offset_right = 93
+offset_bottom = 852
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "labcoat_white"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 787
+offset_right = 166
+offset_bottom = 852
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 837
+offset_right = 165
+offset_bottom = 852
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "chef_white"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 787
+offset_right = 238
+offset_bottom = 852
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 837
+offset_right = 237
+offset_bottom = 852
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "chef_black"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 787
+offset_right = 310
+offset_bottom = 852
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 837
+offset_right = 309
+offset_bottom = 852
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "suit_brown"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 787
+offset_right = 382
+offset_bottom = 852
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 837
+offset_right = 381
+offset_bottom = 852
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "shirt_tie_blue_navy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 787
+offset_right = 454
+offset_bottom = 852
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 837
+offset_right = 453
+offset_bottom = 852
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "shirt_tie_white_black"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 787
+offset_right = 526
+offset_bottom = 852
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 837
+offset_right = 525
+offset_bottom = 852
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "police_navy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 787
+offset_right = 598
+offset_bottom = 852
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 837
+offset_right = 597
+offset_bottom = 852
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "tshirt_black"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 787
+offset_right = 670
+offset_bottom = 852
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 837
+offset_right = 669
+offset_bottom = 852
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "tshirt_green"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 787
+offset_right = 742
+offset_bottom = 852
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 837
+offset_right = 741
+offset_bottom = 852
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "tshirt_yellow"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 856
+offset_right = 94
+offset_bottom = 921
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 906
+offset_right = 93
+offset_bottom = 921
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "uniform_grey"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 856
+offset_right = 166
+offset_bottom = 921
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 906
+offset_right = 165
+offset_bottom = 921
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "uniform_navy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 856
+offset_right = 238
+offset_bottom = 921
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 906
+offset_right = 237
+offset_bottom = 921
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "uniform_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 856
+offset_right = 310
+offset_bottom = 921
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 906
+offset_right = 309
+offset_bottom = 921
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "uniform_teal"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_4" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 945
+offset_right = 748
+offset_bottom = 965
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_4" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 948
+offset_right = 744
+offset_bottom = 964
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "5. KART ARKALARI (30), CIPLER (40), MASALAR (10) & ZARLAR (18)  —  Ornek vitrin — tam set assets/sprites/playing_cards/ altinda"
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 973
+offset_right = 94
+offset_bottom = 1047
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1032
+offset_right = 93
+offset_bottom = 1047
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "checker_black"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 973
+offset_right = 166
+offset_bottom = 1047
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1032
+offset_right = 165
+offset_bottom = 1047
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "checker_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 973
+offset_right = 238
+offset_bottom = 1047
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1032
+offset_right = 237
+offset_bottom = 1047
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "checker_green"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 973
+offset_right = 310
+offset_bottom = 1047
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1032
+offset_right = 309
+offset_bottom = 1047
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "checker_orange"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 973
+offset_right = 382
+offset_bottom = 1047
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1032
+offset_right = 381
+offset_bottom = 1047
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "checker_purple"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 973
+offset_right = 454
+offset_bottom = 1047
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 1032
+offset_right = 453
+offset_bottom = 1047
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "checker_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 973
+offset_right = 526
+offset_bottom = 1047
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 1032
+offset_right = 525
+offset_bottom = 1047
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "dots_black"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 973
+offset_right = 598
+offset_bottom = 1047
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 1032
+offset_right = 597
+offset_bottom = 1047
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "dots_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 973
+offset_right = 670
+offset_bottom = 1047
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 1032
+offset_right = 669
+offset_bottom = 1047
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "dots_green"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 973
+offset_right = 742
+offset_bottom = 1047
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 1032
+offset_right = 741
+offset_bottom = 1047
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "dots_orange"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1051
+offset_right = 94
+offset_bottom = 1125
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1110
+offset_right = 93
+offset_bottom = 1125
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "dots_purple"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1051
+offset_right = 166
+offset_bottom = 1125
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1110
+offset_right = 165
+offset_bottom = 1125
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "dots_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 1051
+offset_right = 238
+offset_bottom = 1125
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1110
+offset_right = 237
+offset_bottom = 1125
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "value_1_white"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 1051
+offset_right = 310
+offset_bottom = 1125
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1110
+offset_right = 309
+offset_bottom = 1125
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "value_5_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 1051
+offset_right = 382
+offset_bottom = 1125
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1110
+offset_right = 381
+offset_bottom = 1125
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "value_10_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 1051
+offset_right = 454
+offset_bottom = 1125
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 1110
+offset_right = 453
+offset_bottom = 1125
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "value_25_green"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_16" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 1051
+offset_right = 526
+offset_bottom = 1125
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_16" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 1110
+offset_right = 525
+offset_bottom = 1125
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "value_50_orange"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_17" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 1051
+offset_right = 598
+offset_bottom = 1125
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_17" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 1110
+offset_right = 597
+offset_bottom = 1125
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "value_100_black"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_18" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 1051
+offset_right = 670
+offset_bottom = 1125
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_18" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 1110
+offset_right = 669
+offset_bottom = 1125
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "value_500_purple"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_19" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 1051
+offset_right = 742
+offset_bottom = 1125
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_19" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 1110
+offset_right = 741
+offset_bottom = 1125
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "value_1K_yellow"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_20" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1129
+offset_right = 94
+offset_bottom = 1203
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_20" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1188
+offset_right = 93
+offset_bottom = 1203
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "stack_red_8"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_21" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1129
+offset_right = 166
+offset_bottom = 1203
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_21" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1188
+offset_right = 165
+offset_bottom = 1203
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "stack_green_8"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_22" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 1129
+offset_right = 238
+offset_bottom = 1203
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_22" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1188
+offset_right = 237
+offset_bottom = 1203
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "stack_yellow_8"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_23" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 1129
+offset_right = 310
+offset_bottom = 1203
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_23" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1188
+offset_right = 309
+offset_bottom = 1203
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "stack_purple_8"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_24" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 1129
+offset_right = 382
+offset_bottom = 1203
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_24" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1188
+offset_right = 381
+offset_bottom = 1203
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "button_dealer"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_25" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 1129
+offset_right = 454
+offset_bottom = 1203
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_25" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 1188
+offset_right = 453
+offset_bottom = 1203
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "felt_green"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_26" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 1129
+offset_right = 526
+offset_bottom = 1203
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_26" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 1188
+offset_right = 525
+offset_bottom = 1203
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "felt_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_27" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 1129
+offset_right = 598
+offset_bottom = 1203
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_27" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 1188
+offset_right = 597
+offset_bottom = 1203
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "felt_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_28" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 1129
+offset_right = 670
+offset_bottom = 1203
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_28" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 1188
+offset_right = 669
+offset_bottom = 1203
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "felt_charcoal"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_29" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 1129
+offset_right = 742
+offset_bottom = 1203
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_29" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 1188
+offset_right = 741
+offset_bottom = 1203
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "white_1"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_30" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1207
+offset_right = 94
+offset_bottom = 1281
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_30" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1266
+offset_right = 93
+offset_bottom = 1281
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "white_6"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_31" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1207
+offset_right = 166
+offset_bottom = 1281
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_31" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1266
+offset_right = 165
+offset_bottom = 1281
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "red_5"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_32" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 1207
+offset_right = 238
+offset_bottom = 1281
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_32" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1266
+offset_right = 237
+offset_bottom = 1281
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "black_6"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_5" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 1305
+offset_right = 748
+offset_bottom = 1325
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_5" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 1308
+offset_right = 744
+offset_bottom = 1324
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "6. DECKBUILDER KART CERCEVELERI (41) & RELIK IKONLARI (12)  —  Antrenman destesi ve mini-oyunlar icin — assets/sprites/card_ui/"
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1333
+offset_right = 94
+offset_bottom = 1412
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1397
+offset_right = 93
+offset_bottom = 1412
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "attack_common"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1333
+offset_right = 166
+offset_bottom = 1412
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1397
+offset_right = 165
+offset_bottom = 1412
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "attack_rare"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 1333
+offset_right = 238
+offset_bottom = 1412
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1397
+offset_right = 237
+offset_bottom = 1412
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "attack_epic"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 1333
+offset_right = 310
+offset_bottom = 1412
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1397
+offset_right = 309
+offset_bottom = 1412
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "attack_legendary"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 1333
+offset_right = 382
+offset_bottom = 1412
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1397
+offset_right = 381
+offset_bottom = 1412
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "skill_common"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 1333
+offset_right = 454
+offset_bottom = 1412
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 1397
+offset_right = 453
+offset_bottom = 1412
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "skill_rare"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 1333
+offset_right = 526
+offset_bottom = 1412
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 1397
+offset_right = 525
+offset_bottom = 1412
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "skill_epic"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 1333
+offset_right = 598
+offset_bottom = 1412
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 1397
+offset_right = 597
+offset_bottom = 1412
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "skill_legendary"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 1333
+offset_right = 670
+offset_bottom = 1412
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 1397
+offset_right = 669
+offset_bottom = 1412
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "power_common"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 1333
+offset_right = 742
+offset_bottom = 1412
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 1397
+offset_right = 741
+offset_bottom = 1412
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "power_rare"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1416
+offset_right = 94
+offset_bottom = 1495
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1480
+offset_right = 93
+offset_bottom = 1495
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "power_epic"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1416
+offset_right = 166
+offset_bottom = 1495
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1480
+offset_right = 165
+offset_bottom = 1495
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "power_legendary"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 1416
+offset_right = 238
+offset_bottom = 1495
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1480
+offset_right = 237
+offset_bottom = 1495
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "curse_common"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 1416
+offset_right = 310
+offset_bottom = 1495
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1480
+offset_right = 309
+offset_bottom = 1495
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "curse_rare"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 1416
+offset_right = 382
+offset_bottom = 1495
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1480
+offset_right = 381
+offset_bottom = 1495
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "back"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 1416
+offset_right = 454
+offset_bottom = 1495
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 1480
+offset_right = 453
+offset_bottom = 1495
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bell"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_16" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 1416
+offset_right = 526
+offset_bottom = 1495
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_16" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 1480
+offset_right = 525
+offset_bottom = 1495
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "chalice"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_17" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 1416
+offset_right = 598
+offset_bottom = 1495
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_17" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 1480
+offset_right = 597
+offset_bottom = 1495
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "coin_purse"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_18" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 1416
+offset_right = 670
+offset_bottom = 1495
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_18" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 1480
+offset_right = 669
+offset_bottom = 1495
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "compass"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_19" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 1416
+offset_right = 742
+offset_bottom = 1495
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_19" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 1480
+offset_right = 741
+offset_bottom = 1495
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "crown"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_20" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1499
+offset_right = 94
+offset_bottom = 1578
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_20" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1563
+offset_right = 93
+offset_bottom = 1578
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "die"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_21" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1499
+offset_right = 166
+offset_bottom = 1578
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_21" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1563
+offset_right = 165
+offset_bottom = 1578
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "hourglass"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_22" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 1499
+offset_right = 238
+offset_bottom = 1578
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_22" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1563
+offset_right = 237
+offset_bottom = 1578
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "mask"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_23" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 1499
+offset_right = 310
+offset_bottom = 1578
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_23" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1563
+offset_right = 309
+offset_bottom = 1578
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "mirror"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_24" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 1499
+offset_right = 382
+offset_bottom = 1578
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_24" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1563
+offset_right = 381
+offset_bottom = 1578
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "ring"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_25" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 1499
+offset_right = 454
+offset_bottom = 1578
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_25" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 1563
+offset_right = 453
+offset_bottom = 1578
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "teacup"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_26" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 1499
+offset_right = 526
+offset_bottom = 1578
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_26" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 1563
+offset_right = 525
+offset_bottom = 1578
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "whistle"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="CozyUIIcons" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="ArrowLeft" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(60, 110)
+texture = ExtResource("1_tex")
+
+[node name="ArrowRight" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(132, 110)
+texture = ExtResource("2_tex")
+
+[node name="Autumn" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(204, 110)
+texture = ExtResource("3_tex")
+
+[node name="Bag" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(276, 110)
+texture = ExtResource("4_tex")
+
+[node name="Check" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(348, 110)
+texture = ExtResource("5_tex")
+
+[node name="Close" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(420, 110)
+texture = ExtResource("6_tex")
+
+[node name="Cloudy" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(492, 110)
+texture = ExtResource("7_tex")
+
+[node name="Gift" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(564, 110)
+texture = ExtResource("8_tex")
+
+[node name="HeartEmpty" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(636, 110)
+texture = ExtResource("9_tex")
+
+[node name="HeartHalf" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(708, 110)
+texture = ExtResource("10_tex")
+
+[node name="Journal" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(60, 162)
+texture = ExtResource("11_tex")
+
+[node name="Map" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(132, 162)
+texture = ExtResource("12_tex")
+
+[node name="Minus" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(204, 162)
+texture = ExtResource("13_tex")
+
+[node name="Mug" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(276, 162)
+texture = ExtResource("14_tex")
+
+[node name="Music" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(348, 162)
+texture = ExtResource("15_tex")
+
+[node name="Plus" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(420, 162)
+texture = ExtResource("16_tex")
+
+[node name="Rainy" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(492, 162)
+texture = ExtResource("17_tex")
+
+[node name="Settings" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(564, 162)
+texture = ExtResource("18_tex")
+
+[node name="Snowy" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(636, 162)
+texture = ExtResource("19_tex")
+
+[node name="Sound" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(708, 162)
+texture = ExtResource("20_tex")
+
+[node name="Spring" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(60, 214)
+texture = ExtResource("21_tex")
+
+[node name="Stormy" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(132, 214)
+texture = ExtResource("22_tex")
+
+[node name="Sun" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(204, 214)
+texture = ExtResource("23_tex")
+
+[node name="Winter" type="Sprite2D" parent="CozyUIIcons"]
+texture_filter = 1
+position = Vector2(276, 214)
+texture = ExtResource("24_tex")
+
+[node name="WeatherAnimatedIcons" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="IconClearNight" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(60, 319)
+texture = ExtResource("25_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconclearnight"
+
+[node name="IconCloudy" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(132, 319)
+texture = ExtResource("26_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconcloudy"
+
+[node name="IconCloudyNight" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(204, 319)
+texture = ExtResource("27_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconcloudynight"
+
+[node name="IconDrizzle" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(276, 319)
+texture = ExtResource("28_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "icondrizzle"
+
+[node name="IconFog" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(348, 319)
+texture = ExtResource("29_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconfog"
+
+[node name="IconHeavyRain" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(420, 319)
+texture = ExtResource("30_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconheavyrain"
+
+[node name="IconOvercast" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(492, 319)
+texture = ExtResource("31_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconovercast"
+
+[node name="IconPartlyCloudy" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(564, 319)
+texture = ExtResource("32_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconpartlycloudy"
+
+[node name="IconRain" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(636, 319)
+texture = ExtResource("33_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconrain"
+
+[node name="IconRainbow" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(708, 319)
+texture = ExtResource("34_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconrainbow"
+
+[node name="IconRainyNight" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(60, 381)
+texture = ExtResource("35_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconrainynight"
+
+[node name="IconSeasonAutumn" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(132, 381)
+texture = ExtResource("36_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconseasonautumn"
+
+[node name="IconSeasonSpring" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(204, 381)
+texture = ExtResource("37_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconseasonspring"
+
+[node name="IconSeasonSummer" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(276, 381)
+texture = ExtResource("38_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconseasonsummer"
+
+[node name="IconSeasonWinter" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(348, 381)
+texture = ExtResource("39_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconseasonwinter"
+
+[node name="IconSnow" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(420, 381)
+texture = ExtResource("40_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconsnow"
+
+[node name="IconSunny" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(492, 381)
+texture = ExtResource("41_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconsunny"
+
+[node name="IconSunrise" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(564, 381)
+texture = ExtResource("42_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconsunrise"
+
+[node name="IconSunset" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(636, 381)
+texture = ExtResource("43_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconsunset"
+
+[node name="IconThunderstorm" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(708, 381)
+texture = ExtResource("44_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconthunderstorm"
+
+[node name="IconWindy" type="Sprite2D" parent="WeatherAnimatedIcons"]
+texture_filter = 1
+position = Vector2(60, 443)
+texture = ExtResource("45_tex")
+hframes = 8
+metadata/anim_strip_frames = 8
+metadata/anim_fps = 6
+metadata/anim_tag = "iconwindy"
+
+[node name="PortraitAccAndHeadwear" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="AccBandageBeige" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(60, 556.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("46_tex")
+
+[node name="AccScarRed" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(132, 556.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("47_tex")
+
+[node name="AccEarringsGold" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(204, 556.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("48_tex")
+
+[node name="AccEarringsSilver" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(276, 556.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("49_tex")
+
+[node name="AccMonocleGold" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(348, 556.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("50_tex")
+
+[node name="AccEyepatchBlack" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(420, 556.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("51_tex")
+
+[node name="HeadBandanaBlack" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(492, 556.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("52_tex")
+
+[node name="HeadBandanaBlue" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(564, 556.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("53_tex")
+
+[node name="HeadBandanaRed" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(636, 556.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("54_tex")
+
+[node name="HeadBeanieGreen" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(708, 556.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("55_tex")
+
+[node name="HeadBeanieGrey" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(60, 625.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("56_tex")
+
+[node name="HeadBeanieNavy" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(132, 625.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("57_tex")
+
+[node name="HeadBeanieRed" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(204, 625.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("58_tex")
+
+[node name="HeadCapBlack" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(276, 625.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("59_tex")
+
+[node name="HeadCapBlue" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(348, 625.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("60_tex")
+
+[node name="HeadCapRed" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(420, 625.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("61_tex")
+
+[node name="HeadChefHatWhite" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(492, 625.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("62_tex")
+
+[node name="HeadHardhatOrange" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(564, 625.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("63_tex")
+
+[node name="HeadHardhatYellow" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(636, 625.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("64_tex")
+
+[node name="HeadHeadsetBlack" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(708, 625.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("65_tex")
+
+[node name="HeadHeadsetWhite" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(60, 694.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("66_tex")
+
+[node name="HeadPoliceCapNavy" type="Sprite2D" parent="PortraitAccAndHeadwear"]
+texture_filter = 1
+position = Vector2(132, 694.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("67_tex")
+
+[node name="PortraitNewOutfits" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="OutfitLabcoatWhite" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(60, 811.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("68_tex")
+
+[node name="OutfitChefWhite" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(132, 811.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("69_tex")
+
+[node name="OutfitChefBlack" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(204, 811.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("70_tex")
+
+[node name="OutfitSuitBrown" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(276, 811.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("71_tex")
+
+[node name="OutfitShirtTieBlueNavy" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(348, 811.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("72_tex")
+
+[node name="OutfitShirtTieWhiteBlack" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(420, 811.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("73_tex")
+
+[node name="OutfitPoliceNavy" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(492, 811.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("74_tex")
+
+[node name="OutfitTshirtBlack" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(564, 811.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("75_tex")
+
+[node name="OutfitTshirtGreen" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(636, 811.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("76_tex")
+
+[node name="OutfitTshirtYellow" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(708, 811.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("77_tex")
+
+[node name="OutfitUniformGrey" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(60, 880.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("78_tex")
+
+[node name="OutfitUniformNavy" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(132, 880.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("79_tex")
+
+[node name="OutfitUniformRed" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(204, 880.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("80_tex")
+
+[node name="OutfitUniformTeal" type="Sprite2D" parent="PortraitNewOutfits"]
+texture_filter = 1
+position = Vector2(276, 880.5)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("81_tex")
+
+[node name="CardsChipsTablesDice" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BackCheckerBlack" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(60, 1002)
+texture = ExtResource("82_tex")
+
+[node name="BackCheckerBlue" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(132, 1002)
+texture = ExtResource("83_tex")
+
+[node name="BackCheckerGreen" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(204, 1002)
+texture = ExtResource("84_tex")
+
+[node name="BackCheckerOrange" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(276, 1002)
+texture = ExtResource("85_tex")
+
+[node name="BackCheckerPurple" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(348, 1002)
+texture = ExtResource("86_tex")
+
+[node name="BackCheckerRed" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(420, 1002)
+texture = ExtResource("87_tex")
+
+[node name="BackDotsBlack" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(492, 1002)
+texture = ExtResource("88_tex")
+
+[node name="BackDotsBlue" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(564, 1002)
+texture = ExtResource("89_tex")
+
+[node name="BackDotsGreen" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(636, 1002)
+texture = ExtResource("90_tex")
+
+[node name="BackDotsOrange" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(708, 1002)
+texture = ExtResource("91_tex")
+
+[node name="BackDotsPurple" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(60, 1080)
+texture = ExtResource("92_tex")
+
+[node name="BackDotsRed" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(132, 1080)
+texture = ExtResource("93_tex")
+
+[node name="ChipValue1White" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(204, 1080)
+texture = ExtResource("94_tex")
+
+[node name="ChipValue5Red" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(276, 1080)
+texture = ExtResource("95_tex")
+
+[node name="ChipValue10Blue" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(348, 1080)
+texture = ExtResource("96_tex")
+
+[node name="ChipValue25Green" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(420, 1080)
+texture = ExtResource("97_tex")
+
+[node name="ChipValue50Orange" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(492, 1080)
+texture = ExtResource("98_tex")
+
+[node name="ChipValue100Black" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(564, 1080)
+texture = ExtResource("99_tex")
+
+[node name="ChipValue500Purple" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(636, 1080)
+texture = ExtResource("100_tex")
+
+[node name="ChipValue1KYellow" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(708, 1080)
+texture = ExtResource("101_tex")
+
+[node name="ChipStackRed8" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(60, 1158)
+texture = ExtResource("102_tex")
+
+[node name="ChipStackGreen8" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(132, 1158)
+texture = ExtResource("103_tex")
+
+[node name="ChipStackYellow8" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(204, 1158)
+texture = ExtResource("104_tex")
+
+[node name="ChipStackPurple8" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(276, 1158)
+texture = ExtResource("105_tex")
+
+[node name="ButtonDealer" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(348, 1158)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("106_tex")
+
+[node name="FeltGreen" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(420, 1158)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("107_tex")
+
+[node name="FeltRed" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(492, 1158)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("108_tex")
+
+[node name="FeltBlue" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(564, 1158)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("109_tex")
+
+[node name="FeltCharcoal" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(636, 1158)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("110_tex")
+
+[node name="D6SmallWhite1" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(708, 1158)
+texture = ExtResource("111_tex")
+
+[node name="D6SmallWhite6" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(60, 1236)
+texture = ExtResource("112_tex")
+
+[node name="D6SmallRed5" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(132, 1236)
+texture = ExtResource("113_tex")
+
+[node name="D6SmallBlack6" type="Sprite2D" parent="CardsChipsTablesDice"]
+texture_filter = 1
+position = Vector2(204, 1236)
+texture = ExtResource("114_tex")
+
+[node name="DeckbuilderFramesAndRelics" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CardAttackCommon" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(60, 1364.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("115_tex")
+
+[node name="CardAttackRare" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(132, 1364.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("116_tex")
+
+[node name="CardAttackEpic" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(204, 1364.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("117_tex")
+
+[node name="CardAttackLegendary" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(276, 1364.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("118_tex")
+
+[node name="CardSkillCommon" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(348, 1364.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("119_tex")
+
+[node name="CardSkillRare" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(420, 1364.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("120_tex")
+
+[node name="CardSkillEpic" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(492, 1364.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("121_tex")
+
+[node name="CardSkillLegendary" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(564, 1364.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("122_tex")
+
+[node name="CardPowerCommon" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(636, 1364.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("123_tex")
+
+[node name="CardPowerRare" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(708, 1364.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("124_tex")
+
+[node name="CardPowerEpic" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(60, 1447.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("125_tex")
+
+[node name="CardPowerLegendary" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(132, 1447.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("126_tex")
+
+[node name="CardCurseCommon" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(204, 1447.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("127_tex")
+
+[node name="CardCurseRare" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(276, 1447.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("128_tex")
+
+[node name="CardBack" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(348, 1447.5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("129_tex")
+
+[node name="RelicBell" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(420, 1447.5)
+texture = ExtResource("130_tex")
+
+[node name="RelicChalice" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(492, 1447.5)
+texture = ExtResource("131_tex")
+
+[node name="RelicCoinPurse" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(564, 1447.5)
+texture = ExtResource("132_tex")
+
+[node name="RelicCompass" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(636, 1447.5)
+texture = ExtResource("133_tex")
+
+[node name="RelicCrown" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(708, 1447.5)
+texture = ExtResource("134_tex")
+
+[node name="RelicDie" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(60, 1530.5)
+texture = ExtResource("135_tex")
+
+[node name="RelicHourglass" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(132, 1530.5)
+texture = ExtResource("136_tex")
+
+[node name="RelicMask" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(204, 1530.5)
+texture = ExtResource("137_tex")
+
+[node name="RelicMirror" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(276, 1530.5)
+texture = ExtResource("138_tex")
+
+[node name="RelicRing" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(348, 1530.5)
+texture = ExtResource("139_tex")
+
+[node name="RelicTeacup" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(420, 1530.5)
+texture = ExtResource("140_tex")
+
+[node name="RelicWhistle" type="Sprite2D" parent="DeckbuilderFramesAndRelics"]
+texture_filter = 1
+position = Vector2(492, 1530.5)
+texture = ExtResource("141_tex")
+

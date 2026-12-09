@@ -1,0 +1,137 @@
+{
+  "quest_id": "sq_spiral_nightlife",
+  "title": "Gece Yarisi Manseti",
+  "schema_version": "2.0",
+  "category": "side_story",
+  "start_node": "nl_act1_pitch_confrontation",
+  "triggers": {
+    "location": "training_ground_exit",
+    "player_conditions": {
+      "required_flags": ["spiral_nightlife_threshold_hit"]
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "coach": "{coach_name}",
+    "captain": "{captain_name}",
+    "chairman": "{chairman_name} (Baskan)",
+    "journalist": "{tabloid_name} (Basin)"
+  },
+  "scheduled_events": {
+    "ev_nl_redeemed_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "{player_name} Canli Yayinda Ozur Diledi: 'Artik Sadece Saha!'",
+      "text": "Gece hayati fotograflariyla gundeme gelen {player_name}, Basin Merkezi'nde taraftardan ve takimindan ozur diledi."
+    },
+    "ev_nl_rebel_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "SON DAKIKA: {club_name} {player_name}'i Kadro Disi Birakti!",
+      "text": "Gece disiplinsizligi sonrasi hocasiyla ters dusen {player_name} bir maclik kadro disi cezasi aldi."
+    }
+  },
+  "nodes": {
+    "nl_act1_pitch_confrontation": {
+      "sequence": [
+        { "op": "place", "actor": "coach", "at": "train_coach", "face": "down" },
+        { "op": "place", "actor": "captain", "at": "train_capt", "face": "left" },
+        { "op": "place", "actor": "player", "at": "train_player", "face": "up" },
+        { "op": "emote", "actor": "coach", "kind": "angry", "dur": 0.9, "wait": true },
+        { "op": "say", "speaker": "coach", "mood": "kizgin", "text": "Bu haftadir gece yarilarina kadar sokaktasin {player_name}! Telefonum susmuyor, magazin siteleri Neon Club cikisindaki fotograflarini donuyor!" },
+        { "op": "face", "actor": "captain", "toward": "player" },
+        { "op": "say", "speaker": "captain", "mood": "ciddi", "text": "Bana degil, idmanda senin yerine iki kisilik kosan cocuklara acikla. Soyunma odasi gerildi." }
+      ],
+      "choices": [
+        {
+          "label": "\"Haklisiniz hocam, hata ettim. Basin onunde ozur dileyip gece hayatini kapatiyorum.\"",
+          "next": "nl_act1_choose_apology",
+          "effects": {
+            "manager_trust_delta": -4,
+            "locker_room_morale_delta": 5,
+            "stress_delta": 8,
+            "flags_add": ["nl_apologized"],
+            "unlock_trigger": {
+              "location": "press_center",
+              "node_id": "nl_act2_press_apology",
+              "delay_days": 1
+            }
+          }
+        },
+        {
+          "label": "\"Ozel hayatim kimseyi ilgilendirmez. Pazar gunu sahada cevabimi veririm!\"",
+          "next": "nl_act1_choose_defiant",
+          "effects": {
+            "manager_trust_delta": -12,
+            "fan_reputation_delta": 4,
+            "media_reputation_delta": -8,
+            "stress_delta": 10,
+            "suspend_matches": 1,
+            "flags_add": ["nl_defiant"],
+            "schedule_event": {
+              "event_id": "ev_nl_rebel_news",
+              "delay_days": 0
+            },
+            "unlock_trigger": {
+              "location": "clubhouse",
+              "node_id": "nl_act2_suspension_meeting",
+              "delay_days": 2
+            }
+          }
+        }
+      ]
+    },
+    "nl_act1_choose_apology": {
+      "sequence": [
+        { "op": "say", "speaker": "coach", "mood": "ciddi", "text": "Yarin Basin Merkezi'ne gidip bu yangini kendin sondureceksin. Yoksa formayi unut." }
+      ],
+      "next": null
+    },
+    "nl_act1_choose_defiant": {
+      "sequence": [
+        { "op": "emote", "actor": "coach", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "coach", "mood": "kizgin", "text": "Oyle mi? O zaman bu hafta Pazar gunu sahada degil, tribunde oturacaksin! Bir mac kadro disisin — iki gun sonra kulup binasina gel!" }
+      ],
+      "next": null
+    },
+    "nl_act2_press_apology": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "ofis_player", "face": "right" },
+        { "op": "place", "actor": "journalist", "at": "ofis_agent", "face": "left" },
+        { "op": "camera", "to": "ofis_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "journalist", "mood": "ciddi", "text": "Kameralar kayitta {player_name}. Gece fotograflari hakkinda taraftara ne soylemek istersin?" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Bu armanin agirligini unuttugum bir hafta oldu. Takim arkadaslarimdan ve taraftardan ozur diliyorum; bundan sonra sadece sahadaki isimle konusacagim." },
+        { "op": "emote", "actor": "journalist", "kind": "!", "dur": 0.75 },
+        { "op": "say", "speaker": "journalist", "mood": "neseli", "text": "Net ve olgun bir aciklama oldu. Bakalim bu sozunun arkasinda durabilecek misin." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "media_reputation_delta": 6,
+        "manager_trust_delta": 5,
+        "stress_delta": -6,
+        "flags_add": ["nl_ended_redeemed"],
+        "schedule_event": {
+          "event_id": "ev_nl_redeemed_news",
+          "delay_days": 0
+        }
+      },
+      "is_ending": true
+    },
+    "nl_act2_suspension_meeting": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "lobi_player", "face": "left" },
+        { "op": "spawn", "actor": "chairman", "at": "lobi_baba", "face": "right" },
+        { "op": "camera", "to": "lobi_cam", "dur": 0.45 },
+        { "op": "emote", "actor": "chairman", "kind": "angry", "dur": 0.85 },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "Kadro disi cezan tribunde sana pahaliya patladi {player_name}. Bir kez daha gece manseti gorursem sozlesmeni masada yirtarim." },
+        { "op": "say", "speaker": "player", "mood": "ciddi", "text": "Mesaj alindi baskanim. Formayi tekrar sahada alacagim." },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "stress_delta": 6,
+        "sharpness_delta": -4,
+        "flags_add": ["nl_ended_rebel"]
+      },
+      "is_ending": true
+    }
+  }
+}

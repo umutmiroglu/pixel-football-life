@@ -1,0 +1,441 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d2xb0jtpm5fub" path="res://scripts/world/interior_room_scene.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://dyxaw7xndn1su" path="res://scripts/world/interior_interactable.gd" id="2_inter"]
+[ext_resource type="Texture2D" uid="uid://crv3paqts68fx" path="res://assets/sprites/sprint3/town/floodlight_lamp.png" id="3_floodlight"]
+[ext_resource type="Texture2D" uid="uid://c4xfst5eywb7u" path="res://assets/sprites/sprint3/town/bench_down.png" id="4_bench"]
+[ext_resource type="Texture2D" uid="uid://5j3ndi887xwc" path="res://assets/sprites/sprint3/town/cone.png" id="5_cone"]
+[ext_resource type="Texture2D" uid="uid://sdxfa4w7wfss" path="res://assets/sprites/match/corner_flag.png" id="d2_tex_1"]
+[ext_resource type="Texture2D" uid="uid://284o30m6hggl" path="res://assets/sprites/props/meins_export/ball_small.png" id="d2_tex_2"]
+[ext_resource type="Texture2D" uid="uid://cq4re07u0fggu" path="res://assets/sprites/props/story/medkit_bag.png" id="d2_tex_3"]
+[ext_resource type="Texture2D" uid="uid://crg1ggy1y3lxr" path="res://assets/sprites/props/office_home/wall/exit_sign.png" id="d2_tex_4"]
+[ext_resource type="Texture2D" uid="uid://dse6patac473x" path="res://assets/sprites/props/office_home/wall/fire_extinguisher.png" id="d2_tex_5"]
+[ext_resource type="Texture2D" uid="uid://bl06jy2u1jf0q" path="res://assets/sprites/match/mini_goal.png" id="d2_tex_6"]
+[ext_resource type="Texture2D" uid="uid://ck42tbnt10abt" path="res://assets/sprites/props/story/pitch_stretcher.png" id="d2_tex_7"]
+
+[sub_resource type="RectangleShape2D" id="Shape_bench"]
+size = Vector2(22, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_cone"]
+size = Vector2(8, 8)
+
+[sub_resource type="CircleShape2D" id="Inter_24"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="Inter_26"]
+radius = 26.0
+
+[sub_resource type="CircleShape2D" id="Inter_28"]
+radius = 28.0
+
+[sub_resource type="RectangleShape2D" id="Shape_d2_22x42"]
+size = Vector2(22, 42)
+
+[sub_resource type="RectangleShape2D" id="Shape_d2_26x10"]
+size = Vector2(26, 10)
+
+[node name="HalisahaArena" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_room")
+interior_id = &"halisaha_arena"
+room_size = Vector2(432, 160)
+room_origin = Vector2(-216, -80)
+door_center_x = 216.0
+use_baked_colliders = false
+zones = Array[Dictionary]([{
+"name": "Halisaha Yapay Cim Saha",
+"x0": -216.0,
+"x1": 216.0
+}])
+
+[node name="Visuals" type="Node2D" parent="."]
+z_index = -5
+z_as_relative = false
+
+[node name="RoomBackground" type="Sprite2D" parent="Visuals"]
+texture_filter = 1
+metadata/_edit_lock_ = true
+
+[node name="PitchVisuals" type="Node2D" parent="Visuals"]
+metadata/_edit_lock_ = true
+
+[node name="FloorRect" type="ColorRect" parent="Visuals/PitchVisuals"]
+z_index = -5
+z_as_relative = false
+offset_left = -216.0
+offset_top = -64.0
+offset_right = 216.0
+offset_bottom = 80.0
+color = Color(0.14, 0.48, 0.22, 1)
+
+[node name="BackWallRect" type="ColorRect" parent="Visuals/PitchVisuals"]
+z_index = -5
+z_as_relative = false
+offset_left = -216.0
+offset_top = -80.0
+offset_right = 216.0
+offset_bottom = -48.0
+color = Color(0.12, 0.18, 0.24, 1)
+
+[node name="TurfStripe0" type="ColorRect" parent="Visuals/PitchVisuals"]
+z_index = -4
+z_as_relative = false
+offset_left = -216.0
+offset_top = -52.0
+offset_right = -162.0
+offset_bottom = 80.0
+color = Color(0.17, 0.54, 0.25, 1)
+
+[node name="TurfStripe2" type="ColorRect" parent="Visuals/PitchVisuals"]
+z_index = -4
+z_as_relative = false
+offset_left = -108.0
+offset_top = -52.0
+offset_right = -54.0
+offset_bottom = 80.0
+color = Color(0.17, 0.54, 0.25, 1)
+
+[node name="TurfStripe4" type="ColorRect" parent="Visuals/PitchVisuals"]
+z_index = -4
+z_as_relative = false
+offset_top = -52.0
+offset_right = 54.0
+offset_bottom = 80.0
+color = Color(0.17, 0.54, 0.25, 1)
+
+[node name="TurfStripe6" type="ColorRect" parent="Visuals/PitchVisuals"]
+z_index = -4
+z_as_relative = false
+offset_left = 108.0
+offset_top = -52.0
+offset_right = 162.0
+offset_bottom = 80.0
+color = Color(0.17, 0.54, 0.25, 1)
+
+[node name="PitchLines" type="Line2D" parent="Visuals/PitchVisuals"]
+z_index = -3
+z_as_relative = false
+points = PackedVector2Array(-192, -44, 192, -44, 192, 62, -192, 62, -192, -44)
+width = 1.6
+default_color = Color(0.95, 0.98, 0.95, 0.82)
+
+[node name="MidLine" type="Line2D" parent="Visuals/PitchVisuals"]
+z_index = -3
+z_as_relative = false
+points = PackedVector2Array(0, -44, 0, 62)
+width = 1.6
+default_color = Color(0.95, 0.98, 0.95, 0.82)
+
+[node name="CenterCircle" type="Line2D" parent="Visuals/PitchVisuals"]
+z_index = -3
+z_as_relative = false
+points = PackedVector2Array(24, 9, 23.182, 14.176, 20.785, 19, 16.971, 23.142, 12, 26.321, 6.212, 28.319, 0, 29, -6.212, 28.319, -12, 26.321, -16.971, 23.142, -20.785, 19, -23.182, 14.176, -24, 9, -23.182, 3.824, -20.785, -1, -16.971, -5.142, -12, -8.321, -6.212, -10.319, 0, -11, 6.212, -10.319, 12, -8.321, 16.971, -5.142, 20.785, -1, 23.182, 3.824, 24, 9)
+width = 1.5
+default_color = Color(0.95, 0.98, 0.95, 0.8)
+
+[node name="FloodlightLeft" type="Sprite2D" parent="Visuals"]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-196, -64)
+texture = ExtResource("3_floodlight")
+
+[node name="FloodlightCenter" type="Sprite2D" parent="Visuals"]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -64)
+texture = ExtResource("3_floodlight")
+
+[node name="FloodlightRight" type="Sprite2D" parent="Visuals"]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(196, -64)
+texture = ExtResource("3_floodlight")
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BenchLeft" type="StaticBody2D" parent="Props"]
+position = Vector2(-92, -52)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/BenchLeft"]
+texture_filter = 1
+texture = ExtResource("4_bench")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BenchLeft"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_bench")
+
+[node name="BenchRight" type="StaticBody2D" parent="Props"]
+position = Vector2(92, -52)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/BenchRight"]
+texture_filter = 1
+texture = ExtResource("4_bench")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BenchRight"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_bench")
+
+[node name="Cone1" type="StaticBody2D" parent="Props"]
+position = Vector2(-112, 32)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Cone1"]
+texture_filter = 1
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("5_cone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Cone1"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_cone")
+
+[node name="Cone2" type="StaticBody2D" parent="Props"]
+position = Vector2(-94, 44)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Cone2"]
+texture_filter = 1
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("5_cone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Cone2"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_cone")
+
+[node name="Cone3" type="StaticBody2D" parent="Props"]
+position = Vector2(-130, 44)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Cone3"]
+texture_filter = 1
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("5_cone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Cone3"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_cone")
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="door" type="Marker2D" parent="Markers"]
+position = Vector2(0, 64)
+
+[node name="center" type="Marker2D" parent="Markers"]
+position = Vector2(0, 10)
+
+[node name="player_spawn" type="Marker2D" parent="Markers"]
+position = Vector2(0, 52)
+
+[node name="halisaha_door" type="Marker2D" parent="Markers"]
+position = Vector2(0, 56)
+
+[node name="halisaha_center" type="Marker2D" parent="Markers"]
+position = Vector2(0, 2)
+
+[node name="halisaha_player" type="Marker2D" parent="Markers"]
+position = Vector2(-36, 6)
+
+[node name="halisaha_cam" type="Marker2D" parent="Markers"]
+position = Vector2(0, 2)
+
+[node name="uk_p_warm" type="Marker2D" parent="Markers"]
+position = Vector2(-34, 6)
+
+[node name="uk_eng1" type="Marker2D" parent="Markers"]
+position = Vector2(8, 2)
+
+[node name="uk_eng2" type="Marker2D" parent="Markers"]
+position = Vector2(28, 16)
+
+[node name="uk_eng3" type="Marker2D" parent="Markers"]
+position = Vector2(12, 26)
+
+[node name="uk_eng4" type="Marker2D" parent="Markers"]
+position = Vector2(44, 4)
+
+[node name="uk_aunty1" type="Marker2D" parent="Markers"]
+position = Vector2(-58, -24)
+
+[node name="uk_aunty2" type="Marker2D" parent="Markers"]
+position = Vector2(-36, -26)
+
+[node name="uk_shaman_side" type="Marker2D" parent="Markers"]
+position = Vector2(-12, -26)
+
+[node name="uk_pitch_cam" type="Marker2D" parent="Markers"]
+position = Vector2(0, 2)
+
+[node name="npc_regular_201" type="Marker2D" parent="Markers"]
+position = Vector2(-62, -24)
+
+[node name="npc_regular_202" type="Marker2D" parent="Markers"]
+position = Vector2(58, -18)
+
+[node name="npc_regular_203" type="Marker2D" parent="Markers"]
+position = Vector2(96, 26)
+
+[node name="npc_regular_204" type="Marker2D" parent="Markers"]
+position = Vector2(-142, -8)
+
+[node name="Interactables" type="Node2D" parent="."]
+visible = false
+
+[node name="ExitDoor" type="Area2D" parent="Interactables"]
+position = Vector2(0, 70)
+script = ExtResource("2_inter")
+action_id = &"exit"
+prompt_text = "[E] Kapidan Kasabaya Cik"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitDoor"]
+shape = SubResource("Inter_24")
+
+[node name="HalisahaPlayMatch" type="Area2D" parent="Interactables"]
+position = Vector2(0, 9)
+script = ExtResource("2_inter")
+action_id = &"halisaha_play_match"
+prompt_text = "[E] Halisaha Macina Cik! (3 Solo Hucum -> +XP & Prim)"
+interact_radius = 28.0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/HalisahaPlayMatch"]
+shape = SubResource("Inter_28")
+
+[node name="HalisahaSoloDrill" type="Area2D" parent="Interactables"]
+position = Vector2(-112, 38)
+script = ExtResource("2_inter")
+action_id = &"halisaha_solo_drill"
+prompt_text = "[E] Hunilerde Sut & Calim Calis (-14 Enerji -> +Skyrim Beceri XP)"
+interact_radius = 26.0
+linked_prop = NodePath("../../Props/Cone1")
+linked_offset = Vector2(0, 6)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/HalisahaSoloDrill"]
+shape = SubResource("Inter_26")
+
+[node name="CornerFlagTL" type="Sprite2D" parent="Visuals"]
+z_index = -1
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-190, -50)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("d2_tex_1")
+hframes = 3
+metadata/anim_strip_frames = 3
+metadata/anim_fps = 5
+metadata/anim_tag = "corner_flag"
+
+[node name="CornerFlagTR" type="Sprite2D" parent="Visuals"]
+z_index = -1
+z_as_relative = false
+texture_filter = 1
+position = Vector2(191, -50)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("d2_tex_1")
+hframes = 3
+metadata/anim_strip_frames = 3
+metadata/anim_fps = 5
+metadata/anim_tag = "corner_flag"
+
+[node name="CornerFlagBL" type="Sprite2D" parent="Visuals"]
+z_index = 1
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-190, 56)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("d2_tex_1")
+hframes = 3
+metadata/anim_strip_frames = 3
+metadata/anim_fps = 5
+metadata/anim_tag = "corner_flag"
+
+[node name="CornerFlagBR" type="Sprite2D" parent="Visuals"]
+z_index = 1
+z_as_relative = false
+texture_filter = 1
+position = Vector2(191, 56)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("d2_tex_1")
+hframes = 3
+metadata/anim_strip_frames = 3
+metadata/anim_fps = 5
+metadata/anim_tag = "corner_flag"
+
+[node name="PitchBall" type="Sprite2D" parent="Visuals"]
+z_index = 0
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-58, -49)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("d2_tex_2")
+
+[node name="SidelineMedkit" type="Sprite2D" parent="Visuals"]
+z_index = 0
+z_as_relative = false
+texture_filter = 1
+position = Vector2(170, -52)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("d2_tex_3")
+
+[node name="ExitSign" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-32, -64)
+texture = ExtResource("d2_tex_4")
+metadata/no_shadow = true
+
+[node name="FireExtinguisher" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(32, -62)
+texture = ExtResource("d2_tex_5")
+metadata/no_shadow = true
+
+[node name="GoalLeft" type="StaticBody2D" parent="Props"]
+position = Vector2(-201, 9)
+metadata/no_shadow = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/GoalLeft"]
+texture_filter = 1
+scale = Vector2(0.82, 1)
+texture = ExtResource("d2_tex_6")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GoalLeft"]
+position = Vector2(0, 1)
+shape = SubResource("Shape_d2_22x42")
+
+[node name="GoalRight" type="StaticBody2D" parent="Props"]
+position = Vector2(201, 9)
+metadata/no_shadow = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/GoalRight"]
+texture_filter = 1
+scale = Vector2(0.82, 1)
+texture = ExtResource("d2_tex_6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/GoalRight"]
+position = Vector2(0, 1)
+shape = SubResource("Shape_d2_22x42")
+
+[node name="PitchStretcher" type="StaticBody2D" parent="Props"]
+position = Vector2(144, -54)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PitchStretcher"]
+texture_filter = 1
+texture = ExtResource("d2_tex_7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PitchStretcher"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_d2_26x10")

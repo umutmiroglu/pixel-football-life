@@ -1,0 +1,357 @@
+{
+  "quest_id": "sq_baskanin_yegeni_01",
+  "title": "Baskanin Yegeni",
+  "category": "side_story",
+  "start_node": "act1_training_bench",
+  "triggers": {
+    "location": "training_ground_nephew",
+    "player_conditions": {
+      "min_weeks_at_club": 4
+    },
+    "npc_binding": {
+      "role": "chairman",
+      "required_tags_all": ["aggressive", "money"]
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "chairman": "{chairman_name} (Baskan)",
+    "coach": "{coach_name}",
+    "captain": "{captain_name}",
+    "nephew": "#99 {nephew_name}",
+    "nephew_baker": "{nephew_name} (Kruvasan Ustasi)",
+    "bistro_host": "{bistro_host_name} (Bulvar Bistro)"
+  },
+  "scheduled_events": {
+    "ev_nephew_camp_vomit": {
+      "delivery_channel": "home_pc_messages",
+      "sender": "{nephew_name}",
+      "title": "ABI KURTAR BENI KUSUYORUM!",
+      "text": "Abi o pasi niye attin bana ya?! Tribundeki {scout_1_name} beni 'yeni nesil firsatci golcu' diye yan kasabanin kulubune kiraladi! Sabah altida camurlu dagda komando dansi yaptiriyorlar, kruvasan firini hayalim bitti, her gun kaval kemigime buz basip agliyorum!"
+    }
+  },
+  "nodes": {
+    "act1_training_bench": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_player_start", "face": "up" },
+        { "op": "place", "actor": "nephew", "at": "by_nephew_bench", "face": "down", "pose": "sit" },
+        { "op": "spawn", "actor": "chairman", "at": "by_chair_spot", "face": "right" },
+        { "op": "place", "actor": "coach", "at": "by_coach_spot", "face": "left" },
+        { "op": "place", "actor": "captain", "at": "by_capt_spot", "face": "left" },
+        { "op": "camera", "to": "by_cam", "dur": 0.45 },
+        { "op": "wait", "sec": 0.25 },
+        { "op": "say", "speaker": "chairman", "mood": "neseli", "text": "Gordun mu hocam az onceki ortasini? Otobusun ustunden asirtti topu, bilekler pamuk gibi masallah!" },
+        { "op": "emote", "actor": "coach", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "coach", "mood": "yorgun", "text": "Baskanim cocuk korner bayragina takilip dustu, top kaval kemiginden sekip otoparka gitti..." },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "Kiskanmayin kardesim, modern hucumcu dediklerin hep boyle daginik baslar! Hafta sonu kadroda gorecegim {nephew_name}'i, o kadar!" },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 64.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "walk", "actor": "coach", "to": "by_coach_pitch", "speed": 58.0, "wait": false },
+        { "op": "walk", "actor": "captain", "to": "by_capt_pitch", "speed": 58.0, "wait": true },
+        { "op": "walk", "actor": "player", "to": "by_player_bench", "speed": 58.0 },
+        { "op": "face", "actor": "player", "toward": "nephew" },
+        { "op": "jump", "actor": "nephew", "height": 6.5 },
+        { "op": "emote", "actor": "nephew", "kind": "!", "dur": 0.9 },
+        { "op": "face", "actor": "nephew", "toward": "player" },
+        { "op": "say", "speaker": "nephew", "mood": "utangac", "text": "A-abi valla taktik cizmiyordum, hocaya soyleme ne olur!" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Sakin ol olum, yemiyoruz adami. Neydi o sakladigin defter, kopya kagidi mi?" },
+        { "op": "say", "speaker": "nephew", "mood": "utangac", "text": "Yuzde yetmis sekiz nemli eksi maya ve tereyagli kruvasan katlama tablosu abi..." },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.95 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Kruvasan mi? Olum sen {chairman_name} Baskan'in yeni getirttigi forvet degil misin, ne kruvasani?" },
+        { "op": "say", "speaker": "nephew", "mood": "uzgun", "text": "Ne forveti abi, top bana dogru havadan gelince ben gozlerimi kapatip kelime-i sehadet getiriyorum! Ben pastacilik ve ucuncu nesil kahve dukkani acmak istiyorum kasabada. Amcamdan borc sermaye istedim, 'Once benim takimda oyna, seni parlatip komisyonla satayim, yoksa zirnik koklatmam' diye zorla lisans cikardi!" },
+        { "op": "say", "speaker": "player", "mood": "neseli", "text": "Desene kulubun doksan dokuz numarasi sahada hamur acacak bize..." },
+        { "op": "say", "speaker": "nephew", "mood": "yorgun", "text": "Abi dua et de Pazar gunu hoca beni kulubede unutsun, yoksa kalpten gidecegim!" },
+        { "op": "camera_reset", "dur": 0.45 }
+      ],
+      "effects": {
+        "flags_add": ["by_act1_done"],
+        "unlock_trigger": {
+          "location": "locker_room_pre_match",
+          "node_id": "act2_locker_corridor",
+          "delay_days": 0
+        }
+      },
+      "next": null
+    },
+
+    "act2_locker_corridor": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_player_corner", "face": "left" },
+        { "op": "spawn", "actor": "chairman", "at": "by_chair_start", "face": "right" },
+        { "op": "spawn", "actor": "nephew", "at": "by_nephew_bench", "face": "down", "pose": "sit" },
+        { "op": "camera", "to": "by_cam_corner", "dur": 0.45 },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_talk", "speed": 62.0 },
+        { "op": "face", "actor": "chairman", "toward": "player" },
+        { "op": "emote", "actor": "nephew", "kind": "...", "dur": 0.85, "wait": false },
+        { "op": "say", "speaker": "chairman", "mood": "ciddi", "text": "Bana bak {player_name}, kulagini dort ac. Bugun protokol tribununde iki menajer misafirim var: {scout_1_name} ile {scout_2_name}." },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Beni mi izlemeye geldiler baskanim?" },
+        { "op": "say", "speaker": "chairman", "mood": "kibirli", "text": "Ne seni be, bizim {nephew_name}'i izlemeye geldiler! Ikinci yari cocugu sahaya attiracagim. Ceza sahasinda yanina gelirse sakin kaleye sut cekeyim deme; yuvarla onune, 'al da at' de cocuga!" },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Baskanim cocuk daha duz kosarken kendi ayagina celme takiyor, bos kaleye nasil—" },
+        { "op": "emote", "actor": "chairman", "kind": "angry", "dur": 0.9 },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "Lafimi ikiletme! O topu {nephew_name}'e attir, mac sonu iki bin liralik ozel prim zarfin cebinde. Sezon sonu sozlesme masasina oturdugumuzda da bu iyiligini unutmam. Ha kendi basina buyruk sut cekersen, o masada gorusuruz!" },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 66.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "run", "actor": "nephew", "to": "by_nephew_rush", "speed": 116.0 },
+        { "op": "face", "actor": "player", "toward": "nephew" },
+        { "op": "face", "actor": "nephew", "toward": "player" },
+        { "op": "emote", "actor": "nephew", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "nephew", "mood": "utangac", "text": "Abi duydum konusulanlari, kurban olayim bana pas atma! Iki bin kisi onunde topun ustune basip duserim, amcam da beni sanayiye cirak verir!" }
+      ],
+      "choices": [
+        {
+          "label": "\"Titreme olum, cik sahaya. Pozisyon gelirse cimin ustunde ben ayarlarim.\"",
+          "next": "act2_go_pitch",
+          "effects": {
+            "match_modifiers": {
+              "nephew_pitch_test": true
+            },
+            "post_match_locker_node": "act3_post_match_router"
+          }
+        },
+        {
+          "label": "\"Bana bak: on besinci dakikada bos alanda depara kalkmis gibi yap, bir anda arka adaleni tutup cime yat. Gerisini bana birak.\"",
+          "next": "act2_fake_injury_plan",
+          "effects": {
+            "match_modifiers": {
+              "nephew_fake_injury": true
+            },
+            "post_match_locker_node": "act3_post_match_router"
+          }
+        }
+      ]
+    },
+
+    "act2_go_pitch": {
+      "sequence": [
+        { "op": "emote", "actor": "nephew", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "nephew", "mood": "uzgun", "text": "Allah yardimcimiz olsun abi... Ikinci yari kenardan bagirirsan gozlerimi kapatip kaval kemigimi uzatirim artik!" },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "camera_reset", "dur": 0.35 }
+      ],
+      "effects": {
+        "transition_to_match": true
+      },
+      "next": null
+    },
+
+    "act2_fake_injury_plan": {
+      "sequence": [
+        { "op": "jump", "actor": "nephew", "height": 7.5 },
+        { "op": "emote", "actor": "nephew", "kind": "heart", "dur": 0.9 },
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "nephew", "mood": "neseli", "text": "Vallahi mi abi?! Oscar'lik yatarim, sedyeden bile inmem!" },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "camera_reset", "dur": 0.35 }
+      ],
+      "effects": {
+        "transition_to_match": true
+      },
+      "next": null
+    },
+
+    "act3_post_match_router": {
+      "redirect_by_flag": [
+        { "flag": "by_outcome_faked_injury", "node_id": "act3c_perfect_theatre" },
+        { "flag": "by_outcome_passed_nephew", "node_id": "act3a_shin_goal" },
+        { "flag": "by_outcome_shot_goal", "node_id": "act3b1_rebel_star" },
+        { "flag": "", "node_id": "act3b2_double_scolding" }
+      ],
+      "sequence": [],
+      "next": null
+    },
+
+    "act3a_shin_goal": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_player_corner", "face": "right" },
+        { "op": "place", "actor": "captain", "at": "by_capt_walk_in", "face": "left" },
+        { "op": "place", "actor": "coach", "at": "by_nephew_bench", "face": "left" },
+        { "op": "camera", "to": "by_cam_center", "dur": 0.45 },
+        { "op": "emote", "actor": "captain", "kind": "...", "dur": 0.9 },
+        { "op": "walk", "actor": "captain", "to": "by_nephew_rush", "speed": 54.0 },
+        { "op": "say", "speaker": "captain", "mood": "soguk", "text": "Bos kaleye vurmak yerine baskana selam caktin ha {player_name}... Helal olsun sana." },
+        { "op": "walk", "actor": "captain", "to": "by_capt_pass_out", "speed": 62.0, "wait": false },
+        { "op": "walk", "actor": "coach", "to": "by_coach_pass_out", "speed": 60.0, "wait": true },
+        { "op": "despawn", "actor": "captain" },
+        { "op": "despawn", "actor": "coach" },
+        { "op": "spawn", "actor": "chairman", "at": "by_chair_start", "face": "right" },
+        { "op": "spawn", "actor": "nephew", "at": "by_capt_walk_in", "face": "left" },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_talk", "speed": 64.0, "wait": false },
+        { "op": "walk", "actor": "nephew", "to": "by_nephew_rush", "speed": 56.0, "wait": true },
+        { "op": "face", "actor": "player", "toward": "chairman" },
+        { "op": "sfx", "name": "cash" },
+        { "op": "say", "speaker": "chairman", "mood": "neseli", "text": "Birak konussunlar aslanim! Tribundeki {scout_1_name} bayildi gole, 'Cocukta dogustan pozisyon sezgisi var, kaval kemigiyle bile koseyi buldu' dedi! Al su zarfini, sozlesme masasinda da bende kredin acik!" },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 64.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "face", "actor": "player", "toward": "nephew" },
+        { "op": "emote", "actor": "nephew", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "nephew", "mood": "uzgun", "text": "Abi ben toptan kacarken dizime carpti ya... Adamlar beni topcu sandi, yandim ben!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "cash_delta": 2000,
+        "all_team_trust_delta": -15,
+        "manager_trust_delta": -10,
+        "flags_add": ["nephew_chairman_favor", "by_ended_a"],
+        "social_post": {
+          "author": "@TribunGeyigi",
+          "tag": "#TorpilAsisti",
+          "text": "{player_name} bos kaleye vurmak yerine Baskan'in yegeni #99 {nephew_name}'e kaval kemigi asisti yapti! Zarf kaclikti acaba?"
+        },
+        "schedule_event": {
+          "event_id": "ev_nephew_camp_vomit",
+          "delay_days": 21
+        }
+      },
+      "next": null
+    },
+
+    "act3b1_rebel_star": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_player_corner", "face": "right" },
+        { "op": "place", "actor": "captain", "at": "by_capt_walk_in", "face": "left" },
+        { "op": "spawn", "actor": "chairman", "at": "by_chair_start", "face": "right" },
+        { "op": "camera", "to": "by_cam_center", "dur": 0.45 },
+        { "op": "run", "actor": "captain", "to": "by_capt_cheer", "speed": 102.0 },
+        { "op": "jump", "actor": "captain", "height": 7.0 },
+        { "op": "emote", "actor": "captain", "kind": "heart", "dur": 0.9 },
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "captain", "mood": "neseli", "text": "Iste benim on numaram be! Kimsenin kuklasi olmadan tavana astin topu, butun takim arkanda!" },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_talk", "speed": 58.0 },
+        { "op": "face", "actor": "player", "toward": "chairman" },
+        { "op": "emote", "actor": "chairman", "kind": "angry", "dur": 0.95 },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "Guzel suttu {player_name}. Iki menajerin onunde yegenimi figuran ettin ya... Sezon sonu sozlesme masasina oturdugumuzda o sutu kurusu kurusuna konusacagiz seninle." },
+        { "op": "say", "speaker": "player", "mood": "ciddi", "text": "Ben sahada isimi yaptim baskanim. Gol yazdi tabelaya." },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 64.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "fan_reputation_delta": 15,
+        "all_team_trust_delta": 10,
+        "manager_trust_delta": 4,
+        "flags_add": ["nephew_defied_chairman", "by_ended_b"],
+        "social_post": {
+          "author": "@KasabaTribunu",
+          "tag": "#KendiOyunu",
+          "text": "{player_name} torpil baskisina boyun egmedi, kendi sutuyla aglari sarsti! Tribunler ayakta alkisliyor!"
+        }
+      },
+      "next": null
+    },
+
+    "act3b2_double_scolding": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_player_corner", "face": "right" },
+        { "op": "place", "actor": "coach", "at": "by_capt_cheer", "face": "left" },
+        { "op": "spawn", "actor": "chairman", "at": "by_chair_start", "face": "right" },
+        { "op": "camera", "to": "by_cam_center", "dur": 0.45 },
+        { "op": "emote", "actor": "coach", "kind": "angry", "dur": 0.9 },
+        { "op": "say", "speaker": "coach", "mood": "kizgin", "text": "Yaninda adam bombosken niye kalecinin ustune nisanladin {player_name}?! O pozisyon kacmaz!" },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_talk", "speed": 64.0 },
+        { "op": "face", "actor": "player", "toward": "chairman" },
+        { "op": "emote", "actor": "chairman", "kind": "angry", "dur": 0.95 },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "Hem benim sozumu cignedin hem de bombos kaleyi kacirdin! Sozlesme masasina oturdugumuzda bunun hesabini tek tek gorecegiz!" },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 66.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "manager_trust_delta": -6,
+        "flags_add": ["nephew_defied_chairman", "by_ended_b"]
+      },
+      "next": null
+    },
+
+    "act3c_perfect_theatre": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_player_corner", "face": "right" },
+        { "op": "spawn", "actor": "nephew", "at": "by_nephew_bench", "face": "down", "pose": "sit" },
+        { "op": "spawn", "actor": "chairman", "at": "by_capt_walk_in", "face": "up" },
+        { "op": "camera", "to": "by_cam_center", "dur": 0.45 },
+        { "op": "say", "speaker": "chairman", "mood": "uzgun", "text": "Ah benim sanssiz yavrum, kem gozlu menajerlerin nazari degdi sana! Daha isinmadan arka adale atti tabii, cok yuklendin kendine!" },
+        { "op": "say", "speaker": "nephew", "mood": "yorgun", "text": "Ahh amcacigim... Doktor 'Futbola bunyesi cok hassas, bir sure stresten uzak dursun' dedi..." },
+        { "op": "say", "speaker": "chairman", "mood": "sakin", "text": "Uzulme aslanim, canindan kiymetli mi? Al su zarfi, iki uc hafta kafani dagit, ne istiyorsan onunla ugras biraz!" },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 62.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "jump", "actor": "nephew", "height": 7.5 },
+        { "op": "emote", "actor": "nephew", "kind": "heart", "dur": 0.9 },
+        { "op": "run", "actor": "nephew", "to": "by_nephew_rush", "speed": 108.0 },
+        { "op": "face", "actor": "nephew", "toward": "player" },
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "nephew", "mood": "neseli", "text": "Abi yemin ederim konservatuvar kazanirmisim! Amcamin verdigi parayla yarin ilk is ikinci el firin bakmaya gidiyorum, uc hafta sonra Bulvar Bistro'ya ugra, surprizim var sana!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "flags_add": ["nephew_faked_injury"],
+        "unlock_trigger": {
+          "location": "bistro_cafe",
+          "node_id": "act4c_bistro_opening",
+          "delay_days": 21
+        }
+      },
+      "next": null
+    },
+
+    "act4c_bistro_opening": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "bistro_door", "face": "up" },
+        { "op": "spawn", "actor": "nephew_baker", "at": "bistro_nephew", "face": "down" },
+        { "op": "place", "actor": "bistro_host", "at": "bistro_host", "face": "down" },
+        { "op": "camera", "to": "bistro_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "player", "to": "bistro_player", "speed": 58.0 },
+        { "op": "face", "actor": "player", "toward": "nephew_baker" },
+        { "op": "jump", "actor": "nephew_baker", "height": 6.5 },
+        { "op": "emote", "actor": "nephew_baker", "kind": "heart", "dur": 0.9 },
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "nephew_baker", "mood": "neseli", "text": "Hos geldin buyuk ortak! Bak {bistro_host_name} Abla dukkanin firin kosesini bana kiraladi, sabah altida ilk tepsi kruvasanlari cikardim, kapis kapis bitti!" },
+        { "op": "say", "speaker": "player", "mood": "neseli", "text": "Kramponlari firin eldiveniyle degistirmissin sonunda, yakismis!" },
+        { "op": "say", "speaker": "nephew_baker", "mood": "neseli", "text": "Senin o on besinci dakika taktigin olmasa su an yedek kulubesinde donuyordum abi! Bak buranin hissesi normalde iki bin dort yuz lira ama ben senin icin kucuk bir ortaklik payi ayirdim. Bes yuz lira sembolik firin harcina katil, her hafta kar payin cebinde, kruvasan ve kahven de bu dukkanda omur boyu benden!" }
+      ],
+      "choices": [
+        {
+          "label": "\"Hayirli olsun usta, uzat elini — bes yuz liraya ortagim!\"",
+          "next": "act4c_partner_end",
+          "effects": {
+            "cash_delta": -500,
+            "passive_weekly_income_delta": 220,
+            "flags_add": ["nephew_free_croissant", "nephew_bistro_partner", "by_ended_c"]
+          }
+        },
+        {
+          "label": "\"Kazancin senin olsun kardesim, ben sadece sicak bir kruvasanini yerim.\"",
+          "next": "act4c_friend_end",
+          "effects": {
+            "fan_reputation_delta": 5,
+            "flags_add": ["nephew_free_croissant", "by_ended_c"]
+          }
+        }
+      ]
+    },
+
+    "act4c_partner_end": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "sfx", "name": "cash" },
+        { "op": "jump", "actor": "nephew_baker", "height": 6.0 },
+        { "op": "say", "speaker": "nephew_baker", "mood": "neseli", "text": "Anlastik ortak! Bundan sonra Bulvar Bistro'da her hafta payin hesabinda, firindan sicak kruvasanla kahven de omur boyu ucretsiz!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+
+    "act4c_friend_end": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "sfx", "name": "confirm" },
+        { "op": "emote", "actor": "nephew_baker", "kind": "heart", "dur": 0.9 },
+        { "op": "say", "speaker": "nephew_baker", "mood": "neseli", "text": "Baskan'in karsisinda bile bu kadar dik durdun, bir de benden pay almiyorsun ha... Ne zaman ugrarsan tezgahin en sicak kruvasaniyla kahvesi omur boyu benden abi!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    }
+  }
+}

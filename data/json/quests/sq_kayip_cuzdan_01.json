@@ -1,0 +1,155 @@
+{
+  "quest_id": "sq_kayip_cuzdan_01",
+  "title": "Sahildeki Kayip Cuzdan",
+  "schema_version": "2.0",
+  "category": "side_story_wallet",
+  "start_node": "wallet_found",
+  "triggers": {
+    "location": "waterfront_wallet",
+    "player_conditions": {
+      "min_weeks_at_club": 5
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "wallet_owner": "{wallet_owner_name} Usta",
+    "cafe_host": "{cafe_host_name}"
+  },
+  "nodes": {
+    "wallet_found": {
+      "act": 1,
+      "location": "waterfront_wallet",
+      "sequence": [
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.8 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Bir saniye... Bankin yanindaki taslarin arasinda deri bir cuzdan dusmus." },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Icini acip bakayim... Tam 350 TL nakit, eski bir belediye otobus karti ve arkasinda 'Kose Kahve — {wallet_owner_name} Usta' yazan soluk bir aile fotografi var." }
+      ],
+      "choices": [
+        {
+          "label": "Cuzdani cebine koy: \"Kose Kahve'ye gidip {wallet_owner_name} Usta'yi bulayim.\"",
+          "next": "wallet_clue_taken",
+          "effects": {
+            "flags_add": ["wallet_searching_owner"],
+            "unlock_trigger": {
+              "location": "corner_cafe",
+              "node_id": "wallet_return_owner",
+              "delay_days": 0
+            }
+          }
+        },
+        {
+          "label": "350 TL'yi al, bos cuzdani bankin altina birak.",
+          "next": "wallet_stole_early",
+          "effects": {
+            "cash_delta": 350,
+            "stress_delta": 6,
+            "fan_reputation_delta": -2,
+            "flags_add": ["wallet_kept_cash"]
+          }
+        }
+      ]
+    },
+    "wallet_clue_taken": {
+      "sequence": [
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Meydan'daki Kose Kahve'de kesin taniyan vardir. Gidip sahibine teslim edeyim." }
+      ],
+      "next": null
+    },
+    "wallet_stole_early": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "350 TL cebime girdi, kimse de gormedi... Ama eve yururken adimlarim tuhaf bir sekilde agirlasti." }
+      ],
+      "next": null
+    },
+    "wallet_return_owner": {
+      "act": 2,
+      "location": "corner_cafe",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "kahve_entry", "face": "right" },
+        { "op": "spawn", "actor": "wallet_owner", "at": "kahve_baba", "face": "left" },
+        { "op": "camera", "to": "kahve_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "player", "to": "kahve_player", "speed": 56.0 },
+        { "op": "face", "actor": "player", "toward": "wallet_owner" },
+        { "op": "emote", "actor": "wallet_owner", "kind": "!", "dur": 0.8 },
+        { "op": "say", "speaker": "wallet_owner", "mood": "endise", "text": "Iki saattir sahilde aramadigim tas kalmadi... Haftalik tezgah param da torunun fotografi da o cuzdandaydi!" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Merak etme {wallet_owner_name} Usta, sahilde bankin yaninda buldum." }
+      ],
+      "choices": [
+        {
+          "label": "Cuzdani kurusuna dokunmadan teslim et.",
+          "next": "wallet_end_honest",
+          "effects": {
+            "cash_delta": 100,
+            "fan_reputation_delta": 6,
+            "locker_room_morale_delta": 3,
+            "stress_delta": -6,
+            "flags_add": ["wallet_returned_honestly"],
+            "social_post": {
+              "author": "@KasabaTribunu",
+              "tag": "#GercekSporcu",
+              "text": "{club_name} topcusu {player_name}, sahilde buldugu icinde nakit bulunan cuzdani Kose Kahve'ye kadar getirip sahibine eksiksiz teslim etti! Helal olsun!"
+            }
+          }
+        },
+        {
+          "label": "Cuzdani ver ve oturup cay icerek biraz sohbet et.",
+          "next": "wallet_end_bond",
+          "effects": {
+            "cash_delta": 80,
+            "fan_reputation_delta": 5,
+            "stamina_delta": 5,
+            "stress_delta": -10,
+            "flags_add": ["wallet_returned_honestly", "wallet_owner_friend"],
+            "social_post": {
+              "author": "@KasabaTribunu",
+              "tag": "#BizimCocuk",
+              "text": "Sahilde kayip cuzdan bulan {player_name}, Kose Kahve'de sahibiyle oturup cay icmis. Kasaba bu samimiyeti unutmaz!"
+            }
+          }
+        },
+        {
+          "label": "Parayi gizlice alip bos cuzdani uzat: \"Icinde para yoktu usta, boyle buldum.\"",
+          "next": "wallet_end_scam",
+          "effects": {
+            "cash_delta": 350,
+            "fan_reputation_delta": -5,
+            "stress_delta": 8,
+            "flags_add": ["wallet_kept_cash"]
+          }
+        }
+      ]
+    },
+    "wallet_end_honest": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "sfx", "name": "confirm" },
+        { "op": "emote", "actor": "wallet_owner", "kind": "heart", "dur": 0.9 },
+        { "op": "say", "speaker": "wallet_owner", "mood": "neseli", "text": "Allah razi olsun evlat! Fotografi gorunce gozlerim doldu... Al su 100 lirayi, itiraz istemem, bir kahve icersin. Pazar gunu tribunde en onde seni alkislayacagim!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+    "wallet_end_bond": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "sfx", "name": "confirm" },
+        { "op": "emote", "actor": "wallet_owner", "kind": "heart", "dur": 0.9 },
+        { "op": "say", "speaker": "wallet_owner", "mood": "neseli", "text": "Hem durust hem muhabbetli cocuksun {player_name}! Caylar benden, su harcligi da cebine koy. Kasabada bir isin duserse dukkanin kapisi sana hep acik." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+    "wallet_end_scam": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "emote", "actor": "wallet_owner", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "wallet_owner", "mood": "uzgun", "text": "Sag ol... En azindan torunun fotografi duruyor. Ama sanki... neyse, bos ver evlat." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    }
+  }
+}

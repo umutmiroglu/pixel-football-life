@@ -1,0 +1,800 @@
+[gd_scene format=3 uid="uid://b5onaxwbxfyk6"]
+
+[ext_resource type="Script" uid="uid://d2xb0jtpm5fub" path="res://scripts/world/interior_room_scene.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://dyxaw7xndn1su" path="res://scripts/world/interior_interactable.gd" id="2_inter"]
+[ext_resource type="Texture2D" uid="uid://br7vlhem1c2fi" path="res://assets/sprites/interiors/anim/wall_clock_f1.png" id="3_clock"]
+[ext_resource type="Texture2D" uid="uid://ct1gbawcgw0u4" path="res://assets/sprites/sprint3/hospital/nurse_station.png" id="4_nurse"]
+[ext_resource type="Texture2D" uid="uid://db5bvad0bks4x" path="res://assets/sprites/sprint3/home/sofa_grey.png" id="6_sofa"]
+[ext_resource type="Texture2D" uid="uid://c2ovkf4l54ibf" path="res://assets/sprites/sprint3/home/plant_small.png" id="7_plant"]
+[ext_resource type="Texture2D" uid="uid://cy3wvg8krj6uy" path="res://assets/sprites/sprint3/hospital/hosp_bed.png" id="8_bed"]
+[ext_resource type="Texture2D" uid="uid://cg81y5etu568e" path="res://assets/sprites/sprint3/hospital/iv_stand.png" id="9_iv"]
+[ext_resource type="Texture2D" uid="uid://ckv511s47n47s" path="res://assets/sprites/sprint3/hospital/bedside_table.png" id="10_bedside"]
+[ext_resource type="Texture2D" uid="uid://jcj0eqjuu4ak" path="res://assets/sprites/sprint3/hospital/privacy_screen.png" id="11_screen"]
+[ext_resource type="Texture2D" uid="uid://xtl148tdkk14" path="res://assets/sprites/sprint3/hospital/med_cabinet.png" id="12_cabinet"]
+[ext_resource type="Texture2D" uid="uid://b4peyw2bclx4p" path="res://assets/sprites/sprint3/hospital/med_trolley.png" id="13_trolley"]
+[ext_resource type="Texture2D" uid="uid://b57rdcd8hb23b" path="res://assets/sprites/sprint3/hospital/oxygen_tank.png" id="14_oxygen"]
+[ext_resource type="Texture2D" uid="uid://cbv40u5q578fg" path="res://assets/sprites/sprint3/hospital/med_sink.png" id="15_sink"]
+[ext_resource type="Texture2D" uid="uid://40o1u74uk8ed" path="res://assets/sprites/props/office_home/wall/ac_unit.png" id="d2_tex_1"]
+[ext_resource type="Texture2D" uid="uid://bdy50y4ey2ryg" path="res://assets/sprites/props/office_home/wall/cork_board.png" id="d2_tex_2"]
+[ext_resource type="Texture2D" uid="uid://crg1ggy1y3lxr" path="res://assets/sprites/props/office_home/wall/exit_sign.png" id="d2_tex_3"]
+[ext_resource type="Texture2D" uid="uid://dse6patac473x" path="res://assets/sprites/props/office_home/wall/fire_extinguisher.png" id="d2_tex_4"]
+[ext_resource type="Texture2D" uid="uid://c3k00rfseoc25" path="res://assets/sprites/props/office_home/wall/whiteboard.png" id="d2_tex_5"]
+[ext_resource type="Texture2D" uid="uid://354qru6phvfi" path="res://assets/sprites/props/office_home/wall/wall_cabinet.png" id="d2_tex_6"]
+[ext_resource type="Texture2D" uid="uid://c4loctmgf138" path="res://assets/sprites/props/office_home/wall/towel_rail.png" id="d2_tex_7"]
+[ext_resource type="Texture2D" uid="uid://0thgl3trg8gq" path="res://assets/sprites/pixel16/rugs/doormat_blue_h.png" id="d2_tex_8"]
+[ext_resource type="Texture2D" uid="uid://dx0emvfojwe5g" path="res://assets/sprites/lights/anim/fluorescent_f1.png" id="d2_tex_9"]
+
+[sub_resource type="RectangleShape2D" id="Shape_28x16"]
+size = Vector2(28, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_24x12"]
+size = Vector2(24, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_10x10"]
+size = Vector2(10, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_24x20"]
+size = Vector2(24, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_8x8"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x10"]
+size = Vector2(12, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_14x16"]
+size = Vector2(14, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_14x12"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_14x10"]
+size = Vector2(14, 10)
+
+[sub_resource type="CircleShape2D" id="Inter_24"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="Inter_28"]
+radius = 28.0
+
+[sub_resource type="CanvasItemMaterial" id="Mat_d2_LightAdd"]
+blend_mode = 1
+light_mode = 1
+
+[node name="Hospital" type="Node2D" unique_id=845149277]
+y_sort_enabled = true
+script = ExtResource("1_room")
+interior_id = &"hospital"
+room_size = Vector2(384, 144)
+use_baked_colliders = false
+dividers = Array[Dictionary]([{
+"door_y0": 68.0,
+"door_y1": 116.0,
+"px": 212.0
+}])
+zones = Array[Dictionary]([{
+"name": "Acil Kabul & Bekleme",
+"x0": -112.0,
+"x1": 100.0
+}, {
+"name": "Ortopedi & Fizik Tedavi",
+"x0": 100.0,
+"x1": 272.0
+}])
+
+[node name="Visuals" type="Node2D" parent="." unique_id=887837891]
+z_index = -5
+z_as_relative = false
+
+[node name="RoomBackground" type="Sprite2D" parent="Visuals" unique_id=95395128]
+texture_filter = 1
+position = Vector2(80, -6)
+metadata/_edit_lock_ = true
+
+[node name="HospitalArchitecture" type="Node2D" parent="Visuals" unique_id=105537796]
+metadata/_edit_lock_ = true
+
+[node name="FloorRect" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=548634380]
+z_index = -5
+z_as_relative = false
+offset_left = -112.0
+offset_top = -62.0
+offset_right = 272.0
+offset_bottom = 66.0
+color = Color(0.84, 0.9, 0.92, 1)
+
+[node name="BackWallRect" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=1991226178]
+z_index = -5
+z_as_relative = false
+offset_left = -112.0
+offset_top = -78.0
+offset_right = 272.0
+offset_bottom = -46.0
+color = Color(0.7, 0.8, 0.84, 1)
+
+[node name="TileGrid" type="Node2D" parent="Visuals/HospitalArchitecture" unique_id=813143515]
+
+[node name="V01" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=2137464145]
+z_index = -4
+z_as_relative = false
+offset_left = -96.0
+offset_top = -46.0
+offset_right = -95.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V02" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1110290485]
+z_index = -4
+z_as_relative = false
+offset_left = -80.0
+offset_top = -46.0
+offset_right = -79.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V03" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=737402091]
+z_index = -4
+z_as_relative = false
+offset_left = -64.0
+offset_top = -46.0
+offset_right = -63.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V04" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1044695928]
+z_index = -4
+z_as_relative = false
+offset_left = -48.0
+offset_top = -46.0
+offset_right = -47.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V05" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=433605021]
+z_index = -4
+z_as_relative = false
+offset_left = -32.0
+offset_top = -46.0
+offset_right = -31.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V06" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1834573978]
+z_index = -4
+z_as_relative = false
+offset_left = -16.0
+offset_top = -46.0
+offset_right = -15.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V07" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1193028703]
+z_index = -4
+z_as_relative = false
+offset_top = -46.0
+offset_right = 1.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V08" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=225891330]
+z_index = -4
+z_as_relative = false
+offset_left = 16.0
+offset_top = -46.0
+offset_right = 17.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V09" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=162838722]
+z_index = -4
+z_as_relative = false
+offset_left = 32.0
+offset_top = -46.0
+offset_right = 33.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V10" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1999046630]
+z_index = -4
+z_as_relative = false
+offset_left = 48.0
+offset_top = -46.0
+offset_right = 49.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V11" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=2097604790]
+z_index = -4
+z_as_relative = false
+offset_left = 64.0
+offset_top = -46.0
+offset_right = 65.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V12" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=2014962703]
+z_index = -4
+z_as_relative = false
+offset_left = 80.0
+offset_top = -46.0
+offset_right = 81.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V13" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1119356702]
+z_index = -4
+z_as_relative = false
+offset_left = 96.0
+offset_top = -46.0
+offset_right = 97.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V14" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1448015395]
+z_index = -4
+z_as_relative = false
+offset_left = 112.0
+offset_top = -46.0
+offset_right = 113.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V15" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=743876155]
+z_index = -4
+z_as_relative = false
+offset_left = 128.0
+offset_top = -46.0
+offset_right = 129.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V16" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=680510788]
+z_index = -4
+z_as_relative = false
+offset_left = 144.0
+offset_top = -46.0
+offset_right = 145.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V17" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1511584273]
+z_index = -4
+z_as_relative = false
+offset_left = 160.0
+offset_top = -46.0
+offset_right = 161.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V18" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=799565091]
+z_index = -4
+z_as_relative = false
+offset_left = 176.0
+offset_top = -46.0
+offset_right = 177.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V19" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=762998234]
+z_index = -4
+z_as_relative = false
+offset_left = 192.0
+offset_top = -46.0
+offset_right = 193.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V20" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=697764871]
+z_index = -4
+z_as_relative = false
+offset_left = 208.0
+offset_top = -46.0
+offset_right = 209.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V21" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1432565597]
+z_index = -4
+z_as_relative = false
+offset_left = 224.0
+offset_top = -46.0
+offset_right = 225.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V22" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=104535259]
+z_index = -4
+z_as_relative = false
+offset_left = 240.0
+offset_top = -46.0
+offset_right = 241.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="V23" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=307822298]
+z_index = -4
+z_as_relative = false
+offset_left = 256.0
+offset_top = -46.0
+offset_right = 257.0
+offset_bottom = 66.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="H01" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1235673422]
+z_index = -4
+z_as_relative = false
+offset_left = -112.0
+offset_top = -30.0
+offset_right = 272.0
+offset_bottom = -29.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="H02" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=861513390]
+z_index = -4
+z_as_relative = false
+offset_left = -112.0
+offset_top = -14.0
+offset_right = 272.0
+offset_bottom = -13.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="H03" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1924400512]
+z_index = -4
+z_as_relative = false
+offset_left = -112.0
+offset_top = 2.0
+offset_right = 272.0
+offset_bottom = 3.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="H04" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=74635043]
+z_index = -4
+z_as_relative = false
+offset_left = -112.0
+offset_top = 18.0
+offset_right = 272.0
+offset_bottom = 19.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="H05" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=422598993]
+z_index = -4
+z_as_relative = false
+offset_left = -112.0
+offset_top = 34.0
+offset_right = 272.0
+offset_bottom = 35.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="H06" type="ColorRect" parent="Visuals/HospitalArchitecture/TileGrid" unique_id=1987799569]
+z_index = -4
+z_as_relative = false
+offset_left = -112.0
+offset_top = 50.0
+offset_right = 272.0
+offset_bottom = 51.0
+color = Color(0.76, 0.84, 0.88, 0.65)
+
+[node name="WallTrim" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=1174299024]
+z_index = -4
+z_as_relative = false
+offset_left = -112.0
+offset_top = -50.0
+offset_right = 272.0
+offset_bottom = -46.0
+color = Color(0.32, 0.56, 0.72, 1)
+
+[node name="WaitingRug" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=1439927080]
+z_index = -4
+z_as_relative = false
+offset_left = -28.0
+offset_top = -4.0
+offset_right = 76.0
+offset_bottom = 44.0
+color = Color(0.62, 0.76, 0.86, 0.55)
+
+[node name="OuterBorderTop" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=1747171431]
+z_index = -3
+z_as_relative = false
+offset_left = -112.0
+offset_top = -78.0
+offset_right = 272.0
+offset_bottom = -74.0
+color = Color(0.18, 0.26, 0.34, 1)
+
+[node name="OuterBorderBottom" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=1242982536]
+z_index = -3
+z_as_relative = false
+offset_left = -112.0
+offset_top = 62.0
+offset_right = 272.0
+offset_bottom = 66.0
+color = Color(0.18, 0.26, 0.34, 1)
+
+[node name="OuterBorderLeft" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=1485576757]
+z_index = -3
+z_as_relative = false
+offset_left = -112.0
+offset_top = -78.0
+offset_right = -108.0
+offset_bottom = 66.0
+color = Color(0.18, 0.26, 0.34, 1)
+
+[node name="OuterBorderRight" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=851814816]
+z_index = -3
+z_as_relative = false
+offset_left = 268.0
+offset_top = -78.0
+offset_right = 272.0
+offset_bottom = 66.0
+color = Color(0.18, 0.26, 0.34, 1)
+
+[node name="DividerTop" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=265119668]
+z_index = -3
+z_as_relative = false
+offset_left = 96.0
+offset_top = -78.0
+offset_right = 104.0
+offset_bottom = -10.0
+color = Color(0.18, 0.26, 0.34, 1)
+
+[node name="DividerBottom" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=2088847563]
+z_index = -3
+z_as_relative = false
+offset_left = 96.0
+offset_top = 38.0
+offset_right = 104.0
+offset_bottom = 66.0
+color = Color(0.18, 0.26, 0.34, 1)
+
+[node name="RedCrossV" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=1707888562]
+z_index = -3
+z_as_relative = false
+offset_left = -37.0
+offset_top = -64.0
+offset_right = -31.0
+offset_bottom = -48.0
+color = Color(0.88, 0.18, 0.22, 1)
+
+[node name="RedCrossH" type="ColorRect" parent="Visuals/HospitalArchitecture" unique_id=707851448]
+z_index = -3
+z_as_relative = false
+offset_left = -42.0
+offset_top = -59.0
+offset_right = -26.0
+offset_bottom = -53.0
+color = Color(0.88, 0.18, 0.22, 1)
+
+[node name="WallClock" type="Sprite2D" parent="Visuals" unique_id=2074061800]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(20, -58)
+texture = ExtResource("3_clock")
+metadata/anim_prefix = "wall_clock"
+metadata/anim_frames = 4
+metadata/anim_fps = 1.5
+metadata/anim_source = "interiors"
+metadata/anim_tag = "wall_clock"
+
+[node name="Props" type="Node2D" parent="." unique_id=269963830]
+y_sort_enabled = true
+
+[node name="NurseStation" type="StaticBody2D" parent="Props" unique_id=1099216251]
+position = Vector2(-34, -32)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/NurseStation" unique_id=1867490041]
+texture_filter = 1
+texture = ExtResource("4_nurse")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/NurseStation" unique_id=1519275682]
+position = Vector2(0, 2)
+shape = SubResource("Shape_28x16")
+
+[node name="WaitingSofa" type="StaticBody2D" parent="Props" unique_id=125442227]
+position = Vector2(42, 24)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/WaitingSofa" unique_id=182469294]
+texture_filter = 1
+texture = ExtResource("6_sofa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/WaitingSofa" unique_id=2047260365]
+position = Vector2(0, 2)
+shape = SubResource("Shape_24x12")
+
+[node name="PlantSmall" type="StaticBody2D" parent="Props" unique_id=1918136089]
+position = Vector2(-96, -34)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PlantSmall" unique_id=815700962]
+texture_filter = 1
+texture = ExtResource("7_plant")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PlantSmall" unique_id=1235349273]
+position = Vector2(0, 2)
+shape = SubResource("Shape_10x10")
+
+[node name="HospBedPhysio" type="StaticBody2D" parent="Props" unique_id=1245961194]
+position = Vector2(166, -24)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/HospBedPhysio" unique_id=779355900]
+texture_filter = 1
+texture = ExtResource("8_bed")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/HospBedPhysio" unique_id=903880213]
+position = Vector2(0, 2)
+shape = SubResource("Shape_24x20")
+
+[node name="IVStand1" type="StaticBody2D" parent="Props" unique_id=1433387830]
+position = Vector2(186, -28)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/IVStand1" unique_id=1888549633]
+texture_filter = 1
+texture = ExtResource("9_iv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/IVStand1" unique_id=757762272]
+position = Vector2(0, 2)
+shape = SubResource("Shape_8x8")
+
+[node name="BedsideTable" type="StaticBody2D" parent="Props" unique_id=531738540]
+position = Vector2(142, -32)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/BedsideTable" unique_id=2145863956]
+texture_filter = 1
+texture = ExtResource("10_bedside")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BedsideTable" unique_id=864428912]
+position = Vector2(0, 2)
+shape = SubResource("Shape_12x10")
+
+[node name="PrivacyScreen" type="StaticBody2D" parent="Props" unique_id=1670928607]
+position = Vector2(210, -26)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/PrivacyScreen" unique_id=418606633]
+texture_filter = 1
+texture = ExtResource("11_screen")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/PrivacyScreen" unique_id=72924143]
+position = Vector2(0, 2)
+shape = SubResource("Shape_14x16")
+
+[node name="HospBed2" type="StaticBody2D" parent="Props" unique_id=713803007]
+position = Vector2(242, -24)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/HospBed2" unique_id=1741795396]
+texture_filter = 1
+texture = ExtResource("8_bed")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/HospBed2" unique_id=2010978174]
+position = Vector2(0, 2)
+shape = SubResource("Shape_24x20")
+
+[node name="IVStand2" type="StaticBody2D" parent="Props" unique_id=1434128175]
+position = Vector2(260, -28)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/IVStand2" unique_id=1191192370]
+texture_filter = 1
+texture = ExtResource("9_iv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/IVStand2" unique_id=986528291]
+position = Vector2(0, 2)
+shape = SubResource("Shape_8x8")
+
+[node name="MedCabinet" type="StaticBody2D" parent="Props" unique_id=670990322]
+position = Vector2(124, 28)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/MedCabinet" unique_id=988431518]
+texture_filter = 1
+texture = ExtResource("12_cabinet")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/MedCabinet" unique_id=1753999699]
+position = Vector2(0, 2)
+shape = SubResource("Shape_14x12")
+
+[node name="MedTrolley" type="StaticBody2D" parent="Props" unique_id=160864516]
+position = Vector2(154, 28)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/MedTrolley" unique_id=1802230172]
+texture_filter = 1
+texture = ExtResource("13_trolley")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/MedTrolley" unique_id=1333735649]
+position = Vector2(0, 2)
+shape = SubResource("Shape_14x10")
+
+[node name="OxygenTank" type="StaticBody2D" parent="Props" unique_id=2063847986]
+position = Vector2(190, 28)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/OxygenTank" unique_id=2079709117]
+texture_filter = 1
+texture = ExtResource("14_oxygen")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/OxygenTank" unique_id=1790790913]
+position = Vector2(0, 2)
+shape = SubResource("Shape_10x10")
+
+[node name="MedSink" type="StaticBody2D" parent="Props" unique_id=1452197938]
+position = Vector2(244, 28)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/MedSink" unique_id=68385248]
+texture_filter = 1
+texture = ExtResource("15_sink")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/MedSink" unique_id=1527947783]
+position = Vector2(0, 2)
+shape = SubResource("Shape_14x12")
+
+[node name="Markers" type="Node2D" parent="." unique_id=1601385341]
+
+[node name="door" type="Marker2D" parent="Markers" unique_id=772712504]
+position = Vector2(0, 50)
+
+[node name="center" type="Marker2D" parent="Markers" unique_id=1638494965]
+position = Vector2(0, 10)
+
+[node name="player_spawn" type="Marker2D" parent="Markers" unique_id=1488799763]
+position = Vector2(0, 38)
+
+[node name="hosp_door" type="Marker2D" parent="Markers" unique_id=330471892]
+position = Vector2(0, 44)
+
+[node name="hosp_bed" type="Marker2D" parent="Markers" unique_id=1236335215]
+position = Vector2(166, -14)
+
+[node name="hosp_player" type="Marker2D" parent="Markers" unique_id=1220155589]
+position = Vector2(166, 6)
+
+[node name="hosp_doctor" type="Marker2D" parent="Markers" unique_id=345419917]
+position = Vector2(138, -6)
+
+[node name="hosp_cam" type="Marker2D" parent="Markers" unique_id=1176977979]
+position = Vector2(154, -4)
+
+[node name="npc_regular_101" type="Marker2D" parent="Markers" unique_id=1335476424]
+position = Vector2(136, -8)
+
+[node name="npc_regular_102" type="Marker2D" parent="Markers" unique_id=89776361]
+position = Vector2(-34, -12)
+
+[node name="npc_regular_103" type="Marker2D" parent="Markers" unique_id=535762034]
+position = Vector2(44, 10)
+
+[node name="Interactables" type="Node2D" parent="." unique_id=1677318327]
+visible = false
+
+[node name="ExitDoor" type="Area2D" parent="Interactables" unique_id=1096882714]
+position = Vector2(0, 56)
+script = ExtResource("2_inter")
+action_id = &"exit"
+prompt_text = "[E] Kapidan Kasabaya Cik"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitDoor" unique_id=274561264]
+shape = SubResource("Inter_24")
+
+[node name="HospitalPhysio" type="Area2D" parent="Interactables" unique_id=624212320]
+position = Vector2(166, -24)
+script = ExtResource("2_inter")
+action_id = &"hospital_physio"
+prompt_text = "[E] Fizik Tedavi & Doktor Muayenesi (Sakatlik -1G: 250 TL / Check-up: 110 TL)"
+interact_radius = 28.0
+linked_prop = NodePath("../../Props/HospBedPhysio")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/HospitalPhysio" unique_id=86176156]
+shape = SubResource("Inter_28")
+
+[node name="ACUnitWaiting" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-78, -61)
+texture = ExtResource("d2_tex_1")
+metadata/no_shadow = true
+
+[node name="CorkBoardWaiting" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-6, -60)
+texture = ExtResource("d2_tex_2")
+metadata/no_shadow = true
+
+[node name="ExitSignWaiting" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(54, -62)
+texture = ExtResource("d2_tex_3")
+metadata/no_shadow = true
+
+[node name="FireExtinguisherWaiting" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(82, -57)
+texture = ExtResource("d2_tex_4")
+metadata/no_shadow = true
+
+[node name="ACUnitOrtho" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(124, -61)
+texture = ExtResource("d2_tex_1")
+metadata/no_shadow = true
+
+[node name="WhiteboardOrtho" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(168, -60)
+texture = ExtResource("d2_tex_5")
+metadata/no_shadow = true
+
+[node name="WallCabinetOrtho" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(212, -60)
+texture = ExtResource("d2_tex_6")
+metadata/no_shadow = true
+
+[node name="TowelRailOrtho" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(248, -59)
+texture = ExtResource("d2_tex_7")
+metadata/no_shadow = true
+
+[node name="EntranceMat" type="Sprite2D" parent="Visuals"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, 54)
+texture = ExtResource("d2_tex_8")
+metadata/no_shadow = true
+
+[node name="FluorescentWaiting" type="Sprite2D" parent="Visuals"]
+material = SubResource("Mat_d2_LightAdd")
+modulate = Color(0.9, 0.97, 1, 0.32)
+z_index = 6
+z_as_relative = false
+texture_filter = 2
+position = Vector2(-4, -71)
+scale = Vector2(0.36, 0.3)
+texture = ExtResource("d2_tex_9")
+metadata/no_shadow = true
+metadata/anim_prefix = "fluorescent"
+metadata/anim_frames = 12
+metadata/anim_fps = 8
+metadata/anim_source = "lights"
+metadata/anim_tag = "fluorescent"
+
+[node name="FluorescentOrtho" type="Sprite2D" parent="Visuals"]
+material = SubResource("Mat_d2_LightAdd")
+modulate = Color(0.9, 0.97, 1, 0.32)
+z_index = 6
+z_as_relative = false
+texture_filter = 2
+position = Vector2(186, -71)
+scale = Vector2(0.42, 0.3)
+texture = ExtResource("d2_tex_9")
+metadata/no_shadow = true
+metadata/anim_prefix = "fluorescent"
+metadata/anim_frames = 12
+metadata/anim_fps = 8
+metadata/anim_source = "lights"
+metadata/anim_tag = "fluorescent"

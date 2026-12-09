@@ -1,0 +1,115 @@
+{
+  "quest_id": "intro_first_morning",
+  "title": "Ilk Sabah — Anahtar ve Kombi",
+  "schema_version": "2.0",
+  "category": "main_story_prologue",
+  "start_node": "morning_key_drop",
+  "triggers": {
+    "location": "home_first_morning",
+    "player_conditions": {}
+  },
+  "cast": {
+    "player": "{player_name}",
+    "father": "{father_name}"
+  },
+  "nodes": {
+    "morning_key_drop": {
+      "act": 1,
+      "location": "home_first_morning",
+      "sequence": [
+        { "op": "place", "actor": "father", "at": "home_baba", "face": "right" },
+        { "op": "place", "actor": "player", "at": "home_player", "face": "left" },
+        {
+          "op": "say",
+          "speaker": "father",
+          "mood": "sakin",
+          "text": "Anahtar masada. Depozitoyu hallettik, gerisi sende {player_name}."
+        },
+        {
+          "op": "say",
+          "speaker": "father",
+          "mood": "dusunuyor",
+          "text": "Kombinin alti yine su eksiltiyor gibi, aksam bir bak. Kis ortasinda usta bulamazsin."
+        },
+        {
+          "op": "say",
+          "speaker": "father",
+          "mood": "ciddi",
+          "text": "Haftalik {weekly_living_cost} lira kira ve fatura. Kulubun verdigi {weekly_wage} lirayla anca suyun ustunde kalirsin; bilgisayardan ya da [P] telefonundan aksatma, ev sahibi laftan anlamaz."
+        },
+        {
+          "op": "say",
+          "speaker": "father",
+          "mood": "sakin",
+          "text": "Para sikisirsa Meydan'daki Kose Kahve'de Kahveci'ye ugra, vardiya cikariyor. Ben kahvedeyim — yarin ilk idmanin var, sakin gec kalma."
+        }
+      ],
+      "choices": [
+        {
+          "label": "\"Bu daire gecici baba. Bir sezon sonra buyuk kulube gececegim.\"",
+          "next": "morning_end_ambitious",
+          "effects": {
+            "flags_add": ["intro_baba_ambitious"]
+          }
+        },
+        {
+          "label": "\"Kendi kirami kendim oderim. Kimseye eyvallahim yok.\"",
+          "next": "morning_end_autonomous",
+          "effects": {
+            "flags_add": ["intro_baba_autonomous"]
+          }
+        },
+        {
+          "label": "\"Sag ol baba. Kahvede gorusuruz.\"",
+          "next": "morning_end_warm",
+          "effects": {
+            "flags_add": ["intro_baba_warm"]
+          }
+        }
+      ]
+    },
+    "morning_end_ambitious": {
+      "sequence": [
+        { "op": "emote", "actor": "father", "kind": "...", "dur": 0.9, "wait": true },
+        {
+          "op": "say",
+          "speaker": "father",
+          "mood": "dusunuyor",
+          "text": "Iki sezon altyapi gordun, daha ilk macina cikmadin. Once yarina yetis. Bilgisayarda kulupten mesajin vardi, cikmadan bak."
+        },
+        { "op": "walk", "actor": "father", "to": "home_door_in", "speed": 52, "wait": true },
+        { "op": "sfx", "name": "door" },
+        { "op": "despawn", "actor": "father" }
+      ],
+      "is_ending": true
+    },
+    "morning_end_autonomous": {
+      "sequence": [
+        {
+          "op": "say",
+          "speaker": "father",
+          "mood": "sakin",
+          "text": "Guzel. Sozun yerde kalmasin yeter. Bilgisayarda kulupten mesajin vardi, cikmadan bak."
+        },
+        { "op": "walk", "actor": "father", "to": "home_door_in", "speed": 52, "wait": true },
+        { "op": "sfx", "name": "door" },
+        { "op": "despawn", "actor": "father" }
+      ],
+      "is_ending": true
+    },
+    "morning_end_warm": {
+      "sequence": [
+        {
+          "op": "say",
+          "speaker": "father",
+          "mood": "sakin",
+          "text": "Hadi. Bilgisayarda kulupten mesajin vardi, cikmadan ona bir bak."
+        },
+        { "op": "walk", "actor": "father", "to": "home_door_in", "speed": 52, "wait": true },
+        { "op": "sfx", "name": "door" },
+        { "op": "despawn", "actor": "father" }
+      ],
+      "is_ending": true
+    }
+  }
+}

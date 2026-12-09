@@ -1,4 +1,84 @@
 {
+  "maps": {
+    "town_coastal": {
+      "tier": "town",
+      "label": "Sahil & Liman Kasabasi",
+      "short_label": "Sahil Kasabasi",
+      "waterfront_kind": "beach",
+      "tree_style": "cypress",
+      "zone_labels": {
+        "residential": "SAHIL MAHALLESI",
+        "square": "LIMAN MEYDANI",
+        "club_campus": "KULUP & OTOBUS DURAGI",
+        "waterfront": "KUMSAL & ISKELE KORDONU"
+      }
+    },
+    "town_river": {
+      "tier": "town",
+      "label": "Nehir & Kopru Kasabasi",
+      "short_label": "Nehir Kasabasi",
+      "waterfront_kind": "river",
+      "tree_style": "pine",
+      "zone_labels": {
+        "residential": "NEHIR YAKASI MAHALLE",
+        "square": "TAS MEYDAN",
+        "club_campus": "KULUP & DURAK",
+        "waterfront": "KOPRULU NEHIR KIYISI"
+      }
+    },
+    "town_inland": {
+      "tier": "town",
+      "label": "Cinaralti Meydan Kasabasi",
+      "short_label": "Meydan Kasabasi",
+      "waterfront_kind": "bazaar",
+      "tree_style": "oak",
+      "zone_labels": {
+        "residential": "CINARLI MAHALLE",
+        "square": "KASABA MEYDANI",
+        "club_campus": "KULUP & OTOBUS DURAGI",
+        "waterfront": "ESKI PAZAR & EGLENCE SOKAGI"
+      }
+    },
+    "city_industrial": {
+      "tier": "city",
+      "label": "Sanayi & Liman Metropolu",
+      "short_label": "Sanayi Sehri",
+      "waterfront_kind": "docklands",
+      "tree_style": "street_green",
+      "zone_labels": {
+        "residential": "TUGLA REZIDANS SOKAGI",
+        "square": "MERKEZ KAVSAK PLAZA",
+        "club_campus": "KULUP PLAZA & EKSPRES DURAK",
+        "waterfront": "DOCKLANDS LIMAN RIHTIMI"
+      }
+    },
+    "city_boulevard": {
+      "tier": "city",
+      "label": "Gunesli Marina Metropolu",
+      "short_label": "Marina Sehri",
+      "waterfront_kind": "marina",
+      "tree_style": "cypress",
+      "zone_labels": {
+        "residential": "BULVAR REZIDANS",
+        "square": "MOZAIK YAYA BULVARI",
+        "club_campus": "KULUP MERKEZI & DURAK",
+        "waterfront": "MARINA & KORDON BULVARI"
+      }
+    },
+    "city_metropolis": {
+      "tier": "city",
+      "label": "Neon Baskent Metropolu",
+      "short_label": "Neon Metropol",
+      "waterfront_kind": "neon_strip",
+      "tree_style": "street_autumn",
+      "zone_labels": {
+        "residential": "KULE REZIDANS BOLGESI",
+        "square": "METROPOL MEYDANI",
+        "club_campus": "STADYUM EKSPRES & KULUP HQ",
+        "waterfront": "NEON GECE HAYATI CADDESI"
+      }
+    }
+  },
   "archetypes": {
     "TR": {
       "city_type": "Anadolu Kasabasi",
@@ -6,54 +86,68 @@
       "tint": [1.0, 0.99, 0.95, 1.0],
       "weather": "clear",
       "square_label": "KASABA MEYDANI",
+      "town_maps": ["town_coastal", "town_inland", "town_river"],
+      "city_maps": ["city_boulevard", "city_metropolis", "city_industrial"],
       "vibe_note": "Sicak esnaf sohbeti ve samimi amator tribunu."
     },
     "EN": {
       "city_type": "Ingiliz Sanayi Futbol Sehri",
       "archetype_tier": "city",
-      "tint": [0.82, 0.88, 0.96, 1.0],
+      "tint": [0.88, 0.92, 0.98, 1.0],
       "weather": "rain",
       "square_label": "HIGH STREET PLAZA",
+      "town_maps": ["town_river", "town_inland", "town_coastal"],
+      "city_maps": ["city_industrial", "city_metropolis"],
       "vibe_note": "Yagmurlu aksamlar, tugla pub'lar ve tutku dolu tribuner."
     },
     "ES": {
       "city_type": "Akdeniz Sahil Kenti",
       "archetype_tier": "city",
-      "tint": [1.06, 0.98, 0.88, 1.0],
+      "tint": [1.04, 0.98, 0.91, 1.0],
       "weather": "sun_dust",
       "square_label": "PLAZA DEL SOL",
+      "town_maps": ["town_coastal", "town_inland"],
+      "city_maps": ["city_boulevard", "city_metropolis"],
       "vibe_note": "Altin gun isigi, teknik pas oyunu ve sicak aksamlar."
     },
     "IT": {
       "city_type": "Italyan Tarihi Meydani",
       "archetype_tier": "town",
-      "tint": [1.04, 0.95, 0.9, 1.0],
+      "tint": [1.03, 0.96, 0.92, 1.0],
       "weather": "clear",
       "square_label": "PIAZZA CALCIO",
+      "town_maps": ["town_coastal", "town_river", "town_inland"],
+      "city_maps": ["city_boulevard", "city_industrial"],
       "vibe_note": "Espresso kokulu tas sokaklar ve taktik tutkunu taraftar."
     },
     "DE": {
       "city_type": "Alman Disiplin Kenti",
       "archetype_tier": "city",
-      "tint": [0.9, 0.95, 0.98, 1.0],
+      "tint": [0.94, 0.97, 1.0, 1.0],
       "weather": "clear",
       "square_label": "STADTPLATZ",
+      "town_maps": ["town_river", "town_inland"],
+      "city_maps": ["city_industrial", "city_boulevard"],
       "vibe_note": "Saat gibi isleyen tesisler ve tam kapasite stadyumlar."
     },
     "BR": {
       "city_type": "Guney Amerika Karnaval Kenti",
       "archetype_tier": "town",
-      "tint": [1.05, 1.02, 0.86, 1.0],
+      "tint": [1.04, 1.01, 0.90, 1.0],
       "weather": "confetti",
       "square_label": "PRACA DA BOLA",
+      "town_maps": ["town_coastal", "town_inland"],
+      "city_maps": ["city_metropolis", "city_boulevard"],
       "vibe_note": "Sokaklarda samba ritmi ve calim seven coskulu halk."
     },
     "FR": {
       "city_type": "Fransiz Bulvar Sehri",
       "archetype_tier": "city",
-      "tint": [0.95, 0.94, 1.02, 1.0],
+      "tint": [0.96, 0.96, 1.02, 1.0],
       "weather": "clear",
       "square_label": "PLACE DU STADE",
+      "town_maps": ["town_river", "town_inland", "town_coastal"],
+      "city_maps": ["city_boulevard", "city_metropolis"],
       "vibe_note": "Zarif kafeler, hizli kanat oyunculari ve keskin basin."
     }
   }

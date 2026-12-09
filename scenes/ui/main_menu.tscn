@@ -1,34 +1,28 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="FontFile" path="res://assets/fonts/Gridwright-5x7.ttf" id="2_title_font"]
+[ext_resource type="PackedScene" path="res://scenes/character/character_portrait.tscn" id="3_portrait"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
-bg_color = Color(0.05, 0.09, 0.15, 0.97)
+bg_color = Color(0.05, 0.08, 0.14, 0.72)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.35, 0.82, 0.98, 0.9)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+border_color = Color(0.35, 0.82, 0.98, 0.92)
 content_margin_left = 6.0
 content_margin_top = 4.0
 content_margin_right = 6.0
 content_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sub"]
-bg_color = Color(0.08, 0.13, 0.21, 0.95)
+bg_color = Color(0.07, 0.12, 0.2, 0.76)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.26, 0.42, 0.6, 0.75)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+border_color = Color(0.26, 0.42, 0.6, 0.78)
 content_margin_left = 4.0
 content_margin_top = 3.0
 content_margin_right = 4.0
@@ -43,32 +37,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Bg" type="ColorRect" parent="."]
+[node name="ParallaxBg" type="Control" parent="."]
+unique_name_in_owner = true
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.07, 0.16, 0.11, 1)
-
-[node name="PitchStripe1" type="ColorRect" parent="Bg"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 40.0
-offset_right = -200.0
-color = Color(0.09, 0.21, 0.13, 0.8)
-
-[node name="PitchStripe2" type="ColorRect" parent="Bg"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 200.0
-offset_right = -40.0
-color = Color(0.09, 0.21, 0.13, 0.8)
+mouse_filter = 2
 
 [node name="CenterCard" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -78,7 +56,7 @@ anchor_bottom = 1.0
 offset_left = 6.0
 offset_top = 4.0
 offset_right = -6.0
-offset_bottom = -4.0
+offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
@@ -95,8 +73,15 @@ theme_override_constants/separation = 6
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
-theme_override_font_sizes/font_size = 8
-text = "PIXEL FOOTBALL LIFE — KARAKTER & RPG OLUSTURMA"
+theme_override_colors/font_outline_color = Color(0.04, 0.06, 0.11, 0.96)
+theme_override_colors/font_shadow_color = Color(0.02, 0.03, 0.07, 0.92)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("2_title_font")
+theme_override_font_sizes/font_size = 7
+text = "AFTER HOURS FC"
+vertical_alignment = 1
 
 [node name="ContinueBtn" type="Button" parent="CenterCard/VBox/TopTitleRow"]
 unique_name_in_owner = true
@@ -112,7 +97,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 5
 
 [node name="LeftLookPanel" type="PanelContainer" parent="CenterCard/VBox/MainSplit"]
-custom_minimum_size = Vector2(118, 0)
+custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sub")
 
@@ -122,16 +107,23 @@ theme_override_constants/separation = 2
 
 [node name="PreviewRow" type="HBoxContainer" parent="CenterCard/VBox/MainSplit/LeftLookPanel/LookVBox"]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 3
 
 [node name="PreviewBg" type="ColorRect" parent="CenterCard/VBox/MainSplit/LeftLookPanel/LookVBox/PreviewRow"]
-custom_minimum_size = Vector2(40, 42)
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+size_flags_vertical = 4
 color = Color(0.12, 0.18, 0.26, 1)
 
 [node name="PreviewHolder" type="Node2D" parent="CenterCard/VBox/MainSplit/LeftLookPanel/LookVBox/PreviewRow/PreviewBg"]
 unique_name_in_owner = true
-position = Vector2(20, 31)
+position = Vector2(16, 19)
+
+[node name="MenuPortrait" parent="CenterCard/VBox/MainSplit/LeftLookPanel/LookVBox/PreviewRow" instance=ExtResource("3_portrait")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
 
 [node name="RandCol" type="VBoxContainer" parent="CenterCard/VBox/MainSplit/LeftLookPanel/LookVBox/PreviewRow"]
 layout_mode = 2
@@ -177,9 +169,10 @@ text = "Ad:"
 
 [node name="NameInput" type="LineEdit" parent="CenterCard/VBox/MainSplit/RightRPGPanel/RpgVBox/NameRow"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 13)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "Umut"
 
 [node name="PosCAMBtn" type="Button" parent="CenterCard/VBox/MainSplit/RightRPGPanel/RpgVBox/NameRow"]
@@ -204,7 +197,7 @@ text = "WING"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 1, 0.58, 1)
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "RPG Puan Dagilimi (Kalan: 15)"
 horizontal_alignment = 1
 
@@ -220,3 +213,22 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.92, 0.4, 1)
 theme_override_font_sizes/font_size = 7
 text = "YENI KARIYERE BASLA"
+
+[node name="CreditsBar" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -10.0
+offset_right = -6.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 0.92)
+theme_override_colors/font_outline_color = Color(0.04, 0.06, 0.1, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 5
+text = "Art & Audio: Gridwright (gridwrightstudio.itch.io)  |  [M] Muzik Ac/Kapat"
+horizontal_alignment = 1

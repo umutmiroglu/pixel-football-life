@@ -1,10 +1,15 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/training_ground.gd" id="1_train"]
 [ext_resource type="Script" path="res://scripts/world/town_player.gd" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/character/procedural_character.tscn" id="3_proc_char"]
 [ext_resource type="PackedScene" path="res://scenes/ui/story_dialogue_box.tscn" id="4_dlg"]
 [ext_resource type="PackedScene" path="res://scenes/ui/sleep_transition_overlay.tscn" id="5_sleep"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/pitch_grass_tile.png" id="6_grass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/bus_vehicle.png" id="7_bus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/bus_stop.png" id="8_bus_stop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/tree_oak.png" id="9_tree"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/locker_bench.png" id="10_bench"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p"]
 radius = 6.5
@@ -15,58 +20,164 @@ size = Vector2(440, 14)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wv"]
 size = Vector2(14, 240)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+bg_color = Color(0.03, 0.05, 0.1, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.5, 0.7, 0.72)
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+
 [node name="TrainingGround" type="Node2D"]
 script = ExtResource("1_train")
 
 [node name="BgOuter" type="ColorRect" parent="."]
-offset_left = -260.0
-offset_top = -150.0
-offset_right = 260.0
-offset_bottom = 150.0
+offset_left = -280.0
+offset_top = -170.0
+offset_right = 280.0
+offset_bottom = 170.0
 color = Color(0.11, 0.25, 0.14, 1)
 
-[node name="BusParking" type="ColorRect" parent="."]
-offset_left = -210.0
-offset_top = -65.0
-offset_right = -138.0
-offset_bottom = 85.0
-color = Color(0.32, 0.34, 0.38, 1)
+[node name="OuterGrassTex" type="TextureRect" parent="."]
+texture_repeat = 2
+offset_left = -280.0
+offset_top = -170.0
+offset_right = 280.0
+offset_bottom = 170.0
+modulate = Color(0.68, 0.78, 0.68, 1)
+texture = ExtResource("6_grass")
+stretch_mode = 1
 
-[node name="BusVisual" type="ColorRect" parent="."]
-offset_left = -196.0
-offset_top = -16.0
-offset_right = -152.0
-offset_bottom = 32.0
-color = Color(0.92, 0.72, 0.16, 1)
+[node name="BusParking" type="ColorRect" parent="."]
+offset_left = -212.0
+offset_top = -72.0
+offset_right = -136.0
+offset_bottom = 86.0
+color = Color(0.24, 0.26, 0.31, 1)
+
+[node name="BusCurb" type="ColorRect" parent="."]
+offset_left = -140.0
+offset_top = -72.0
+offset_right = -136.0
+offset_bottom = 86.0
+color = Color(0.86, 0.72, 0.22, 0.85)
+
+[node name="BusStopShelter" type="Sprite2D" parent="."]
+position = Vector2(-174, -44)
+texture = ExtResource("8_bus_stop")
+
+[node name="BusVisual" type="Sprite2D" parent="."]
+position = Vector2(-175, 10)
+texture = ExtResource("7_bus")
 
 [node name="BusLbl" type="Label" parent="."]
-offset_left = -206.0
-offset_top = -30.0
-offset_right = -142.0
-offset_bottom = -18.0
+offset_left = -210.0
+offset_top = -22.0
+offset_right = -140.0
+offset_bottom = -10.0
 theme_override_colors/font_color = Color(1, 0.94, 0.52, 1)
 theme_override_font_sizes/font_size = 5
 text = "<- KASABA OTOBUSU"
 horizontal_alignment = 1
 
-[node name="GrassField" type="ColorRect" parent="."]
+[node name="GrassField" type="TextureRect" parent="."]
+texture_repeat = 2
 offset_left = -115.0
 offset_top = -95.0
 offset_right = 205.0
 offset_bottom = 95.0
-color = Color(0.14, 0.46, 0.23, 1)
+texture = ExtResource("6_grass")
+stretch_mode = 1
+
+[node name="PitchStripe1" type="ColorRect" parent="."]
+offset_left = -115.0
+offset_top = -95.0
+offset_right = -75.0
+offset_bottom = 95.0
+color = Color(1, 1, 1, 0.06)
+
+[node name="PitchStripe2" type="ColorRect" parent="."]
+offset_left = -35.0
+offset_top = -95.0
+offset_right = 5.0
+offset_bottom = 95.0
+color = Color(1, 1, 1, 0.06)
+
+[node name="PitchStripe3" type="ColorRect" parent="."]
+offset_left = 45.0
+offset_top = -95.0
+offset_right = 85.0
+offset_bottom = 95.0
+color = Color(1, 1, 1, 0.06)
+
+[node name="PitchStripe4" type="ColorRect" parent="."]
+offset_left = 125.0
+offset_top = -95.0
+offset_right = 165.0
+offset_bottom = 95.0
+color = Color(1, 1, 1, 0.06)
 
 [node name="PitchBorder" type="Line2D" parent="."]
 points = PackedVector2Array(-115, -95, 205, -95, 205, 95, -115, 95, -115, -95)
 width = 2.0
 default_color = Color(0.95, 0.98, 0.95, 0.85)
 
+[node name="CenterLine" type="Line2D" parent="."]
+points = PackedVector2Array(45, -95, 45, 95)
+width = 1.5
+default_color = Color(0.95, 0.98, 0.95, 0.72)
+
+[node name="PenaltyBox" type="Line2D" parent="."]
+points = PackedVector2Array(205, -52, 152, -52, 152, 52, 205, 52)
+width = 1.5
+default_color = Color(0.95, 0.98, 0.95, 0.78)
+
+[node name="SidelineBench1" type="Sprite2D" parent="."]
+position = Vector2(-72, -101)
+texture = ExtResource("10_bench")
+
+[node name="SidelineBench2" type="Sprite2D" parent="."]
+position = Vector2(-36, -101)
+texture = ExtResource("10_bench")
+
 [node name="DrillConeArea" type="ColorRect" parent="."]
 offset_left = 48.0
 offset_top = -30.0
 offset_right = 96.0
 offset_bottom = 14.0
-color = Color(0.95, 0.55, 0.18, 0.35)
+color = Color(0.95, 0.55, 0.18, 0.25)
+
+[node name="ConeNW" type="ColorRect" parent="DrillConeArea"]
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 7.0
+offset_bottom = 7.0
+color = Color(1, 0.52, 0.12, 1)
+
+[node name="ConeNE" type="ColorRect" parent="DrillConeArea"]
+offset_left = 41.0
+offset_top = 3.0
+offset_right = 45.0
+offset_bottom = 7.0
+color = Color(1, 0.52, 0.12, 1)
+
+[node name="ConeSW" type="ColorRect" parent="DrillConeArea"]
+offset_left = 3.0
+offset_top = 37.0
+offset_right = 7.0
+offset_bottom = 41.0
+color = Color(1, 0.52, 0.12, 1)
+
+[node name="ConeSE" type="ColorRect" parent="DrillConeArea"]
+offset_left = 41.0
+offset_top = 37.0
+offset_right = 45.0
+offset_bottom = 41.0
+color = Color(1, 0.52, 0.12, 1)
 
 [node name="DrillLbl" type="Label" parent="."]
 offset_left = 20.0
@@ -83,7 +194,12 @@ offset_left = 195.0
 offset_top = -32.0
 offset_right = 212.0
 offset_bottom = 32.0
-color = Color(0.92, 0.95, 1, 0.6)
+color = Color(0.92, 0.95, 1, 0.42)
+
+[node name="GoalFrame" type="Line2D" parent="."]
+points = PackedVector2Array(195, -32, 212, -32, 212, 32, 195, 32)
+width = 2.0
+default_color = Color(0.98, 0.99, 1, 0.95)
 
 [node name="MiniGoalLbl" type="Label" parent="."]
 offset_left = 128.0
@@ -94,6 +210,80 @@ theme_override_colors/font_color = Color(1, 0.92, 0.42, 1)
 theme_override_font_sizes/font_size = 5
 text = "SERBEST VURUS DESTESI ->"
 horizontal_alignment = 1
+
+[node name="PerimeterTrees" type="Node2D" parent="."]
+
+[node name="TreeT1" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(-208, -124)
+texture = ExtResource("9_tree")
+
+[node name="TreeT2" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(-142, -124)
+texture = ExtResource("9_tree")
+
+[node name="TreeT3" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(-72, -124)
+texture = ExtResource("9_tree")
+
+[node name="TreeT4" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(2, -124)
+texture = ExtResource("9_tree")
+
+[node name="TreeT5" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(76, -124)
+texture = ExtResource("9_tree")
+
+[node name="TreeT6" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(150, -124)
+texture = ExtResource("9_tree")
+
+[node name="TreeT7" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(216, -124)
+texture = ExtResource("9_tree")
+
+[node name="TreeB1" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(-202, 124)
+texture = ExtResource("9_tree")
+
+[node name="TreeB2" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(-128, 124)
+texture = ExtResource("9_tree")
+
+[node name="TreeB3" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(-52, 124)
+texture = ExtResource("9_tree")
+
+[node name="TreeB4" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(26, 124)
+texture = ExtResource("9_tree")
+
+[node name="TreeB5" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(106, 124)
+texture = ExtResource("9_tree")
+
+[node name="TreeB6" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(186, 124)
+texture = ExtResource("9_tree")
+
+[node name="TreeL1" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(-234, -64)
+texture = ExtResource("9_tree")
+
+[node name="TreeL2" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(-234, 8)
+texture = ExtResource("9_tree")
+
+[node name="TreeL3" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(-234, 76)
+texture = ExtResource("9_tree")
+
+[node name="TreeR1" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(236, -74)
+texture = ExtResource("9_tree")
+
+[node name="TreeR2" type="Sprite2D" parent="PerimeterTrees"]
+position = Vector2(236, 74)
+texture = ExtResource("9_tree")
 
 [node name="Walls" type="Node2D" parent="."]
 
@@ -164,13 +354,17 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.65, 0.96, 0.72, 1)
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "ANTRENMAN TESISLERI"
 horizontal_alignment = 1
 vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="TrainingPromptLabel" type="Label" parent="TrainingHUD/Root"]
 unique_name_in_owner = true
@@ -180,16 +374,21 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
+offset_left = 14.0
 offset_top = -18.0
-offset_right = -12.0
-offset_bottom = -4.0
+offset_right = -14.0
+offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 0.94, 0.42, 1)
-theme_override_font_sizes/font_size = 7
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_prompt")
 text = "[E] Etkiles"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TrainingToastLabel" type="Label" parent="TrainingHUD/Root"]
 unique_name_in_owner = true

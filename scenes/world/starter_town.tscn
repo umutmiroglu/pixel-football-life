@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/starter_town.gd" id="1_town"]
 [ext_resource type="Script" path="res://scripts/world/town_player.gd" id="2_player"]
@@ -10,6 +10,10 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/season_end_modal.tscn" id="8_season"]
 [ext_resource type="PackedScene" path="res://scenes/ui/crisis_event_modal.tscn" id="9_crisis"]
 [ext_resource type="PackedScene" path="res://scenes/ui/sleep_transition_overlay.tscn" id="10_sleep"]
+[ext_resource type="Texture2D" path="res://assets/sprites/weather/icons/icon_sunny.png" id="11_wx_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/hud/coin.png" id="12_coin_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/hud/energy.png" id="13_energy_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/status/debuff_confusion.png" id="14_status_icon"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 6.5
@@ -36,6 +40,18 @@ content_margin_top = 6.0
 content_margin_right = 8.0
 content_margin_bottom = 6.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+bg_color = Color(0.03, 0.05, 0.1, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.5, 0.7, 0.72)
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+
 [node name="StarterTown" type="Node2D"]
 script = ExtResource("1_town")
 
@@ -44,9 +60,9 @@ script = ExtResource("7_tilemap")
 
 [node name="SquareLabel" type="Label" parent="."]
 offset_left = -16.0
-offset_top = -14.0
-offset_right = 86.0
-offset_bottom = 0.0
+offset_top = -46.0
+offset_right = 88.0
+offset_bottom = -32.0
 theme_override_colors/font_color = Color(0.18, 0.18, 0.22, 0.9)
 theme_override_font_sizes/font_size = 5
 text = "KASABA MEYDANI"
@@ -100,6 +116,7 @@ script = ExtResource("2_player")
 [node name="ProceduralCharacter" parent="TownPlayer" instance=ExtResource("3_proc_char")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TownPlayer"]
+position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_player")
 
 [node name="Camera2D" type="Camera2D" parent="TownPlayer"]
@@ -108,6 +125,7 @@ position_smoothing_enabled = true
 position_smoothing_speed = 9.0
 
 [node name="TownHUD" type="CanvasLayer" parent="."]
+layer = 5
 
 [node name="Root" type="Control" parent="TownHUD"]
 layout_mode = 3
@@ -128,52 +146,97 @@ mouse_filter = 2
 color = Color(0.05, 0.07, 0.11, 0.85)
 
 [node name="VBox" type="VBoxContainer" parent="TownHUD/Root/TopBar"]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 6.0
+offset_left = 8.0
 offset_top = 2.0
-offset_right = -6.0
+offset_right = -8.0
 offset_bottom = -2.0
-grow_horizontal = 2
+grow_horizontal = 1
 grow_vertical = 2
 theme_override_constants/separation = 1
 mouse_filter = 2
 
 [node name="Row1" type="HBoxContainer" parent="TownHUD/Root/TopBar/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 3
 mouse_filter = 2
+
+[node name="WeatherIcon" type="TextureRect" parent="TownHUD/Root/TopBar/VBox/Row1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("11_wx_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="DayLabel" type="Label" parent="TownHUD/Root/TopBar/VBox/Row1"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "S1 H1/7 — Carsamba"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CoinIcon" type="TextureRect" parent="TownHUD/Root/TopBar/VBox/Row1"]
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("12_coin_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="MoneyLabel" type="Label" parent="TownHUD/Root/TopBar/VBox/Row1"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.35, 1)
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "1200 TL"
+
+[node name="EnergyIcon" type="TextureRect" parent="TownHUD/Root/TopBar/VBox/Row1"]
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("13_energy_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="StamLabel" type="Label" parent="TownHUD/Root/TopBar/VBox/Row1"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.98, 0.52, 1)
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "STAM: %100"
+
+[node name="StatusIcon" type="TextureRect" parent="TownHUD/Root/TopBar/VBox/Row1"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("14_status_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="QuestHintLabel" type="Label" parent="TownHUD/Root/TopBar/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.88, 0.38, 1)
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 5
 text = "Kasabayi gez!"
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="PromptLabel" type="Label" parent="TownHUD/Root"]
 unique_name_in_owner = true
@@ -183,16 +246,21 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 20.0
+offset_left = 14.0
 offset_top = -18.0
-offset_right = -20.0
-offset_bottom = -4.0
+offset_right = -14.0
+offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(1, 0.95, 0.4, 1)
-theme_override_font_sizes/font_size = 7
+theme_override_colors/font_color = Color(1, 0.95, 0.42, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_prompt")
 text = "[E] Etkiles"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ToastLabel" type="Label" parent="TownHUD/Root"]
 unique_name_in_owner = true

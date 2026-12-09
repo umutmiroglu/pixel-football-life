@@ -1,0 +1,223 @@
+{
+  "_not": "Tum sokak ve mekan botlari 4 etiketli kisilik motoruna (temperament x interest x philosophy x role) baglidir. Degiskenler: {player}, {club}, {bot_name}. Piksel font icin Turkce karakter yerine ASCII (c,g,i,o,s,u) kullanin.",
+  "street_barks_by_temperament": {
+    "arrogant": [
+      "Yolu ac biraz, acelem var.",
+      "Bizim zamanimizda topcular daha havalidi.",
+      "Herkes yildiz saniyor kendini...",
+      "Bu kasaba bana dar geliyor zaten.",
+      "Gozlukleri cikarip baksam bile ortalama."
+    ],
+    "cheerful": [
+      "Selam {player}, kolay gelsin!",
+      "Hava ne guzel degil mi bugun?",
+      "Pazar maci icin hazir miyiz?",
+      "Yuzun gulsun biraz, hayat kisa!",
+      "Aksam caya bekleriz ha!"
+    ],
+    "calm": [
+      "Sakin bir gun. Boyle iyi.",
+      "Acele eden cabuk yorulur.",
+      "Kolay gelsin {player}.",
+      "Her sey yerli yerinde gibi.",
+      "Hafta sonu iyi bir mac olsun."
+    ],
+    "aggressive": [
+      "Onune baksana kardesim!",
+      "Sahada boyle yurume sakin ha!",
+      "Bu takimin hali ne olacak boyle?",
+      "Milletin derdi bitmiyor arkadas...",
+      "Biri su tempoyu yukseltsin artik!"
+    ],
+    "introverted": [
+      "Pardon... iyi gunler.",
+      "...",
+      "Gecende iyi oynadin, tebrikler...",
+      "Kalabalik olmasa daha guzel burasi.",
+      "Selam... kolay gelsin."
+    ]
+  },
+  "street_barks_by_interest": {
+    "nightlife": [
+      "Aksam mekan dolu olur kesin.",
+      "Biraz muzik lazim su kafaya...",
+      "Bu gece uyku yok gibi."
+    ],
+    "tactics": [
+      "Orta sahada bosluk cok veriyoruz.",
+      "Gecis oyununda cabuk cikmak lazim.",
+      "Baski zamanlamasi her seydir."
+    ],
+    "money": [
+      "Her seyin fiyati ikiye katlandi.",
+      "Bu devirde kontratsiz adim atilmaz.",
+      "Cep dolmadan kafa rahat etmez."
+    ],
+    "family": [
+      "Aksam eve ekmek almayi unutmayayim.",
+      "Huzur evin icinde, disarida degil.",
+      "Bizimkiler aksam maci konusur yine."
+    ],
+    "cars": [
+      "Gecen gordugum kirmizi coupe aklimda...",
+      "Motor sesi gelince icim aciliyor.",
+      "Bir gun o arabayi cekecegim kapinin onune."
+    ]
+  },
+  "street_barks_by_context": {
+    "after_win": [
+      "Tebrikler {player}, harika galibiyetti!",
+      "Dun gece sokaklarda bayram vardi!",
+      "{club} boyle oynarsa kimse tutamaz!",
+      "Son mactaki oyunun goz doldurdu!"
+    ],
+    "after_loss": [
+      "Son mac icime oturdu be...",
+      "Toparlanmak lazim, bu skor yakismadi.",
+      "Kahvede herkes o maglubiyeti konusuyor.",
+      "Bazen kotu gun olur, onune bak."
+    ],
+    "high_fame": [
+      "Bak bak, {player} geciyor!",
+      "Su cocuk yakinda buyuk lige gider.",
+      "Bir fotograf cekilsek mi acaba?",
+      "Kasabanin gururu yuruyor!"
+    ],
+    "low_fame": [
+      "Yeni topcu bu muydu ya?",
+      "Bakalim sahada ne is yapacak...",
+      "Daha cok firin ekmek yemen lazim."
+    ],
+    "hangover": [
+      "Gozlerin gitmis senin, dun gece agir miydi?",
+      "Su ic kardesim, halin perisan.",
+      "Idmana boyle gitme sakin..."
+    ],
+    "night": [
+      "Bu saatte sokaklar daha durust.",
+      "Gece yarisi ne isin var disarida?",
+      "Kasaba uyuyunca kafam aciliyor."
+    ],
+    "rain": [
+      "Yagmurda zemin agirlasir, dikkat et.",
+      "Semsiye almadik, yine islandik.",
+      "Bu havada sicak cay sart."
+    ],
+    "match_day": [
+      "Bugun mac gunu! Tribunde olacagiz!",
+      "Ayagina saglik simdiden {player}!",
+      "Bugun uc puan olmadan donmeyin!"
+    ]
+  },
+  "chat_openings_by_temperament": {
+    "arrogant": [
+      "Bana bir sey mi diyecektin? Kisa kes, isim var.",
+      "Evet, seni sahada gordum. Abartildigi kadar degil ama fena da degil.",
+      "Insanlar futbolculari fazla buyutuyor. Yine de selam."
+    ],
+    "cheerful": [
+      "Ooo {player}! Tam da seni gorecegim tutmustu, nasilsin?",
+      "Gel bakalim, iki dakika nefes alalim! Isler yolunda mi?",
+      "Seni gormek iyi geldi, yuzune renk gelmis!"
+    ],
+    "calm": [
+      "Merhaba {player}. Gunun nasil geciyor?",
+      "Selam. Sokak biraz sakin, kafa dinliyorum.",
+      "Iyi gunler. Her sey yolunda gorunuyor."
+    ],
+    "aggressive": [
+      "Ne var? Laf dolandirmadan soyle bakalim.",
+      "Bak {player}, tribunden bagirmak kolay ama sahada ter dokmek sart!",
+      "Bugun keyfim yok ama seninle iki kelam edelim hadi."
+    ],
+    "introverted": [
+      "Ah, merhaba... Ben pek kalabalik sevmem ama seni taniyorum.",
+      "Selam {player}... Rahatsiz etmiyorsam bir sey soracaktim, yok ya bos ver.",
+      "Iyi gunler... Sessizce yuruyordum, kusura bakma dalmisim."
+    ]
+  },
+  "chat_body_by_interest": {
+    "nightlife": [
+      "Bu aksam sahil tarafindaki kulup yine tiklim tiklim olur. Insan bazen kafayi bosaltmak istiyor.",
+      "Gece isiklari yanmadan bu yerin tadi cikmiyor. Gunduz herkes ayni maskeyi takiyor."
+    ],
+    "tactics": [
+      "Gecen mac kenardan izledim: ikinci bolgede topu fazla tutuyoruz, ucgen kurmak lazim.",
+      "Futbol artik sadece kosmak degil. Kimin ne zaman durdugunu goren kazaniyor."
+    ],
+    "money": [
+      "Herkes tutku falan diyor ama ay sonu kira gelince gercekler konusuyor.",
+      "Iyi bir sozlesme yakalarsan arkana bakma. Bu piyasa vefa bilmez."
+    ],
+    "family": [
+      "Disarida ne kadar gurultu olursa olsun, aksam sofrada huzur yoksa hepsi bos.",
+      "Buralarda herkes birbirinin cocuklugunu bilir. Kokunu unutan cabuk savrulur."
+    ],
+    "cars": [
+      "Gecen gun bulvardan eski bir spor araba gecti, sesi hala kulagimda.",
+      "Iyi makine bakim ister, ayni topcu bacagi gibi. Hor kullanirsan yolda birakir."
+    ]
+  },
+  "chat_flavor_by_philosophy": {
+    "hedonist": [
+      "Anin tadini cikarmayan yarina bir sey birakamaz.",
+      "Fazla kasma {player}, omur bir mac kadar kisa."
+    ],
+    "perfectionist": [
+      "Yarim is yapacagina hic yapma daha iyi. Detaylar kaderi belirler.",
+      "Iyi yetmez, kusursuza yakin olacaksin ki kimse laf edemesin."
+    ],
+    "loyal": [
+      "Insan ait oldugu yere ihanet etmemeli. {club} formasi agir sorumluluktur.",
+      "Zor gunde yaninda duranlari unutma, gerisi gelip gecer."
+    ],
+    "machiavellian": [
+      "Oyun sadece sahada oynanmiyor. Kimin ipini kimin tuttugunu erken coz.",
+      "Duyguyla karar veren hep kaybeder. Cikarini sessizce kolla."
+    ],
+    "stoic": [
+      "Kontrol edemedigin seye ofkelenmek sadece kendi enerjini yakar.",
+      "Alkisa da yuhalamaya da ayni mesafede dur. Ikisi de gecer."
+    ]
+  },
+  "chat_context_lines": {
+    "after_win": "Bu arada son galibiyet ilac gibi geldi, herkesin keyfi yerinde.",
+    "after_loss": "Son maglubiyet can sikti ama kafayi egmenin kimseye faydasi yok.",
+    "high_fame": "Adin artik her masada geciyor, dikkat et bu ilgi iki uclu bicaktir.",
+    "hangover": "Yalniz yuzun baya yorgun gorunuyor, dun geceyi biraz fazla kacirmissin gibi.",
+    "night": "Gece bu saatte uyanik olmak iyi midir bilmem ama sokak guzel.",
+    "city_tier": "Buyuk sehir insani cabuk ogutur, kendi ritmini kaybetme.",
+    "town_tier": "Kucuk yerin hem sicakligi hem de dedikodusu bol olur, alismis olmalisin."
+  },
+  "bot_choices": [
+    {
+      "id": "bot_friendly",
+      "text": "Gulumse ve gunluk hayattan kisa bir muhabbet ac."
+    },
+    {
+      "id": "bot_football",
+      "text": "Saha, oyun ve {club} uzerine fikrini sor."
+    },
+    {
+      "id": "bot_autonomous",
+      "text": "Kisa ve net bir selamla mesafeni koru."
+    }
+  ],
+  "choice_reactions": {
+    "bot_friendly": {
+      "match_tags": ["cheerful", "family", "hedonist", "loyal"],
+      "good_text": "{bot_name} ictenlikle gulumsedi. \"Boyle kibirlenmeyen topcu az kaldi, yolun acik olsun.\"",
+      "neutral_text": "{bot_name} basini salladi. \"Iyi, kendini cok yorma da hafta sonu gorusecegiz.\""
+    },
+    "bot_football": {
+      "match_tags": ["tactics", "perfectionist", "loyal", "aggressive"],
+      "good_text": "{bot_name} gozleri parlayarak anlatti: \"Iste aradigim kafa bu! Topu oyna, bahaneyi degil.\"",
+      "neutral_text": "{bot_name} omuz silkti. \"Futbol konusmak kolay, bakalim sahada neler yapacaksiniz.\""
+    },
+    "bot_autonomous": {
+      "match_tags": ["stoic", "introverted", "calm", "machiavellian"],
+      "good_text": "{bot_name} saygiyla basini egdi. \"Az laf, net durus. Boyle devam et.\"",
+      "neutral_text": "{bot_name} hafifce kaslarini kaldirdi. \"Pekala, herkes kendi yoluna.\""
+    }
+  }
+}

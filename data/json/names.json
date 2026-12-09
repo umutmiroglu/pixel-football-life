@@ -2,59 +2,164 @@
   "countries": {
     "TR": {
       "label": "Turkiye",
-      "male_first": ["Emre", "Kerem", "Mert", "Arda", "Can", "Burak", "Oguz", "Yusuf", "Kaan", "Enes", "Baris", "Umut", "Hakan", "Selim", "Tarik", "Volkan", "Berkay", "Cem", "Doruk", "Sinan"],
-      "female_first": ["Deniz", "Elif", "Zeynep", "Melis", "Selin", "Ece", "Irem", "Dilara", "Ceren", "Buse", "Asli", "Defne", "Gizem", "Hande", "Nehir", "Sude"],
-      "surnames": ["Yilmaz", "Kaya", "Demir", "Sahin", "Celik", "Yildiz", "Aydin", "Ozturk", "Arslan", "Dogan", "Kilic", "Aslan", "Cetin", "Kara", "Koc", "Kurt", "Ozkan", "Simsek", "Polat", "Acar"],
-      "club_prefixes": ["Kasaba", "Yildiz", "Anadolu", "Genc", "Demir", "Liman", "Vadi", "Bozkir"],
-      "club_suffixes": ["Spor", "FK", "Idman Yurdu", "Birlik", "Gucu", "SK"]
+      "male_first": [
+        "Emre", "Kerem", "Mert", "Arda", "Can", "Burak", "Oguz", "Yusuf", "Kaan", "Enes",
+        "Baris", "Umut", "Hakan", "Selim", "Tarik", "Volkan", "Berkay", "Cem", "Doruk", "Sinan",
+        "Ahmet", "Mehmet", "Mustafa", "Ali", "Hasan", "Huseyin", "Ibrahim", "Ismail", "Murat", "Serkan",
+        "Gokhan", "Onur", "Tolga", "Erdem", "Alp", "Batu", "Batuhan", "Furkan", "Omer", "Yigit",
+        "Eren", "Tuna", "Kuzey", "Poyraz", "Ruzgar", "Cihan", "Ilker", "Levent", "Orhan", "Metin",
+        "Kemal", "Turgay", "Koray", "Sarp", "Ozan", "Ulas", "Efe", "Atakan", "Bora", "Semih",
+        "Taylan", "Yavuz", "Alper", "Halil", "Firat", "Cagatay", "Berke", "Kubilay", "Taha", "Cinar"
+      ],
+      "female_first": [
+        "Deniz", "Elif", "Zeynep", "Melis", "Selin", "Ece", "Irem", "Dilara", "Ceren", "Buse",
+        "Asli", "Defne", "Gizem", "Hande", "Nehir", "Sude", "Ayse", "Fatma", "Merve", "Esra",
+        "Busra", "Kubra", "Gamze", "Damla", "Cansu", "Tugba", "Pinar", "Ozge", "Seda", "Duygu",
+        "Basak", "Ebru", "Nazan", "Sila", "Yagmur", "Eda", "Melike", "Hazal", "Ceyda", "Berna",
+        "Leyla", "Nisan", "Lara", "Aylin", "Nil", "Begum", "Ipek", "Serra", "Derin", "Ada"
+      ],
+      "surnames": [
+        "Yilmaz", "Kaya", "Demir", "Sahin", "Celik", "Yildiz", "Aydin", "Ozturk", "Arslan", "Dogan",
+        "Kilic", "Aslan", "Cetin", "Kara", "Koc", "Kurt", "Ozkan", "Simsek", "Polat", "Acar",
+        "Ozdemir", "Yildirim", "Aksoy", "Korkmaz", "Yalcin", "Cakir", "Erdogan", "Gunes", "Karaca", "Bulut",
+        "Keskin", "Turan", "Avci", "Ucar", "Tas", "Kaplan", "Bozkurt", "Duman", "Tekin", "Bayram",
+        "Sari", "Guler", "Yavuz", "Sen", "Coskun", "Kose", "Alkan", "Toprak", "Eren", "Balci",
+        "Uzun", "Unal", "Aktas", "Ozer", "Kartal", "Erdem", "Dogru", "Mutlu", "Sezer", "Vural"
+      ],
+      "club_prefixes": ["Kasaba", "Yildiz", "Anadolu", "Genc", "Demir", "Liman", "Vadi", "Bozkir", "Kiyi", "Cinar", "Kuzey", "Kartal"],
+      "club_suffixes": ["Spor", "FK", "Idman Yurdu", "Birlik", "Gucu", "SK", "Belediye", "Genclik"]
     },
     "EN": {
       "label": "England",
-      "male_first": ["Jack", "Harry", "Oliver", "Callum", "Liam", "Mason", "Declan", "Jude", "Kieran", "Owen", "Luke", "Ethan", "Sam", "Ben", "Marcus"],
-      "female_first": ["Emily", "Chloe", "Sophie", "Hannah", "Grace", "Lucy", "Olivia", "Amelia", "Freya", "Mia", "Charlotte", "Ruby"],
-      "surnames": ["Smith", "Walker", "Wright", "Davies", "Evans", "Taylor", "Brown", "Wilson", "Green", "Hall", "Wood", "Clarke", "Ward", "Turner", "Bennett"],
-      "club_prefixes": ["Oak", "North", "River", "Iron", "Mill", "Harbor", "West", "Red"],
-      "club_suffixes": ["United", "FC", "Athletic", "Rovers", "Wanderers", "Town"]
+      "male_first": [
+        "Jack", "Harry", "Oliver", "Callum", "Liam", "Mason", "Declan", "Jude", "Kieran", "Owen",
+        "Luke", "Ethan", "Sam", "Ben", "Marcus", "Charlie", "George", "Noah", "Arthur", "Leo",
+        "Oscar", "Alfie", "Freddie", "Theo", "Archie", "Josh", "Ryan", "Adam", "Connor", "Reece",
+        "Harvey", "Tyler", "Nathan", "Jamie", "Kyle", "Jordan", "Cameron", "Ellis", "Toby", "Finley"
+      ],
+      "female_first": [
+        "Emily", "Chloe", "Sophie", "Hannah", "Grace", "Lucy", "Olivia", "Amelia", "Freya", "Mia",
+        "Charlotte", "Ruby", "Isla", "Ava", "Lily", "Evie", "Ella", "Poppy", "Daisy", "Phoebe",
+        "Alice", "Rosie", "Millie", "Scarlett", "Sienna", "Eleanor", "Maya", "Clara", "Imogen", "Zoe"
+      ],
+      "surnames": [
+        "Smith", "Walker", "Wright", "Davies", "Evans", "Taylor", "Brown", "Wilson", "Green", "Hall",
+        "Wood", "Clarke", "Ward", "Turner", "Bennett", "Jones", "Williams", "Thomas", "Roberts", "Johnson",
+        "Lewis", "Robinson", "Thompson", "White", "Hughes", "Edwards", "Martin", "Jackson", "Harris", "Cooper",
+        "King", "Watson", "Brooks", "Morris", "Shaw", "Carter", "Parker", "Baker", "Mitchell", "Price"
+      ],
+      "club_prefixes": ["Oak", "North", "River", "Iron", "Mill", "Harbor", "West", "Red", "Crown", "Bridge"],
+      "club_suffixes": ["United", "FC", "Athletic", "Rovers", "Wanderers", "Town", "City", "Albion"]
     },
     "ES": {
       "label": "Espana",
-      "male_first": ["Mateo", "Diego", "Pablo", "Lucas", "Alvaro", "Hugo", "Sergio", "Carlos", "Iker", "Dani", "Marcos", "Adrian", "Javier", "Raul"],
-      "female_first": ["Lucia", "Sofia", "Paula", "Elena", "Carmen", "Alba", "Marta", "Sara", "Claudia", "Nuria", "Valeria"],
-      "surnames": ["Garcia", "Martinez", "Lopez", "Sanchez", "Perez", "Gomez", "Ruiz", "Diaz", "Moreno", "Alvarez", "Romero", "Navarro", "Torres", "Vargas"],
-      "club_prefixes": ["Real", "Atletico", "Deportivo", "Sporting", "Rayo", "Union"],
-      "club_suffixes": ["CF", "Balompie", "Sol", "Norte", "Valle", "Mar"]
+      "male_first": [
+        "Mateo", "Diego", "Pablo", "Lucas", "Alvaro", "Hugo", "Sergio", "Carlos", "Iker", "Dani",
+        "Marcos", "Adrian", "Javier", "Raul", "Alejandro", "David", "Daniel", "Martin", "Mario", "Ruben",
+        "Miguel", "Jorge", "Ivan", "Oscar", "Victor", "Hector", "Gonzalo", "Rodrigo", "Enrique", "Andres",
+        "Cesar", "Unai", "Gorka", "Borja", "Nacho", "Santi"
+      ],
+      "female_first": [
+        "Lucia", "Sofia", "Paula", "Elena", "Carmen", "Alba", "Marta", "Sara", "Claudia", "Nuria",
+        "Valeria", "Maria", "Laura", "Andrea", "Carla", "Irene", "Noa", "Vega", "Lola", "Ainhoa",
+        "Natalia", "Rocio", "Beatriz", "Raquel", "Cristina", "Alicia", "Ines", "Jimena"
+      ],
+      "surnames": [
+        "Garcia", "Martinez", "Lopez", "Sanchez", "Perez", "Gomez", "Ruiz", "Diaz", "Moreno", "Alvarez",
+        "Romero", "Navarro", "Torres", "Vargas", "Fernandez", "Gonzalez", "Rodriguez", "Jimenez", "Munoz", "Alonso",
+        "Gutierrez", "Ramos", "Serrano", "Blanco", "Molina", "Morales", "Suarez", "Ortega", "Delgado", "Castro",
+        "Ortiz", "Rubio", "Marin", "Sanz", "Iglesias", "Medina"
+      ],
+      "club_prefixes": ["Real", "Atletico", "Deportivo", "Sporting", "Rayo", "Union", "Club", "Racing"],
+      "club_suffixes": ["CF", "Balompie", "Sol", "Norte", "Valle", "Mar", "Sur", "Sierra"]
     },
     "IT": {
       "label": "Italia",
-      "male_first": ["Luca", "Matteo", "Marco", "Lorenzo", "Andrea", "Davide", "Nicolo", "Federico", "Simone", "Giacomo", "Alessandro", "Riccardo"],
-      "female_first": ["Giulia", "Sofia", "Chiara", "Francesca", "Sara", "Martina", "Elena", "Alice", "Giorgia", "Beatrice"],
-      "surnames": ["Rossi", "Russo", "Ferrari", "Esposito", "Bianchi", "Romano", "Colombo", "Ricci", "Marino", "Greco", "Conti", "Gallo", "Costa"],
-      "club_prefixes": ["AC", "AS", "US", "Calcio", "Virtus", "Nuova"],
-      "club_suffixes": ["Nord", "Valle", "Stella", "Torre", "Lago", "Porto"]
+      "male_first": [
+        "Luca", "Matteo", "Marco", "Lorenzo", "Andrea", "Davide", "Nicolo", "Federico", "Simone", "Giacomo",
+        "Alessandro", "Riccardo", "Francesco", "Gabriele", "Tommaso", "Edoardo", "Filippo", "Leonardo", "Mattia", "Samuele",
+        "Pietro", "Giovanni", "Stefano", "Daniele", "Emanuele", "Alessio", "Christian", "Mirko", "Fabio", "Enrico",
+        "Claudio", "Paolo", "Roberto", "Antonio"
+      ],
+      "female_first": [
+        "Giulia", "Sofia", "Chiara", "Francesca", "Sara", "Martina", "Elena", "Alice", "Giorgia", "Beatrice",
+        "Aurora", "Ginevra", "Emma", "Vittoria", "Matilde", "Ludovica", "Camilla", "Bianca", "Noemi", "Alessia",
+        "Federica", "Valentina", "Silvia", "Elisa", "Caterina", "Greta"
+      ],
+      "surnames": [
+        "Rossi", "Russo", "Ferrari", "Esposito", "Bianchi", "Romano", "Colombo", "Ricci", "Marino", "Greco",
+        "Conti", "Gallo", "Costa", "Bruno", "Mancini", "De Luca", "Giordano", "Rizzo", "Lombardi", "Moretti",
+        "Barbieri", "Fontana", "Santoro", "Mariani", "Rinaldi", "Caruso", "Ferrara", "Galli", "Martini", "Leone",
+        "Longo", "Gentile", "Martinelli", "Vitale"
+      ],
+      "club_prefixes": ["AC", "AS", "US", "Calcio", "Virtus", "Nuova", "SS", "FC"],
+      "club_suffixes": ["Nord", "Valle", "Stella", "Torre", "Lago", "Porto", "Monte", "Vento"]
     },
     "DE": {
       "label": "Deutschland",
-      "male_first": ["Lukas", "Jonas", "Felix", "Leon", "Julian", "Maximilian", "Tim", "Niklas", "Florian", "Tobias", "Moritz", "Jan"],
-      "female_first": ["Hannah", "Lena", "Laura", "Anna", "Lea", "Julia", "Marie", "Sarah", "Lisa", "Katharina"],
-      "surnames": ["Muller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer", "Wagner", "Becker", "Hoffmann", "Schafer", "Koch", "Bauer", "Richter"],
-      "club_prefixes": ["SV", "VfB", "FC", "TSV", "Eintracht", "SpVgg"],
-      "club_suffixes": ["Wald", "Berg", "Tal", "Nord", "Rhein", "Stadt"]
+      "male_first": [
+        "Lukas", "Jonas", "Felix", "Leon", "Julian", "Maximilian", "Tim", "Niklas", "Florian", "Tobias",
+        "Moritz", "Jan", "Paul", "Ben", "Noah", "Elias", "Finn", "Emil", "Oskar", "Anton",
+        "Philipp", "Fabian", "Sebastian", "Dominik", "Marcel", "Kevin", "Dennis", "Stefan", "Matthias", "Patrick",
+        "Bastian", "Kai", "Nico", "Sven"
+      ],
+      "female_first": [
+        "Hannah", "Lena", "Laura", "Anna", "Lea", "Julia", "Marie", "Sarah", "Lisa", "Katharina",
+        "Mia", "Emma", "Emilia", "Sophia", "Lina", "Mila", "Clara", "Frieda", "Johanna", "Charlotte",
+        "Nele", "Jana", "Nina", "Melanie", "Vanessa", "Miriam"
+      ],
+      "surnames": [
+        "Muller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer", "Wagner", "Becker", "Hoffmann", "Schafer",
+        "Koch", "Bauer", "Richter", "Klein", "Wolf", "Schroder", "Neumann", "Schwarz", "Zimmermann", "Braun",
+        "Kruger", "Hofmann", "Hartmann", "Lange", "Schmitt", "Werner", "Schmitz", "Krause", "Meier", "Lehmann",
+        "Schulze", "Maier", "Kohler", "Herrmann"
+      ],
+      "club_prefixes": ["SV", "VfB", "FC", "TSV", "Eintracht", "SpVgg", "SC", "Borussia"],
+      "club_suffixes": ["Wald", "Berg", "Tal", "Nord", "Rhein", "Stadt", "Feld", "Hafen"]
     },
     "BR": {
       "label": "Brasil",
-      "male_first": ["Gabriel", "Lucas", "Matheus", "Pedro", "Rafael", "Vinicius", "Bruno", "Felipe", "Thiago", "Caio", "Danilo", "Rodrigo"],
-      "female_first": ["Ana", "Beatriz", "Camila", "Larissa", "Mariana", "Julia", "Fernanda", "Gabriela", "Leticia", "Amanda"],
-      "surnames": ["Silva", "Santos", "Oliveira", "Souza", "Rodrigues", "Ferreira", "Alves", "Pereira", "Lima", "Gomes", "Costa", "Ribeiro"],
-      "club_prefixes": ["Atletico", "Esporte", "Clube", "Uniao", "Estrela", "Nova"],
-      "club_suffixes": ["Sul", "Verde", "Ouro", "Sol", "Praia", "FC"]
+      "male_first": [
+        "Gabriel", "Lucas", "Matheus", "Pedro", "Rafael", "Vinicius", "Bruno", "Felipe", "Thiago", "Caio",
+        "Danilo", "Rodrigo", "Gustavo", "Guilherme", "Henrique", "Leonardo", "Eduardo", "Diego", "Marcelo", "Andre",
+        "Fernando", "Joao", "Vitor", "Murilo", "Luan", "Igor", "Renan", "Breno", "Otavio", "Kauã",
+        "Ramon", "Fabio", "Leandro", "Douglas"
+      ],
+      "female_first": [
+        "Ana", "Beatriz", "Camila", "Larissa", "Mariana", "Julia", "Fernanda", "Gabriela", "Leticia", "Amanda",
+        "Helena", "Alice", "Laura", "Valentina", "Sophia", "Isabella", "Manuela", "Luiza", "Vitoria", "Bianca",
+        "Bruna", "Carolina", "Natalia", "Rafaela", "Tais", "Lorena"
+      ],
+      "surnames": [
+        "Silva", "Santos", "Oliveira", "Souza", "Rodrigues", "Ferreira", "Alves", "Pereira", "Lima", "Gomes",
+        "Costa", "Ribeiro", "Martins", "Carvalho", "Almeida", "Lopes", "Soares", "Fernandes", "Vieira", "Barbosa",
+        "Rocha", "Dias", "Nascimento", "Andrade", "Moreira", "Nunes", "Marques", "Machado", "Mendes", "Freitas",
+        "Cardoso", "Ramos", "Teixeira", "Correia"
+      ],
+      "club_prefixes": ["Atletico", "Esporte", "Clube", "Uniao", "Estrela", "Nova", "Sport", "Real"],
+      "club_suffixes": ["Sul", "Verde", "Ouro", "Sol", "Praia", "FC", "Norte", "Bela"]
     },
     "FR": {
       "label": "France",
-      "male_first": ["Lucas", "Hugo", "Theo", "Nathan", "Enzo", "Leo", "Antoine", "Julien", "Maxime", "Romain", "Clement", "Baptiste"],
-      "female_first": ["Camille", "Chloe", "Manon", "Lea", "Sarah", "Ines", "Clara", "Oceane", "Juliette", "Pauline"],
-      "surnames": ["Martin", "Bernard", "Dubois", "Thomas", "Robert", "Richard", "Petit", "Durand", "Leroy", "Moreau", "Simon", "Laurent"],
-      "club_prefixes": ["AS", "FC", "Olympique", "Stade", "Racing", "Union"],
-      "club_suffixes": ["Val", "Mont", "Sud", "Port", "Ville", "Loire"]
+      "male_first": [
+        "Lucas", "Hugo", "Theo", "Nathan", "Enzo", "Leo", "Antoine", "Julien", "Maxime", "Romain",
+        "Clement", "Baptiste", "Louis", "Gabriel", "Raphael", "Arthur", "Jules", "Adam", "Mael", "Paul",
+        "Alexandre", "Nicolas", "Thomas", "Quentin", "Valentin", "Florian", "Adrien", "Mathieu", "Benoit", "Remi",
+        "Yanis", "Kylian", "Nolan", "Sacha"
+      ],
+      "female_first": [
+        "Camille", "Chloe", "Manon", "Lea", "Sarah", "Ines", "Clara", "Oceane", "Juliette", "Pauline",
+        "Jade", "Louise", "Emma", "Alice", "Lina", "Rose", "Anna", "Mila", "Ambre", "Lou",
+        "Zoe", "Eva", "Margaux", "Elise", "Lucie", "Clemence"
+      ],
+      "surnames": [
+        "Martin", "Bernard", "Dubois", "Thomas", "Robert", "Richard", "Petit", "Durand", "Leroy", "Moreau",
+        "Simon", "Laurent", "Lefebvre", "Michel", "Garcia", "David", "Bertrand", "Roux", "Vincent", "Fournier",
+        "Morel", "Girard", "Andre", "Lefevre", "Mercier", "Dupont", "Lambert", "Bonnet", "Francois", "Martinez",
+        "Legrand", "Garnier", "Faure", "Rousseau"
+      ],
+      "club_prefixes": ["AS", "FC", "Olympique", "Stade", "Racing", "Union", "US", "SC"],
+      "club_suffixes": ["Val", "Mont", "Sud", "Port", "Ville", "Loire", "Nord", "Mer"]
     }
   }
 }

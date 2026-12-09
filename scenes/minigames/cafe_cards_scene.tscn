@@ -1,9 +1,12 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/minigames/cafe_cards_scene.gd" id="1_cards"]
+[ext_resource type="Texture2D" path="res://assets/sprites/playing_cards/felt_green.png" id="2_felt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/playing_cards/chip_stack_blue_5.png" id="3_chip_blue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/playing_cards/chip_stack_black_5.png" id="4_chip_black"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_felt"]
-bg_color = Color(0.08, 0.34, 0.17, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.06, 0.25, 0.13, 0.35)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -13,10 +16,10 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
-content_margin_left = 8.0
-content_margin_top = 5.0
-content_margin_right = 8.0
-content_margin_bottom = 5.0
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
 
 [node name="CafeCardsScene" type="Control"]
 layout_mode = 3
@@ -36,35 +39,67 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.24, 0.15, 0.09, 1)
 
+[node name="FeltTile" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = -10.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_felt")
+stretch_mode = 1
+
+[node name="ChipLeft" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 64.0
+offset_right = 292.0
+offset_bottom = 96.0
+texture = ExtResource("3_chip_blue")
+stretch_mode = 5
+
+[node name="ChipRight" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 74.0
+offset_right = 306.0
+offset_bottom = 106.0
+texture = ExtResource("4_chip_black")
+stretch_mode = 5
+
 [node name="TableFelt" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 6.0
-offset_right = -8.0
-offset_bottom = -6.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_felt")
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
 
 [node name="VBox" type="VBoxContainer" parent="TableFelt"]
 layout_mode = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 2
 
 [node name="TopRow" type="HBoxContainer" parent="TableFelt/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="OppPortraitBg" type="ColorRect" parent="TableFelt/VBox/TopRow"]
-custom_minimum_size = Vector2(30, 34)
+custom_minimum_size = Vector2(28, 30)
 layout_mode = 2
-color = Color(0.06, 0.22, 0.11, 1)
+color = Color(0.04, 0.16, 0.08, 0.9)
 
 [node name="OppCharHolder" type="Node2D" parent="TableFelt/VBox/TopRow/OppPortraitBg"]
 unique_name_in_owner = true
-position = Vector2(15, 25)
+position = Vector2(14, 22)
 
 [node name="OppMeta" type="VBoxContainer" parent="TableFelt/VBox/TopRow"]
 layout_mode = 2
@@ -99,11 +134,11 @@ autowrap_mode = 2
 
 [node name="OppArea" type="HBoxContainer" parent="TableFelt/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 5
 
 [node name="OppSumLabel" type="Label" parent="TableFelt/VBox/OppArea"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(54, 0)
+custom_minimum_size = Vector2(44, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.65, 1)
 theme_override_font_sizes/font_size = 6
@@ -111,29 +146,29 @@ text = "Rakip: --"
 
 [node name="OppCardsBox" type="HBoxContainer" parent="TableFelt/VBox/OppArea"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 4
+theme_override_constants/separation = 3
 
 [node name="PlayerArea" type="HBoxContainer" parent="TableFelt/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 5
 
 [node name="PlayerSumLabel" type="Label" parent="TableFelt/VBox/PlayerArea"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(54, 0)
+custom_minimum_size = Vector2(44, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 1, 0.68, 1)
 theme_override_font_sizes/font_size = 6
-text = "Senin Elin: --"
+text = "Elin: --"
 
 [node name="PlayerCardsBox" type="HBoxContainer" parent="TableFelt/VBox/PlayerArea"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 4
+theme_override_constants/separation = 3
 
 [node name="TableStatusLabel" type="Label" parent="TableFelt/VBox"]
 unique_name_in_owner = true
@@ -186,4 +221,4 @@ text = "Cay Ic (35 TL)"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
-text = "Masadan Kalk"
+text = "Kalk"

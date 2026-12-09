@@ -1,0 +1,454 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d2xb0jtpm5fub" path="res://scripts/world/interior_room_scene.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://dyxaw7xndn1su" path="res://scripts/world/interior_interactable.gd" id="2_inter"]
+[ext_resource type="Texture2D" uid="uid://1larsctbdtrq" path="res://assets/sprites/interiors/friend_home_bg.png" id="3_bg_day"]
+[ext_resource type="Texture2D" uid="uid://c0n215i4r7x3x" path="res://assets/sprites/interiors/friend_home_bg_night.png" id="4_bg_night"]
+[ext_resource type="Texture2D" uid="uid://br7vlhem1c2fi" path="res://assets/sprites/interiors/anim/wall_clock_f1.png" id="5_clock"]
+[ext_resource type="Texture2D" uid="uid://bnm4amwhwc7ku" path="res://assets/sprites/sprint3/home/tv_f1.png" id="6_tv"]
+[ext_resource type="Texture2D" uid="uid://78aj0amgo273" path="res://assets/sprites/sprint3/mess/stain_1.png" id="7_stain1"]
+[ext_resource type="Texture2D" uid="uid://wkr2o373ee7k" path="res://assets/sprites/sprint3/mess/stain_2.png" id="8_stain2"]
+[ext_resource type="Texture2D" uid="uid://c45gsx4o8i0mq" path="res://assets/sprites/sprint3/mess/stain_3.png" id="9_stain3"]
+[ext_resource type="Texture2D" uid="uid://cqan0u2yv8ag5" path="res://assets/sprites/sprint3/mess/papers_1.png" id="10_papers1"]
+[ext_resource type="Texture2D" uid="uid://dla47j4tpenky" path="res://assets/sprites/sprint3/mess/papers_2.png" id="11_papers2"]
+[ext_resource type="Texture2D" uid="uid://qi511av2cy37" path="res://assets/sprites/sprint3/mess/puddle_1.png" id="12_puddle1"]
+[ext_resource type="Texture2D" uid="uid://d2f223mr5rfmy" path="res://assets/sprites/sprint3/mess/broken_glass.png" id="13_glass"]
+[ext_resource type="Texture2D" uid="uid://c0wxtuqgq8d65" path="res://assets/sprites/sprint3/home/boxes.png" id="14_boxes"]
+[ext_resource type="Texture2D" uid="uid://bfayjp075s4m6" path="res://assets/sprites/sprint3/mess/chair_toppled.png" id="15_chair"]
+[ext_resource type="Texture2D" uid="uid://bfv6qe50822dr" path="res://assets/sprites/sprint3/mess/mop_bucket.png" id="16_mop"]
+[ext_resource type="Texture2D" uid="uid://dbdlbp2irr13h" path="res://assets/sprites/sprint3/home/beanbag.png" id="17_beanbag"]
+[ext_resource type="Texture2D" uid="uid://brhdsqy5erpgm" path="res://assets/sprites/sprint3/food/soda_can.png" id="18_soda"]
+[ext_resource type="Texture2D" uid="uid://d08hqwbs11y2a" path="res://assets/sprites/sprint3/food/plate.png" id="19_plate"]
+[ext_resource type="Texture2D" uid="uid://q8csiakqhucw" path="res://assets/sprites/sprint3/home/desk_laptop.png" id="20_laptop"]
+[ext_resource type="Texture2D" uid="uid://yyokcm6vp213" path="res://assets/sprites/sprint3/home/books_pile.png" id="21_books"]
+[ext_resource type="Texture2D" uid="uid://bdy50y4ey2ryg" path="res://assets/sprites/props/office_home/wall/cork_board.png" id="d2_tex_1"]
+[ext_resource type="Texture2D" uid="uid://d2vtin1livpb6" path="res://assets/sprites/props/meins_export/wall_painting.png" id="d2_tex_2"]
+[ext_resource type="Texture2D" uid="uid://40o1u74uk8ed" path="res://assets/sprites/props/office_home/wall/ac_unit.png" id="d2_tex_3"]
+[ext_resource type="Texture2D" uid="uid://cu84m4crquuek" path="res://assets/sprites/pixel16/rugs/doormat_brown_h.png" id="d2_tex_4"]
+[ext_resource type="Texture2D" uid="uid://7ic7qd05ur67" path="res://assets/sprites/props/food_extra/meals/pizza_slice.png" id="d2_tex_5"]
+[ext_resource type="Texture2D" uid="uid://caic0qdyrryi4" path="res://assets/sprites/props/food_extra/drinks/milkshake.png" id="d2_tex_6"]
+[ext_resource type="Texture2D" uid="uid://vo4inlipktsi" path="res://assets/sprites/pixel16/kitchen/pan_fried_egg.png" id="d2_tex_7"]
+[ext_resource type="Texture2D" uid="uid://bn5dwsel7avh8" path="res://assets/sprites/props/food_extra/anim/coffee_steaming_f1.png" id="d2_tex_8"]
+[ext_resource type="Texture2D" uid="uid://h1dqfh07eoiw" path="res://assets/sprites/props/food_extra/meals/burger.png" id="d2_tex_9"]
+[ext_resource type="Texture2D" uid="uid://c8fwwlj2v7lm6" path="res://assets/sprites/props/office_home/furniture/trash_bin.png" id="d2_tex_10"]
+
+[sub_resource type="RectangleShape2D" id="Shape_tv"]
+size = Vector2(18, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_14x12"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x10"]
+size = Vector2(12, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_20x14"]
+size = Vector2(20, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_10x10"]
+size = Vector2(10, 10)
+
+[sub_resource type="CircleShape2D" id="Inter_24"]
+radius = 24.0
+
+[sub_resource type="RectangleShape2D" id="Shape_d2_10x8"]
+size = Vector2(10, 8)
+
+[node name="StudentHouse" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_room")
+interior_id = &"friend_home_1"
+room_size = Vector2(336, 144)
+door_center_x = 108.0
+dividers = Array[Dictionary]([{
+"door_y0": 72.0,
+"door_y1": 116.0,
+"px": 216.0
+}])
+zones = Array[Dictionary]([{
+"name": "Daginik Ogrenci Salonu",
+"x0": -112.0,
+"x1": 104.0
+}, {
+"name": "Daginik Yatak Odasi",
+"x0": 104.0,
+"x1": 224.0
+}])
+day_bg_texture = ExtResource("3_bg_day")
+night_bg_texture = ExtResource("4_bg_night")
+
+[node name="Visuals" type="Node2D" parent="."]
+z_index = -5
+z_as_relative = false
+
+[node name="RoomBackground" type="Sprite2D" parent="Visuals"]
+texture_filter = 1
+position = Vector2(56, -6)
+texture = ExtResource("3_bg_day")
+metadata/_edit_lock_ = true
+
+[node name="WallClock" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(44, -58)
+texture = ExtResource("5_clock")
+metadata/anim_prefix = "wall_clock"
+metadata/anim_frames = 4
+metadata/anim_fps = 1.5
+metadata/anim_source = "interiors"
+metadata/anim_tag = "wall_clock"
+
+[node name="Stain1" type="Sprite2D" parent="Visuals"]
+modulate = Color(1, 1, 1, 0.92)
+z_index = -4
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-62, 4)
+texture = ExtResource("7_stain1")
+
+[node name="Stain2" type="Sprite2D" parent="Visuals"]
+modulate = Color(1, 1, 1, 0.9)
+z_index = -4
+z_as_relative = false
+texture_filter = 1
+position = Vector2(40, 18)
+texture = ExtResource("8_stain2")
+
+[node name="Stain3" type="Sprite2D" parent="Visuals"]
+modulate = Color(1, 1, 1, 0.88)
+z_index = -4
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-12, 30)
+texture = ExtResource("9_stain3")
+
+[node name="Papers1" type="Sprite2D" parent="Visuals"]
+modulate = Color(1, 1, 1, 0.95)
+z_index = -4
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-42, 26)
+texture = ExtResource("10_papers1")
+
+[node name="Papers2" type="Sprite2D" parent="Visuals"]
+modulate = Color(1, 1, 1, 0.95)
+z_index = -4
+z_as_relative = false
+texture_filter = 1
+position = Vector2(68, 4)
+texture = ExtResource("11_papers2")
+
+[node name="Puddle1" type="Sprite2D" parent="Visuals"]
+modulate = Color(1, 1, 1, 0.88)
+z_index = -4
+z_as_relative = false
+texture_filter = 1
+position = Vector2(132, 18)
+texture = ExtResource("12_puddle1")
+
+[node name="BrokenGlass" type="Sprite2D" parent="Visuals"]
+modulate = Color(1, 1, 1, 0.92)
+z_index = -4
+z_as_relative = false
+texture_filter = 1
+position = Vector2(168, 32)
+texture = ExtResource("13_glass")
+
+[node name="SodaCan1" type="Sprite2D" parent="Visuals"]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-36, -4)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("18_soda")
+
+[node name="Plate" type="Sprite2D" parent="Visuals"]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(46, 24)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("19_plate")
+
+[node name="SodaCan2" type="Sprite2D" parent="Visuals"]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(58, 26)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("18_soda")
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="FriendTV" type="StaticBody2D" parent="Props"]
+position = Vector2(-12, -38)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/FriendTV"]
+texture_filter = 1
+texture = ExtResource("6_tv")
+metadata/anim_prefix = "home/tv"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "sprint3"
+metadata/anim_tag = "friend_tv"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/FriendTV"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_tv")
+
+[node name="Boxes1" type="StaticBody2D" parent="Props"]
+position = Vector2(62, -30)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Boxes1"]
+texture_filter = 1
+texture = ExtResource("14_boxes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Boxes1"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_14x12")
+
+[node name="Boxes2" type="StaticBody2D" parent="Props"]
+position = Vector2(124, 32)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Boxes2"]
+texture_filter = 1
+texture = ExtResource("14_boxes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Boxes2"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_14x12")
+
+[node name="ChairToppled" type="StaticBody2D" parent="Props"]
+position = Vector2(-68, 22)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/ChairToppled"]
+texture_filter = 1
+texture = ExtResource("15_chair")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/ChairToppled"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_12x10")
+
+[node name="MopBucket" type="StaticBody2D" parent="Props"]
+position = Vector2(72, -10)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/MopBucket"]
+texture_filter = 1
+texture = ExtResource("16_mop")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/MopBucket"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_12x10")
+
+[node name="Beanbag" type="StaticBody2D" parent="Props"]
+position = Vector2(-44, -18)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/Beanbag"]
+texture_filter = 1
+texture = ExtResource("17_beanbag")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Beanbag"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_14x12")
+
+[node name="DeskLaptop" type="StaticBody2D" parent="Props"]
+position = Vector2(156, -30)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/DeskLaptop"]
+texture_filter = 1
+texture = ExtResource("20_laptop")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/DeskLaptop"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_20x14")
+
+[node name="BooksPile" type="StaticBody2D" parent="Props"]
+position = Vector2(196, 20)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/BooksPile"]
+texture_filter = 1
+texture = ExtResource("21_books")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BooksPile"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_10x10")
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="door" type="Marker2D" parent="Markers"]
+position = Vector2(-4, 50)
+
+[node name="center" type="Marker2D" parent="Markers"]
+position = Vector2(0, 10)
+
+[node name="player_spawn" type="Marker2D" parent="Markers"]
+position = Vector2(-4, 38)
+
+[node name="flat_door" type="Marker2D" parent="Markers"]
+position = Vector2(-4, 44)
+
+[node name="flat_player" type="Marker2D" parent="Markers"]
+position = Vector2(-28, 20)
+
+[node name="flat_center" type="Marker2D" parent="Markers"]
+position = Vector2(4, 6)
+
+[node name="flat_bedroom_door" type="Marker2D" parent="Markers"]
+position = Vector2(96, 12)
+
+[node name="flat_eng1" type="Marker2D" parent="Markers"]
+position = Vector2(24, -6)
+
+[node name="flat_eng1_clean_a" type="Marker2D" parent="Markers"]
+position = Vector2(-58, 14)
+
+[node name="flat_eng1_clean_b" type="Marker2D" parent="Markers"]
+position = Vector2(58, -10)
+
+[node name="flat_eng2" type="Marker2D" parent="Markers"]
+position = Vector2(48, 16)
+
+[node name="flat_eng3" type="Marker2D" parent="Markers"]
+position = Vector2(24, 26)
+
+[node name="flat_eng4" type="Marker2D" parent="Markers"]
+position = Vector2(-2, 26)
+
+[node name="flat_girl" type="Marker2D" parent="Markers"]
+position = Vector2(-48, -12)
+
+[node name="flat_mafia1" type="Marker2D" parent="Markers"]
+position = Vector2(-18, 36)
+
+[node name="flat_mafia2" type="Marker2D" parent="Markers"]
+position = Vector2(12, 36)
+
+[node name="flat_cam" type="Marker2D" parent="Markers"]
+position = Vector2(0, 8)
+
+[node name="npc_mate_nightlife" type="Marker2D" parent="Markers"]
+position = Vector2(18, -12)
+
+[node name="Interactables" type="Node2D" parent="."]
+visible = false
+
+[node name="ExitDoor" type="Area2D" parent="Interactables"]
+position = Vector2(-4, 56)
+script = ExtResource("2_inter")
+action_id = &"exit"
+prompt_text = "[E] Kapidan Kasabaya Cik"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitDoor"]
+shape = SubResource("Inter_24")
+
+[node name="WatchMatchTV" type="Area2D" parent="Interactables"]
+position = Vector2(-12, -26)
+script = ExtResource("2_inter")
+action_id = &"watch_match_tv"
+prompt_text = "[E] Dagilmis Salondaki TV'den Mac Ozeti Izle"
+linked_prop = NodePath("../../Props/FriendTV")
+linked_offset = Vector2(0, 12)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/WatchMatchTV"]
+shape = SubResource("Inter_24")
+
+[node name="StudentCorkBoard" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-58, -58)
+texture = ExtResource("d2_tex_1")
+metadata/no_shadow = true
+
+[node name="StudentTeamPainting" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-14, -58)
+texture = ExtResource("d2_tex_2")
+metadata/no_shadow = true
+
+[node name="BedroomACUnit" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(143, -58)
+texture = ExtResource("d2_tex_3")
+metadata/no_shadow = true
+
+[node name="EntranceMat" type="Sprite2D" parent="Visuals"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, 52)
+texture = ExtResource("d2_tex_4")
+metadata/no_shadow = true
+
+[node name="TablePizzaSlice" type="Sprite2D" parent="Visuals"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-82, 26)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("d2_tex_5")
+
+[node name="TableMilkshake" type="Sprite2D" parent="Visuals"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-72, 26)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_6")
+
+[node name="KitchenPanEgg" type="Sprite2D" parent="Visuals"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-66, -42)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("d2_tex_7")
+
+[node name="DeskCoffeeSteaming" type="Sprite2D" parent="Props/DeskLaptop"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(8, -5)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("d2_tex_8")
+metadata/anim_prefix = "coffee_steaming"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "food_extra"
+metadata/anim_tag = "coffee_steaming"
+
+[node name="DeskBurger" type="Sprite2D" parent="Props/DeskLaptop"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(1, -5)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_9")
+
+[node name="StudentTrashBin" type="StaticBody2D" parent="Props"]
+position = Vector2(-98, 50)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/StudentTrashBin"]
+texture_filter = 1
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("d2_tex_10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/StudentTrashBin"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_d2_10x8")

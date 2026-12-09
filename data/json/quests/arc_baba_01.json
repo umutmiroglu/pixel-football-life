@@ -1,0 +1,673 @@
+{
+  "quest_id": "arc_baba_01",
+  "title": "Baba — Sekiz Numarali Forma",
+  "schema_version": "2.0",
+  "category": "character_arc_baba",
+  "start_node": "act1_cold_table",
+  "triggers": {
+    "location": "corner_cafe",
+    "player_conditions": {
+      "min_weeks_at_club": 3
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "father": "{father_name}",
+    "baba": "{father_name}",
+    "chairman": "{chairman_name}",
+    "agent": "{agent_name}",
+    "secretary": "{secretary_name} (Sekreter)",
+    "coach": "{coach_name}",
+    "captain": "{captain_name}",
+    "cafe_host": "{cafe_host_name}",
+    "old_friend": "{old_friend_name}",
+    "vet_player": "{vet_player_name}",
+    "kit_man": "Malzemeci"
+  },
+  "nodes": {
+    "act1_cold_table": {
+      "act": 1,
+      "location": "corner_cafe",
+      "sequence": [
+        { "op": "place", "actor": "father", "at": "kahve_baba", "face": "right" },
+        { "op": "place", "actor": "cafe_host", "at": "kahve_host_spot", "face": "left" },
+        { "op": "place", "actor": "player", "at": "kahve_entry", "face": "right" },
+        { "op": "camera", "to": "kahve_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "player", "to": "kahve_player", "speed": 50, "wait": true },
+        { "op": "face", "actor": "player", "toward": "father" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Otur. Kapiyi da cek arkandan, cereyan yapiyor." },
+        { "op": "say", "speaker": "cafe_host", "mood": "mutlu", "text": "Ooo, aslan parcasi gelmis! Gozun aydin {father_name} abi, gazetede adini gorduk oglanin, profesyonel imzayi cakmis! Bu caylar benden!" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Eksik olma {cafe_host_name}. Sen yine de hesaba yaz. Bedava cayin hatiri pahali olur." },
+        { "op": "say", "speaker": "cafe_host", "mood": "mutlu", "text": "Huysuz adam vesselam... Ayagina tas degmesin kocum!" },
+        { "op": "walk", "actor": "cafe_host", "to": "kahve_entry", "speed": 48, "wait": true },
+        { "op": "emote", "actor": "father", "kind": "...", "dur": 0.95, "wait": true },
+        { "op": "face", "actor": "father", "toward": "player" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Evin kombisi dun gece yine su eksiltmis mi?" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Baktim sabah, basinc normaldi baba." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Altindaki contayi sikmak lazim. Kis ortasinda usta bulamazsin." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Hallederim aksam." },
+        { "op": "say", "speaker": "father", "mood": "dusunuyor", "text": "Esofman yeni. Kulup mu verdi, ilk maastan mi kestiler?" },
+        { "op": "say", "speaker": "player", "mood": "mutlu", "text": "Malzemeci dagitti sabah. Kesinti yok. Pazar gunu kadrodayim, hoca ikinci yari alabilirim dedi." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Hımm." },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "\"Hımm\" mı? Bu kadar mı baba? Iki sene altyapida camurda surundum ben bu imza icin." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Imza atmakla topcu olunsa noter katipleri milli takimda oynardi {player_name}." },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Ne yapayim peki? Kahvede oturup butun gun tavani mi izleyeyim?" },
+        { "op": "say", "speaker": "father", "mood": "dusunuyor", "text": "Eski kaleci {ex_keeper_name}'nin oglu gecen hafta sanayide oto elektrikci acti. Iki sene once o da tam senin oturdugun sandalyede oturup \"uc yila buyuk sehirdeyim amca\" diyordu." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Onun akli fikri disaridaydi, idmana gelmiyordu bile." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Geliyordu. Ilk sezon senden erken gidiyordu sahaya. Sonra bir gun yedek biraktilar, ertesi ay kiralik gonderdiler, ucuncu ay adini hatirlayan kalmadi." },
+        { "op": "say", "speaker": "father", "mood": "dusunuyor", "text": "{chairman_name} sozlesmeyi imzalatirken odada miydi?" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Odadaydi. Elimi sikti, sirtimi sivazladi." },
+        { "op": "say", "speaker": "father", "mood": "ciddi", "text": "O adam sana cay ismarlarsa sekerini kendin at {player_name}. O koltukta oturanlar verirken degil, senden bir sey eksiltirken gulumser." }
+      ],
+      "choices": [
+        {
+          "label": "\"Beni kimseyle bir tutma baba. Ben o sahadan oyle cikmayacagim.\"",
+          "next": "act1_end_a",
+          "effects": {
+            "flags_add": ["baba_act1_done", "baba_act1_ambitious"]
+          }
+        },
+        {
+          "label": "\"Yabancı adam bile senden çok sevindi be! Bir kere olsun 'aferin oğlum' desen dilin mi kopar?\"",
+          "next": "act1_end_b",
+          "effects": {
+            "father_affection_delta": -4,
+            "flags_add": ["baba_act1_done", "baba_act1_angry"]
+          }
+        },
+        {
+          "label": "\"Baskanin gulumsemesi umrumda degil. Cikar topumu oynarim, kimseye de borclu kalmam.\"",
+          "next": "act1_end_c",
+          "effects": {
+            "father_affection_delta": 4,
+            "flags_add": ["baba_act1_done", "baba_act1_autonomous"]
+          }
+        }
+      ]
+    },
+    "act1_end_a": {
+      "sequence": [
+        { "op": "emote", "actor": "father", "kind": "...", "dur": 0.85, "wait": true },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Herkes ilk hafta ayni cumleyi kuruyor. Umarim sen son haftada da kurabilirsin. Cayini ic, sogudu." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Aksam gec kalma. Hava donuyor, kombinin altina da bir tas koy damlatirsa." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act2_empty_seat", "location": "waterfront_baba", "delay_days": 2 }
+      }
+    },
+    "act1_end_b": {
+      "sequence": [
+        { "op": "emote", "actor": "player", "kind": "angry", "dur": 0.8, "wait": true },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Sesini indir. Yan masada insanlar var." },
+        { "op": "say", "speaker": "father", "mood": "ciddi", "text": "Disari ciktiginda sirtini sivazlayacak yuz kisi bulacaksin zaten; iki gol at hepsi kardesin olur. Bir kisinin de alkislamamasi lazim ki iki mac kotu gittiginde yere cakilma." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Aksam gec kalma. Kombinin altina da bir tas koy damlatirsa." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act2_empty_seat", "location": "waterfront_baba", "delay_days": 2 }
+      }
+    },
+    "act1_end_c": {
+      "sequence": [
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Dilin kolay donuyor. Ayaklarin da oyle saglam basarsa mesele yok." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Aksam gec kalma. Hava donuyor, kombinin altina da bir tas koy damlatirsa." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act2_empty_seat", "location": "waterfront_baba", "delay_days": 2 }
+      }
+    },
+    "act2_empty_seat": {
+      "act": 2,
+      "location": "waterfront_baba",
+      "sequence": [
+        { "op": "place", "actor": "father", "at": "wf_baba", "face": "down" },
+        { "op": "walk", "actor": "player", "to": "wf_player", "speed": 50, "wait": true },
+        { "op": "face", "actor": "player", "toward": "father" },
+        { "op": "camera", "to": "wf_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Kahveye baktim yoktun." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Icerisi duman altiydi. Hava almaya ciktim." },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Pazar gunu macta gozum kale arkasina takildi. Gelirsin sandim." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Isim vardi. Evde priz gevsemis, onu degistirdim." },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Doksan dakika mi surdu bir priz?" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Sol kanattan yediginiz golde bek oyuncunuz uyudu. Sen de orta sahada topu ayaginda fazla gevelemissin, yetmisten sonra dilin disari cikti." },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.8, "wait": true },
+        { "op": "say", "speaker": "player", "mood": "mutlu", "text": "Bir dakika... Maca gelmedin hani? Ozette orta sahada top geveledigimi gostermezler. Tel orgunun arkasindan mi izledin sen maci?" },
+        { "op": "say", "speaker": "father", "mood": "ciddi", "text": "Sacmalama {player_name}. Kahvede konusuyorlardi, oradan duydum." },
+        { "op": "spawn", "actor": "old_friend", "at": "alley_entry", "face": "right" },
+        { "op": "walk", "actor": "old_friend", "to": "wf_cam", "speed": 38, "wait": true },
+        { "op": "face", "actor": "old_friend", "toward": "player" },
+        { "op": "say", "speaker": "old_friend", "mood": "sakin", "text": "Pardon delikanli... Sen {club_name}'da yeni baslayan cocuksun degil mi?" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Evet abi, sag ol." },
+        { "op": "face", "actor": "father", "toward": "old_friend" },
+        { "op": "emote", "actor": "father", "kind": "!", "dur": 0.75, "wait": true },
+        { "op": "say", "speaker": "old_friend", "mood": "dusunuyor", "text": "Sol ayagini cekisinden tanidim. Topu saklayisin... birine cok benziyor." },
+        { "op": "face", "actor": "old_friend", "toward": "father" },
+        { "op": "emote", "actor": "father", "kind": "...", "dur": 0.9, "wait": true },
+        { "op": "say", "speaker": "father", "mood": "uzgun", "text": "{old_friend_name}..." },
+        { "op": "face", "actor": "old_friend", "toward": "player" },
+        { "op": "say", "speaker": "old_friend", "mood": "sakin", "text": "Yolun acik olsun genc. Ekmegini tastan cikar ama kimsenin lokmasina basma. Hayirli aksamlar." },
+        { "op": "despawn", "actor": "old_friend" },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Baba... Kimdi bu adam? Sen adini soyledin, adam yuzune bile bakmadan arkasini dondu!" },
+        { "op": "say", "speaker": "father", "mood": "ciddi", "text": "Eski bir mesele. Kurcalama." }
+      ],
+      "choices": [
+        {
+          "label": "\"Adam bana bakip 'kimsenin lokmasina basma' dedi! Ne gecti aranizda?\"",
+          "next": "act2_end_a",
+          "effects": { "flags_add": ["baba_act2_pressed"] }
+        },
+        {
+          "label": "\"Zorlamayacagim. Ama kucuk yer burasi baba, sen anlatmazsan disaridan duyarim.\"",
+          "next": "act2_end_b",
+          "effects": { "father_affection_delta": 3, "flags_add": ["baba_act2_calm"] }
+        }
+      ]
+    },
+    "act2_end_a": {
+      "sequence": [
+        { "op": "say", "speaker": "father", "mood": "kizgin", "text": "Uzatma dedim {player_name}! Selam almamakta hakli mi? Yerden goge kadar hakli. Bu kadari sana yeter. Hadi git evine dinlen." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act3_chairmans_offer", "location": "clubhouse", "delay_days": 2 },
+        "schedule_event": { "event_id": "chairman_summon_msg", "delay_days": 2 }
+      }
+    },
+    "act2_end_b": {
+      "sequence": [
+        { "op": "say", "speaker": "father", "mood": "uzgun", "text": "Duyarsin. Taslarin alti hic kurumaz buralarda. Hava sogudu, bacaklarini usutme." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act3_chairmans_offer", "location": "clubhouse", "delay_days": 2 },
+        "schedule_event": { "event_id": "chairman_summon_msg", "delay_days": 2 }
+      }
+    },
+    "act3_chairmans_offer": {
+      "act": 3,
+      "location": "clubhouse",
+      "sequence": [
+        { "op": "place", "actor": "chairman", "at": "ofis_baskan", "face": "down" },
+        { "op": "place", "actor": "agent", "at": "ofis_agent", "face": "left" },
+        { "op": "spawn", "actor": "secretary", "at": "lobi_baba", "face": "right" },
+        { "op": "place", "actor": "player", "at": "lobi_player", "face": "left" },
+        { "op": "camera", "to": "lobi_cam", "dur": 0.40 },
+        { "op": "say", "speaker": "secretary", "mood": "neseli", "text": "Hos geldiniz {player_name} Bey. Baskan iceride menajerinizle gorusuyor, lutfen odaya gecip bekleyin." },
+        { "op": "walk", "actor": "player", "to": "ofis_door", "speed": 62, "wait": true },
+        { "op": "sfx", "name": "door" },
+        { "op": "camera", "to": "ofis_cam", "dur": 0.55 },
+        { "op": "walk", "actor": "player", "to": "ofis_player", "speed": 62, "wait": true },
+        { "op": "face", "actor": "player", "dir": "up" },
+        { "op": "despawn", "actor": "secretary" },
+        { "op": "say", "speaker": "chairman", "mood": "mutlu", "text": "Gel {player_name}, kapiyi kapat." },
+        { "op": "say", "speaker": "agent", "mood": "sakin", "text": "Baskanla senin onunu nasil acacagimizi konusuyorduk. Kadrodaki 32'lik {vet_player_name}'i biliyorsun; iki mac daha ilk 11 cikarsa sozlesmesi otomatik uzuyor, kulubun butcesini kilitliyor." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "{vet_player_name} abi gecen hafta asist yapti baskanim, sahada isini yapiyor." },
+        { "op": "say", "speaker": "chairman", "mood": "ciddi", "text": "Kulup hayir kurumu degil evlat! Yonetim kurulu kadro disi birakmak icin disiplin tutanagi hazirladi: \"Idmanda gencleri eziyor, soyunma odasini karistiriyor\" diye. Hocayi ikna etmemiz icin genc bir oyuncunun sahit imzasi lazim." },
+        { "op": "say", "speaker": "agent", "mood": "sakin", "text": "Suraya iki satir paraf atacaksin, kimse gormeyecek. Pazar gununden itibaren forma senin." },
+        { "op": "say", "speaker": "chairman", "mood": "mutlu", "text": "Ustune bu zarfta 500 lira nakit prim var. Ne diyorsun?" }
+      ],
+      "choices": [
+        {
+          "label": "Tutanagi imzala: \"Ben sahada yukselmek istiyorum baskanim. Nereyi imzaliyoruz?\"",
+          "next": "act3_lobby_dirty",
+          "effects": {
+            "cash_delta": 500,
+            "manager_trust_delta": 6,
+            "media_reputation_delta": 4,
+            "locker_room_morale_delta": -7,
+            "father_affection_delta": -10,
+            "flags_add": ["baba_took_compromise", "baba_hiding_phase"]
+          }
+        },
+        {
+          "label": "Masayi devir: \"Kimsenin ekmegine yalan sahitlik yapmam! Tutanaginiz da zarfiniz da sizin olsun!\"",
+          "next": "act3_lobby_clean_angry",
+          "effects": {
+            "manager_trust_delta": -6,
+            "locker_room_morale_delta": 6,
+            "fan_reputation_delta": 4,
+            "father_affection_delta": 8,
+            "flags_add": ["baba_refused_compromise", "baba_hiding_phase"]
+          }
+        },
+        {
+          "label": "Soguk otonomi: \"Ben futbolcuyum baskanim, idari tutanak imzalamam. Formayi sahada alirim.\"",
+          "next": "act3_lobby_clean_calm",
+          "effects": {
+            "manager_trust_delta": -3,
+            "locker_room_morale_delta": 4,
+            "father_affection_delta": 9,
+            "flags_add": ["baba_refused_compromise", "baba_autonomous_stance", "baba_hiding_phase"]
+          }
+        }
+      ]
+    },
+    "act3_lobby_dirty": {
+      "sequence": [
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "chairman", "mood": "mutlu", "text": "Iste profesyonel kafa! Al su zarfi, koy ic cebine." },
+        { "op": "sfx", "name": "door" },
+        { "op": "flash", "color": "black", "in": 0.14, "hold": 0.16, "out": 0.25 },
+        { "op": "spawn", "actor": "father", "at": "lobi_baba", "face": "right" },
+        { "op": "place", "actor": "chairman", "at": "lobi_cam", "face": "left" },
+        { "op": "place", "actor": "player", "at": "lobi_player", "face": "left" },
+        { "op": "camera", "to": "lobi_cam", "dur": 0.4 },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.8, "wait": true },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Baba?!" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Evde kislik montunu unutmussun. Yagmur basladi diye birakip gidecektim..." },
+        { "op": "say", "speaker": "chairman", "mood": "mutlu", "text": "Vay, {father_name}! Yillar oldu be! Merak etme, senin oglan da tipki senin gencligin gibi akilli cikti! Iceride buyuklerin sozunden cikmayacagini gosterdi, formayi kapti!" },
+        { "op": "place", "actor": "chairman", "at": "ofis_baskan", "face": "down" },
+        { "op": "emote", "actor": "father", "kind": "...", "dur": 1.0, "wait": true },
+        { "op": "say", "speaker": "player", "mood": "endise", "text": "Baba, dinle bir, dusundugun gibi degil..." },
+        { "op": "say", "speaker": "father", "mood": "uzgun", "text": "Usumezsin artik. Sirtini kalin yere dayamissin. Haydi git." },
+        { "op": "walk", "actor": "father", "to": "lobi_door", "speed": 42, "wait": true },
+        { "op": "despawn", "actor": "father" }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act4a_empty_locker", "location": "locker_room_pre_match", "delay_days": 2 }
+      }
+    },
+    "act3_lobby_clean_angry": {
+      "sequence": [
+        { "op": "emote", "actor": "player", "kind": "angry", "dur": 0.8, "wait": true },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "Ses tonuna dikkat et cocuk! Kulubede cururken o gururun seni isitacak mi gorecegiz! Cik disari!" },
+        { "op": "spawn", "actor": "father", "at": "lobi_baba", "face": "right" },
+        { "op": "walk", "actor": "player", "to": "ofis_door", "speed": 68, "wait": true },
+        { "op": "sfx", "name": "door" },
+        { "op": "camera", "to": "lobi_cam", "dur": 0.55 },
+        { "op": "walk", "actor": "player", "to": "lobi_player", "speed": 68, "wait": true },
+        { "op": "face", "actor": "player", "toward": "father" },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Baba? Sen ne zaman geldin?" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Iceride bagirdigin yerde geldim." },
+        { "op": "emote", "actor": "father", "kind": "...", "dur": 0.9, "wait": true },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Yirmi iki yasindayken nasil boyle dik durabildin be evladim... Aferin sana. Al su montu giy, disarisi soguk." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act4b_heavy_training", "location": "training_ground_exit", "delay_days": 2 }
+      }
+    },
+    "act3_lobby_clean_calm": {
+      "sequence": [
+        { "op": "say", "speaker": "chairman", "mood": "ciddi", "text": "Fazla dik duran dal ruzgarda cabuk kirilir {player_name}. Zarfa dokunmadigina pisman olma." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Iyi gunler baskanim." },
+        { "op": "spawn", "actor": "father", "at": "lobi_baba", "face": "right" },
+        { "op": "walk", "actor": "player", "to": "ofis_door", "speed": 58, "wait": true },
+        { "op": "sfx", "name": "door" },
+        { "op": "camera", "to": "lobi_cam", "dur": 0.55 },
+        { "op": "walk", "actor": "player", "to": "lobi_player", "speed": 58, "wait": true },
+        { "op": "face", "actor": "player", "toward": "father" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Montunu unutmussun evde. Iceriden {agent_name} surati bes karis cikti az once. Ne istediler?" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "{vet_player_name} abiyi harcamak icin imza istediler. Kavga etmedim, imzalamadim, ciktim." },
+        { "op": "emote", "actor": "father", "kind": "...", "dur": 0.9, "wait": true },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Bu yasta nasil boyle dik durabildin be evladim... Aferin sana. Al montunu, usutme." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act4b_heavy_training", "location": "training_ground_exit", "delay_days": 2 }
+      }
+    },
+    "act4a_empty_locker": {
+      "act": 4,
+      "location": "locker_room_pre_match",
+      "sequence": [
+        { "op": "spawn", "actor": "vet_player", "at": "locker_vet", "face": "left" },
+        { "op": "place", "actor": "captain", "at": "locker_capt", "face": "right" },
+        { "op": "place", "actor": "player", "at": "locker_player", "face": "right" },
+        { "op": "say", "speaker": "captain", "mood": "ciddi", "text": "Kolay gelsin genc. Ilk 11 yelegin askida, malzemeci utulemis." },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "{vet_player_name} abi... Nereye?" },
+        { "op": "say", "speaker": "vet_player", "mood": "sakin", "text": "Disiplin kurulu kadro disi birakti kardesim. \"Gencleri eziyormusum\" idmanda. Altinda da takim icinden sahit parafi varmis." },
+        { "op": "say", "speaker": "player", "mood": "endise", "text": "Abi ben... yonetim zaten kararini vermisti..." },
+        { "op": "say", "speaker": "vet_player", "mood": "uzgun", "text": "Elbette vermisti. Onlar hep karar verir, sadece tetigi cekecek taze bir parmak ararlar." },
+        { "op": "say", "speaker": "vet_player", "mood": "sakin", "text": "Pazar gunu sag icte oynarken cime dikkat et, ceza yayi onu cukurdur, bilegini dondurme. Haydi kalin saglicakla." },
+        { "op": "walk", "actor": "vet_player", "to": "locker_door", "speed": 42, "wait": true },
+        { "op": "despawn", "actor": "vet_player" }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act5_empty_chair", "location": "corner_cafe", "delay_days": 2 }
+      }
+    },
+    "act4b_heavy_training": {
+      "act": 4,
+      "location": "training_ground_exit",
+      "sequence": [
+        { "op": "place", "actor": "coach", "at": "train_coach", "face": "down" },
+        { "op": "spawn", "actor": "vet_player", "at": "train_capt", "face": "left" },
+        { "op": "place", "actor": "player", "at": "train_player", "face": "up" },
+        { "op": "say", "speaker": "coach", "mood": "kizgin", "text": "{player_name}! Yarin sabah herkesten yarim saat erken gelip kondisyon kosacaksin! Baskan form grafigini begenmiyor!" },
+        { "op": "walk", "actor": "vet_player", "to": "train_coach", "speed": 48, "wait": true },
+        { "op": "face", "actor": "vet_player", "toward": "player" },
+        { "op": "say", "speaker": "vet_player", "mood": "sakin", "text": "Al su suyu ic. Bugun seni bilerek pestilini cikarana kadar kosturdu." },
+        { "op": "say", "speaker": "player", "mood": "yorgun", "text": "Sag ol abi. Alisiriz." },
+        { "op": "say", "speaker": "vet_player", "mood": "ciddi", "text": "Sekreterlikteki cocuk citlatti sabah. Baskan benim biletimi kesmek icin senin onune kagit koymus. Elini surmemissin, primin de yanmis." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Lafi bile olmaz abi. Sahada kim hak ediyorsa o oynar." },
+        { "op": "say", "speaker": "vet_player", "mood": "mutlu", "text": "Bu kulupte yirmi kisiyle top oynadim, arkami kollayan iki kisi cikmadi. Babani da tanirim uzaktan; burnundan kil aldirmaz ama saglam evlat yetistirmis. Hafta sonu arkani bana birak." },
+        { "op": "despawn", "actor": "vet_player" }
+      ],
+      "effects": {
+        "stamina_delta": 6,
+        "locker_room_morale_delta": 5,
+        "unlock_trigger": { "node_id": "act5_empty_chair", "location": "corner_cafe", "delay_days": 2 }
+      }
+    },
+    "act5_empty_chair": {
+      "act": 5,
+      "location": "corner_cafe",
+      "sequence": [
+        { "op": "place", "actor": "cafe_host", "at": "kahve_host_spot", "face": "left" },
+        { "op": "place", "actor": "player", "at": "kahve_entry", "face": "right" },
+        { "op": "camera", "to": "kahve_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "player", "to": "kahve_player", "speed": 50, "wait": true },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Babam ugramadi mi bugun? Masasi bos." },
+        { "op": "say", "speaker": "cafe_host", "mood": "dusunuyor", "text": "Dort gundur adim atmiyor vallahi. Gecen aksam kapi onunden gecti, iceri seslendim, duymazdan geldi. Hayirdir, araniz mi bozuk?" },
+        { "op": "walk", "actor": "player", "to": "kahve_photo", "speed": 44, "wait": true },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.8, "wait": true },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Su duvardaki sararmis kadro fotografi kac senesinden?" },
+        { "op": "say", "speaker": "cafe_host", "mood": "sakin", "text": "Doksan dokuz sampiyonu o kadro! Sag altta comelmis on numara senin peder. Firtina gibiydi o sene." },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Yaninda kolunu omzuna attigi sekiz numara... Gecen gun sahilde ayagini suruyerek gecen abi degil mi bu?!" },
+        { "op": "say", "speaker": "cafe_host", "mood": "endise", "text": "{old_friend_name} o... Karistirma orasini kocum. O fotograf cekildikten bir hafta sonra ikisinin de hayati kaydi. Her aksamustu iskele tarafinda oturur, cok merak ediyorsan git kendisinden dinle." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act5_friend_router", "location": "waterfront_old_friend", "delay_days": 0 }
+      }
+    },
+    "act5_friend_router": {
+      "redirect_by_flag": [
+        { "flag": "baba_took_compromise", "node_id": "act5_friend_dirty" },
+        { "flag": "", "node_id": "act5_friend_clean" }
+      ]
+    },
+    "act5_friend_dirty": {
+      "act": 5,
+      "location": "waterfront_old_friend",
+      "sequence": [
+        { "op": "place", "actor": "old_friend", "at": "wf_baba", "face": "down" },
+        { "op": "walk", "actor": "player", "to": "wf_player", "speed": 50, "wait": true },
+        { "op": "face", "actor": "player", "toward": "old_friend" },
+        { "op": "face", "actor": "old_friend", "toward": "player" },
+        { "op": "camera", "to": "wf_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "player", "mood": "ciddi", "text": "{old_friend_name} abi. Kahvedeki doksan dokuz fotografini gordum. On numarayla sekiz numara yan yana." },
+        { "op": "say", "speaker": "old_friend", "mood": "ciddi", "text": "Kulagima calindi bu arada; kulupte emektar {vet_player_name}'i tutanakla yemisler, yerine sen gecmissin. Kan cekmis delikanli." },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.85, "wait": true },
+        { "op": "say", "speaker": "player", "mood": "uzgun", "text": "Anlat abi. Doksan dokuzda babam sana ne yapti?" },
+        { "op": "say", "speaker": "old_friend", "mood": "dusunuyor", "text": "Ikimiz de yirmi iki yasindaydik, cebimizde yol parasi yoktu. Buyuk sehirden gozlemci geldi, tek kisilik kontenjan vardi, listeye beni yazdi. O gece babanla bizim evde sabaha kadar cay ictik, rahmetli annem ikimize menemen yapti." },
+        { "op": "say", "speaker": "old_friend", "mood": "uzgun", "text": "Sabah kulube gittim; {chairman_name} o zamanlar genc bir menajer cantacisiydi. Masaya sahte bir tutanak koymuslar: \"Dun gece pavyonda kavga cikardi\" diye. Baban tam arkamda duruyordu. Tek bir cumle etse, \"sabaha kadar benimleydi\" dese tezgah cokecekti." },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.85, "wait": true },
+        { "op": "say", "speaker": "old_friend", "mood": "sakin", "text": "Yere bakti, sustu. Iki gun sonra da benim gidecegim sehir kulubune kendisi imza atti. Ama uc ay sonra her seyi birakip kasabaya dondu, bir daha topa ayagini surmedi. Niye biraktigini yirmi bes yildir ben bile bilmiyorum." }
+      ],
+      "effects": {
+        "flags_add": ["baba_found_old_friend"],
+        "unlock_trigger": { "node_id": "act6a_leash", "location": "clubhouse", "delay_days": 2 }
+      }
+    },
+    "act5_friend_clean": {
+      "act": 5,
+      "location": "waterfront_old_friend",
+      "sequence": [
+        { "op": "place", "actor": "old_friend", "at": "wf_baba", "face": "down" },
+        { "op": "walk", "actor": "player", "to": "wf_player", "speed": 50, "wait": true },
+        { "op": "face", "actor": "player", "toward": "old_friend" },
+        { "op": "face", "actor": "old_friend", "toward": "player" },
+        { "op": "camera", "to": "wf_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "{old_friend_name} abi. Kahvedeki doksan dokuz fotografini gordum. On numarayla sekiz numara yan yana." },
+        { "op": "say", "speaker": "old_friend", "mood": "sakin", "text": "Kulagima calindi bu arada; {chairman_name} onune tutanak koymus, elinin tersiyle itmissin. Babana cekmemissin, gozunden belliydi zaten." },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Anlat abi. Doksan dokuzda babam sana ne yapti?" },
+        { "op": "say", "speaker": "old_friend", "mood": "dusunuyor", "text": "Kotu adam degildi baban. Ikimiz de yirmi iki yasindaydik, cebimizde yol parasi yoktu. Buyuk sehirden gozlemci geldi, tek kisilik kontenjan vardi, listeye beni yazdi. O gece babanla bizim evde sabaha kadar cay ictik, rahmetli annem ikimize menemen yapti." },
+        { "op": "say", "speaker": "old_friend", "mood": "uzgun", "text": "Sabah kulube gittim; {chairman_name} o zamanlar genc bir menajer cantacisiydi. Masaya sahte bir tutanak koymuslar: \"Dun gece pavyonda kavga cikardi\" diye. Baban tam arkamda duruyordu. Tek bir cumle etse tezgah cokecekti." },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.85, "wait": true },
+        { "op": "say", "speaker": "old_friend", "mood": "sakin", "text": "Yere bakti, sustu. Iki gun sonra da benim gidecegim sehir kulubune imza atti. Ama uc ay sonra her seyi birakip bavuluyla kasabaya dondu, bir daha topa ayagini surmedi. Git babani bul, gerisini sana anlatsin." }
+      ],
+      "effects": {
+        "flags_remove": ["baba_hiding_phase"],
+        "flags_add": ["baba_found_old_friend"],
+        "unlock_trigger": { "node_id": "act6b_mirror", "location": "corner_cafe", "delay_days": 2 }
+      }
+    },
+    "act6a_leash": {
+      "act": 6,
+      "location": "clubhouse",
+      "sequence": [
+        { "op": "place", "actor": "chairman", "at": "ofis_baskan", "face": "down" },
+        { "op": "place", "actor": "player", "at": "ofis_player", "face": "up" },
+        { "op": "camera", "to": "ofis_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "chairman", "mood": "ciddi", "text": "Gel bakalim yildiz adayi. Bu hafta takim primlerini erteledik diye {captain_name} soyunma odasinda kazan kaldiriyormus. Iceride kim ne konusuyor, bana isim isim getireceksin." },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Baskanim ben muhbir miyim?! Gecen sefer sadece tek seferlik paraf dediniz!" },
+        { "op": "say", "speaker": "chairman", "mood": "sakin", "text": "{vet_player_name}'in dosyasindaki imzan cekmecemde duruyor {player_name}. Bu gemiye bir kez bindin mi inemezsin. Ya iceriden haber getirir 800 lira ozel primini alirsin, ya da o imzani soyunma odasinin panosuna asarim!" }
+      ],
+      "choices": [
+        {
+          "label": "\"Anlasildi baskanim. Soyunma odasinda kim konusuyorsa bildirecegim.\"",
+          "next": "act6a_break_forever",
+          "effects": {
+            "cash_delta": 800,
+            "manager_trust_delta": 6,
+            "locker_room_morale_delta": -12,
+            "father_affection_delta": -30,
+            "flags_add": ["baba_forever_broken"]
+          }
+        },
+        {
+          "label": "\"As panoya baskan! Simdi kendim inip soyunma odasina her seyi anlatacagim!\"",
+          "next": "act6a_redeem",
+          "effects": {
+            "cash_delta": -600,
+            "manager_trust_delta": -10,
+            "locker_room_morale_delta": 8,
+            "father_affection_delta": 14,
+            "flags_remove": ["baba_hiding_phase"],
+            "flags_add": ["baba_redeemed_scars", "baba_confessed_truth"]
+          }
+        }
+      ]
+    },
+    "act6a_break_forever": {
+      "sequence": [
+        { "op": "flash", "color": "black", "in": 0.16, "hold": 0.18, "out": 0.28 },
+        { "op": "spawn", "actor": "father", "at": "lobi_baba", "face": "right" },
+        { "op": "place", "actor": "player", "at": "lobi_player", "face": "left" },
+        { "op": "camera", "to": "lobi_cam", "dur": 0.4 },
+        { "op": "say", "speaker": "father", "mood": "ciddi", "text": "{old_friend_name} ile konustugunu duydum. Bugun de kulupte ikinci kez el sikismissin." },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Sen yirmi iki yasinda korkup yari yolda kacmissin baba! Ben kacmayacagim, bu dunyanin kurali buysa sonuna kadar oynayacagim!" },
+        { "op": "emote", "actor": "father", "kind": "...", "dur": 1.0, "wait": true },
+        { "op": "say", "speaker": "father", "mood": "uzgun", "text": "Ben ucuncu haftada ilk golumu attiktan sonra soyunma odasi lavabosunda aynaya baktim {player_name}. Karsimdaki yuz midemi bulandirdi, kustum da kactim. Sen aynaya bakip kusmuyorsan... benim sana soyleyecek tek kelimem kalmadi." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Yolun acik olsun. Bir daha kapimi calma." },
+        { "op": "walk", "actor": "father", "to": "lobi_door", "speed": 40, "wait": true },
+        { "op": "despawn", "actor": "father" }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act7_router", "location": "home_interior", "delay_days": 3, "min_season": 2 }
+      }
+    },
+    "act6a_redeem": {
+      "sequence": [
+        { "op": "flash", "color": "black", "in": 0.16, "hold": 0.18, "out": 0.28 },
+        { "op": "spawn", "actor": "father", "at": "lobi_baba", "face": "right" },
+        { "op": "place", "actor": "player", "at": "lobi_player", "face": "left" },
+        { "op": "camera", "to": "lobi_cam", "dur": 0.4 },
+        { "op": "say", "speaker": "player", "mood": "yorgun", "text": "Kadro disi biraktilar baba. {vet_player_name} abiden de kaptandan da ozur diledim, ceza kestiler. Bitti herhalde kariyerim." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Bitmedi. Yirmi bes yil once ben ilk golumu attigim gece soyunma odasi lavabosunda aynaya bakip kendi yuzumden igrendim, ertesi sabah kactim." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Sen kacmadin {player_name}; yedigin haltin bedelini odeyip temizledin. Zor olan dusmek degil, kendi elinle o camurdan cikmaktir. Gel, kahvede iki cay icelim, yeniden baslariz." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act7_router", "location": "home_interior", "delay_days": 3, "min_season": 2 }
+      }
+    },
+    "act6b_mirror": {
+      "act": 6,
+      "location": "corner_cafe",
+      "sequence": [
+        { "op": "place", "actor": "father", "at": "kahve_baba", "face": "right" },
+        { "op": "place", "actor": "player", "at": "kahve_entry", "face": "right" },
+        { "op": "camera", "to": "kahve_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "player", "to": "kahve_player", "speed": 48, "wait": true },
+        { "op": "face", "actor": "player", "toward": "father" },
+        { "op": "face", "actor": "father", "toward": "player" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "{old_friend_name} abiyle konustum baba. Doksan dokuz gecesini, menemeni, sabahki tutanagi... Hepsini biliyorum." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Anlatti sonunda demek." },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Sadece tek bir seyi bilmiyor. Imzayi attiktan uc ay sonra neden her seyi birakip dondugunu." },
+        { "op": "emote", "actor": "father", "kind": "...", "dur": 0.95, "wait": true },
+        { "op": "say", "speaker": "father", "mood": "uzgun", "text": "Fakirdik {player_name}. {chairman_name} kulagima \"konusursan ikinizi de yakarlar\" diye fisildadi, inanmak isime geldi. Gittim buyuk sehire. Ucuncu hafta ilk golumu attim, yirmi bin kisi adimi bagirdi." },
+        { "op": "say", "speaker": "father", "mood": "uzgun", "text": "Mac bitti, soyunma odasinda herkes sirtima vuruyor. Elimi yikamak icin lavaboya girdim, basimi kaldirip aynaya baktim... Aynada ben yoktum. En yakin kardesinin lokmasini yutmus bir yabanci bana bakiyordu. Oldugum yerde lavaboya kustum. Sabah ilk otobusle dondum." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Sana o yuzden soguk davrandim bunca yil. Sakatlanmandan korkmadim ben evladim... Kazanmak icin benim donustugum adama donusmenden odum koptu. Ama sen gecen gun o odada benim yirmi iki yasimda yapamadigimi yaptin." }
+      ],
+      "choices": [
+        {
+          "label": "\"Yirmi bes yil yetti baba. Kalk, simdi sahile {old_friend_name} abinin yanina gidiyoruz.\"",
+          "next": "act6b_reunion",
+          "effects": {
+            "father_affection_delta": 10,
+            "flags_add": ["baba_confessed_truth", "baba_friend_reconciled"]
+          }
+        },
+        {
+          "label": "\"Bu senin borcun baba, ben araniza giremem. Ama bir gun yanina gidersen kapiya kadar seninle yururum.\"",
+          "next": "act6b_autonomous",
+          "effects": {
+            "father_affection_delta": 8,
+            "flags_add": ["baba_confessed_truth", "baba_autonomous_ending"]
+          }
+        }
+      ]
+    },
+    "act6b_reunion": {
+      "sequence": [
+        { "op": "say", "speaker": "father", "mood": "uzgun", "text": "Yuzum yok ki karsisina cikmaya... Ama haklisin, mezara kadar tasiyamam bunu." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Yarin ikindi vakti iskelede oluyor. Yalniz birakmam seni." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act7_router", "location": "home_interior", "delay_days": 3, "min_season": 2 }
+      }
+    },
+    "act6b_autonomous": {
+      "sequence": [
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Haklisin. Kendi dugumumu kendim cozecegim. Sag ol evladim." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act7_router", "location": "home_interior", "delay_days": 3, "min_season": 2 }
+      }
+    },
+    "act7_router": {
+      "redirect_by_flag": [
+        { "flag": "baba_forever_broken", "node_id": "act7a_silent_door" },
+        { "flag": "", "node_id": "act7b_eight_hour_bus" }
+      ]
+    },
+    "act7a_silent_door": {
+      "act": 7,
+      "location": "home_interior",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "home_player", "face": "down" },
+        { "op": "wait", "sec": 1.2 },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 1.0, "wait": true },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Gelen giden yok... Daha iyi. Kafam rahat." }
+      ],
+      "effects": {
+        "unlock_trigger": { "node_id": "act8_router", "location": "locker_room_pre_match", "delay_days": 5, "min_season": 2 }
+      }
+    },
+    "act7b_eight_hour_bus": {
+      "act": 7,
+      "location": "home_interior",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "home_player", "face": "down" },
+        { "op": "sfx", "name": "door" },
+        { "op": "spawn", "actor": "father", "at": "home_door_in", "face": "up" },
+        { "op": "walk", "actor": "father", "to": "home_baba", "speed": 44, "wait": true },
+        { "op": "face", "actor": "father", "toward": "player" },
+        { "op": "face", "actor": "player", "toward": "father" },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.85, "wait": true },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Baba?! Bu saatte burada ne isin var? Sekiz saatlik yol gelmissin!" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Otobus koltugunda belim tutuldu zaten, kapida mi bekleteceksin? Gec iceri, caydanliga su koy." },
+        { "op": "say", "speaker": "player", "mood": "uzgun", "text": "Gazeteleri gordun tabii... Butun ihale bana kaldi baba, kendi hatam bile degildi! Hadi soyle, \"ben sana bu isin sonu yok demistim\" de!" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Onu demeye sekiz saat yol gelinmez {player_name}. Kasaba firinindan sicak ekmekle tulum peyniri getirdim, tek basina bayat ekmek kemirme diye geldim." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Her seyi dogru yaparsin, top cime takilir direge carpar. Hayat boyle bir yer. Ama sen kimseyi satmadan yenildin. Benim gozumde ilk kez bugun gercek topcu oldun. Hadi koy su cayi." }
+      ],
+      "effects": {
+        "stamina_delta": 14,
+        "father_affection_delta": 10,
+        "flags_add": ["baba_act7_bread_peace"],
+        "unlock_trigger": { "node_id": "act8_router", "location": "locker_room_pre_match", "delay_days": 5, "min_season": 2 }
+      }
+    },
+    "act8_router": {
+      "redirect_by_flag": [
+        { "flag": "baba_forever_broken", "node_id": "act8_final_4_broken_mirror" },
+        { "flag": "baba_redeemed_scars", "node_id": "act8_final_3_redeemed" },
+        { "flag": "baba_friend_reconciled", "node_id": "act8_final_1_full_peace" },
+        { "flag": "", "node_id": "act8_final_2_autonomous" }
+      ]
+    },
+    "act8_final_1_full_peace": {
+      "act": 8,
+      "location": "locker_room_pre_match",
+      "sequence": [
+        { "op": "spawn", "actor": "father", "at": "locker_baba", "face": "right" },
+        { "op": "place", "actor": "player", "at": "locker_player", "face": "left" },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.85, "wait": true },
+        { "op": "say", "speaker": "player", "mood": "mutlu", "text": "Baba?! Sen stada girmezdin..." },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Girmem saniyordum. {old_friend_name} kolumdan surukledi, yukarida kale arkasinda yer tutuyor simdi ikimize." },
+        { "op": "say", "speaker": "father", "mood": "mutlu", "text": "Su eski bilekligi yirmi iki yasimdan beri cekmecede sakliyordum, cantanda dursun. Bugun skora bakma oglum. Cik, cocukken sokakta nasil oynuyorsan oyle oyna. Mac sonu caylar benden." },
+        { "op": "despawn", "actor": "father" }
+      ],
+      "effects": {
+        "stamina_delta": 15,
+        "father_affection_delta": 12,
+        "flags_add": ["baba_arc_completed", "baba_ending_full_peace"]
+      },
+      "is_ending": true
+    },
+    "act8_final_2_autonomous": {
+      "act": 8,
+      "location": "locker_room_pre_match",
+      "sequence": [
+        { "op": "spawn", "actor": "father", "at": "locker_baba", "face": "right" },
+        { "op": "place", "actor": "player", "at": "locker_player", "face": "left" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Fazla vaktini almayacagim, hoca iceride bekliyordur. Kale arkasi en ust siradayim, bitis dudugunden bes dakika once cikarim." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Cikma. Bitince yukari bakacagim." },
+        { "op": "say", "speaker": "father", "mood": "mutlu", "text": "Bakalim. Kendi cizgini hic bozmadin {player_name}. Bugun kupa gelse de gelmese de benim icim rahat. Haydi isinin basina." },
+        { "op": "despawn", "actor": "father" }
+      ],
+      "effects": {
+        "stamina_delta": 12,
+        "father_affection_delta": 8,
+        "flags_add": ["baba_arc_completed", "baba_ending_autonomous"]
+      },
+      "is_ending": true
+    },
+    "act8_final_3_redeemed": {
+      "act": 8,
+      "location": "locker_room_pre_match",
+      "sequence": [
+        { "op": "spawn", "actor": "father", "at": "locker_baba", "face": "right" },
+        { "op": "place", "actor": "player", "at": "locker_player", "face": "left" },
+        { "op": "say", "speaker": "father", "mood": "sakin", "text": "Bir kere ayagin kaydi ama kendi elinle o camurdan ciktin evladim. Kale arkasi en ust siradayim, mac sonu caya bekliyorum." },
+        { "op": "despawn", "actor": "father" }
+      ],
+      "effects": {
+        "stamina_delta": 12,
+        "father_affection_delta": 8,
+        "flags_add": ["baba_arc_completed", "baba_ending_redeemed"]
+      },
+      "is_ending": true
+    },
+    "act8_final_4_broken_mirror": {
+      "act": 8,
+      "location": "locker_room_pre_match",
+      "sequence": [
+        { "op": "spawn", "actor": "kit_man", "at": "locker_baba", "face": "right" },
+        { "op": "place", "actor": "player", "at": "locker_player", "face": "left" },
+        { "op": "say", "speaker": "kit_man", "mood": "sakin", "text": "Kaptan, disarida yaslica bir bey bunu sana vermemi istedi. Iceri girmesini soyledim ama kabul etmedi." },
+        { "op": "despawn", "actor": "kit_man" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.95, "wait": true },
+        { "op": "say", "speaker": "player", "mood": "uzgun", "text": "\"Istedigin zirveye ciktin. Umarim bu gece soyunma odasinda aynaya baktiginda gordugun yuzle barisabilirsin.\"" }
+      ],
+      "effects": {
+        "flags_add": ["baba_arc_completed", "baba_ending_broken_mirror"]
+      },
+      "is_ending": true
+    }
+  },
+  "scheduled_events": {
+    "chairman_summon_msg": {
+      "delivery_channel": "home_pc_messages",
+      "sender": "{chairman_name}",
+      "title": "Ozel Gorusme — Kulup Evi",
+      "text": "{player_name}, bugun musait oldugunda Kulup Evi'ndeki ofisime ugra. Senin kariyerin ve kadro planlamasi hakkinda bas basa konusalim."
+    }
+  }
+}

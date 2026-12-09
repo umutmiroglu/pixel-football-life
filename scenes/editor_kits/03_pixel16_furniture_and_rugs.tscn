@@ -1,0 +1,4533 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://cpoyb6w0cklb7" path="res://assets/sprites/pixel16/interiors/armchair_blue_down.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://c4b4ojl8futqi" path="res://assets/sprites/pixel16/interiors/armchair_blue_side.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://bss2r5eaqugcq" path="res://assets/sprites/pixel16/interiors/armchair_blue_up.png" id="3_tex"]
+[ext_resource type="Texture2D" uid="uid://c552kl407hvqo" path="res://assets/sprites/pixel16/interiors/armchair_green_down.png" id="4_tex"]
+[ext_resource type="Texture2D" uid="uid://cndkhw5fds1y" path="res://assets/sprites/pixel16/interiors/armchair_green_side.png" id="5_tex"]
+[ext_resource type="Texture2D" uid="uid://b3mre41c7cgip" path="res://assets/sprites/pixel16/interiors/armchair_green_up.png" id="6_tex"]
+[ext_resource type="Texture2D" uid="uid://dr3fkmmfkxvtg" path="res://assets/sprites/pixel16/interiors/armchair_mustard_down.png" id="7_tex"]
+[ext_resource type="Texture2D" uid="uid://dw47clsgphing" path="res://assets/sprites/pixel16/interiors/armchair_mustard_side.png" id="8_tex"]
+[ext_resource type="Texture2D" uid="uid://bw2uccxnrus1p" path="res://assets/sprites/pixel16/interiors/armchair_mustard_up.png" id="9_tex"]
+[ext_resource type="Texture2D" uid="uid://bg2siwtyb6or5" path="res://assets/sprites/pixel16/interiors/armchair_wood_brown_down.png" id="10_tex"]
+[ext_resource type="Texture2D" uid="uid://ocjbssychqmu" path="res://assets/sprites/pixel16/interiors/armchair_wood_brown_side.png" id="11_tex"]
+[ext_resource type="Texture2D" uid="uid://dgrftai057h8a" path="res://assets/sprites/pixel16/interiors/armchair_wood_brown_up.png" id="12_tex"]
+[ext_resource type="Texture2D" uid="uid://dql201trs4bff" path="res://assets/sprites/pixel16/interiors/armchair_wood_pink_down.png" id="13_tex"]
+[ext_resource type="Texture2D" uid="uid://cmofwsolguj6k" path="res://assets/sprites/pixel16/interiors/armchair_wood_pink_side.png" id="14_tex"]
+[ext_resource type="Texture2D" uid="uid://bd0cqubi8860o" path="res://assets/sprites/pixel16/interiors/armchair_wood_pink_up.png" id="15_tex"]
+[ext_resource type="Texture2D" uid="uid://40nca7iy16vh" path="res://assets/sprites/pixel16/interiors/armchair_wood_slate_down.png" id="16_tex"]
+[ext_resource type="Texture2D" uid="uid://bnbvy3q2kmim7" path="res://assets/sprites/pixel16/interiors/armchair_wood_slate_side.png" id="17_tex"]
+[ext_resource type="Texture2D" uid="uid://diknjnyvxdnua" path="res://assets/sprites/pixel16/interiors/armchair_wood_slate_up.png" id="18_tex"]
+[ext_resource type="Texture2D" uid="uid://ccrosp302vv13" path="res://assets/sprites/pixel16/interiors/sofa_blue_down.png" id="19_tex"]
+[ext_resource type="Texture2D" uid="uid://dpvmv6op1yjmb" path="res://assets/sprites/pixel16/interiors/sofa_blue_side.png" id="20_tex"]
+[ext_resource type="Texture2D" uid="uid://c8p3hu1qqk0yl" path="res://assets/sprites/pixel16/interiors/sofa_blue_up.png" id="21_tex"]
+[ext_resource type="Texture2D" uid="uid://bsisynphgwcma" path="res://assets/sprites/pixel16/interiors/sofa_green_down.png" id="22_tex"]
+[ext_resource type="Texture2D" uid="uid://c8fjpp8nrlrdd" path="res://assets/sprites/pixel16/interiors/sofa_green_side.png" id="23_tex"]
+[ext_resource type="Texture2D" uid="uid://b3royhbxlyu2s" path="res://assets/sprites/pixel16/interiors/sofa_green_up.png" id="24_tex"]
+[ext_resource type="Texture2D" uid="uid://dkh8w4lghmm0f" path="res://assets/sprites/pixel16/interiors/sofa_mustard_down.png" id="25_tex"]
+[ext_resource type="Texture2D" uid="uid://d3vhw2psbxsvi" path="res://assets/sprites/pixel16/interiors/sofa_mustard_side.png" id="26_tex"]
+[ext_resource type="Texture2D" uid="uid://bd54ml1vhxbf7" path="res://assets/sprites/pixel16/interiors/sofa_mustard_up.png" id="27_tex"]
+[ext_resource type="Texture2D" uid="uid://8tv1j5mcxxu8" path="res://assets/sprites/pixel16/interiors/sofa_wood_brown_down.png" id="28_tex"]
+[ext_resource type="Texture2D" uid="uid://brds55ixgc6ar" path="res://assets/sprites/pixel16/interiors/sofa_wood_brown_side.png" id="29_tex"]
+[ext_resource type="Texture2D" uid="uid://cwjx3yfee7544" path="res://assets/sprites/pixel16/interiors/sofa_wood_brown_up.png" id="30_tex"]
+[ext_resource type="Texture2D" uid="uid://dmg1c54rxu8fa" path="res://assets/sprites/pixel16/interiors/sofa_wood_pink_down.png" id="31_tex"]
+[ext_resource type="Texture2D" uid="uid://dgebc2l1d1yde" path="res://assets/sprites/pixel16/interiors/sofa_wood_pink_side.png" id="32_tex"]
+[ext_resource type="Texture2D" uid="uid://qi5wrx02qmkk" path="res://assets/sprites/pixel16/interiors/sofa_wood_pink_up.png" id="33_tex"]
+[ext_resource type="Texture2D" uid="uid://brcrqf54ufycf" path="res://assets/sprites/pixel16/interiors/sofa_wood_slate_down.png" id="34_tex"]
+[ext_resource type="Texture2D" uid="uid://bhyup5pxsm5ct" path="res://assets/sprites/pixel16/interiors/sofa_wood_slate_side.png" id="35_tex"]
+[ext_resource type="Texture2D" uid="uid://cuheg0qby0h63" path="res://assets/sprites/pixel16/interiors/sofa_wood_slate_up.png" id="36_tex"]
+[ext_resource type="Texture2D" uid="uid://back4vo75fk54" path="res://assets/sprites/pixel16/interiors/bed_double_blue.png" id="37_tex"]
+[ext_resource type="Texture2D" uid="uid://u0116c0e0udf" path="res://assets/sprites/pixel16/interiors/bed_double_blue_h.png" id="38_tex"]
+[ext_resource type="Texture2D" uid="uid://cg0fevumsa73l" path="res://assets/sprites/pixel16/interiors/bed_double_olive.png" id="39_tex"]
+[ext_resource type="Texture2D" uid="uid://c17dkoy2aqdv6" path="res://assets/sprites/pixel16/interiors/bed_double_olive_h.png" id="40_tex"]
+[ext_resource type="Texture2D" uid="uid://7663vyj2rupb" path="res://assets/sprites/pixel16/interiors/bed_double_orange.png" id="41_tex"]
+[ext_resource type="Texture2D" uid="uid://lsug7yyjbccf" path="res://assets/sprites/pixel16/interiors/bed_double_orange_h.png" id="42_tex"]
+[ext_resource type="Texture2D" uid="uid://ds3mfohmslvnb" path="res://assets/sprites/pixel16/interiors/bed_single_blue.png" id="43_tex"]
+[ext_resource type="Texture2D" uid="uid://57pfet0sobj7" path="res://assets/sprites/pixel16/interiors/bed_single_blue_h.png" id="44_tex"]
+[ext_resource type="Texture2D" uid="uid://528a87viej2s" path="res://assets/sprites/pixel16/interiors/bed_single_olive.png" id="45_tex"]
+[ext_resource type="Texture2D" uid="uid://wgdq7mq7805t" path="res://assets/sprites/pixel16/interiors/bed_single_olive_h.png" id="46_tex"]
+[ext_resource type="Texture2D" uid="uid://bmgx2mwsux05y" path="res://assets/sprites/pixel16/interiors/bed_single_orange.png" id="47_tex"]
+[ext_resource type="Texture2D" uid="uid://cb22fidy8msh5" path="res://assets/sprites/pixel16/interiors/bed_single_orange_h.png" id="48_tex"]
+[ext_resource type="Texture2D" uid="uid://b3207sjgns60w" path="res://assets/sprites/pixel16/interiors/floor_lamp_cream.png" id="49_tex"]
+[ext_resource type="Texture2D" uid="uid://x7mx1itjr0xe" path="res://assets/sprites/pixel16/interiors/floor_lamp_white.png" id="50_tex"]
+[ext_resource type="Texture2D" uid="uid://dvdiaf4dw1lau" path="res://assets/sprites/pixel16/interiors/grandfather_clock.png" id="51_tex"]
+[ext_resource type="Texture2D" uid="uid://vbssbc54ay2o" path="res://assets/sprites/pixel16/interiors/stone_fireplace_f1.png" id="52_tex"]
+[ext_resource type="Texture2D" uid="uid://dcgxhs87llsuu" path="res://assets/sprites/pixel16/interiors/table_lamp_cream.png" id="53_tex"]
+[ext_resource type="Texture2D" uid="uid://cmslklbnnpuwy" path="res://assets/sprites/pixel16/interiors/table_lamp_white.png" id="54_tex"]
+[ext_resource type="Texture2D" uid="uid://wpaktrbuowwy" path="res://assets/sprites/pixel16/interiors/plant_aloe_pot.png" id="55_tex"]
+[ext_resource type="Texture2D" uid="uid://sey28q1x63hd" path="res://assets/sprites/pixel16/interiors/plant_bush_round.png" id="56_tex"]
+[ext_resource type="Texture2D" uid="uid://b36fmbpc3twwb" path="res://assets/sprites/pixel16/interiors/plant_cactus_bloom.png" id="57_tex"]
+[ext_resource type="Texture2D" uid="uid://36fnb27a5d3e" path="res://assets/sprites/pixel16/interiors/plant_cactus_small.png" id="58_tex"]
+[ext_resource type="Texture2D" uid="uid://bsfhnnrdffvxc" path="res://assets/sprites/pixel16/interiors/plant_cactus_tall.png" id="59_tex"]
+[ext_resource type="Texture2D" uid="uid://dc7t2ex3ikdcs" path="res://assets/sprites/pixel16/interiors/plant_flower_blue.png" id="60_tex"]
+[ext_resource type="Texture2D" uid="uid://c8o40g5xjgbsa" path="res://assets/sprites/pixel16/interiors/plant_flower_orange.png" id="61_tex"]
+[ext_resource type="Texture2D" uid="uid://dqapyugfftei1" path="res://assets/sprites/pixel16/interiors/plant_flower_purple.png" id="62_tex"]
+[ext_resource type="Texture2D" uid="uid://bsd7rkhq6aaw0" path="res://assets/sprites/pixel16/interiors/plant_hanging_vine.png" id="63_tex"]
+[ext_resource type="Texture2D" uid="uid://coemeupcf2fkb" path="res://assets/sprites/pixel16/interiors/plant_indoor_tree.png" id="64_tex"]
+[ext_resource type="Texture2D" uid="uid://coytjhsxkuhf3" path="res://assets/sprites/pixel16/interiors/plant_monstera.png" id="65_tex"]
+[ext_resource type="Texture2D" uid="uid://dwrgswvvrp2nr" path="res://assets/sprites/pixel16/interiors/plant_pot_fern.png" id="66_tex"]
+[ext_resource type="Texture2D" uid="uid://cwfygya3ctvlo" path="res://assets/sprites/pixel16/interiors/plant_pot_leafy.png" id="67_tex"]
+[ext_resource type="Texture2D" uid="uid://cduwq8e5ktsle" path="res://assets/sprites/pixel16/interiors/plant_snake_pot.png" id="68_tex"]
+[ext_resource type="Texture2D" uid="uid://cch67hyqq7p" path="res://assets/sprites/pixel16/interiors/bench_wood_long.png" id="69_tex"]
+[ext_resource type="Texture2D" uid="uid://7iuqjfhnjd0f" path="res://assets/sprites/pixel16/interiors/bookshelf_small.png" id="70_tex"]
+[ext_resource type="Texture2D" uid="uid://dn7gdwmg6q2et" path="res://assets/sprites/pixel16/interiors/bookshelf_wide.png" id="71_tex"]
+[ext_resource type="Texture2D" uid="uid://b5acx0s0vpcwf" path="res://assets/sprites/pixel16/interiors/chair_round_down.png" id="72_tex"]
+[ext_resource type="Texture2D" uid="uid://bmc6jm717h267" path="res://assets/sprites/pixel16/interiors/chair_round_side.png" id="73_tex"]
+[ext_resource type="Texture2D" uid="uid://cl56x1mqvmaph" path="res://assets/sprites/pixel16/interiors/chair_round_up.png" id="74_tex"]
+[ext_resource type="Texture2D" uid="uid://c612oyqypt3xs" path="res://assets/sprites/pixel16/interiors/chair_wood_down.png" id="75_tex"]
+[ext_resource type="Texture2D" uid="uid://15dxomk8d0s" path="res://assets/sprites/pixel16/interiors/chair_wood_side.png" id="76_tex"]
+[ext_resource type="Texture2D" uid="uid://jdyuqcpw5cvp" path="res://assets/sprites/pixel16/interiors/chair_wood_up.png" id="77_tex"]
+[ext_resource type="Texture2D" uid="uid://clg7qfol6osrj" path="res://assets/sprites/pixel16/interiors/chest_drawers.png" id="78_tex"]
+[ext_resource type="Texture2D" uid="uid://bataglyot2jmh" path="res://assets/sprites/pixel16/interiors/desk_wood_clean.png" id="79_tex"]
+[ext_resource type="Texture2D" uid="uid://cgyf0wj4tqhsj" path="res://assets/sprites/pixel16/interiors/nightstand_wood.png" id="80_tex"]
+[ext_resource type="Texture2D" uid="uid://x3r8ydutuops" path="res://assets/sprites/pixel16/interiors/side_table_cloth.png" id="81_tex"]
+[ext_resource type="Texture2D" uid="uid://bklk5q3w61a6q" path="res://assets/sprites/pixel16/interiors/stool_round_small.png" id="82_tex"]
+[ext_resource type="Texture2D" uid="uid://c51fcj3ol110l" path="res://assets/sprites/pixel16/interiors/stool_round_tall.png" id="83_tex"]
+[ext_resource type="Texture2D" uid="uid://d08g3jh18ny2x" path="res://assets/sprites/pixel16/interiors/stool_tall_wood.png" id="84_tex"]
+[ext_resource type="Texture2D" uid="uid://dpt6hvh16elqb" path="res://assets/sprites/pixel16/interiors/table_cloth_v.png" id="85_tex"]
+[ext_resource type="Texture2D" uid="uid://cck0b888ouund" path="res://assets/sprites/pixel16/interiors/table_round_cloth.png" id="86_tex"]
+[ext_resource type="Texture2D" uid="uid://s8irwhm8vswy" path="res://assets/sprites/pixel16/interiors/table_runner_h.png" id="87_tex"]
+[ext_resource type="Texture2D" uid="uid://ch50ehw540vh2" path="res://assets/sprites/pixel16/interiors/table_runner_v.png" id="88_tex"]
+[ext_resource type="Texture2D" uid="uid://bybk33aleqvxi" path="res://assets/sprites/pixel16/interiors/wardrobe_wood.png" id="89_tex"]
+[ext_resource type="Texture2D" uid="uid://4d1t2cmqdaqq" path="res://assets/sprites/pixel16/interiors/writing_desk_books.png" id="90_tex"]
+[ext_resource type="Texture2D" uid="uid://bppvcypaio7ci" path="res://assets/sprites/pixel16/interiors/book_blue.png" id="91_tex"]
+[ext_resource type="Texture2D" uid="uid://ch2awudkp6qrm" path="res://assets/sprites/pixel16/interiors/book_green.png" id="92_tex"]
+[ext_resource type="Texture2D" uid="uid://bn0lqeisje05h" path="res://assets/sprites/pixel16/interiors/book_open_white.png" id="93_tex"]
+[ext_resource type="Texture2D" uid="uid://c546ov4p7yjt" path="res://assets/sprites/pixel16/interiors/book_red.png" id="94_tex"]
+[ext_resource type="Texture2D" uid="uid://cfbqyhaun26yr" path="res://assets/sprites/pixel16/interiors/book_stack_blue.png" id="95_tex"]
+[ext_resource type="Texture2D" uid="uid://dpslo304ux2nl" path="res://assets/sprites/pixel16/interiors/book_stack_red.png" id="96_tex"]
+[ext_resource type="Texture2D" uid="uid://ej0ihm5a063b" path="res://assets/sprites/pixel16/interiors/letter_sealed.png" id="97_tex"]
+[ext_resource type="Texture2D" uid="uid://dfd3prtmel2ny" path="res://assets/sprites/pixel16/interiors/painting_field_wide.png" id="98_tex"]
+[ext_resource type="Texture2D" uid="uid://cyk6qik3i7y1v" path="res://assets/sprites/pixel16/interiors/painting_flowers.png" id="99_tex"]
+[ext_resource type="Texture2D" uid="uid://djyqm1x0awggv" path="res://assets/sprites/pixel16/interiors/painting_forest.png" id="100_tex"]
+[ext_resource type="Texture2D" uid="uid://bnlwgat4v3inp" path="res://assets/sprites/pixel16/interiors/painting_hills_small.png" id="101_tex"]
+[ext_resource type="Texture2D" uid="uid://bds02tnt85313" path="res://assets/sprites/pixel16/interiors/painting_meadow_wide.png" id="102_tex"]
+[ext_resource type="Texture2D" uid="uid://b5dlqerkvvgyb" path="res://assets/sprites/pixel16/interiors/painting_sunset_small.png" id="103_tex"]
+[ext_resource type="Texture2D" uid="uid://c724tf5pf17ah" path="res://assets/sprites/pixel16/interiors/papers_messy.png" id="104_tex"]
+[ext_resource type="Texture2D" uid="uid://bjh0ma2tka24q" path="res://assets/sprites/pixel16/interiors/papers_stack.png" id="105_tex"]
+[ext_resource type="Texture2D" uid="uid://ds5h0jye31knb" path="res://assets/sprites/pixel16/interiors/shelf_wall_narrow.png" id="106_tex"]
+[ext_resource type="Texture2D" uid="uid://bsscutx21o2ko" path="res://assets/sprites/pixel16/interiors/shelf_wall_wide.png" id="107_tex"]
+[ext_resource type="Texture2D" uid="uid://0thgl3trg8gq" path="res://assets/sprites/pixel16/rugs/doormat_blue_h.png" id="108_tex"]
+[ext_resource type="Texture2D" uid="uid://c73peaft4ifh7" path="res://assets/sprites/pixel16/rugs/doormat_blue_v.png" id="109_tex"]
+[ext_resource type="Texture2D" uid="uid://cu84m4crquuek" path="res://assets/sprites/pixel16/rugs/doormat_brown_h.png" id="110_tex"]
+[ext_resource type="Texture2D" uid="uid://btj02hqq0xwoe" path="res://assets/sprites/pixel16/rugs/doormat_brown_v.png" id="111_tex"]
+[ext_resource type="Texture2D" uid="uid://3hebl5ndeb14" path="res://assets/sprites/pixel16/rugs/doormat_olive_h.png" id="112_tex"]
+[ext_resource type="Texture2D" uid="uid://drla1hixr8vx8" path="res://assets/sprites/pixel16/rugs/doormat_olive_v.png" id="113_tex"]
+[ext_resource type="Texture2D" uid="uid://bplykqrucahmy" path="res://assets/sprites/pixel16/rugs/rug_fringed_blue.png" id="114_tex"]
+[ext_resource type="Texture2D" uid="uid://bn1yh2ptvlph6" path="res://assets/sprites/pixel16/rugs/rug_fringed_green.png" id="115_tex"]
+[ext_resource type="Texture2D" uid="uid://dj6nohgdeiich" path="res://assets/sprites/pixel16/rugs/rug_fringed_red.png" id="116_tex"]
+[ext_resource type="Texture2D" uid="uid://bxaseaaq3vvx8" path="res://assets/sprites/pixel16/rugs/rug_oval_blue.png" id="117_tex"]
+[ext_resource type="Texture2D" uid="uid://bbiacpq4e1c0e" path="res://assets/sprites/pixel16/rugs/rug_oval_brown.png" id="118_tex"]
+[ext_resource type="Texture2D" uid="uid://bvtgfp4wgjbip" path="res://assets/sprites/pixel16/rugs/rug_oval_olive.png" id="119_tex"]
+[ext_resource type="Texture2D" uid="uid://dx50rbfuc1qw8" path="res://assets/sprites/pixel16/rugs/rug_rect_blue.png" id="120_tex"]
+[ext_resource type="Texture2D" uid="uid://fpawtvqjttdm" path="res://assets/sprites/pixel16/rugs/rug_rect_green.png" id="121_tex"]
+[ext_resource type="Texture2D" uid="uid://cbhpifuigf400" path="res://assets/sprites/pixel16/rugs/rug_rect_red.png" id="122_tex"]
+[ext_resource type="Texture2D" uid="uid://dkaty2e0qeboy" path="res://assets/sprites/pixel16/rugs/rug_round_blue.png" id="123_tex"]
+[ext_resource type="Texture2D" uid="uid://bjl4ec0psiwqh" path="res://assets/sprites/pixel16/rugs/rug_round_brown.png" id="124_tex"]
+[ext_resource type="Texture2D" uid="uid://b4svm3ccydsdh" path="res://assets/sprites/pixel16/rugs/rug_round_olive.png" id="125_tex"]
+[ext_resource type="Texture2D" uid="uid://clipxcashv70y" path="res://assets/sprites/pixel16/rugs/rug_square_blue.png" id="126_tex"]
+[ext_resource type="Texture2D" uid="uid://b8a63oupvpicy" path="res://assets/sprites/pixel16/rugs/rug_square_green.png" id="127_tex"]
+[ext_resource type="Texture2D" uid="uid://d1xlj87dio5w6" path="res://assets/sprites/pixel16/rugs/rug_square_red.png" id="128_tex"]
+[ext_resource type="Texture2D" uid="uid://kk87lni8hqtq" path="res://assets/sprites/pixel16/rugs/cushion_cyan.png" id="129_tex"]
+[ext_resource type="Texture2D" uid="uid://dri83t2n3htxn" path="res://assets/sprites/pixel16/rugs/cushion_yellow.png" id="130_tex"]
+[ext_resource type="Texture2D" uid="uid://bael07bgigb75" path="res://assets/sprites/pixel16/rugs/pouf_green.png" id="131_tex"]
+[ext_resource type="Texture2D" uid="uid://daofl2qwkp0wf" path="res://assets/sprites/pixel16/rugs/pouf_purple.png" id="132_tex"]
+[ext_resource type="Texture2D" uid="uid://hwinjmdy4jaq" path="res://assets/sprites/pixel16/rugs/pouf_tan.png" id="133_tex"]
+
+[sub_resource type="RectangleShape2D" id="Shape_19x11"]
+size = Vector2(19, 11)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x15"]
+size = Vector2(12, 15)
+
+[sub_resource type="RectangleShape2D" id="Shape_19x10"]
+size = Vector2(19, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_16x12"]
+size = Vector2(16, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_16x13"]
+size = Vector2(16, 13)
+
+[sub_resource type="RectangleShape2D" id="Shape_16x10"]
+size = Vector2(16, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_30x11"]
+size = Vector2(30, 11)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x21"]
+size = Vector2(12, 21)
+
+[sub_resource type="RectangleShape2D" id="Shape_30x10"]
+size = Vector2(30, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_27x12"]
+size = Vector2(27, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_16x21"]
+size = Vector2(16, 21)
+
+[sub_resource type="RectangleShape2D" id="Shape_27x10"]
+size = Vector2(27, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_27x20"]
+size = Vector2(27, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_30x20"]
+size = Vector2(30, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_18x17"]
+size = Vector2(18, 17)
+
+[sub_resource type="RectangleShape2D" id="Shape_25x15"]
+size = Vector2(25, 15)
+
+[sub_resource type="RectangleShape2D" id="Shape_10x14"]
+size = Vector2(10, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x20"]
+size = Vector2(12, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_34x23"]
+size = Vector2(34, 23)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x12"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_11x12"]
+size = Vector2(11, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_11x11"]
+size = Vector2(11, 11)
+
+[sub_resource type="RectangleShape2D" id="Shape_9x7"]
+size = Vector2(9, 7)
+
+[sub_resource type="RectangleShape2D" id="Shape_8x10"]
+size = Vector2(8, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_21x20"]
+size = Vector2(21, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_18x15"]
+size = Vector2(18, 15)
+
+[sub_resource type="RectangleShape2D" id="Shape_9x10"]
+size = Vector2(9, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_9x9"]
+size = Vector2(9, 9)
+
+[sub_resource type="RectangleShape2D" id="Shape_33x15"]
+size = Vector2(33, 15)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x14"]
+size = Vector2(12, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_25x17"]
+size = Vector2(25, 17)
+
+[sub_resource type="RectangleShape2D" id="Shape_11x10"]
+size = Vector2(11, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_10x10"]
+size = Vector2(10, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_11x9"]
+size = Vector2(11, 9)
+
+[sub_resource type="RectangleShape2D" id="Shape_11x7"]
+size = Vector2(11, 7)
+
+[sub_resource type="RectangleShape2D" id="Shape_36x13"]
+size = Vector2(36, 13)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x8"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_23x11"]
+size = Vector2(23, 11)
+
+[sub_resource type="RectangleShape2D" id="Shape_9x6"]
+size = Vector2(9, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_10x7"]
+size = Vector2(10, 7)
+
+[sub_resource type="RectangleShape2D" id="Shape_14x14"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_17x22"]
+size = Vector2(17, 22)
+
+[sub_resource type="RectangleShape2D" id="Shape_23x17"]
+size = Vector2(23, 17)
+
+[sub_resource type="RectangleShape2D" id="Shape_36x16"]
+size = Vector2(36, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_11x6"]
+size = Vector2(11, 6)
+
+[node name="KitPixel16FurnitureAndRugs" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Backdrop" type="Node2D" parent="."]
+z_index = -10
+z_as_relative = false
+metadata/_edit_lock_ = true
+
+[node name="CanvasBg" type="ColorRect" parent="Backdrop"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 768
+offset_bottom = 1692
+color = Color(0.11, 0.13, 0.18, 1)
+metadata/_edit_lock_ = true
+
+[node name="BannerBar" type="ColorRect" parent="Backdrop"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 756
+offset_bottom = 52.0
+color = Color(0.16, 0.22, 0.32, 1)
+metadata/_edit_lock_ = true
+
+[node name="BannerTitle" type="Label" parent="Backdrop"]
+offset_left = 20.0
+offset_top = 13.0
+offset_right = 748
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.89, 0.56, 1)
+theme_override_font_sizes/font_size = 10
+text = "KIT 03 — PIXEL16 EV MOBILYALARI, BITKILER, LAMBALAR & HALILAR (1.2)"
+metadata/_edit_lock_ = true
+
+[node name="BannerNote" type="Label" parent="Backdrop"]
+offset_left = 20.0
+offset_top = 33.0
+offset_right = 748
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(0.76, 0.84, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "137 hazir Pixel16 objesi: Halilar carpismasiz (z=-3), duvar tablolari (z=-2), mobilyalar StaticBody2D hazir."
+metadata/_edit_lock_ = true
+
+[node name="SecBar_0" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 66
+offset_right = 748
+offset_bottom = 86
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_0" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 69
+offset_right = 744
+offset_bottom = 85
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "1. KANEPELER & KOLTUKLAR (6 Renk x 3 Yon)  —  Ev, kafe, kulup lobisi ve arkadas evleri icin"
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 94
+offset_right = 94
+offset_bottom = 160
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 145
+offset_right = 93
+offset_bottom = 160
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_blue_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 94
+offset_right = 166
+offset_bottom = 160
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 145
+offset_right = 165
+offset_bottom = 160
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_blue_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 94
+offset_right = 238
+offset_bottom = 160
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 145
+offset_right = 237
+offset_bottom = 160
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_blue_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 94
+offset_right = 310
+offset_bottom = 160
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 145
+offset_right = 309
+offset_bottom = 160
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_green_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 94
+offset_right = 382
+offset_bottom = 160
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 145
+offset_right = 381
+offset_bottom = 160
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_green_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 94
+offset_right = 454
+offset_bottom = 160
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 145
+offset_right = 453
+offset_bottom = 160
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_green_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 94
+offset_right = 526
+offset_bottom = 160
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 145
+offset_right = 525
+offset_bottom = 160
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_mustard_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 94
+offset_right = 598
+offset_bottom = 160
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 145
+offset_right = 597
+offset_bottom = 160
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_mustard_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 94
+offset_right = 670
+offset_bottom = 160
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 145
+offset_right = 669
+offset_bottom = 160
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_mustard_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 94
+offset_right = 742
+offset_bottom = 160
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 145
+offset_right = 741
+offset_bottom = 160
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_wood_brown_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 164
+offset_right = 94
+offset_bottom = 230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 215
+offset_right = 93
+offset_bottom = 230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_wood_brown_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 164
+offset_right = 166
+offset_bottom = 230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 215
+offset_right = 165
+offset_bottom = 230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_wood_brown_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 164
+offset_right = 238
+offset_bottom = 230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 215
+offset_right = 237
+offset_bottom = 230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_wood_pink_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 164
+offset_right = 310
+offset_bottom = 230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 215
+offset_right = 309
+offset_bottom = 230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_wood_pink_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 164
+offset_right = 382
+offset_bottom = 230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 215
+offset_right = 381
+offset_bottom = 230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_wood_pink_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 164
+offset_right = 454
+offset_bottom = 230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 215
+offset_right = 453
+offset_bottom = 230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_wood_slate_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_16" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 164
+offset_right = 526
+offset_bottom = 230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_16" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 215
+offset_right = 525
+offset_bottom = 230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_wood_slate_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_17" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 164
+offset_right = 598
+offset_bottom = 230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_17" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 215
+offset_right = 597
+offset_bottom = 230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "armchair_wood_slate_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_18" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 164
+offset_right = 670
+offset_bottom = 230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_18" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 215
+offset_right = 669
+offset_bottom = 230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_blue_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_19" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 164
+offset_right = 742
+offset_bottom = 230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_19" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 215
+offset_right = 741
+offset_bottom = 230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_blue_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_20" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 234
+offset_right = 94
+offset_bottom = 300
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_20" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 285
+offset_right = 93
+offset_bottom = 300
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_blue_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_21" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 234
+offset_right = 166
+offset_bottom = 300
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_21" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 285
+offset_right = 165
+offset_bottom = 300
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_green_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_22" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 234
+offset_right = 238
+offset_bottom = 300
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_22" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 285
+offset_right = 237
+offset_bottom = 300
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_green_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_23" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 234
+offset_right = 310
+offset_bottom = 300
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_23" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 285
+offset_right = 309
+offset_bottom = 300
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_green_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_24" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 234
+offset_right = 382
+offset_bottom = 300
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_24" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 285
+offset_right = 381
+offset_bottom = 300
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_mustard_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_25" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 234
+offset_right = 454
+offset_bottom = 300
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_25" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 285
+offset_right = 453
+offset_bottom = 300
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_mustard_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_26" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 234
+offset_right = 526
+offset_bottom = 300
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_26" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 285
+offset_right = 525
+offset_bottom = 300
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_mustard_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_27" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 234
+offset_right = 598
+offset_bottom = 300
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_27" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 285
+offset_right = 597
+offset_bottom = 300
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_wood_brown_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_28" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 234
+offset_right = 670
+offset_bottom = 300
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_28" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 285
+offset_right = 669
+offset_bottom = 300
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_wood_brown_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_29" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 234
+offset_right = 742
+offset_bottom = 300
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_29" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 285
+offset_right = 741
+offset_bottom = 300
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_wood_brown_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_30" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 304
+offset_right = 94
+offset_bottom = 370
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_30" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 355
+offset_right = 93
+offset_bottom = 370
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_wood_pink_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_31" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 304
+offset_right = 166
+offset_bottom = 370
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_31" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 355
+offset_right = 165
+offset_bottom = 370
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_wood_pink_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_32" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 304
+offset_right = 238
+offset_bottom = 370
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_32" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 355
+offset_right = 237
+offset_bottom = 370
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_wood_pink_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_33" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 304
+offset_right = 310
+offset_bottom = 370
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_33" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 355
+offset_right = 309
+offset_bottom = 370
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_wood_slate_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_34" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 304
+offset_right = 382
+offset_bottom = 370
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_34" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 355
+offset_right = 381
+offset_bottom = 370
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_wood_slate_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_35" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 304
+offset_right = 454
+offset_bottom = 370
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_35" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 355
+offset_right = 453
+offset_bottom = 370
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sofa_wood_slate_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_1" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 394
+offset_right = 748
+offset_bottom = 414
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_1" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 397
+offset_right = 744
+offset_bottom = 413
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "2. YATAKLAR (12 Tek/Cift Kisilik Varyant)  —  1+0, 2+1, Bahceli, Villa ve Arkadas Evleri"
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 422
+offset_right = 94
+offset_bottom = 487
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 472
+offset_right = 93
+offset_bottom = 487
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_double_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 422
+offset_right = 166
+offset_bottom = 487
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 472
+offset_right = 165
+offset_bottom = 487
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_double_blue_h"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 422
+offset_right = 238
+offset_bottom = 487
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 472
+offset_right = 237
+offset_bottom = 487
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_double_olive"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 422
+offset_right = 310
+offset_bottom = 487
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 472
+offset_right = 309
+offset_bottom = 487
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_double_olive_h"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 422
+offset_right = 382
+offset_bottom = 487
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 472
+offset_right = 381
+offset_bottom = 487
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_double_orange"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 422
+offset_right = 454
+offset_bottom = 487
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 472
+offset_right = 453
+offset_bottom = 487
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_double_orange_h"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 422
+offset_right = 526
+offset_bottom = 487
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 472
+offset_right = 525
+offset_bottom = 487
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_single_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 422
+offset_right = 598
+offset_bottom = 487
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 472
+offset_right = 597
+offset_bottom = 487
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_single_blue_h"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 422
+offset_right = 670
+offset_bottom = 487
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 472
+offset_right = 669
+offset_bottom = 487
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_single_olive"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 422
+offset_right = 742
+offset_bottom = 487
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 472
+offset_right = 741
+offset_bottom = 487
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_single_olive_h"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 491
+offset_right = 94
+offset_bottom = 556
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 541
+offset_right = 93
+offset_bottom = 556
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_single_orange"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 491
+offset_right = 166
+offset_bottom = 556
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 541
+offset_right = 165
+offset_bottom = 556
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bed_single_orange_h"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_2" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 580
+offset_right = 748
+offset_bottom = 600
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_2" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 583
+offset_right = 744
+offset_bottom = 599
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "3. LAMBADERLER, ABAJURLAR, SAAT & SOMINE  —  Sicak oda aydinlatmasi & 5 kare animasyonlu tas somine"
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 608
+offset_right = 94
+offset_bottom = 679
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 664
+offset_right = 93
+offset_bottom = 679
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "floor_lamp_cream"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 608
+offset_right = 166
+offset_bottom = 679
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 664
+offset_right = 165
+offset_bottom = 679
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "floor_lamp_white"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 608
+offset_right = 238
+offset_bottom = 679
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 664
+offset_right = 237
+offset_bottom = 679
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "grandfather_clock"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 608
+offset_right = 310
+offset_bottom = 679
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 664
+offset_right = 309
+offset_bottom = 679
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "stone_fire 5f"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 608
+offset_right = 382
+offset_bottom = 679
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 664
+offset_right = 381
+offset_bottom = 679
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "table_lamp_cream"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 608
+offset_right = 454
+offset_bottom = 679
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 664
+offset_right = 453
+offset_bottom = 679
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "table_lamp_white"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_3" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 703
+offset_right = 748
+offset_bottom = 723
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_3" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 706
+offset_right = 744
+offset_bottom = 722
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "4. SAKSI & SARMASIK BITKILERI (14 Adet)  —  Odalara aninda canlilik katar"
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 731
+offset_right = 94
+offset_bottom = 795
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 780
+offset_right = 93
+offset_bottom = 795
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_aloe_pot"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 731
+offset_right = 166
+offset_bottom = 795
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 780
+offset_right = 165
+offset_bottom = 795
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_bush_round"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 731
+offset_right = 238
+offset_bottom = 795
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 780
+offset_right = 237
+offset_bottom = 795
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_cactus_bloom"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 731
+offset_right = 310
+offset_bottom = 795
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 780
+offset_right = 309
+offset_bottom = 795
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_cactus_small"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 731
+offset_right = 382
+offset_bottom = 795
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 780
+offset_right = 381
+offset_bottom = 795
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_cactus_tall"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 731
+offset_right = 454
+offset_bottom = 795
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 780
+offset_right = 453
+offset_bottom = 795
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_flower_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 731
+offset_right = 526
+offset_bottom = 795
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 780
+offset_right = 525
+offset_bottom = 795
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_flower_orange"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 731
+offset_right = 598
+offset_bottom = 795
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 780
+offset_right = 597
+offset_bottom = 795
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_flower_purple"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 731
+offset_right = 670
+offset_bottom = 795
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 780
+offset_right = 669
+offset_bottom = 795
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_hanging_vine"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 731
+offset_right = 742
+offset_bottom = 795
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 780
+offset_right = 741
+offset_bottom = 795
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_indoor_tree"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 799
+offset_right = 94
+offset_bottom = 863
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 848
+offset_right = 93
+offset_bottom = 863
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_monstera"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 799
+offset_right = 166
+offset_bottom = 863
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 848
+offset_right = 165
+offset_bottom = 863
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_pot_fern"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 799
+offset_right = 238
+offset_bottom = 863
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 848
+offset_right = 237
+offset_bottom = 863
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_pot_leafy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 799
+offset_right = 310
+offset_bottom = 863
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 848
+offset_right = 309
+offset_bottom = 863
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plant_snake_pot"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_4" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 887
+offset_right = 748
+offset_bottom = 907
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_4" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 890
+offset_right = 744
+offset_bottom = 906
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "5. MASALAR, KITAPLIKLAR, SANDALYELER & TABURELER  —  Oda ici temel mobilyalar"
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 915
+offset_right = 94
+offset_bottom = 984
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 969
+offset_right = 93
+offset_bottom = 984
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bench_wood_long"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 915
+offset_right = 166
+offset_bottom = 984
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 969
+offset_right = 165
+offset_bottom = 984
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bookshelf_small"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 915
+offset_right = 238
+offset_bottom = 984
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 969
+offset_right = 237
+offset_bottom = 984
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bookshelf_wide"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 915
+offset_right = 310
+offset_bottom = 984
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 969
+offset_right = 309
+offset_bottom = 984
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "chair_round_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 915
+offset_right = 382
+offset_bottom = 984
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 969
+offset_right = 381
+offset_bottom = 984
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "chair_round_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 915
+offset_right = 454
+offset_bottom = 984
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 969
+offset_right = 453
+offset_bottom = 984
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "chair_round_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 915
+offset_right = 526
+offset_bottom = 984
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 969
+offset_right = 525
+offset_bottom = 984
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "chair_wood_down"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 915
+offset_right = 598
+offset_bottom = 984
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 969
+offset_right = 597
+offset_bottom = 984
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "chair_wood_side"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 915
+offset_right = 670
+offset_bottom = 984
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 969
+offset_right = 669
+offset_bottom = 984
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "chair_wood_up"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 915
+offset_right = 742
+offset_bottom = 984
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 969
+offset_right = 741
+offset_bottom = 984
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "chest_drawers"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 988
+offset_right = 94
+offset_bottom = 1057
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1042
+offset_right = 93
+offset_bottom = 1057
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "desk_wood_clean"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 988
+offset_right = 166
+offset_bottom = 1057
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1042
+offset_right = 165
+offset_bottom = 1057
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "nightstand_wood"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 988
+offset_right = 238
+offset_bottom = 1057
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1042
+offset_right = 237
+offset_bottom = 1057
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "side_table_cloth"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 988
+offset_right = 310
+offset_bottom = 1057
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1042
+offset_right = 309
+offset_bottom = 1057
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "stool_round_small"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 988
+offset_right = 382
+offset_bottom = 1057
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1042
+offset_right = 381
+offset_bottom = 1057
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "stool_round_tall"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 988
+offset_right = 454
+offset_bottom = 1057
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 1042
+offset_right = 453
+offset_bottom = 1057
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "stool_tall_wood"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_16" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 988
+offset_right = 526
+offset_bottom = 1057
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_16" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 1042
+offset_right = 525
+offset_bottom = 1057
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "table_cloth_v"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_17" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 988
+offset_right = 598
+offset_bottom = 1057
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_17" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 1042
+offset_right = 597
+offset_bottom = 1057
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "table_round_cloth"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_18" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 988
+offset_right = 670
+offset_bottom = 1057
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_18" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 1042
+offset_right = 669
+offset_bottom = 1057
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "table_runner_h"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_19" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 988
+offset_right = 742
+offset_bottom = 1057
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_19" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 1042
+offset_right = 741
+offset_bottom = 1057
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "table_runner_v"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_20" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1061
+offset_right = 94
+offset_bottom = 1130
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_20" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1115
+offset_right = 93
+offset_bottom = 1130
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "wardrobe_wood"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_21" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1061
+offset_right = 166
+offset_bottom = 1130
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_21" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1115
+offset_right = 165
+offset_bottom = 1130
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "writing_desk_books"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_5" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 1154
+offset_right = 748
+offset_bottom = 1174
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_5" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 1157
+offset_right = 744
+offset_bottom = 1173
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "6. TABLOLAR, DUVAR RAFLARI, KITAPLAR & EVRAKLAR  —  Duvar/masa ustu ince detaylar"
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1182
+offset_right = 94
+offset_bottom = 1230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1215
+offset_right = 93
+offset_bottom = 1230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "book_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1182
+offset_right = 166
+offset_bottom = 1230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1215
+offset_right = 165
+offset_bottom = 1230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "book_green"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 1182
+offset_right = 238
+offset_bottom = 1230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1215
+offset_right = 237
+offset_bottom = 1230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "book_open_white"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 1182
+offset_right = 310
+offset_bottom = 1230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1215
+offset_right = 309
+offset_bottom = 1230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "book_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 1182
+offset_right = 382
+offset_bottom = 1230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1215
+offset_right = 381
+offset_bottom = 1230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "book_stack_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 1182
+offset_right = 454
+offset_bottom = 1230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 1215
+offset_right = 453
+offset_bottom = 1230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "book_stack_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 1182
+offset_right = 526
+offset_bottom = 1230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 1215
+offset_right = 525
+offset_bottom = 1230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "letter_sealed"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 1182
+offset_right = 598
+offset_bottom = 1230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 1215
+offset_right = 597
+offset_bottom = 1230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "painting_field_wide"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 1182
+offset_right = 670
+offset_bottom = 1230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 1215
+offset_right = 669
+offset_bottom = 1230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "painting_flowers"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 1182
+offset_right = 742
+offset_bottom = 1230
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 1215
+offset_right = 741
+offset_bottom = 1230
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "painting_forest"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1234
+offset_right = 94
+offset_bottom = 1282
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1267
+offset_right = 93
+offset_bottom = 1282
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "painting_hills_small"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1234
+offset_right = 166
+offset_bottom = 1282
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1267
+offset_right = 165
+offset_bottom = 1282
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "painting_meadow_wide"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 1234
+offset_right = 238
+offset_bottom = 1282
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1267
+offset_right = 237
+offset_bottom = 1282
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "painting_sunset_small"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 1234
+offset_right = 310
+offset_bottom = 1282
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1267
+offset_right = 309
+offset_bottom = 1282
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "papers_messy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 1234
+offset_right = 382
+offset_bottom = 1282
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1267
+offset_right = 381
+offset_bottom = 1282
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "papers_stack"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 1234
+offset_right = 454
+offset_bottom = 1282
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 1267
+offset_right = 453
+offset_bottom = 1282
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "shelf_wall_narrow"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_5_16" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 1234
+offset_right = 526
+offset_bottom = 1282
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_5_16" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 1267
+offset_right = 525
+offset_bottom = 1282
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "shelf_wall_wide"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_6" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 1306
+offset_right = 748
+offset_bottom = 1326
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_6" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 1309
+offset_right = 744
+offset_bottom = 1325
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "7. HALILAR & PASPASLAR (Carpismasiz z=-3)  —  Oyuncunun ustunden rahatca yuruyebilecegi zemin dokusu"
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1334
+offset_right = 94
+offset_bottom = 1404
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1389
+offset_right = 93
+offset_bottom = 1404
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "doormat_blue_h"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1334
+offset_right = 166
+offset_bottom = 1404
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1389
+offset_right = 165
+offset_bottom = 1404
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "doormat_blue_v"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 1334
+offset_right = 238
+offset_bottom = 1404
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1389
+offset_right = 237
+offset_bottom = 1404
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "doormat_brown_h"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 1334
+offset_right = 310
+offset_bottom = 1404
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1389
+offset_right = 309
+offset_bottom = 1404
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "doormat_brown_v"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 1334
+offset_right = 382
+offset_bottom = 1404
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1389
+offset_right = 381
+offset_bottom = 1404
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "doormat_olive_h"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 1334
+offset_right = 454
+offset_bottom = 1404
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 1389
+offset_right = 453
+offset_bottom = 1404
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "doormat_olive_v"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 1334
+offset_right = 526
+offset_bottom = 1404
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 1389
+offset_right = 525
+offset_bottom = 1404
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_fringed_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 1334
+offset_right = 598
+offset_bottom = 1404
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 1389
+offset_right = 597
+offset_bottom = 1404
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_fringed_green"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 1334
+offset_right = 670
+offset_bottom = 1404
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 1389
+offset_right = 669
+offset_bottom = 1404
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_fringed_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 1334
+offset_right = 742
+offset_bottom = 1404
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 1389
+offset_right = 741
+offset_bottom = 1404
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_oval_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1408
+offset_right = 94
+offset_bottom = 1478
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1463
+offset_right = 93
+offset_bottom = 1478
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_oval_brown"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1408
+offset_right = 166
+offset_bottom = 1478
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1463
+offset_right = 165
+offset_bottom = 1478
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_oval_olive"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 1408
+offset_right = 238
+offset_bottom = 1478
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1463
+offset_right = 237
+offset_bottom = 1478
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_rect_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 1408
+offset_right = 310
+offset_bottom = 1478
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1463
+offset_right = 309
+offset_bottom = 1478
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_rect_green"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 1408
+offset_right = 382
+offset_bottom = 1478
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1463
+offset_right = 381
+offset_bottom = 1478
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_rect_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 1408
+offset_right = 454
+offset_bottom = 1478
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 1463
+offset_right = 453
+offset_bottom = 1478
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_round_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_16" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 1408
+offset_right = 526
+offset_bottom = 1478
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_16" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 1463
+offset_right = 525
+offset_bottom = 1478
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_round_brown"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_17" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 1408
+offset_right = 598
+offset_bottom = 1478
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_17" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 1463
+offset_right = 597
+offset_bottom = 1478
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_round_olive"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_18" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 1408
+offset_right = 670
+offset_bottom = 1478
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_18" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 1463
+offset_right = 669
+offset_bottom = 1478
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_square_blue"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_19" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 1408
+offset_right = 742
+offset_bottom = 1478
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_19" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 1463
+offset_right = 741
+offset_bottom = 1478
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_square_green"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_6_20" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1482
+offset_right = 94
+offset_bottom = 1552
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_6_20" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1537
+offset_right = 93
+offset_bottom = 1552
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "rug_square_red"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_7" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 1576
+offset_right = 748
+offset_bottom = 1596
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_7" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 1579
+offset_right = 744
+offset_bottom = 1595
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "8. PUFLAR & MINDERLER  —  Oturma kosesi detaylari"
+metadata/_edit_lock_ = true
+
+[node name="Cell_7_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 1604
+offset_right = 94
+offset_bottom = 1652
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_7_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 1637
+offset_right = 93
+offset_bottom = 1652
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cushion_cyan"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_7_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 1604
+offset_right = 166
+offset_bottom = 1652
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_7_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 1637
+offset_right = 165
+offset_bottom = 1652
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cushion_yellow"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_7_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 1604
+offset_right = 238
+offset_bottom = 1652
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_7_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 1637
+offset_right = 237
+offset_bottom = 1652
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pouf_green"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_7_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 1604
+offset_right = 310
+offset_bottom = 1652
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_7_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 1637
+offset_right = 309
+offset_bottom = 1652
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pouf_purple"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_7_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 1604
+offset_right = 382
+offset_bottom = 1652
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_7_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 1637
+offset_right = 381
+offset_bottom = 1652
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pouf_tan"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SofasAndArmchairs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="ArmchairBlueDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(60, 119)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairBlueDown"]
+texture_filter = 1
+texture = ExtResource("1_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairBlueDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_19x11")
+
+[node name="ArmchairBlueSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(132, 119)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairBlueSide"]
+texture_filter = 1
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairBlueSide"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_12x15")
+
+[node name="ArmchairBlueUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(204, 119)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairBlueUp"]
+texture_filter = 1
+texture = ExtResource("3_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairBlueUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_19x10")
+
+[node name="ArmchairGreenDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(276, 119)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairGreenDown"]
+texture_filter = 1
+texture = ExtResource("4_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairGreenDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_19x11")
+
+[node name="ArmchairGreenSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(348, 119)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairGreenSide"]
+texture_filter = 1
+texture = ExtResource("5_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairGreenSide"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_12x15")
+
+[node name="ArmchairGreenUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(420, 119)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairGreenUp"]
+texture_filter = 1
+texture = ExtResource("6_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairGreenUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_19x10")
+
+[node name="ArmchairMustardDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(492, 119)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairMustardDown"]
+texture_filter = 1
+texture = ExtResource("7_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairMustardDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_19x11")
+
+[node name="ArmchairMustardSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(564, 119)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairMustardSide"]
+texture_filter = 1
+texture = ExtResource("8_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairMustardSide"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_12x15")
+
+[node name="ArmchairMustardUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(636, 119)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairMustardUp"]
+texture_filter = 1
+texture = ExtResource("9_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairMustardUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_19x10")
+
+[node name="ArmchairWoodBrownDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(708, 119)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairWoodBrownDown"]
+texture_filter = 1
+texture = ExtResource("10_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairWoodBrownDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_16x12")
+
+[node name="ArmchairWoodBrownSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(60, 189)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairWoodBrownSide"]
+texture_filter = 1
+texture = ExtResource("11_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairWoodBrownSide"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_16x13")
+
+[node name="ArmchairWoodBrownUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(132, 189)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairWoodBrownUp"]
+texture_filter = 1
+texture = ExtResource("12_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairWoodBrownUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_16x10")
+
+[node name="ArmchairWoodPinkDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(204, 189)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairWoodPinkDown"]
+texture_filter = 1
+texture = ExtResource("13_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairWoodPinkDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_16x12")
+
+[node name="ArmchairWoodPinkSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(276, 189)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairWoodPinkSide"]
+texture_filter = 1
+texture = ExtResource("14_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairWoodPinkSide"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_16x13")
+
+[node name="ArmchairWoodPinkUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(348, 189)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairWoodPinkUp"]
+texture_filter = 1
+texture = ExtResource("15_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairWoodPinkUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_16x10")
+
+[node name="ArmchairWoodSlateDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(420, 189)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairWoodSlateDown"]
+texture_filter = 1
+texture = ExtResource("16_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairWoodSlateDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_16x12")
+
+[node name="ArmchairWoodSlateSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(492, 189)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairWoodSlateSide"]
+texture_filter = 1
+texture = ExtResource("17_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairWoodSlateSide"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_16x13")
+
+[node name="ArmchairWoodSlateUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(564, 189)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/ArmchairWoodSlateUp"]
+texture_filter = 1
+texture = ExtResource("18_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/ArmchairWoodSlateUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_16x10")
+
+[node name="SofaBlueDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(636, 189)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaBlueDown"]
+texture_filter = 1
+texture = ExtResource("19_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaBlueDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_30x11")
+
+[node name="SofaBlueSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(708, 189)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaBlueSide"]
+texture_filter = 1
+texture = ExtResource("20_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaBlueSide"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_12x21")
+
+[node name="SofaBlueUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(60, 259)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaBlueUp"]
+texture_filter = 1
+texture = ExtResource("21_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaBlueUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_30x10")
+
+[node name="SofaGreenDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(132, 259)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaGreenDown"]
+texture_filter = 1
+texture = ExtResource("22_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaGreenDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_30x11")
+
+[node name="SofaGreenSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(204, 259)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaGreenSide"]
+texture_filter = 1
+texture = ExtResource("23_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaGreenSide"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_12x21")
+
+[node name="SofaGreenUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(276, 259)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaGreenUp"]
+texture_filter = 1
+texture = ExtResource("24_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaGreenUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_30x10")
+
+[node name="SofaMustardDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(348, 259)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaMustardDown"]
+texture_filter = 1
+texture = ExtResource("25_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaMustardDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_30x11")
+
+[node name="SofaMustardSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(420, 259)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaMustardSide"]
+texture_filter = 1
+texture = ExtResource("26_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaMustardSide"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_12x21")
+
+[node name="SofaMustardUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(492, 259)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaMustardUp"]
+texture_filter = 1
+texture = ExtResource("27_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaMustardUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_30x10")
+
+[node name="SofaWoodBrownDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(564, 259)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaWoodBrownDown"]
+texture_filter = 1
+texture = ExtResource("28_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaWoodBrownDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_27x12")
+
+[node name="SofaWoodBrownSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(636, 259)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaWoodBrownSide"]
+texture_filter = 1
+texture = ExtResource("29_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaWoodBrownSide"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_16x21")
+
+[node name="SofaWoodBrownUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(708, 259)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaWoodBrownUp"]
+texture_filter = 1
+texture = ExtResource("30_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaWoodBrownUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_27x10")
+
+[node name="SofaWoodPinkDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(60, 329)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaWoodPinkDown"]
+texture_filter = 1
+texture = ExtResource("31_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaWoodPinkDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_27x12")
+
+[node name="SofaWoodPinkSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(132, 329)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaWoodPinkSide"]
+texture_filter = 1
+texture = ExtResource("32_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaWoodPinkSide"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_16x21")
+
+[node name="SofaWoodPinkUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(204, 329)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaWoodPinkUp"]
+texture_filter = 1
+texture = ExtResource("33_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaWoodPinkUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_27x10")
+
+[node name="SofaWoodSlateDown" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(276, 329)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaWoodSlateDown"]
+texture_filter = 1
+texture = ExtResource("34_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaWoodSlateDown"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_27x12")
+
+[node name="SofaWoodSlateSide" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(348, 329)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaWoodSlateSide"]
+texture_filter = 1
+texture = ExtResource("35_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaWoodSlateSide"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_16x21")
+
+[node name="SofaWoodSlateUp" type="StaticBody2D" parent="SofasAndArmchairs"]
+position = Vector2(420, 329)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SofasAndArmchairs/SofaWoodSlateUp"]
+texture_filter = 1
+texture = ExtResource("36_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SofasAndArmchairs/SofaWoodSlateUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_27x10")
+
+[node name="Beds" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BedDoubleBlue" type="StaticBody2D" parent="Beds"]
+position = Vector2(60, 446.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedDoubleBlue"]
+texture_filter = 1
+texture = ExtResource("37_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedDoubleBlue"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_27x20")
+
+[node name="BedDoubleBlueH" type="StaticBody2D" parent="Beds"]
+position = Vector2(132, 446.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedDoubleBlueH"]
+texture_filter = 1
+texture = ExtResource("38_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedDoubleBlueH"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_30x20")
+
+[node name="BedDoubleOlive" type="StaticBody2D" parent="Beds"]
+position = Vector2(204, 446.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedDoubleOlive"]
+texture_filter = 1
+texture = ExtResource("39_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedDoubleOlive"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_27x20")
+
+[node name="BedDoubleOliveH" type="StaticBody2D" parent="Beds"]
+position = Vector2(276, 446.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedDoubleOliveH"]
+texture_filter = 1
+texture = ExtResource("40_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedDoubleOliveH"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_30x20")
+
+[node name="BedDoubleOrange" type="StaticBody2D" parent="Beds"]
+position = Vector2(348, 446.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedDoubleOrange"]
+texture_filter = 1
+texture = ExtResource("41_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedDoubleOrange"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_27x20")
+
+[node name="BedDoubleOrangeH" type="StaticBody2D" parent="Beds"]
+position = Vector2(420, 446.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedDoubleOrangeH"]
+texture_filter = 1
+texture = ExtResource("42_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedDoubleOrangeH"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_30x20")
+
+[node name="BedSingleBlue" type="StaticBody2D" parent="Beds"]
+position = Vector2(492, 446.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedSingleBlue"]
+texture_filter = 1
+texture = ExtResource("43_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedSingleBlue"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_18x17")
+
+[node name="BedSingleBlueH" type="StaticBody2D" parent="Beds"]
+position = Vector2(564, 446.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedSingleBlueH"]
+texture_filter = 1
+texture = ExtResource("44_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedSingleBlueH"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_25x15")
+
+[node name="BedSingleOlive" type="StaticBody2D" parent="Beds"]
+position = Vector2(636, 446.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedSingleOlive"]
+texture_filter = 1
+texture = ExtResource("45_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedSingleOlive"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_18x17")
+
+[node name="BedSingleOliveH" type="StaticBody2D" parent="Beds"]
+position = Vector2(708, 446.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedSingleOliveH"]
+texture_filter = 1
+texture = ExtResource("46_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedSingleOliveH"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_25x15")
+
+[node name="BedSingleOrange" type="StaticBody2D" parent="Beds"]
+position = Vector2(60, 515.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedSingleOrange"]
+texture_filter = 1
+texture = ExtResource("47_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedSingleOrange"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_18x17")
+
+[node name="BedSingleOrangeH" type="StaticBody2D" parent="Beds"]
+position = Vector2(132, 515.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Beds/BedSingleOrangeH"]
+texture_filter = 1
+texture = ExtResource("48_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beds/BedSingleOrangeH"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_25x15")
+
+[node name="LampsAndFireplace" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="FloorLampCream" type="StaticBody2D" parent="LampsAndFireplace"]
+position = Vector2(60, 635.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="LampsAndFireplace/FloorLampCream"]
+texture_filter = 1
+texture = ExtResource("49_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LampsAndFireplace/FloorLampCream"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_10x14")
+
+[node name="FloorLampWhite" type="StaticBody2D" parent="LampsAndFireplace"]
+position = Vector2(132, 635.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="LampsAndFireplace/FloorLampWhite"]
+texture_filter = 1
+texture = ExtResource("50_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LampsAndFireplace/FloorLampWhite"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_10x14")
+
+[node name="GrandfatherClock" type="StaticBody2D" parent="LampsAndFireplace"]
+position = Vector2(204, 635.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="LampsAndFireplace/GrandfatherClock"]
+texture_filter = 1
+texture = ExtResource("51_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LampsAndFireplace/GrandfatherClock"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_12x20")
+
+[node name="StoneFireplace" type="StaticBody2D" parent="LampsAndFireplace"]
+position = Vector2(276, 635.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="LampsAndFireplace/StoneFireplace"]
+texture_filter = 1
+texture = ExtResource("52_tex")
+metadata/anim_prefix = "interiors/stone_fireplace"
+metadata/anim_frames = 5
+metadata/anim_fps = 5.5
+metadata/anim_source = "pixel16"
+metadata/anim_tag = "stone_fireplace"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LampsAndFireplace/StoneFireplace"]
+position = Vector2(0, 8)
+shape = SubResource("Shape_34x23")
+
+[node name="TableLampCream" type="Sprite2D" parent="LampsAndFireplace"]
+texture_filter = 1
+position = Vector2(348, 635.5)
+texture = ExtResource("53_tex")
+
+[node name="TableLampWhite" type="Sprite2D" parent="LampsAndFireplace"]
+texture_filter = 1
+position = Vector2(420, 635.5)
+texture = ExtResource("54_tex")
+
+[node name="Plants" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="PlantAloePot" type="StaticBody2D" parent="Plants"]
+position = Vector2(60, 755)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantAloePot"]
+texture_filter = 1
+texture = ExtResource("55_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantAloePot"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_12x12")
+
+[node name="PlantBushRound" type="StaticBody2D" parent="Plants"]
+position = Vector2(132, 755)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantBushRound"]
+texture_filter = 1
+texture = ExtResource("56_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantBushRound"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_11x12")
+
+[node name="PlantCactusBloom" type="StaticBody2D" parent="Plants"]
+position = Vector2(204, 755)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantCactusBloom"]
+texture_filter = 1
+texture = ExtResource("57_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantCactusBloom"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_11x11")
+
+[node name="PlantCactusSmall" type="StaticBody2D" parent="Plants"]
+position = Vector2(276, 755)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantCactusSmall"]
+texture_filter = 1
+texture = ExtResource("58_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantCactusSmall"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_9x7")
+
+[node name="PlantCactusTall" type="StaticBody2D" parent="Plants"]
+position = Vector2(348, 755)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantCactusTall"]
+texture_filter = 1
+texture = ExtResource("59_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantCactusTall"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_11x11")
+
+[node name="PlantFlowerBlue" type="StaticBody2D" parent="Plants"]
+position = Vector2(420, 755)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantFlowerBlue"]
+texture_filter = 1
+texture = ExtResource("60_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantFlowerBlue"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_8x10")
+
+[node name="PlantFlowerOrange" type="StaticBody2D" parent="Plants"]
+position = Vector2(492, 755)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantFlowerOrange"]
+texture_filter = 1
+texture = ExtResource("61_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantFlowerOrange"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_8x10")
+
+[node name="PlantFlowerPurple" type="StaticBody2D" parent="Plants"]
+position = Vector2(564, 755)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantFlowerPurple"]
+texture_filter = 1
+texture = ExtResource("62_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantFlowerPurple"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_8x10")
+
+[node name="PlantHangingVine" type="Sprite2D" parent="Plants"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(636, 755)
+texture = ExtResource("63_tex")
+metadata/no_shadow = true
+
+[node name="PlantIndoorTree" type="StaticBody2D" parent="Plants"]
+position = Vector2(708, 755)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantIndoorTree"]
+texture_filter = 1
+texture = ExtResource("64_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantIndoorTree"]
+position = Vector2(0, 6)
+shape = SubResource("Shape_21x20")
+
+[node name="PlantMonstera" type="StaticBody2D" parent="Plants"]
+position = Vector2(60, 823)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantMonstera"]
+texture_filter = 1
+texture = ExtResource("65_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantMonstera"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_18x15")
+
+[node name="PlantPotFern" type="StaticBody2D" parent="Plants"]
+position = Vector2(132, 823)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantPotFern"]
+texture_filter = 1
+texture = ExtResource("66_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantPotFern"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_9x10")
+
+[node name="PlantPotLeafy" type="StaticBody2D" parent="Plants"]
+position = Vector2(204, 823)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantPotLeafy"]
+texture_filter = 1
+texture = ExtResource("67_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantPotLeafy"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_9x9")
+
+[node name="PlantSnakePot" type="StaticBody2D" parent="Plants"]
+position = Vector2(276, 823)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plants/PlantSnakePot"]
+texture_filter = 1
+texture = ExtResource("68_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plants/PlantSnakePot"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_11x11")
+
+[node name="TablesShelvesChairs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BenchWoodLong" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(60, 941.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/BenchWoodLong"]
+texture_filter = 1
+texture = ExtResource("69_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/BenchWoodLong"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_33x15")
+
+[node name="BookshelfSmall" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(132, 941.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/BookshelfSmall"]
+texture_filter = 1
+texture = ExtResource("70_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/BookshelfSmall"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_12x14")
+
+[node name="BookshelfWide" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(204, 941.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/BookshelfWide"]
+texture_filter = 1
+texture = ExtResource("71_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/BookshelfWide"]
+position = Vector2(0, 6)
+shape = SubResource("Shape_25x17")
+
+[node name="ChairRoundDown" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(276, 941.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/ChairRoundDown"]
+texture_filter = 1
+texture = ExtResource("72_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/ChairRoundDown"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_11x10")
+
+[node name="ChairRoundSide" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(348, 941.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/ChairRoundSide"]
+texture_filter = 1
+texture = ExtResource("73_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/ChairRoundSide"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_10x10")
+
+[node name="ChairRoundUp" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(420, 941.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/ChairRoundUp"]
+texture_filter = 1
+texture = ExtResource("74_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/ChairRoundUp"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_11x9")
+
+[node name="ChairWoodDown" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(492, 941.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/ChairWoodDown"]
+texture_filter = 1
+texture = ExtResource("75_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/ChairWoodDown"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_11x9")
+
+[node name="ChairWoodSide" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(564, 941.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/ChairWoodSide"]
+texture_filter = 1
+texture = ExtResource("76_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/ChairWoodSide"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_10x10")
+
+[node name="ChairWoodUp" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(636, 941.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/ChairWoodUp"]
+texture_filter = 1
+texture = ExtResource("77_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/ChairWoodUp"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_11x7")
+
+[node name="ChestDrawers" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(708, 941.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/ChestDrawers"]
+texture_filter = 1
+texture = ExtResource("78_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/ChestDrawers"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_19x11")
+
+[node name="DeskWoodClean" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(60, 1014.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/DeskWoodClean"]
+texture_filter = 1
+texture = ExtResource("79_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/DeskWoodClean"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_36x13")
+
+[node name="NightstandWood" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(132, 1014.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/NightstandWood"]
+texture_filter = 1
+texture = ExtResource("80_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/NightstandWood"]
+position = Vector2(0, 3)
+shape = SubResource("Shape_12x8")
+
+[node name="SideTableCloth" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(204, 1014.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/SideTableCloth"]
+texture_filter = 1
+texture = ExtResource("81_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/SideTableCloth"]
+position = Vector2(0, 4)
+shape = SubResource("Shape_23x11")
+
+[node name="StoolRoundSmall" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(276, 1014.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/StoolRoundSmall"]
+texture_filter = 1
+texture = ExtResource("82_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/StoolRoundSmall"]
+position = Vector2(0, 1)
+shape = SubResource("Shape_9x6")
+
+[node name="StoolRoundTall" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(348, 1014.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/StoolRoundTall"]
+texture_filter = 1
+texture = ExtResource("83_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/StoolRoundTall"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_10x7")
+
+[node name="StoolTallWood" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(420, 1014.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/StoolTallWood"]
+texture_filter = 1
+texture = ExtResource("84_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/StoolTallWood"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_9x7")
+
+[node name="TableClothV" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(492, 1014.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/TableClothV"]
+texture_filter = 1
+texture = ExtResource("85_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/TableClothV"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_14x14")
+
+[node name="TableRoundCloth" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(564, 1014.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/TableRoundCloth"]
+texture_filter = 1
+texture = ExtResource("86_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/TableRoundCloth"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_25x15")
+
+[node name="TableRunnerH" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(636, 1014.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/TableRunnerH"]
+texture_filter = 1
+texture = ExtResource("87_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/TableRunnerH"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_33x15")
+
+[node name="TableRunnerV" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(708, 1014.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/TableRunnerV"]
+texture_filter = 1
+texture = ExtResource("88_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/TableRunnerV"]
+position = Vector2(0, 7)
+shape = SubResource("Shape_17x22")
+
+[node name="WardrobeWood" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(60, 1087.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/WardrobeWood"]
+texture_filter = 1
+texture = ExtResource("89_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/WardrobeWood"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_23x17")
+
+[node name="WritingDeskBooks" type="StaticBody2D" parent="TablesShelvesChairs"]
+position = Vector2(132, 1087.5)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TablesShelvesChairs/WritingDeskBooks"]
+texture_filter = 1
+texture = ExtResource("90_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TablesShelvesChairs/WritingDeskBooks"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_36x16")
+
+[node name="WallAndTableDecor" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BookBlue" type="Sprite2D" parent="WallAndTableDecor"]
+texture_filter = 1
+position = Vector2(60, 1198)
+texture = ExtResource("91_tex")
+
+[node name="BookGreen" type="Sprite2D" parent="WallAndTableDecor"]
+texture_filter = 1
+position = Vector2(132, 1198)
+texture = ExtResource("92_tex")
+
+[node name="BookOpenWhite" type="Sprite2D" parent="WallAndTableDecor"]
+texture_filter = 1
+position = Vector2(204, 1198)
+texture = ExtResource("93_tex")
+
+[node name="BookRed" type="Sprite2D" parent="WallAndTableDecor"]
+texture_filter = 1
+position = Vector2(276, 1198)
+texture = ExtResource("94_tex")
+
+[node name="BookStackBlue" type="Sprite2D" parent="WallAndTableDecor"]
+texture_filter = 1
+position = Vector2(348, 1198)
+texture = ExtResource("95_tex")
+
+[node name="BookStackRed" type="Sprite2D" parent="WallAndTableDecor"]
+texture_filter = 1
+position = Vector2(420, 1198)
+texture = ExtResource("96_tex")
+
+[node name="LetterSealed" type="Sprite2D" parent="WallAndTableDecor"]
+texture_filter = 1
+position = Vector2(492, 1198)
+texture = ExtResource("97_tex")
+
+[node name="PaintingFieldWide" type="Sprite2D" parent="WallAndTableDecor"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(564, 1198)
+texture = ExtResource("98_tex")
+metadata/no_shadow = true
+
+[node name="PaintingFlowers" type="Sprite2D" parent="WallAndTableDecor"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(636, 1198)
+texture = ExtResource("99_tex")
+metadata/no_shadow = true
+
+[node name="PaintingForest" type="Sprite2D" parent="WallAndTableDecor"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(708, 1198)
+texture = ExtResource("100_tex")
+metadata/no_shadow = true
+
+[node name="PaintingHillsSmall" type="Sprite2D" parent="WallAndTableDecor"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(60, 1250)
+texture = ExtResource("101_tex")
+metadata/no_shadow = true
+
+[node name="PaintingMeadowWide" type="Sprite2D" parent="WallAndTableDecor"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(132, 1250)
+texture = ExtResource("102_tex")
+metadata/no_shadow = true
+
+[node name="PaintingSunsetSmall" type="Sprite2D" parent="WallAndTableDecor"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(204, 1250)
+texture = ExtResource("103_tex")
+metadata/no_shadow = true
+
+[node name="PapersMessy" type="Sprite2D" parent="WallAndTableDecor"]
+texture_filter = 1
+position = Vector2(276, 1250)
+texture = ExtResource("104_tex")
+
+[node name="PapersStack" type="Sprite2D" parent="WallAndTableDecor"]
+texture_filter = 1
+position = Vector2(348, 1250)
+texture = ExtResource("105_tex")
+
+[node name="ShelfWallNarrow" type="Sprite2D" parent="WallAndTableDecor"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(420, 1250)
+texture = ExtResource("106_tex")
+metadata/no_shadow = true
+
+[node name="ShelfWallWide" type="Sprite2D" parent="WallAndTableDecor"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(492, 1250)
+texture = ExtResource("107_tex")
+metadata/no_shadow = true
+
+[node name="RugsAndDoormats" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DoormatBlueH" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(60, 1361)
+texture = ExtResource("108_tex")
+metadata/no_shadow = true
+
+[node name="DoormatBlueV" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(132, 1361)
+texture = ExtResource("109_tex")
+metadata/no_shadow = true
+
+[node name="DoormatBrownH" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(204, 1361)
+texture = ExtResource("110_tex")
+metadata/no_shadow = true
+
+[node name="DoormatBrownV" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(276, 1361)
+texture = ExtResource("111_tex")
+metadata/no_shadow = true
+
+[node name="DoormatOliveH" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(348, 1361)
+texture = ExtResource("112_tex")
+metadata/no_shadow = true
+
+[node name="DoormatOliveV" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(420, 1361)
+texture = ExtResource("113_tex")
+metadata/no_shadow = true
+
+[node name="RugFringedBlue" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(492, 1361)
+texture = ExtResource("114_tex")
+metadata/no_shadow = true
+
+[node name="RugFringedGreen" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(564, 1361)
+texture = ExtResource("115_tex")
+metadata/no_shadow = true
+
+[node name="RugFringedRed" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(636, 1361)
+texture = ExtResource("116_tex")
+metadata/no_shadow = true
+
+[node name="RugOvalBlue" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(708, 1361)
+texture = ExtResource("117_tex")
+metadata/no_shadow = true
+
+[node name="RugOvalBrown" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(60, 1435)
+texture = ExtResource("118_tex")
+metadata/no_shadow = true
+
+[node name="RugOvalOlive" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(132, 1435)
+texture = ExtResource("119_tex")
+metadata/no_shadow = true
+
+[node name="RugRectBlue" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(204, 1435)
+texture = ExtResource("120_tex")
+metadata/no_shadow = true
+
+[node name="RugRectGreen" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(276, 1435)
+texture = ExtResource("121_tex")
+metadata/no_shadow = true
+
+[node name="RugRectRed" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(348, 1435)
+texture = ExtResource("122_tex")
+metadata/no_shadow = true
+
+[node name="RugRoundBlue" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(420, 1435)
+texture = ExtResource("123_tex")
+metadata/no_shadow = true
+
+[node name="RugRoundBrown" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(492, 1435)
+texture = ExtResource("124_tex")
+metadata/no_shadow = true
+
+[node name="RugRoundOlive" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(564, 1435)
+texture = ExtResource("125_tex")
+metadata/no_shadow = true
+
+[node name="RugSquareBlue" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(636, 1435)
+texture = ExtResource("126_tex")
+metadata/no_shadow = true
+
+[node name="RugSquareGreen" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(708, 1435)
+texture = ExtResource("127_tex")
+metadata/no_shadow = true
+
+[node name="RugSquareRed" type="Sprite2D" parent="RugsAndDoormats"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(60, 1509)
+texture = ExtResource("128_tex")
+metadata/no_shadow = true
+
+[node name="PoufsAndCushions" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CushionCyan" type="Sprite2D" parent="PoufsAndCushions"]
+texture_filter = 1
+position = Vector2(60, 1620)
+texture = ExtResource("129_tex")
+
+[node name="CushionYellow" type="Sprite2D" parent="PoufsAndCushions"]
+texture_filter = 1
+position = Vector2(132, 1620)
+texture = ExtResource("130_tex")
+
+[node name="PoufGreen" type="StaticBody2D" parent="PoufsAndCushions"]
+position = Vector2(204, 1620)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="PoufsAndCushions/PoufGreen"]
+texture_filter = 1
+texture = ExtResource("131_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoufsAndCushions/PoufGreen"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_11x6")
+
+[node name="PoufPurple" type="StaticBody2D" parent="PoufsAndCushions"]
+position = Vector2(276, 1620)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="PoufsAndCushions/PoufPurple"]
+texture_filter = 1
+texture = ExtResource("132_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoufsAndCushions/PoufPurple"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_11x6")
+
+[node name="PoufTan" type="StaticBody2D" parent="PoufsAndCushions"]
+position = Vector2(348, 1620)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="PoufsAndCushions/PoufTan"]
+texture_filter = 1
+texture = ExtResource("133_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoufsAndCushions/PoufTan"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_11x6")
+

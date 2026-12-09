@@ -3,6 +3,7 @@ extends Node
 
 signal ratings_updated(match_rating: float, manager_trust: float, style_name: String)
 signal coach_feedback_emitted(message: String, is_positive: bool)
+signal style_praise_triggered(banner_title: String, detail_msg: String)
 
 enum ManagerStyle {
 	TIKI_TAKA,      # Kısa pas & ver-kaç sever, bencil uzak şut ve çalım kaybından nefret eder
@@ -16,7 +17,9 @@ var match_rating: float = 6.0
 var manager_trust: float = 65.0
 
 var passes_completed: int = 0
+var build_up_passes: int = 0
 var key_passes: int = 0
+var interceptions: int = 0
 var dribbles_won: int = 0
 var shots_taken: int = 0
 var goals_scored: int = 0
@@ -41,7 +44,9 @@ func reset_match() -> void:
 	match_rating = 6.0
 	manager_trust = 65.0
 	passes_completed = 0
+	build_up_passes = 0
 	key_passes = 0
+	interceptions = 0
 	dribbles_won = 0
 	shots_taken = 0
 	goals_scored = 0
@@ -49,32 +54,47 @@ func reset_match() -> void:
 	turnovers = 0
 	_emit_state()
 
-func record_pass_completed(is_through_ball: bool, pass_distance: float, is_forward: bool) -> void:
+func record_pass_completed(is_through_ball: bool, pass_distance: float, is_forward: bool, is_build_up: bool = false) -> void:
 	passes_completed += 1
-	var rating_delta: float = 0.28 if is_through_ball else 0.14
-	if is_through_ball:
+	if is_build_up:
+		build_up_passes += 1
+	var rating_delta: float = 0.30 if is_through_ball else (0.22 if is_build_up else 0.16)
+	if is_through_ball or (is_build_up and pass_distance >= 185.0):
 		key_passes += 1
 	_add_rating(rating_delta)
 
 	var trust_delta: float = 0.0
 	match current_style:
 		ManagerStyle.TIKI_TAKA:
-			if pass_distance < 210.0:
-				trust_delta = 3.5
+			if pass_distance < 220.0 or is_build_up:
+				trust_delta = 4.5
 				coach_feedback_emitted.emit("Hoca kenardan alkisliyor: 'Harika pas ritmi!'", true)
+				if passes_completed % 2 == 0 or is_through_ball:
+					style_praise_triggered.emit("HOCA OVGUSU: TIKI-TAKA!", "Hoca: 'Tam istedigim pas oyunu! (+%4 Guven)'")
 			else:
-				trust_delta = 1.5
+				trust_delta = 2.0
 		ManagerStyle.DIRECT_COUNTER:
-			if is_through_ball or (is_forward and pass_distance >= 130.0):
-				trust_delta = 5.0
+			if is_through_ball or (is_forward and pass_distance >= 120.0):
+				trust_delta = 5.5
 				coach_feedback_emitted.emit("Hoca memnun: 'Iste bu! Savunmayi dikine deldik!'", true)
-			elif not is_forward:
-				trust_delta = -2.0
+				style_praise_triggered.emit("HOCA OVGUSU: DIKEY KONTRA!", "Hoca: 'Savunmayi tek pasla yardin! (+%5 Guven)'")
+			elif not is_forward and not is_build_up:
+				trust_delta = -1.5
 				coach_feedback_emitted.emit("Hoca ellerini acti: 'Geri oynama, ileri bak!'", false)
+			else:
+				trust_delta = 2.0
 		ManagerStyle.FREE_FLAIR:
-			trust_delta = 3.0 if is_through_ball else 0.8
+			trust_delta = 3.5 if (is_through_ball or pass_distance >= 180.0) else 1.5
+			if is_through_ball:
+				style_praise_triggered.emit("HOCA OVGUSU: YARATICI PAS!", "Hoca: 'Sahada sanat yapiyorsun!'")
 
 	_add_trust(trust_delta)
+
+func record_interception() -> void:
+	interceptions += 1
+	_add_rating(0.36)
+	_add_trust(5.5)
+	coach_feedback_emitted.emit("Hoca kenardan bagiriyor: 'Muthis top kapma! Simdi kontra!'", true)
 
 func record_shot(distance_to_goal: float, spin_magnitude: float, had_open_teammate: bool) -> void:
 	shots_taken += 1
@@ -91,9 +111,10 @@ func record_shot(distance_to_goal: float, spin_magnitude: float, had_open_teamma
 			if distance_to_goal <= 250.0:
 				_add_trust(3.0)
 		ManagerStyle.FREE_FLAIR:
-			if spin_magnitude >= 0.45:
-				_add_trust(4.5)
+			if spin_magnitude >= 0.40:
+				_add_trust(5.0)
 				coach_feedback_emitted.emit("Hoca gulumsuyor: 'Klas bir falso denemesi!'", true)
+				style_praise_triggered.emit("HOCA OVGUSU: KLAS FALSO!", "Hoca: 'Iste ozgur yildiz budur!'")
 			else:
 				_add_trust(1.5)
 
@@ -106,8 +127,14 @@ func record_dribble_burst_success() -> void:
 		ManagerStyle.DIRECT_COUNTER:
 			_add_trust(2.0)
 		ManagerStyle.FREE_FLAIR:
-			_add_trust(4.5)
+			_add_trust(5.0)
 			coach_feedback_emitted.emit("Hoca hayran kaldi: 'Bileklerine saglik!'", true)
+			style_praise_triggered.emit("HOCA OVGUSU: BILEK HAREKETI!", "Hoca ayakta alkisliyor: 'Muhtesem calim!'")
+
+func record_coach_order_completed() -> void:
+	_add_rating(0.55)
+	_add_trust(12.0)
+	coach_feedback_emitted.emit("Hoca: 'Verdigim gorevi eksiksiz yaptin! (+%12 Guven, +0.5 Puan)'", true)
 
 func record_goal(by_user: bool) -> void:
 	if by_user:

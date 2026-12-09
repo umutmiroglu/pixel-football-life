@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/negotiation_modal.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/character/character_portrait.tscn" id="2_portrait"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_main"]
 bg_color = Color(0.05, 0.08, 0.13, 0.98)
@@ -35,6 +36,7 @@ content_margin_right = 5.0
 content_margin_bottom = 4.0
 
 [node name="NegotiationModal" type="PanelContainer"]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -90,7 +92,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 5
 
 [node name="LeftPanel" type="PanelContainer" parent="VBox/BodySplit"]
-custom_minimum_size = Vector2(126, 0)
+custom_minimum_size = Vector2(138, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sub")
 
@@ -102,14 +104,11 @@ theme_override_constants/separation = 3
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="PortraitBox" type="ColorRect" parent="VBox/BodySplit/LeftPanel/LeftVBox/ProfileRow"]
-custom_minimum_size = Vector2(30, 36)
-layout_mode = 2
-color = Color(0.12, 0.16, 0.24, 1)
-
-[node name="NegPortraitHolder" type="Node2D" parent="VBox/BodySplit/LeftPanel/LeftVBox/ProfileRow/PortraitBox"]
+[node name="NegPortrait" parent="VBox/BodySplit/LeftPanel/LeftVBox/ProfileRow" instance=ExtResource("2_portrait")]
 unique_name_in_owner = true
-position = Vector2(15, 25)
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
 
 [node name="MetaVBox" type="VBoxContainer" parent="VBox/BodySplit/LeftPanel/LeftVBox/ProfileRow"]
 layout_mode = 2

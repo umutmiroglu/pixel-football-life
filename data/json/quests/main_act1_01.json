@@ -1,0 +1,178 @@
+{
+  "quest_id": "main_act1_01",
+  "title": "Perde 1 — Camurlu Saha ve Ilk Catlak",
+  "schema_version": "2.0",
+  "category": "main_story_act1",
+  "start_node": "act1_pitch_crack",
+  "triggers": {
+    "location": "training_ground_exit",
+    "player_conditions": {
+      "min_weeks_at_club": 1,
+      "require_not_injured": true
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "coach": "{coach_name}",
+    "captain": "{captain_name}",
+    "agent": "{agent_name}"
+  },
+  "nodes": {
+    "act1_pitch_crack": {
+      "act": 1,
+      "location": "training_ground_exit",
+      "sequence": [
+        { "op": "place", "actor": "coach", "at": "train_coach", "face": "down" },
+        { "op": "place", "actor": "captain", "at": "train_capt", "face": "left" },
+        { "op": "place", "actor": "player", "at": "train_player", "face": "up" },
+        { "op": "emote", "actor": "coach", "kind": "!", "dur": 0.85, "wait": true },
+        {
+          "op": "say",
+          "speaker": "coach",
+          "mood": "ciddi",
+          "text": "Hava yagmurlu, Pazar gunu zemin agir olacak {player}. Maca yedek kulubesinde basliyorsun ama her an oyuna girmeye hazir ol!"
+        },
+        {
+          "op": "say",
+          "speaker": "coach",
+          "mood": "kizgin",
+          "text": "Bana masal anlatma, bahane uretme. Bu kasabada bir firsat bir kez gelir; oyuna girdigin an fark yaratmazsan bir daha forma yuzu goremezsin."
+        },
+        { "op": "face", "actor": "captain", "toward": "player" },
+        {
+          "op": "say",
+          "speaker": "captain",
+          "mood": "sakin",
+          "text": "Hocanin sesine takilma cocuk. Kulubede soguk kalma, her an isinmaya cagrilabilirsin. Ilk golunde degil, ilk hatanda kimin yaninda kaldigina bak."
+        }
+      ],
+      "choices": [
+        {
+          "label": "\"Hazirim hocam. Kulubeden cikip o formayi bir daha vermem.\"",
+          "next": "act1_pitch_end",
+          "effects": {
+            "manager_trust_delta": 1,
+            "sharpness_delta": 3,
+            "stress_delta": 8,
+            "flags_add": ["act1_pitch_hungry", "act1_bench_injury_sub_pending"]
+          }
+        },
+        {
+          "label": "\"Baskidan korkmam. Siram geldiginde kendi oyunumu oynayacagim.\"",
+          "next": "act1_pitch_end",
+          "effects": {
+            "locker_room_morale_delta": 3,
+            "stress_delta": 8,
+            "flags_add": ["act1_pitch_calm", "act1_bench_injury_sub_pending"]
+          }
+        }
+      ]
+    },
+    "act1_pitch_end": {
+      "sequence": [
+        { "op": "emote", "actor": "captain", "kind": "...", "dur": 0.85, "wait": true },
+        {
+          "op": "say",
+          "speaker": "captain",
+          "mood": "sakin",
+          "text": "Soyunma odasinda herkes adini fisildamaya basladi bile. Yarin kulup binasina ugramayi unutma."
+        }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "node_id": "act1_agent_card",
+          "location": "clubhouse",
+          "delay_days": 1
+        }
+      }
+    },
+    "act1_agent_card": {
+      "act": 1,
+      "location": "clubhouse",
+      "sequence": [
+        { "op": "place", "actor": "agent", "at": "lobi_baba", "face": "right" },
+        { "op": "place", "actor": "player", "at": "lobi_player", "face": "left" },
+        { "op": "camera", "to": "lobi_cam", "dur": 0.45 },
+        { "op": "emote", "actor": "agent", "kind": "!", "dur": 0.8, "wait": true },
+        {
+          "op": "say",
+          "speaker": "agent",
+          "mood": "mutlu",
+          "text": "{player}! Iki dakikani alacagim. Su kartviziti cebine koy. Uc gol, iki manset — seni sezon sonu buyuk sehire tasiyalim."
+        },
+        {
+          "op": "say",
+          "speaker": "agent",
+          "mood": "dusunuyor",
+          "text": "Bu kasabada ter dokup unutulmak mi istiyorsun, yoksa piyasa degerini uce katlayip adini herkesin ezberlemesini mi? Rakamlar yalan soylemez evlat."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Kartviziti al: \"Buyuk sahneye cikmak istiyorum. Planin ne?\"",
+          "next": "act1_agent_end",
+          "effects": {
+            "media_reputation_delta": 3,
+            "flags_add": ["act1_met_agent_card", "act1_embraced_hunger"]
+          }
+        },
+        {
+          "label": "Karti geri it: \"Ben piyasa degeri degilim. Topumu oynayacagim.\"",
+          "next": "act1_agent_end_cold",
+          "effects": {
+            "fan_reputation_delta": 2,
+            "flags_add": ["act1_met_agent_card", "act1_rejected_hunger"]
+          }
+        },
+        {
+          "label": "Karti cebine koy ama mesafeli dur: \"Once sahada ne yapacagima bakalim.\"",
+          "next": "act1_agent_end",
+          "effects": {
+            "flags_add": ["act1_met_agent_card", "act1_barbell_stance"]
+          }
+        }
+      ]
+    },
+    "act1_agent_end": {
+      "sequence": [
+        {
+          "op": "say",
+          "speaker": "agent",
+          "mood": "mutlu",
+          "text": "Akilli cocuksun. Telefonum acik. Gece eve dondugunde biraz dusun."
+        }
+      ],
+      "effects": {
+        "schedule_event": {
+          "event_id": "act1_local_buzz_news",
+          "delay_days": 1
+        }
+      },
+      "is_ending": true
+    },
+    "act1_agent_end_cold": {
+      "sequence": [
+        {
+          "op": "say",
+          "speaker": "agent",
+          "mood": "dusunuyor",
+          "text": "Ilk sezon herkes boyle idealist konusur {player}. Ilk buyuk sozlesme onune gelince tekrar konusuruz."
+        }
+      ],
+      "effects": {
+        "schedule_event": {
+          "event_id": "act1_local_buzz_news",
+          "delay_days": 1
+        }
+      },
+      "is_ending": true
+    }
+  },
+  "scheduled_events": {
+    "act1_local_buzz_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "Genc Yetenek {player_name} Icin Buyuk Sehir Kulisleri Basladi",
+      "text": "{club_name} formasini giyen genc oyuncu {player_name}, daha ilk haftalardan menajerlerin ve yerel basinin radarina girdi."
+    }
+  }
+}

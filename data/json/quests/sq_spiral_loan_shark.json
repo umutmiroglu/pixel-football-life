@@ -1,0 +1,170 @@
+{
+  "quest_id": "sq_spiral_loan_shark",
+  "title": "Borcun Bedeli — Tuneldeki Golge",
+  "schema_version": "2.0",
+  "category": "side_story",
+  "start_node": "ls_act1_tunnel_corner",
+  "triggers": {
+    "location": "locker_room_pre_match",
+    "player_conditions": {
+      "required_flags": ["spiral_debt_threshold_hit"],
+      "require_not_injured": true
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "loan_shark": "{loan_shark_name} (Masa Aracisi)",
+    "captain": "{captain_name}",
+    "coach": "{coach_name}"
+  },
+  "scheduled_events": {
+    "ev_ls_whispers": {
+      "delivery_channel": "home_pc_social_media",
+      "author": "@AltLigFısılti",
+      "trending_tag": "#SupheliPenalti",
+      "text": "{club_name} macindaki 72. dakika penaltisini tekrar izleyin... {player_name} o topa gercekten gol atmak icin mi vurdu?"
+    },
+    "ev_ls_rumor": {
+      "delivery_channel": "home_pc_news",
+      "headline": "Kulislerde Kumar Masasi Dedikodulari: {player_name} Hedefte",
+      "text": "{club_name} oyuncusu {player_name} hakkinda yerel kahve masalarinda yuksek borc iddialari dolasiyor. Kulup henuz aciklama yapmadi."
+    }
+  },
+  "nodes": {
+    "ls_act1_tunnel_corner": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_player_corner", "face": "left" },
+        { "op": "spawn", "actor": "loan_shark", "at": "by_chair_start", "face": "right" },
+        { "op": "camera", "to": "by_cam_corner", "dur": 0.45 },
+        { "op": "walk", "actor": "loan_shark", "to": "by_chair_talk", "speed": 58.0 },
+        { "op": "face", "actor": "loan_shark", "toward": "player" },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.8 },
+        { "op": "say", "speaker": "loan_shark", "mood": "sakin", "text": "Krampon bagciklari sıkı olsun {player_name}. Vade gecti, telefonlara da cikmiyorsun." },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Soyunma odasina kadar nasil girdin? Mac baslamak uzere, cik disari!" },
+        { "op": "say", "speaker": "loan_shark", "mood": "ciddi", "text": "Sesini alcak tut cocuk. Sana tek atimlik temiz bir cikis getirdim: bugun ikinci yarida penalti noktasina gectiginde topu bilerek disari atacaksin." },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "loan_shark", "mood": "kibirli", "text": "Kacirirsan tum borcun bu aksam silinir, ustune bin lira da eline sayarim. Yok 'ben kahramanim' dersen faizi ustune biner, gazetecilere de kumar masalarini fisildarim." }
+      ],
+      "choices": [
+        {
+          "label": "\"Tamam... Beyaz noktaya gelirsem topu disari atarim. Yeter ki yakamdan dus.\"",
+          "next": "ls_act1_agreed",
+          "effects": {
+            "stress_delta": 12,
+            "flags_add": ["ls_agreed_fix"],
+            "match_modifiers": {
+              "loan_shark_fix_penalty": true
+            },
+            "post_match_locker_node": "ls_act2_router"
+          }
+        },
+        {
+          "label": "\"Defol git buradan. Sahada satilik adam degilim — borcumu alnimla oderim.\"",
+          "next": "ls_act1_refused",
+          "effects": {
+            "debt_delta": 250,
+            "stress_delta": 14,
+            "fan_reputation_delta": 4,
+            "media_reputation_delta": -6,
+            "locker_room_morale_delta": 6,
+            "flags_add": ["ls_ended_refused"],
+            "schedule_event": {
+              "event_id": "ev_ls_rumor",
+              "delay_days": 1
+            }
+          }
+        }
+      ]
+    },
+    "ls_act1_agreed": {
+      "sequence": [
+        { "op": "say", "speaker": "loan_shark", "mood": "neseli", "text": "Akilli cocuksun. Tribunde tam kale arkasinda olacagim — gozum topun ustunde." },
+        { "op": "walk", "actor": "loan_shark", "to": "by_chair_exit", "speed": 64.0 },
+        { "op": "despawn", "actor": "loan_shark" },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "camera_reset", "dur": 0.35 }
+      ],
+      "effects": {
+        "transition_to_match": true
+      },
+      "next": null
+    },
+    "ls_act1_refused": {
+      "sequence": [
+        { "op": "emote", "actor": "loan_shark", "kind": "angry", "dur": 0.85 },
+        { "op": "say", "speaker": "loan_shark", "mood": "kizgin", "text": "Sen bilirsin {player_name}. Borcuna iki yuz elli lira gecikme eklendi, yarin gazeteleri de keyifle okursun." },
+        { "op": "walk", "actor": "loan_shark", "to": "by_chair_exit", "speed": 66.0 },
+        { "op": "despawn", "actor": "loan_shark" },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "camera_reset", "dur": 0.35 }
+      ],
+      "effects": {
+        "transition_to_match": true
+      },
+      "is_ending": true
+    },
+    "ls_act2_router": {
+      "redirect_by_flag": [
+        { "flag": "ls_outcome_defied_and_scored", "node_id": "ls_act2_defied_scored" },
+        { "flag": "", "node_id": "ls_act2_threw_penalty" }
+      ],
+      "sequence": [],
+      "next": null
+    },
+    "ls_act2_threw_penalty": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_player_corner", "face": "left" },
+        { "op": "spawn", "actor": "loan_shark", "at": "by_chair_start", "face": "right" },
+        { "op": "camera", "to": "by_cam_corner", "dur": 0.45 },
+        { "op": "walk", "actor": "loan_shark", "to": "by_chair_talk", "speed": 60.0 },
+        { "op": "say", "speaker": "loan_shark", "mood": "neseli", "text": "Temiz is cikardin {player_name}. Borc defterini kapattim, su bin lira da payin. Bir daha ihtiyac olursa nereden bulacagini biliyorsun." },
+        { "op": "walk", "actor": "loan_shark", "to": "by_chair_exit", "speed": 62.0 },
+        { "op": "despawn", "actor": "loan_shark" },
+        { "op": "spawn", "actor": "captain", "at": "by_capt_walk_in", "face": "left" },
+        { "op": "walk", "actor": "captain", "to": "by_capt_cheer", "speed": 52.0 },
+        { "op": "emote", "actor": "captain", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "captain", "mood": "uzgun", "text": "O penaltiyi niye oyle vurdun cocuk? Yuzume bakamiyorsun bile..." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "debt_clear": true,
+        "cash_delta": 1000,
+        "stress_delta": 15,
+        "manager_trust_delta": -8,
+        "locker_room_morale_delta": -10,
+        "flags_add": ["ls_ended_fixed"],
+        "schedule_event": {
+          "event_id": "ev_ls_whispers",
+          "delay_days": 1
+        }
+      },
+      "is_ending": true
+    },
+    "ls_act2_defied_scored": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_player_corner", "face": "left" },
+        { "op": "spawn", "actor": "loan_shark", "at": "by_chair_start", "face": "right" },
+        { "op": "camera", "to": "by_cam_corner", "dur": 0.45 },
+        { "op": "walk", "actor": "loan_shark", "to": "by_chair_talk", "speed": 72.0 },
+        { "op": "emote", "actor": "loan_shark", "kind": "angry", "dur": 0.9 },
+        { "op": "say", "speaker": "loan_shark", "mood": "kizgin", "text": "Bana soz verip topu doksana mi astin?! Uc yuz lira ceza yazdim ustune, bunun hesabi kapanmadi!" },
+        { "op": "walk", "actor": "loan_shark", "to": "by_chair_exit", "speed": 70.0 },
+        { "op": "despawn", "actor": "loan_shark" },
+        { "op": "spawn", "actor": "captain", "at": "by_capt_walk_in", "face": "left" },
+        { "op": "walk", "actor": "captain", "to": "by_capt_cheer", "speed": 64.0 },
+        { "op": "emote", "actor": "captain", "kind": "!", "dur": 0.85 },
+        { "op": "say", "speaker": "captain", "mood": "neseli", "text": "Kimdi o herif bilmiyorum ama o penaltiyi buz gibi soktun {player_name}! Tribunler hala senin adini bagiriyor!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "debt_delta": 300,
+        "stress_delta": 12,
+        "fan_reputation_delta": 10,
+        "manager_trust_delta": 8,
+        "locker_room_morale_delta": 10,
+        "flags_add": ["ls_ended_defied"]
+      },
+      "is_ending": true
+    }
+  }
+}

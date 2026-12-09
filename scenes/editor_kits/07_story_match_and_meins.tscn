@@ -1,0 +1,1049 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://bl06jy2u1jf0q" path="res://assets/sprites/match/mini_goal.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://ddkt0a0vnrqpg" path="res://assets/sprites/props/meins_export/goal_64.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://cib82hlthdmow" path="res://assets/sprites/match/freekick_dummy.png" id="3_tex"]
+[ext_resource type="Texture2D" uid="uid://de12yu72u0tm6" path="res://assets/sprites/match/training_cone.png" id="4_tex"]
+[ext_resource type="Texture2D" uid="uid://sdxfa4w7wfss" path="res://assets/sprites/match/corner_flag.png" id="5_tex"]
+[ext_resource type="Texture2D" uid="uid://ck42tbnt10abt" path="res://assets/sprites/props/story/pitch_stretcher.png" id="6_tex"]
+[ext_resource type="Texture2D" uid="uid://3iklb4vsjmg7" path="res://assets/sprites/match/soccer_ball_spin.png" id="7_tex"]
+[ext_resource type="Texture2D" uid="uid://284o30m6hggl" path="res://assets/sprites/props/meins_export/ball_small.png" id="8_tex"]
+[ext_resource type="Texture2D" uid="uid://dalllt036wnvx" path="res://assets/sprites/match/nss_ball_big.png" id="9_tex"]
+[ext_resource type="Texture2D" uid="uid://mvtw2aywt083" path="res://assets/sprites/match/nss_reticle.png" id="10_tex"]
+[ext_resource type="Texture2D" uid="uid://5p253sgte4pp" path="res://assets/sprites/props/story/bakery_tray_croissant.png" id="11_tex"]
+[ext_resource type="Texture2D" uid="uid://bjkor5x1y1rnf" path="res://assets/sprites/props/story/book_angled.png" id="12_tex"]
+[ext_resource type="Texture2D" uid="uid://rebw7fabfs2t" path="res://assets/sprites/props/story/book_open.png" id="13_tex"]
+[ext_resource type="Texture2D" uid="uid://dl8uuwnfv24pv" path="res://assets/sprites/props/story/book_tactics.png" id="14_tex"]
+[ext_resource type="Texture2D" uid="uid://bcns3w540cu8w" path="res://assets/sprites/props/story/cash_envelope.png" id="15_tex"]
+[ext_resource type="Texture2D" uid="uid://b0hidxkgi84kt" path="res://assets/sprites/props/story/contract_folder.png" id="16_tex"]
+[ext_resource type="Texture2D" uid="uid://csh0sh1u5qweq" path="res://assets/sprites/props/story/flour_notebook.png" id="17_tex"]
+[ext_resource type="Texture2D" uid="uid://brcajiee23eyr" path="res://assets/sprites/props/story/framed_vintage_team.png" id="18_tex"]
+[ext_resource type="Texture2D" uid="uid://cq4re07u0fggu" path="res://assets/sprites/props/story/medkit_bag.png" id="19_tex"]
+[ext_resource type="Texture2D" uid="uid://hcwxpw3cwn7l" path="res://assets/sprites/props/story/tin_trophy_taped.png" id="20_tex"]
+[ext_resource type="Texture2D" uid="uid://dhguep3o2tcbf" path="res://assets/sprites/props/story/toothbrush_mug.png" id="21_tex"]
+[ext_resource type="Texture2D" uid="uid://rtgdc8e8rfhi" path="res://assets/sprites/props/story/trophy_bronze.png" id="22_tex"]
+[ext_resource type="Texture2D" uid="uid://8cqiuhe85k6t" path="res://assets/sprites/props/story/trophy_gold.png" id="23_tex"]
+[ext_resource type="Texture2D" uid="uid://bnm1xdo4ew66l" path="res://assets/sprites/props/story/trophy_golden_ball.png" id="24_tex"]
+[ext_resource type="Texture2D" uid="uid://bk8tjxl5wrm4m" path="res://assets/sprites/props/story/trophy_silver.png" id="25_tex"]
+[ext_resource type="Texture2D" uid="uid://6romny20tky8" path="res://assets/sprites/props/story/trophy_star.png" id="26_tex"]
+[ext_resource type="Texture2D" uid="uid://538r8cl6v47l" path="res://assets/sprites/props/meins_export/whistle.png" id="27_tex"]
+[ext_resource type="Texture2D" uid="uid://d2vtin1livpb6" path="res://assets/sprites/props/meins_export/wall_painting.png" id="28_tex"]
+[ext_resource type="Texture2D" uid="uid://jrrae1jimdu0" path="res://assets/sprites/props/meins_export/bus_icon.png" id="29_tex"]
+[ext_resource type="Texture2D" uid="uid://dtcnecepj2iu3" path="res://assets/sprites/props/meins_export/embles_strip.png" id="30_tex"]
+[ext_resource type="Texture2D" uid="uid://cndr7l80qy7rv" path="res://assets/sprites/props/meins_export/sprite_0009.png" id="31_tex"]
+[ext_resource type="Texture2D" uid="uid://bphy8rgqqdkpr" path="res://assets/sprites/props/meins_export/sprite_0010.png" id="32_tex"]
+[ext_resource type="Texture2D" uid="uid://b0ygbbaj0kcfn" path="res://assets/sprites/props/meins_export/sprite_0011.png" id="33_tex"]
+
+[sub_resource type="RectangleShape2D" id="Shape_28x12"]
+size = Vector2(28, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_54x18"]
+size = Vector2(54, 18)
+
+[sub_resource type="RectangleShape2D" id="Shape_12x10"]
+size = Vector2(12, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_8x8"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_26x10"]
+size = Vector2(26, 10)
+
+[node name="KitStoryMatchAndMeins" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Backdrop" type="Node2D" parent="."]
+z_index = -10
+z_as_relative = false
+metadata/_edit_lock_ = true
+
+[node name="CanvasBg" type="ColorRect" parent="Backdrop"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 768
+offset_bottom = 622
+color = Color(0.11, 0.13, 0.18, 1)
+metadata/_edit_lock_ = true
+
+[node name="BannerBar" type="ColorRect" parent="Backdrop"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 756
+offset_bottom = 52.0
+color = Color(0.16, 0.22, 0.32, 1)
+metadata/_edit_lock_ = true
+
+[node name="BannerTitle" type="Label" parent="Backdrop"]
+offset_left = 20.0
+offset_top = 13.0
+offset_right = 748
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.89, 0.56, 1)
+theme_override_font_sizes/font_size = 10
+text = "KIT 07 — SENIN CIZIMLERIN: MAC, HIKAYE PROPLARI & MEINS EXPORTLARI (1.1)"
+metadata/_edit_lock_ = true
+
+[node name="BannerNote" type="Label" parent="Backdrop"]
+offset_left = 20.0
+offset_top = 33.0
+offset_right = 748
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(0.76, 0.84, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "mini_goal.png halisaha icin hazir! Meins .aseprite dosyalarin (duduk, duvar tablosu, otobus, ordek, defter) PNG'ye cikarildi."
+metadata/_edit_lock_ = true
+
+[node name="SecBar_0" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 66
+offset_right = 748
+offset_bottom = 86
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_0" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 69
+offset_right = 744
+offset_bottom = 85
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "1. MAC & ANTRENMAN CIZIMLERIN (10 Adet)  —  mini_goal.png halisahadaki beyaz ColorRect kalelerin yerine hazir!"
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 94
+offset_right = 110
+offset_bottom = 184
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 169
+offset_right = 109
+offset_bottom = 184
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "mini_goal 32x48"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_1" type="ColorRect" parent="Backdrop"]
+offset_left = 114
+offset_top = 94
+offset_right = 198
+offset_bottom = 184
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_1" type="Label" parent="Backdrop"]
+offset_left = 115
+offset_top = 169
+offset_right = 197
+offset_bottom = 184
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "goal_64 (Meins)"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_2" type="ColorRect" parent="Backdrop"]
+offset_left = 202
+offset_top = 94
+offset_right = 286
+offset_bottom = 184
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_2" type="Label" parent="Backdrop"]
+offset_left = 203
+offset_top = 169
+offset_right = 285
+offset_bottom = 184
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "freekick_dummy"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_3" type="ColorRect" parent="Backdrop"]
+offset_left = 290
+offset_top = 94
+offset_right = 374
+offset_bottom = 184
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_3" type="Label" parent="Backdrop"]
+offset_left = 291
+offset_top = 169
+offset_right = 373
+offset_bottom = 184
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cone (0.56)"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_4" type="ColorRect" parent="Backdrop"]
+offset_left = 378
+offset_top = 94
+offset_right = 462
+offset_bottom = 184
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_4" type="Label" parent="Backdrop"]
+offset_left = 379
+offset_top = 169
+offset_right = 461
+offset_bottom = 184
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "corner_flag 3f"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_5" type="ColorRect" parent="Backdrop"]
+offset_left = 466
+offset_top = 94
+offset_right = 550
+offset_bottom = 184
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_5" type="Label" parent="Backdrop"]
+offset_left = 467
+offset_top = 169
+offset_right = 549
+offset_bottom = 184
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "stretcher 32x16"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_6" type="ColorRect" parent="Backdrop"]
+offset_left = 554
+offset_top = 94
+offset_right = 638
+offset_bottom = 184
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_6" type="Label" parent="Backdrop"]
+offset_left = 555
+offset_top = 169
+offset_right = 637
+offset_bottom = 184
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "ball_spin 4f"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_7" type="ColorRect" parent="Backdrop"]
+offset_left = 642
+offset_top = 94
+offset_right = 726
+offset_bottom = 184
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_7" type="Label" parent="Backdrop"]
+offset_left = 643
+offset_top = 169
+offset_right = 725
+offset_bottom = 184
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "top (Meins)"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_8" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 188
+offset_right = 110
+offset_bottom = 278
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_8" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 263
+offset_right = 109
+offset_bottom = 278
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "nss_ball_big"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_9" type="ColorRect" parent="Backdrop"]
+offset_left = 114
+offset_top = 188
+offset_right = 198
+offset_bottom = 278
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_9" type="Label" parent="Backdrop"]
+offset_left = 115
+offset_top = 263
+offset_right = 197
+offset_bottom = 278
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "nss_reticle"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_1" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 302
+offset_right = 748
+offset_bottom = 322
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_1" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 305
+offset_right = 744
+offset_bottom = 321
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "2. HIKAYE & KUPA PROPLARI (16 Adet — Olceklenmis)  —  InteriorPropCatalog.STORY_DEFAULT_SCALES uygulanmis halde"
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 330
+offset_right = 94
+offset_bottom = 378
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 363
+offset_right = 93
+offset_bottom = 378
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bakery_tray_croissant"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 330
+offset_right = 166
+offset_bottom = 378
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 363
+offset_right = 165
+offset_bottom = 378
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "book_angled"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 330
+offset_right = 238
+offset_bottom = 378
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 363
+offset_right = 237
+offset_bottom = 378
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "book_open"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 330
+offset_right = 310
+offset_bottom = 378
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 363
+offset_right = 309
+offset_bottom = 378
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "book_tactics"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 330
+offset_right = 382
+offset_bottom = 378
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 363
+offset_right = 381
+offset_bottom = 378
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cash_envelope"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 330
+offset_right = 454
+offset_bottom = 378
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 363
+offset_right = 453
+offset_bottom = 378
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "contract_folder"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 330
+offset_right = 526
+offset_bottom = 378
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 363
+offset_right = 525
+offset_bottom = 378
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "flour_notebook"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 330
+offset_right = 598
+offset_bottom = 378
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 363
+offset_right = 597
+offset_bottom = 378
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "framed_vintage_team"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 330
+offset_right = 670
+offset_bottom = 378
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 363
+offset_right = 669
+offset_bottom = 378
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "medkit_bag"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 330
+offset_right = 742
+offset_bottom = 378
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 363
+offset_right = 741
+offset_bottom = 378
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "tin_trophy_taped"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 382
+offset_right = 94
+offset_bottom = 430
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 415
+offset_right = 93
+offset_bottom = 430
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "toothbrush_mug"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 382
+offset_right = 166
+offset_bottom = 430
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 415
+offset_right = 165
+offset_bottom = 430
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "trophy_bronze"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 382
+offset_right = 238
+offset_bottom = 430
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 415
+offset_right = 237
+offset_bottom = 430
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "trophy_gold"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 382
+offset_right = 310
+offset_bottom = 430
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 415
+offset_right = 309
+offset_bottom = 430
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "trophy_golden_ball"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 382
+offset_right = 382
+offset_bottom = 430
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 415
+offset_right = 381
+offset_bottom = 430
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "trophy_silver"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 382
+offset_right = 454
+offset_bottom = 430
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 415
+offset_right = 453
+offset_bottom = 430
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "trophy_star"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_2" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 454
+offset_right = 748
+offset_bottom = 474
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_2" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 457
+offset_right = 744
+offset_bottom = 473
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "3. MEINS .ASEPRITE EXPORTLARI (7 Yeni PNG)  —  assets/sprites/props/meins_export/ altinda"
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 482
+offset_right = 142
+offset_bottom = 530
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 515
+offset_right = 141
+offset_bottom = 530
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "whistle (duduk)"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_1" type="ColorRect" parent="Backdrop"]
+offset_left = 146
+offset_top = 482
+offset_right = 262
+offset_bottom = 530
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_1" type="Label" parent="Backdrop"]
+offset_left = 147
+offset_top = 515
+offset_right = 261
+offset_bottom = 530
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "wall_painting"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_2" type="ColorRect" parent="Backdrop"]
+offset_left = 266
+offset_top = 482
+offset_right = 382
+offset_bottom = 530
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_2" type="Label" parent="Backdrop"]
+offset_left = 267
+offset_top = 515
+offset_right = 381
+offset_bottom = 530
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bus_icon"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_3" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 482
+offset_right = 502
+offset_bottom = 530
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_3" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 515
+offset_right = 501
+offset_bottom = 530
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "embles (6 arma)"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_4" type="ColorRect" parent="Backdrop"]
+offset_left = 506
+offset_top = 482
+offset_right = 622
+offset_bottom = 530
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_4" type="Label" parent="Backdrop"]
+offset_left = 507
+offset_top = 515
+offset_right = 621
+offset_bottom = 530
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "0009 (ordek)"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_5" type="ColorRect" parent="Backdrop"]
+offset_left = 626
+offset_top = 482
+offset_right = 742
+offset_bottom = 530
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_5" type="Label" parent="Backdrop"]
+offset_left = 627
+offset_top = 515
+offset_right = 741
+offset_bottom = 530
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "0010 (defter)"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_6" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 534
+offset_right = 142
+offset_bottom = 582
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_6" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 567
+offset_right = 141
+offset_bottom = 582
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "0011 (balik)"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="MatchAndTraining" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="MiniGoal" type="StaticBody2D" parent="MatchAndTraining"]
+position = Vector2(68, 131)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="MatchAndTraining/MiniGoal"]
+texture_filter = 1
+texture = ExtResource("1_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MatchAndTraining/MiniGoal"]
+position = Vector2(0, 13)
+shape = SubResource("Shape_28x12")
+
+[node name="Goal64" type="StaticBody2D" parent="MatchAndTraining"]
+position = Vector2(156, 131)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="MatchAndTraining/Goal64"]
+texture_filter = 1
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MatchAndTraining/Goal64"]
+position = Vector2(0, 16)
+shape = SubResource("Shape_54x18")
+
+[node name="FreekickDummy" type="StaticBody2D" parent="MatchAndTraining"]
+position = Vector2(244, 131)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="MatchAndTraining/FreekickDummy"]
+texture_filter = 1
+texture = ExtResource("3_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MatchAndTraining/FreekickDummy"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_12x10")
+
+[node name="TrainingCone" type="StaticBody2D" parent="MatchAndTraining"]
+position = Vector2(332, 131)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="MatchAndTraining/TrainingCone"]
+texture_filter = 1
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("4_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MatchAndTraining/TrainingCone"]
+shape = SubResource("Shape_8x8")
+
+[node name="CornerFlag" type="Sprite2D" parent="MatchAndTraining"]
+texture_filter = 1
+position = Vector2(420, 131)
+texture = ExtResource("5_tex")
+hframes = 3
+metadata/anim_strip_frames = 3
+metadata/anim_fps = 5
+metadata/anim_tag = "corner_flag"
+
+[node name="PitchStretcher" type="StaticBody2D" parent="MatchAndTraining"]
+position = Vector2(508, 131)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="MatchAndTraining/PitchStretcher"]
+texture_filter = 1
+texture = ExtResource("6_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MatchAndTraining/PitchStretcher"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_26x10")
+
+[node name="SoccerBallSpin" type="Sprite2D" parent="MatchAndTraining"]
+texture_filter = 1
+position = Vector2(596, 131)
+texture = ExtResource("7_tex")
+hframes = 4
+metadata/anim_strip_frames = 4
+metadata/anim_fps = 6
+metadata/anim_tag = "ball_spin"
+
+[node name="BallSmall" type="Sprite2D" parent="MatchAndTraining"]
+texture_filter = 1
+position = Vector2(684, 131)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("8_tex")
+
+[node name="NSSBallBig" type="Sprite2D" parent="MatchAndTraining"]
+texture_filter = 1
+position = Vector2(68, 225)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_tex")
+
+[node name="NSSReticle" type="Sprite2D" parent="MatchAndTraining"]
+texture_filter = 1
+position = Vector2(156, 225)
+texture = ExtResource("10_tex")
+
+[node name="StoryAndTrophies" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BakeryTrayCroissant" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(60, 346)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("11_tex")
+
+[node name="BookAngled" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(132, 346)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("12_tex")
+
+[node name="BookOpen" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(204, 346)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("13_tex")
+
+[node name="BookTactics" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(276, 346)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("14_tex")
+
+[node name="CashEnvelope" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(348, 346)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("15_tex")
+
+[node name="ContractFolder" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(420, 346)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("16_tex")
+
+[node name="FlourNotebook" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(492, 346)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("17_tex")
+
+[node name="FramedVintageTeam" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(564, 346)
+texture = ExtResource("18_tex")
+
+[node name="MedkitBag" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(636, 346)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("19_tex")
+
+[node name="TinTrophyTaped" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(708, 346)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("20_tex")
+
+[node name="ToothbrushMug" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(60, 398)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("21_tex")
+
+[node name="TrophyBronze" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(132, 398)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("22_tex")
+
+[node name="TrophyGold" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(204, 398)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("23_tex")
+
+[node name="TrophyGoldenBall" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(276, 398)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("24_tex")
+
+[node name="TrophySilver" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(348, 398)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("25_tex")
+
+[node name="TrophyStar" type="Sprite2D" parent="StoryAndTrophies"]
+texture_filter = 1
+position = Vector2(420, 398)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("26_tex")
+
+[node name="MeinsExports" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Whistle" type="Sprite2D" parent="MeinsExports"]
+texture_filter = 1
+position = Vector2(84, 498)
+texture = ExtResource("27_tex")
+
+[node name="WallPainting" type="Sprite2D" parent="MeinsExports"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(204, 498)
+texture = ExtResource("28_tex")
+metadata/no_shadow = true
+
+[node name="BusIcon" type="Sprite2D" parent="MeinsExports"]
+texture_filter = 1
+position = Vector2(324, 498)
+texture = ExtResource("29_tex")
+
+[node name="EmblesStrip" type="Sprite2D" parent="MeinsExports"]
+texture_filter = 1
+position = Vector2(444, 498)
+texture = ExtResource("30_tex")
+
+[node name="DuckSprite0009" type="Sprite2D" parent="MeinsExports"]
+texture_filter = 1
+position = Vector2(564, 498)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("31_tex")
+
+[node name="RedNotebook0010" type="Sprite2D" parent="MeinsExports"]
+texture_filter = 1
+position = Vector2(684, 498)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("32_tex")
+
+[node name="FishSprite0011" type="Sprite2D" parent="MeinsExports"]
+texture_filter = 1
+position = Vector2(84, 550)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("33_tex")
+

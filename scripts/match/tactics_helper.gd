@@ -62,12 +62,53 @@ static func get_away_formation() -> Array[FormationSlot]:
 	return slots
 
 # FM 2D tarzı dinamik blok kayması: Topun konumuna göre her oyuncunun taktik pozisyonu
+static func compute_offside_line_x(attack_team: int, ball_x: float, defender_xs: Array[float]) -> float:
+	# FIFA Kural 11: Hucum yarisi + top hizasi + sondan ikinci savunmaci (kaleci dahil)
+	if attack_team == 0:
+		var sorted_desc: Array[float] = defender_xs.duplicate()
+		sorted_desc.sort()
+		sorted_desc.reverse()
+		var second_last: float = PITCH_HALF_W
+		if sorted_desc.size() >= 2:
+			second_last = sorted_desc[1]
+		elif sorted_desc.size() == 1:
+			second_last = sorted_desc[0]
+		return maxf(0.0, maxf(ball_x, second_last))
+	else:
+		var sorted_asc: Array[float] = defender_xs.duplicate()
+		sorted_asc.sort()
+		var second_last_l: float = -PITCH_HALF_W
+		if sorted_asc.size() >= 2:
+			second_last_l = sorted_asc[1]
+		elif sorted_asc.size() == 1:
+			second_last_l = sorted_asc[0]
+		return minf(0.0, minf(ball_x, second_last_l))
+
+static func is_position_offside(
+	attack_team: int,
+	player_x: float,
+	ball_x: float,
+	defender_xs: Array[float],
+	margin: float = 4.0
+) -> bool:
+	if attack_team == 0:
+		if player_x <= 0.0:
+			return false
+		var line_x: float = compute_offside_line_x(0, ball_x, defender_xs)
+		return player_x > (line_x + margin)
+	else:
+		if player_x >= 0.0:
+			return false
+		var line_x_l: float = compute_offside_line_x(1, ball_x, defender_xs)
+		return player_x < (line_x_l - margin)
+
 static func compute_tactical_anchor(
 	home_pos: Vector2,
 	role: Role,
 	team_id: int,
 	ball_pos: Vector2,
-	team_has_ball: bool
+	team_has_ball: bool,
+	tactic: StringName = &"balanced"
 ) -> Vector2:
 	var attack_dir: float = 1.0 if team_id == 0 else -1.0
 
@@ -94,7 +135,16 @@ static func compute_tactical_anchor(
 			y_influence = 0.26
 			possession_push = 95.0 if team_has_ball else -35.0
 
-	var target_x: float = home_pos.x + ball_pos.x * x_influence + attack_dir * possession_push
+	var tactic_push: float = 0.0
+	if team_id == 0:
+		if tactic == &"high_press":
+			tactic_push = 32.0
+		elif tactic == &"counter":
+			tactic_push = -28.0 if not team_has_ball else 24.0
+		elif tactic == &"park_bus":
+			tactic_push = -44.0
+
+	var target_x: float = home_pos.x + ball_pos.x * x_influence + attack_dir * (possession_push + tactic_push)
 	var target_y: float = home_pos.y + ball_pos.y * y_influence
 
 	# Saha içi güvenli sınırlar

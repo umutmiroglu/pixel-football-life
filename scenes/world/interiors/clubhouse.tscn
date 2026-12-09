@@ -1,0 +1,380 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d2xb0jtpm5fub" path="res://scripts/world/interior_room_scene.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://dyxaw7xndn1su" path="res://scripts/world/interior_interactable.gd" id="2_inter"]
+[ext_resource type="Texture2D" uid="uid://bx1dg8aejxoif" path="res://assets/sprites/interiors/clubhouse_bg.png" id="3_bg_day"]
+[ext_resource type="Texture2D" uid="uid://dgup15337ogql" path="res://assets/sprites/interiors/clubhouse_bg_night.png" id="4_bg_night"]
+[ext_resource type="Texture2D" uid="uid://br7vlhem1c2fi" path="res://assets/sprites/interiors/anim/wall_clock_f1.png" id="5_clock"]
+[ext_resource type="Texture2D" uid="uid://2o2mxv4clgvy" path="res://assets/sprites/interiors/anim/water_cooler_f1.png" id="6_cooler"]
+[ext_resource type="Texture2D" uid="uid://c4thxjslsr6mq" path="res://assets/sprites/props/negotiation_desk.png" id="7_desk"]
+[ext_resource type="Texture2D" uid="uid://b0hidxkgi84kt" path="res://assets/sprites/props/story/contract_folder.png" id="8_folder"]
+[ext_resource type="Texture2D" uid="uid://bcns3w540cu8w" path="res://assets/sprites/props/story/cash_envelope.png" id="9_envelope"]
+[ext_resource type="Texture2D" uid="uid://8cqiuhe85k6t" path="res://assets/sprites/props/story/trophy_gold.png" id="10_t_gold"]
+[ext_resource type="Texture2D" uid="uid://bk8tjxl5wrm4m" path="res://assets/sprites/props/story/trophy_silver.png" id="11_t_silver"]
+[ext_resource type="Texture2D" uid="uid://bnm1xdo4ew66l" path="res://assets/sprites/props/story/trophy_golden_ball.png" id="12_t_gball"]
+[ext_resource type="Texture2D" uid="uid://6romny20tky8" path="res://assets/sprites/props/story/trophy_star.png" id="13_t_star"]
+[ext_resource type="Texture2D" uid="uid://d2vtin1livpb6" path="res://assets/sprites/props/meins_export/wall_painting.png" id="d2_tex_1"]
+[ext_resource type="Texture2D" uid="uid://crg1ggy1y3lxr" path="res://assets/sprites/props/office_home/wall/exit_sign.png" id="d2_tex_2"]
+[ext_resource type="Texture2D" uid="uid://40o1u74uk8ed" path="res://assets/sprites/props/office_home/wall/ac_unit.png" id="d2_tex_3"]
+[ext_resource type="Texture2D" uid="uid://0thgl3trg8gq" path="res://assets/sprites/pixel16/rugs/doormat_blue_h.png" id="d2_tex_4"]
+[ext_resource type="Texture2D" uid="uid://bxaseaaq3vvx8" path="res://assets/sprites/pixel16/rugs/rug_oval_blue.png" id="d2_tex_5"]
+[ext_resource type="Texture2D" uid="uid://bn5dwsel7avh8" path="res://assets/sprites/props/food_extra/anim/coffee_steaming_f1.png" id="d2_tex_6"]
+[ext_resource type="Texture2D" uid="uid://c8fwwlj2v7lm6" path="res://assets/sprites/props/office_home/furniture/trash_bin.png" id="d2_tex_7"]
+[ext_resource type="Texture2D" uid="uid://1bbaly3wyi43" path="res://assets/sprites/props/office_home/furniture/filing_cabinet.png" id="d2_tex_8"]
+[ext_resource type="Texture2D" uid="uid://dwrgswvvrp2nr" path="res://assets/sprites/pixel16/interiors/plant_pot_fern.png" id="d2_tex_9"]
+
+[sub_resource type="RectangleShape2D" id="Shape_anim12x10"]
+size = Vector2(12, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_desk"]
+size = Vector2(52, 24)
+
+[sub_resource type="CircleShape2D" id="Inter_24"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="Inter_42"]
+radius = 42.0
+
+[sub_resource type="RectangleShape2D" id="Shape_d2_8x8"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_d2_14x14"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_d2_10x8"]
+size = Vector2(10, 8)
+
+[node name="Clubhouse" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_room")
+interior_id = &"clubhouse"
+room_size = Vector2(448, 160)
+dividers = Array[Dictionary]([{
+"door_y0": 72.0,
+"door_y1": 122.0,
+"px": 224.0
+}])
+knock_doors = Array[Dictionary]([{
+"div_wx": 112.0,
+"door_wy0": -6.0,
+"door_wy1": 44.0,
+"prompt": "[E] Baskan Ofisi Kapisini Cal (Izin Iste)",
+"reply": "Baskan: \"Girin, kapi acik!\"",
+"style": &"office"
+}])
+zones = Array[Dictionary]([{
+"name": "Sekreterlik & Lobi",
+"x0": -112.0,
+"x1": 112.0
+}, {
+"name": "Baskan & Sozlesme Ofisi",
+"x0": 112.0,
+"x1": 336.0
+}])
+day_bg_texture = ExtResource("3_bg_day")
+night_bg_texture = ExtResource("4_bg_night")
+
+[node name="Visuals" type="Node2D" parent="."]
+z_index = -5
+z_as_relative = false
+
+[node name="RoomBackground" type="Sprite2D" parent="Visuals"]
+texture_filter = 1
+position = Vector2(112, 2)
+texture = ExtResource("3_bg_day")
+metadata/_edit_lock_ = true
+
+[node name="WallClockLobby" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-4, -58)
+texture = ExtResource("5_clock")
+metadata/anim_prefix = "wall_clock"
+metadata/anim_frames = 4
+metadata/anim_fps = 1.5
+metadata/anim_source = "interiors"
+metadata/anim_tag = "wall_clock"
+
+[node name="WallClockOffice" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(268, -58)
+texture = ExtResource("5_clock")
+metadata/anim_prefix = "wall_clock"
+metadata/anim_frames = 4
+metadata/anim_fps = 1.5
+metadata/anim_source = "interiors"
+metadata/anim_tag = "wall_clock"
+
+[node name="TrophyGold" type="Sprite2D" parent="Visuals"]
+z_index = 1
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-72, -44)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("10_t_gold")
+
+[node name="TrophySilver" type="Sprite2D" parent="Visuals"]
+z_index = 1
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-56, -44)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("11_t_silver")
+
+[node name="TrophyGoldenBall" type="Sprite2D" parent="Visuals"]
+visible = false
+z_index = 1
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-40, -44)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("12_t_gball")
+metadata/required_trophy = "trophy_golden_ball"
+
+[node name="TrophyStar" type="Sprite2D" parent="Visuals"]
+visible = false
+z_index = 1
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-24, -44)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("13_t_star")
+metadata/required_trophy = "trophy_star"
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="WaterCooler" type="StaticBody2D" parent="Props"]
+position = Vector2(-96, 12)
+metadata/no_shadow = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/WaterCooler"]
+texture_filter = 1
+texture = ExtResource("6_cooler")
+metadata/anim_prefix = "water_cooler"
+metadata/anim_frames = 3
+metadata/anim_fps = 2.5
+metadata/anim_source = "interiors"
+metadata/anim_tag = "water_cooler"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/WaterCooler"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_anim12x10")
+
+[node name="NegotiationDesk" type="StaticBody2D" parent="Props"]
+position = Vector2(224, -22)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/NegotiationDesk"]
+texture_filter = 1
+texture = ExtResource("7_desk")
+
+[node name="ContractFolder" type="Sprite2D" parent="Props/NegotiationDesk"]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, -5)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_folder")
+
+[node name="CashEnvelope" type="Sprite2D" parent="Props/NegotiationDesk"]
+visible = false
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(22, -4)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("9_envelope")
+metadata/required_flag = "nephew_chairman_favor"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/NegotiationDesk"]
+shape = SubResource("Shape_desk")
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="door" type="Marker2D" parent="Markers"]
+position = Vector2(0, 66)
+
+[node name="center" type="Marker2D" parent="Markers"]
+position = Vector2(0, 10)
+
+[node name="player_spawn" type="Marker2D" parent="Markers"]
+position = Vector2(0, 54)
+
+[node name="ofis_baskan" type="Marker2D" parent="Markers"]
+position = Vector2(180, -20)
+
+[node name="ofis_agent" type="Marker2D" parent="Markers"]
+position = Vector2(268, -14)
+
+[node name="ofis_player" type="Marker2D" parent="Markers"]
+position = Vector2(224, 12)
+
+[node name="ofis_door" type="Marker2D" parent="Markers"]
+position = Vector2(116, 22)
+
+[node name="ofis_cam" type="Marker2D" parent="Markers"]
+position = Vector2(220, -6)
+
+[node name="lobi_player" type="Marker2D" parent="Markers"]
+position = Vector2(24, 22)
+
+[node name="lobi_baba" type="Marker2D" parent="Markers"]
+position = Vector2(-18, 22)
+
+[node name="lobi_door" type="Marker2D" parent="Markers"]
+position = Vector2(0, 56)
+
+[node name="lobi_cam" type="Marker2D" parent="Markers"]
+position = Vector2(4, 16)
+
+[node name="npc_club_secretary" type="Marker2D" parent="Markers"]
+position = Vector2(26, -20)
+
+[node name="npc_chairman_main" type="Marker2D" parent="Markers"]
+position = Vector2(180, -20)
+
+[node name="npc_agent_main" type="Marker2D" parent="Markers"]
+position = Vector2(274, -16)
+
+[node name="Interactables" type="Node2D" parent="."]
+visible = false
+
+[node name="ExitDoor" type="Area2D" parent="Interactables"]
+position = Vector2(0, 72)
+script = ExtResource("2_inter")
+action_id = &"exit"
+prompt_text = "[E] Kapidan Kasabaya Cik"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitDoor"]
+shape = SubResource("Inter_24")
+
+[node name="ClubNotice" type="Area2D" parent="Interactables"]
+position = Vector2(-44, -44)
+script = ExtResource("2_inter")
+action_id = &"club_notice"
+prompt_text = "[E] Kulup Duyuru & Fikstur Panosu"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ClubNotice"]
+shape = SubResource("Inter_24")
+
+[node name="NegotiationDesk" type="Area2D" parent="Interactables"]
+position = Vector2(224, -22)
+script = ExtResource("2_inter")
+action_id = &"negotiation"
+prompt_text = "[E] Sozlesme & Transfer Pazarlik Masasi"
+interact_radius = 42.0
+linked_prop = NodePath("../../Props/NegotiationDesk")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/NegotiationDesk"]
+shape = SubResource("Inter_42")
+
+[node name="ClubVintagePainting" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-63, -58)
+texture = ExtResource("d2_tex_1")
+metadata/no_shadow = true
+
+[node name="ExitSignLobby" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(16, -58)
+texture = ExtResource("d2_tex_2")
+metadata/no_shadow = true
+
+[node name="OfficeACUnit" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(176, -58)
+texture = ExtResource("d2_tex_3")
+metadata/no_shadow = true
+
+[node name="EntranceMat" type="Sprite2D" parent="Visuals"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, 68)
+texture = ExtResource("d2_tex_4")
+metadata/no_shadow = true
+
+[node name="ChairmanDeskRug" type="Sprite2D" parent="Visuals"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(224, -14)
+texture = ExtResource("d2_tex_5")
+metadata/no_shadow = true
+
+[node name="DeskCoffeeSteaming" type="Sprite2D" parent="Props/NegotiationDesk"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-16, -6)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("d2_tex_6")
+metadata/anim_prefix = "coffee_steaming"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "food_extra"
+metadata/anim_tag = "coffee_steaming"
+
+[node name="LobbyTeaSteaming" type="Sprite2D" parent="Visuals"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-76, 36)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("d2_tex_6")
+metadata/anim_prefix = "coffee_steaming"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "food_extra"
+metadata/anim_tag = "coffee_steaming"
+
+[node name="LobbyTrashBin" type="StaticBody2D" parent="Props"]
+position = Vector2(-100, 60)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/LobbyTrashBin"]
+texture_filter = 1
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("d2_tex_7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/LobbyTrashBin"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_d2_8x8")
+
+[node name="OfficeFilingCabinet" type="StaticBody2D" parent="Props"]
+position = Vector2(132, 54)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/OfficeFilingCabinet"]
+texture_filter = 1
+texture = ExtResource("d2_tex_8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/OfficeFilingCabinet"]
+position = Vector2(0, 8)
+shape = SubResource("Shape_d2_14x14")
+
+[node name="OfficePlantFern" type="StaticBody2D" parent="Props"]
+position = Vector2(152, 60)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/OfficePlantFern"]
+texture_filter = 1
+texture = ExtResource("d2_tex_9")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/OfficePlantFern"]
+position = Vector2(0, 5)
+shape = SubResource("Shape_d2_10x8")

@@ -1,0 +1,70 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/character/character_portrait.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/portraits/layers/body/body_tan_round.png" id="2_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/portraits/layers/outfit/outfit_kit_tint.png" id="3_outfit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/portraits/layers/eyes/eyes_brown.png" id="4_eyes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/portraits/layers/hair/hair_short_brown.png" id="5_hair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/portraits/layers/brows/brows_brown.png" id="6_brows"]
+
+[node name="CharacterPortrait" type="Control"]
+clip_contents = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.13, 0.21, 1)
+
+[node name="LayersRoot" type="Node2D" parent="."]
+
+[node name="HairBackSprite" type="Sprite2D" parent="LayersRoot"]
+visible = false
+centered = false
+
+[node name="BodySprite" type="Sprite2D" parent="LayersRoot"]
+texture = ExtResource("2_body")
+centered = false
+
+[node name="OutfitSprite" type="Sprite2D" parent="LayersRoot"]
+texture = ExtResource("3_outfit")
+centered = false
+
+[node name="EyesSprite" type="Sprite2D" parent="LayersRoot"]
+texture = ExtResource("4_eyes")
+centered = false
+hframes = 4
+vframes = 8
+
+[node name="BeardSprite" type="Sprite2D" parent="LayersRoot"]
+visible = false
+centered = false
+
+[node name="HairFrontSprite" type="Sprite2D" parent="LayersRoot"]
+texture = ExtResource("5_hair")
+centered = false
+
+[node name="BrowsSprite" type="Sprite2D" parent="LayersRoot"]
+texture = ExtResource("6_brows")
+centered = false
+hframes = 4
+vframes = 8
+
+[node name="AccessorySprite" type="Sprite2D" parent="LayersRoot"]
+visible = false
+centered = false
+
+[node name="HeadwearSprite" type="Sprite2D" parent="LayersRoot"]
+visible = false
+centered = false

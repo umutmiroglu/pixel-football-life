@@ -1,0 +1,2170 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://bn5dwsel7avh8" path="res://assets/sprites/props/food_extra/anim/coffee_steaming_f1.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://dpmuvb8gjslbg" path="res://assets/sprites/sprint3/food/pan_f1.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://lhpanqibmgkk" path="res://assets/sprites/sprint3/food/pot_f1.png" id="3_tex"]
+[ext_resource type="Texture2D" uid="uid://pcbhpo38q27i" path="res://assets/sprites/sprint3/food/steam_f1.png" id="4_tex"]
+[ext_resource type="Texture2D" uid="uid://eonui2lspwtj" path="res://assets/sprites/props/food_extra/bakery/bagel.png" id="5_tex"]
+[ext_resource type="Texture2D" uid="uid://n5scso33d3kk" path="res://assets/sprites/props/food_extra/bakery/baguette.png" id="6_tex"]
+[ext_resource type="Texture2D" uid="uid://ffxe2nc4w0pa" path="res://assets/sprites/props/food_extra/bakery/bread_loaf.png" id="7_tex"]
+[ext_resource type="Texture2D" uid="uid://dutdsbtkgydax" path="res://assets/sprites/props/food_extra/bakery/bread_slice.png" id="8_tex"]
+[ext_resource type="Texture2D" uid="uid://dy5vtuamjncy4" path="res://assets/sprites/props/food_extra/bakery/bun.png" id="9_tex"]
+[ext_resource type="Texture2D" uid="uid://dy4vtm21mo2u6" path="res://assets/sprites/props/food_extra/bakery/cake_chocolate.png" id="10_tex"]
+[ext_resource type="Texture2D" uid="uid://fl2f86oti8i5" path="res://assets/sprites/props/food_extra/bakery/cake_chocolate_slice.png" id="11_tex"]
+[ext_resource type="Texture2D" uid="uid://ce4atm6pnfrnx" path="res://assets/sprites/props/food_extra/bakery/cake_strawberry.png" id="12_tex"]
+[ext_resource type="Texture2D" uid="uid://bcj6cinknhkqr" path="res://assets/sprites/props/food_extra/bakery/cake_strawberry_slice.png" id="13_tex"]
+[ext_resource type="Texture2D" uid="uid://dan1fafkxhrub" path="res://assets/sprites/props/food_extra/bakery/cinnamon_roll.png" id="14_tex"]
+[ext_resource type="Texture2D" uid="uid://8gh3db76t62t" path="res://assets/sprites/props/food_extra/bakery/cookie.png" id="15_tex"]
+[ext_resource type="Texture2D" uid="uid://br6o28u8ofsc7" path="res://assets/sprites/props/food_extra/bakery/cookie_chocolate.png" id="16_tex"]
+[ext_resource type="Texture2D" uid="uid://200mspuwovhv" path="res://assets/sprites/props/food_extra/bakery/croissant.png" id="17_tex"]
+[ext_resource type="Texture2D" uid="uid://cmmbcjo63yv1q" path="res://assets/sprites/props/food_extra/bakery/cupcake.png" id="18_tex"]
+[ext_resource type="Texture2D" uid="uid://bd65fthrlqfb6" path="res://assets/sprites/props/food_extra/bakery/donut_chocolate.png" id="19_tex"]
+[ext_resource type="Texture2D" uid="uid://bixju4wjx3fxg" path="res://assets/sprites/props/food_extra/bakery/donut_glazed.png" id="20_tex"]
+[ext_resource type="Texture2D" uid="uid://dfy2iggtwhgb" path="res://assets/sprites/props/food_extra/bakery/donut_pink.png" id="21_tex"]
+[ext_resource type="Texture2D" uid="uid://u78noed6lwyg" path="res://assets/sprites/props/food_extra/bakery/muffin.png" id="22_tex"]
+[ext_resource type="Texture2D" uid="uid://68cbnkcsbf16" path="res://assets/sprites/props/food_extra/bakery/pancakes.png" id="23_tex"]
+[ext_resource type="Texture2D" uid="uid://cjuihsdp1trc6" path="res://assets/sprites/props/food_extra/bakery/pie_apple.png" id="24_tex"]
+[ext_resource type="Texture2D" uid="uid://5wspxjbe0m0p" path="res://assets/sprites/props/food_extra/bakery/pie_apple_slice.png" id="25_tex"]
+[ext_resource type="Texture2D" uid="uid://b1qlsmp75fgb8" path="res://assets/sprites/props/food_extra/bakery/pretzel.png" id="26_tex"]
+[ext_resource type="Texture2D" uid="uid://cvklpwlvjx4vx" path="res://assets/sprites/props/food_extra/bakery/round_loaf.png" id="27_tex"]
+[ext_resource type="Texture2D" uid="uid://dg1jetiovwcqx" path="res://assets/sprites/props/food_extra/bakery/toast.png" id="28_tex"]
+[ext_resource type="Texture2D" uid="uid://17ntdes3w072" path="res://assets/sprites/props/food_extra/bakery/waffle.png" id="29_tex"]
+[ext_resource type="Texture2D" uid="uid://k8leffhm0gyl" path="res://assets/sprites/sprint3/food/tea.png" id="30_tex"]
+[ext_resource type="Texture2D" uid="uid://qd5lwdbvcd3k" path="res://assets/sprites/sprint3/food/coffee.png" id="31_tex"]
+[ext_resource type="Texture2D" uid="uid://msgjjlen51jh" path="res://assets/sprites/sprint3/food/beer.png" id="32_tex"]
+[ext_resource type="Texture2D" uid="uid://deh3tmpqm0a5e" path="res://assets/sprites/sprint3/food/wine_bottle.png" id="33_tex"]
+[ext_resource type="Texture2D" uid="uid://c1fv16ampadrq" path="res://assets/sprites/sprint3/food/wine_glass.png" id="34_tex"]
+[ext_resource type="Texture2D" uid="uid://brhdsqy5erpgm" path="res://assets/sprites/sprint3/food/soda_can.png" id="35_tex"]
+[ext_resource type="Texture2D" uid="uid://d08hqwbs11y2a" path="res://assets/sprites/sprint3/food/plate.png" id="36_tex"]
+[ext_resource type="Texture2D" uid="uid://f1rw1vd8qngx" path="res://assets/sprites/props/food_extra/drinks/hot_chocolate.png" id="37_tex"]
+[ext_resource type="Texture2D" uid="uid://co0nyha3sw8ui" path="res://assets/sprites/props/food_extra/drinks/juice_apple.png" id="38_tex"]
+[ext_resource type="Texture2D" uid="uid://c7pe6rqokaa3y" path="res://assets/sprites/props/food_extra/drinks/juice_orange.png" id="39_tex"]
+[ext_resource type="Texture2D" uid="uid://7371uxcfkxdd" path="res://assets/sprites/props/food_extra/drinks/lemonade.png" id="40_tex"]
+[ext_resource type="Texture2D" uid="uid://cnbspnhn3sgqb" path="res://assets/sprites/props/food_extra/drinks/milk.png" id="41_tex"]
+[ext_resource type="Texture2D" uid="uid://caic0qdyrryi4" path="res://assets/sprites/props/food_extra/drinks/milkshake.png" id="42_tex"]
+[ext_resource type="Texture2D" uid="uid://by40r3ycgm0nr" path="res://assets/sprites/props/food_extra/drinks/smoothie.png" id="43_tex"]
+[ext_resource type="Texture2D" uid="uid://b2faevf74bunh" path="res://assets/sprites/props/food_extra/drinks/water.png" id="44_tex"]
+[ext_resource type="Texture2D" uid="uid://dun1y68xshwdm" path="res://assets/sprites/props/food_extra/meals/breakfast.png" id="45_tex"]
+[ext_resource type="Texture2D" uid="uid://h1dqfh07eoiw" path="res://assets/sprites/props/food_extra/meals/burger.png" id="46_tex"]
+[ext_resource type="Texture2D" uid="uid://cfi348gcqbaar" path="res://assets/sprites/props/food_extra/meals/fries.png" id="47_tex"]
+[ext_resource type="Texture2D" uid="uid://h445invh54rj" path="res://assets/sprites/props/food_extra/meals/hot_dog.png" id="48_tex"]
+[ext_resource type="Texture2D" uid="uid://cwnuoat0bn2ex" path="res://assets/sprites/props/food_extra/meals/kebab.png" id="49_tex"]
+[ext_resource type="Texture2D" uid="uid://d2tgsx2ekpgmr" path="res://assets/sprites/props/food_extra/meals/omelette.png" id="50_tex"]
+[ext_resource type="Texture2D" uid="uid://fwrvcvtgraef" path="res://assets/sprites/props/food_extra/meals/pizza.png" id="51_tex"]
+[ext_resource type="Texture2D" uid="uid://7ic7qd05ur67" path="res://assets/sprites/props/food_extra/meals/pizza_slice.png" id="52_tex"]
+[ext_resource type="Texture2D" uid="uid://f27kfvfodj4d" path="res://assets/sprites/props/food_extra/meals/ramen.png" id="53_tex"]
+[ext_resource type="Texture2D" uid="uid://dvmocrttyjemy" path="res://assets/sprites/props/food_extra/meals/salad.png" id="54_tex"]
+[ext_resource type="Texture2D" uid="uid://jb8ruc2uwn2f" path="res://assets/sprites/props/food_extra/meals/sandwich.png" id="55_tex"]
+[ext_resource type="Texture2D" uid="uid://c2xmp4wdgaqsg" path="res://assets/sprites/props/food_extra/meals/soup_mushroom.png" id="56_tex"]
+[ext_resource type="Texture2D" uid="uid://cgj44omjmsap2" path="res://assets/sprites/props/food_extra/meals/soup_tomato.png" id="57_tex"]
+[ext_resource type="Texture2D" uid="uid://63h3dqn8mr2" path="res://assets/sprites/props/food_extra/meals/spaghetti.png" id="58_tex"]
+[ext_resource type="Texture2D" uid="uid://cfq0ysp2t4cmh" path="res://assets/sprites/props/food_extra/meals/steak_dinner.png" id="59_tex"]
+[ext_resource type="Texture2D" uid="uid://8fufgh5yyski" path="res://assets/sprites/props/food_extra/meals/stew.png" id="60_tex"]
+[ext_resource type="Texture2D" uid="uid://ch5hcmvdk23at" path="res://assets/sprites/props/food_extra/meals/taco.png" id="61_tex"]
+[ext_resource type="Texture2D" uid="uid://c7e03f7trk5my" path="res://assets/sprites/props/food_extra/kitchen/bowl_ceramic.png" id="62_tex"]
+[ext_resource type="Texture2D" uid="uid://bqj10ifcpgdnq" path="res://assets/sprites/props/food_extra/kitchen/cheese_wedge.png" id="63_tex"]
+[ext_resource type="Texture2D" uid="uid://d5xso4fc3j8e" path="res://assets/sprites/props/food_extra/kitchen/cheese_wheel.png" id="64_tex"]
+[ext_resource type="Texture2D" uid="uid://dmiturivtia34" path="res://assets/sprites/props/food_extra/kitchen/cutting_board.png" id="65_tex"]
+[ext_resource type="Texture2D" uid="uid://c8be2bgny2ckv" path="res://assets/sprites/props/food_extra/kitchen/flour_sack.png" id="66_tex"]
+[ext_resource type="Texture2D" uid="uid://cwvpa4vrljq8n" path="res://assets/sprites/props/food_extra/kitchen/frying_pan.png" id="67_tex"]
+[ext_resource type="Texture2D" uid="uid://bkgqixm40egfy" path="res://assets/sprites/props/food_extra/kitchen/honey_jar.png" id="68_tex"]
+[ext_resource type="Texture2D" uid="uid://qmvcw2mogp1r" path="res://assets/sprites/props/food_extra/kitchen/jam_jar.png" id="69_tex"]
+[ext_resource type="Texture2D" uid="uid://dvhodvym0gk1w" path="res://assets/sprites/props/food_extra/kitchen/kettle.png" id="70_tex"]
+[ext_resource type="Texture2D" uid="uid://csdeh3kqg4b66" path="res://assets/sprites/props/food_extra/kitchen/olive_oil.png" id="71_tex"]
+[ext_resource type="Texture2D" uid="uid://b3ubefjpyanvd" path="res://assets/sprites/props/food_extra/kitchen/pot.png" id="72_tex"]
+[ext_resource type="Texture2D" uid="uid://bumdic6843fdr" path="res://assets/sprites/props/food_extra/kitchen/sugar_cubes.png" id="73_tex"]
+[ext_resource type="Texture2D" uid="uid://cii5wk5gag16g" path="res://assets/sprites/props/food_extra/kitchen/teapot.png" id="74_tex"]
+
+[node name="KitFoodAndCafeDecor" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Backdrop" type="Node2D" parent="."]
+z_index = -10
+z_as_relative = false
+metadata/_edit_lock_ = true
+
+[node name="CanvasBg" type="ColorRect" parent="Backdrop"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 768
+offset_bottom = 842
+color = Color(0.11, 0.13, 0.18, 1)
+metadata/_edit_lock_ = true
+
+[node name="BannerBar" type="ColorRect" parent="Backdrop"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 756
+offset_bottom = 52.0
+color = Color(0.16, 0.22, 0.32, 1)
+metadata/_edit_lock_ = true
+
+[node name="BannerTitle" type="Label" parent="Backdrop"]
+offset_left = 20.0
+offset_top = 13.0
+offset_right = 748
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.89, 0.56, 1)
+theme_override_font_sizes/font_size = 10
+text = "KIT 05 — KAFE, FIRIN, YEMEK & ICECEK DEKORLARI (1.2 + 1.3)"
+metadata/_edit_lock_ = true
+
+[node name="BannerNote" type="Label" parent="Backdrop"]
+offset_left = 20.0
+offset_top = 33.0
+offset_right = 748
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(0.76, 0.84, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "Tumu 32x32 -> 16x16 masa olcegine (0.28..0.38) InteriorPropCatalog standardiyla hazir olceklenmistir!"
+metadata/_edit_lock_ = true
+
+[node name="SecBar_0" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 66
+offset_right = 748
+offset_bottom = 86
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_0" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 69
+offset_right = 744
+offset_bottom = 85
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "1. CANLI / BUHARLI KAFE & MUTFAK OBJELERI  —  Tuten kahve, cizirdayan tava, kaynayan tencere, buhar"
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 94
+offset_right = 94
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 127
+offset_right = 93
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "coffee_steam 4f"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 94
+offset_right = 166
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 127
+offset_right = 165
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pan 4f"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 94
+offset_right = 238
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 127
+offset_right = 237
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pot 4f"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_0_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 94
+offset_right = 310
+offset_bottom = 142
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_0_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 127
+offset_right = 309
+offset_bottom = 142
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "steam 4f"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_1" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 166
+offset_right = 748
+offset_bottom = 186
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_1" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 169
+offset_right = 744
+offset_bottom = 185
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "2. EKMEK, KRUVASAN, KEK, DONUT & PASTA (25 Adet)  —  Gol Kafe & Bistro vitrin/masa ustu"
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 194
+offset_right = 94
+offset_bottom = 242
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 227
+offset_right = 93
+offset_bottom = 242
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bagel"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 194
+offset_right = 166
+offset_bottom = 242
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 227
+offset_right = 165
+offset_bottom = 242
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "baguette"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 194
+offset_right = 238
+offset_bottom = 242
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 227
+offset_right = 237
+offset_bottom = 242
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bread_loaf"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 194
+offset_right = 310
+offset_bottom = 242
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 227
+offset_right = 309
+offset_bottom = 242
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bread_slice"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 194
+offset_right = 382
+offset_bottom = 242
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 227
+offset_right = 381
+offset_bottom = 242
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bun"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 194
+offset_right = 454
+offset_bottom = 242
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 227
+offset_right = 453
+offset_bottom = 242
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cake_chocolate"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 194
+offset_right = 526
+offset_bottom = 242
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 227
+offset_right = 525
+offset_bottom = 242
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cake_chocolate_slice"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 194
+offset_right = 598
+offset_bottom = 242
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 227
+offset_right = 597
+offset_bottom = 242
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cake_strawberry"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 194
+offset_right = 670
+offset_bottom = 242
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 227
+offset_right = 669
+offset_bottom = 242
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cake_strawberry_slice"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 194
+offset_right = 742
+offset_bottom = 242
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 227
+offset_right = 741
+offset_bottom = 242
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cinnamon_roll"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 246
+offset_right = 94
+offset_bottom = 294
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 279
+offset_right = 93
+offset_bottom = 294
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cookie"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 246
+offset_right = 166
+offset_bottom = 294
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 279
+offset_right = 165
+offset_bottom = 294
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cookie_chocolate"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 246
+offset_right = 238
+offset_bottom = 294
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 279
+offset_right = 237
+offset_bottom = 294
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "croissant"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 246
+offset_right = 310
+offset_bottom = 294
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 279
+offset_right = 309
+offset_bottom = 294
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cupcake"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 246
+offset_right = 382
+offset_bottom = 294
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 279
+offset_right = 381
+offset_bottom = 294
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "donut_chocolate"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 246
+offset_right = 454
+offset_bottom = 294
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 279
+offset_right = 453
+offset_bottom = 294
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "donut_glazed"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_16" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 246
+offset_right = 526
+offset_bottom = 294
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_16" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 279
+offset_right = 525
+offset_bottom = 294
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "donut_pink"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_17" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 246
+offset_right = 598
+offset_bottom = 294
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_17" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 279
+offset_right = 597
+offset_bottom = 294
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "muffin"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_18" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 246
+offset_right = 670
+offset_bottom = 294
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_18" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 279
+offset_right = 669
+offset_bottom = 294
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pancakes"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_19" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 246
+offset_right = 742
+offset_bottom = 294
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_19" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 279
+offset_right = 741
+offset_bottom = 294
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pie_apple"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_20" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 298
+offset_right = 94
+offset_bottom = 346
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_20" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 331
+offset_right = 93
+offset_bottom = 346
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pie_apple_slice"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_21" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 298
+offset_right = 166
+offset_bottom = 346
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_21" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 331
+offset_right = 165
+offset_bottom = 346
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pretzel"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_22" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 298
+offset_right = 238
+offset_bottom = 346
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_22" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 331
+offset_right = 237
+offset_bottom = 346
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "round_loaf"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_23" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 298
+offset_right = 310
+offset_bottom = 346
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_23" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 331
+offset_right = 309
+offset_bottom = 346
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "toast"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_1_24" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 298
+offset_right = 382
+offset_bottom = 346
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_1_24" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 331
+offset_right = 381
+offset_bottom = 346
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "waffle"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_2" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 370
+offset_right = 748
+offset_bottom = 390
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_2" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 373
+offset_right = 744
+offset_bottom = 389
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "3. SICAK & SOGUK ICECEKLER (15 Adet)  —  Cay, kahve, limonata, milkshake, bira, sarap"
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 398
+offset_right = 94
+offset_bottom = 446
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 431
+offset_right = 93
+offset_bottom = 446
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "tea"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 398
+offset_right = 166
+offset_bottom = 446
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 431
+offset_right = 165
+offset_bottom = 446
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "coffee"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 398
+offset_right = 238
+offset_bottom = 446
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 431
+offset_right = 237
+offset_bottom = 446
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "beer"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 398
+offset_right = 310
+offset_bottom = 446
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 431
+offset_right = 309
+offset_bottom = 446
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "wine_bottle"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 398
+offset_right = 382
+offset_bottom = 446
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 431
+offset_right = 381
+offset_bottom = 446
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "wine_glass"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 398
+offset_right = 454
+offset_bottom = 446
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 431
+offset_right = 453
+offset_bottom = 446
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "soda_can"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 398
+offset_right = 526
+offset_bottom = 446
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 431
+offset_right = 525
+offset_bottom = 446
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "plate"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 398
+offset_right = 598
+offset_bottom = 446
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 431
+offset_right = 597
+offset_bottom = 446
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "hot_chocolate"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 398
+offset_right = 670
+offset_bottom = 446
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 431
+offset_right = 669
+offset_bottom = 446
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "juice_apple"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 398
+offset_right = 742
+offset_bottom = 446
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 431
+offset_right = 741
+offset_bottom = 446
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "juice_orange"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 450
+offset_right = 94
+offset_bottom = 498
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 483
+offset_right = 93
+offset_bottom = 498
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "lemonade"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 450
+offset_right = 166
+offset_bottom = 498
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 483
+offset_right = 165
+offset_bottom = 498
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "milk"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 450
+offset_right = 238
+offset_bottom = 498
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 483
+offset_right = 237
+offset_bottom = 498
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "milkshake"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 450
+offset_right = 310
+offset_bottom = 498
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 483
+offset_right = 309
+offset_bottom = 498
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "smoothie"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_2_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 450
+offset_right = 382
+offset_bottom = 498
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_2_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 483
+offset_right = 381
+offset_bottom = 498
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "water"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_3" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 522
+offset_right = 748
+offset_bottom = 542
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_3" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 525
+offset_right = 744
+offset_bottom = 541
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "4. SICAK YEMEKLER & ATISTIRMALIKLAR (17 Adet)  —  Kahvalti, tost, burger, kebap, makarna, corba"
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 550
+offset_right = 94
+offset_bottom = 598
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 583
+offset_right = 93
+offset_bottom = 598
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "breakfast"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 550
+offset_right = 166
+offset_bottom = 598
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 583
+offset_right = 165
+offset_bottom = 598
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "burger"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 550
+offset_right = 238
+offset_bottom = 598
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 583
+offset_right = 237
+offset_bottom = 598
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "fries"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 550
+offset_right = 310
+offset_bottom = 598
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 583
+offset_right = 309
+offset_bottom = 598
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "hot_dog"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 550
+offset_right = 382
+offset_bottom = 598
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 583
+offset_right = 381
+offset_bottom = 598
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "kebab"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 550
+offset_right = 454
+offset_bottom = 598
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 583
+offset_right = 453
+offset_bottom = 598
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "omelette"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 550
+offset_right = 526
+offset_bottom = 598
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 583
+offset_right = 525
+offset_bottom = 598
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pizza"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 550
+offset_right = 598
+offset_bottom = 598
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 583
+offset_right = 597
+offset_bottom = 598
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pizza_slice"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 550
+offset_right = 670
+offset_bottom = 598
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 583
+offset_right = 669
+offset_bottom = 598
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "ramen"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 550
+offset_right = 742
+offset_bottom = 598
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 583
+offset_right = 741
+offset_bottom = 598
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "salad"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 602
+offset_right = 94
+offset_bottom = 650
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 635
+offset_right = 93
+offset_bottom = 650
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sandwich"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 602
+offset_right = 166
+offset_bottom = 650
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 635
+offset_right = 165
+offset_bottom = 650
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "soup_mushroom"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 602
+offset_right = 238
+offset_bottom = 650
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 635
+offset_right = 237
+offset_bottom = 650
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "soup_tomato"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_13" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 602
+offset_right = 310
+offset_bottom = 650
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_13" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 635
+offset_right = 309
+offset_bottom = 650
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "spaghetti"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_14" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 602
+offset_right = 382
+offset_bottom = 650
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_14" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 635
+offset_right = 381
+offset_bottom = 650
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "steak_dinner"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_15" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 602
+offset_right = 454
+offset_bottom = 650
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_15" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 635
+offset_right = 453
+offset_bottom = 650
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "stew"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_3_16" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 602
+offset_right = 526
+offset_bottom = 650
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_3_16" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 635
+offset_right = 525
+offset_bottom = 650
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "taco"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="SecBar_4" type="ColorRect" parent="Backdrop"]
+offset_left = 20
+offset_top = 674
+offset_right = 748
+offset_bottom = 694
+color = Color(0.18, 0.25, 0.36, 0.95)
+metadata/_edit_lock_ = true
+
+[node name="SecLbl_4" type="Label" parent="Backdrop"]
+offset_left = 24
+offset_top = 677
+offset_right = 744
+offset_bottom = 693
+theme_override_colors/font_color = Color(0.95, 0.93, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "5. CAYDANLIK, PEYNIR, BAL, RECETELIK & KILER (13 Adet)  —  Ev mutfagi & Kose Kahve tezgahi"
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_0" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 702
+offset_right = 94
+offset_bottom = 750
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_0" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 735
+offset_right = 93
+offset_bottom = 750
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "bowl_ceramic"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_1" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 702
+offset_right = 166
+offset_bottom = 750
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_1" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 735
+offset_right = 165
+offset_bottom = 750
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cheese_wedge"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_2" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 702
+offset_right = 238
+offset_bottom = 750
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_2" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 735
+offset_right = 237
+offset_bottom = 750
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cheese_wheel"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_3" type="ColorRect" parent="Backdrop"]
+offset_left = 242
+offset_top = 702
+offset_right = 310
+offset_bottom = 750
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_3" type="Label" parent="Backdrop"]
+offset_left = 243
+offset_top = 735
+offset_right = 309
+offset_bottom = 750
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "cutting_board"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_4" type="ColorRect" parent="Backdrop"]
+offset_left = 314
+offset_top = 702
+offset_right = 382
+offset_bottom = 750
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_4" type="Label" parent="Backdrop"]
+offset_left = 315
+offset_top = 735
+offset_right = 381
+offset_bottom = 750
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "flour_sack"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_5" type="ColorRect" parent="Backdrop"]
+offset_left = 386
+offset_top = 702
+offset_right = 454
+offset_bottom = 750
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_5" type="Label" parent="Backdrop"]
+offset_left = 387
+offset_top = 735
+offset_right = 453
+offset_bottom = 750
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "frying_pan"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_6" type="ColorRect" parent="Backdrop"]
+offset_left = 458
+offset_top = 702
+offset_right = 526
+offset_bottom = 750
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_6" type="Label" parent="Backdrop"]
+offset_left = 459
+offset_top = 735
+offset_right = 525
+offset_bottom = 750
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "honey_jar"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_7" type="ColorRect" parent="Backdrop"]
+offset_left = 530
+offset_top = 702
+offset_right = 598
+offset_bottom = 750
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_7" type="Label" parent="Backdrop"]
+offset_left = 531
+offset_top = 735
+offset_right = 597
+offset_bottom = 750
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "jam_jar"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_8" type="ColorRect" parent="Backdrop"]
+offset_left = 602
+offset_top = 702
+offset_right = 670
+offset_bottom = 750
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_8" type="Label" parent="Backdrop"]
+offset_left = 603
+offset_top = 735
+offset_right = 669
+offset_bottom = 750
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "kettle"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_9" type="ColorRect" parent="Backdrop"]
+offset_left = 674
+offset_top = 702
+offset_right = 742
+offset_bottom = 750
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_9" type="Label" parent="Backdrop"]
+offset_left = 675
+offset_top = 735
+offset_right = 741
+offset_bottom = 750
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "olive_oil"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_10" type="ColorRect" parent="Backdrop"]
+offset_left = 26
+offset_top = 754
+offset_right = 94
+offset_bottom = 802
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_10" type="Label" parent="Backdrop"]
+offset_left = 27
+offset_top = 787
+offset_right = 93
+offset_bottom = 802
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "pot"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_11" type="ColorRect" parent="Backdrop"]
+offset_left = 98
+offset_top = 754
+offset_right = 166
+offset_bottom = 802
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_11" type="Label" parent="Backdrop"]
+offset_left = 99
+offset_top = 787
+offset_right = 165
+offset_bottom = 802
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "sugar_cubes"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="Cell_4_12" type="ColorRect" parent="Backdrop"]
+offset_left = 170
+offset_top = 754
+offset_right = 238
+offset_bottom = 802
+color = Color(0.16, 0.19, 0.26, 0.92)
+metadata/_edit_lock_ = true
+
+[node name="Cap_4_12" type="Label" parent="Backdrop"]
+offset_left = 171
+offset_top = 787
+offset_right = 237
+offset_bottom = 802
+theme_override_colors/font_color = Color(0.8, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 7
+text = "teapot"
+horizontal_alignment = 1
+clip_text = true
+metadata/_edit_lock_ = true
+
+[node name="AnimatedFood" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CoffeeSteaming" type="Sprite2D" parent="AnimatedFood"]
+texture_filter = 1
+position = Vector2(60, 110)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("1_tex")
+metadata/anim_prefix = "coffee_steaming"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.2
+metadata/anim_source = "food_extra"
+metadata/anim_tag = "coffee_steaming"
+
+[node name="PanFrying" type="Sprite2D" parent="AnimatedFood"]
+texture_filter = 1
+position = Vector2(132, 110)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("2_tex")
+metadata/anim_prefix = "food/pan"
+metadata/anim_frames = 4
+metadata/anim_fps = 4
+metadata/anim_source = "sprint3"
+metadata/anim_tag = "pan"
+
+[node name="PotBoiling" type="Sprite2D" parent="AnimatedFood"]
+texture_filter = 1
+position = Vector2(204, 110)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("3_tex")
+metadata/anim_prefix = "food/pot"
+metadata/anim_frames = 4
+metadata/anim_fps = 4
+metadata/anim_source = "sprint3"
+metadata/anim_tag = "pot"
+
+[node name="SteamLoop" type="Sprite2D" parent="AnimatedFood"]
+texture_filter = 1
+position = Vector2(276, 110)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("4_tex")
+metadata/anim_prefix = "food/steam"
+metadata/anim_frames = 4
+metadata/anim_fps = 3.5
+metadata/anim_source = "sprint3"
+metadata/anim_tag = "steam"
+
+[node name="BakeryAndPastries" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Bagel" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(60, 210)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("5_tex")
+
+[node name="Baguette" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(132, 210)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("6_tex")
+
+[node name="BreadLoaf" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(204, 210)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("7_tex")
+
+[node name="BreadSlice" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(276, 210)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("8_tex")
+
+[node name="Bun" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(348, 210)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("9_tex")
+
+[node name="CakeChocolate" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(420, 210)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("10_tex")
+
+[node name="CakeChocolateSlice" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(492, 210)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("11_tex")
+
+[node name="CakeStrawberry" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(564, 210)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("12_tex")
+
+[node name="CakeStrawberrySlice" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(636, 210)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("13_tex")
+
+[node name="CinnamonRoll" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(708, 210)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("14_tex")
+
+[node name="Cookie" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(60, 262)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("15_tex")
+
+[node name="CookieChocolate" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(132, 262)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("16_tex")
+
+[node name="Croissant" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(204, 262)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("17_tex")
+
+[node name="Cupcake" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(276, 262)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("18_tex")
+
+[node name="DonutChocolate" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(348, 262)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("19_tex")
+
+[node name="DonutGlazed" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(420, 262)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("20_tex")
+
+[node name="DonutPink" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(492, 262)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("21_tex")
+
+[node name="Muffin" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(564, 262)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("22_tex")
+
+[node name="Pancakes" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(636, 262)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("23_tex")
+
+[node name="PieApple" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(708, 262)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("24_tex")
+
+[node name="PieAppleSlice" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(60, 314)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("25_tex")
+
+[node name="Pretzel" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(132, 314)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("26_tex")
+
+[node name="RoundLoaf" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(204, 314)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("27_tex")
+
+[node name="Toast" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(276, 314)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("28_tex")
+
+[node name="Waffle" type="Sprite2D" parent="BakeryAndPastries"]
+texture_filter = 1
+position = Vector2(348, 314)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("29_tex")
+
+[node name="Drinks" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Tea" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(60, 414)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("30_tex")
+
+[node name="Coffee" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(132, 414)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("31_tex")
+
+[node name="Beer" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(204, 414)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("32_tex")
+
+[node name="WineBottle" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(276, 414)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("33_tex")
+
+[node name="WineGlass" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(348, 414)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("34_tex")
+
+[node name="SodaCan" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(420, 414)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("35_tex")
+
+[node name="Plate" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(492, 414)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("36_tex")
+
+[node name="HotChocolate" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(564, 414)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("37_tex")
+
+[node name="JuiceApple" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(636, 414)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("38_tex")
+
+[node name="JuiceOrange" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(708, 414)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("39_tex")
+
+[node name="Lemonade" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(60, 466)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("40_tex")
+
+[node name="Milk" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(132, 466)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("41_tex")
+
+[node name="Milkshake" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(204, 466)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("42_tex")
+
+[node name="Smoothie" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(276, 466)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("43_tex")
+
+[node name="Water" type="Sprite2D" parent="Drinks"]
+texture_filter = 1
+position = Vector2(348, 466)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("44_tex")
+
+[node name="Meals" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Breakfast" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(60, 566)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("45_tex")
+
+[node name="Burger" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(132, 566)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("46_tex")
+
+[node name="Fries" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(204, 566)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("47_tex")
+
+[node name="HotDog" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(276, 566)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("48_tex")
+
+[node name="Kebab" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(348, 566)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("49_tex")
+
+[node name="Omelette" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(420, 566)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("50_tex")
+
+[node name="Pizza" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(492, 566)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("51_tex")
+
+[node name="PizzaSlice" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(564, 566)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("52_tex")
+
+[node name="Ramen" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(636, 566)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("53_tex")
+
+[node name="Salad" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(708, 566)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("54_tex")
+
+[node name="Sandwich" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(60, 618)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("55_tex")
+
+[node name="SoupMushroom" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(132, 618)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("56_tex")
+
+[node name="SoupTomato" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(204, 618)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("57_tex")
+
+[node name="Spaghetti" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(276, 618)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("58_tex")
+
+[node name="SteakDinner" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(348, 618)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("59_tex")
+
+[node name="Stew" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(420, 618)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("60_tex")
+
+[node name="Taco" type="Sprite2D" parent="Meals"]
+texture_filter = 1
+position = Vector2(492, 618)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("61_tex")
+
+[node name="KitchenAndStaples" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BowlCeramic" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(60, 718)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("62_tex")
+
+[node name="CheeseWedge" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(132, 718)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("63_tex")
+
+[node name="CheeseWheel" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(204, 718)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("64_tex")
+
+[node name="CuttingBoard" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(276, 718)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("65_tex")
+
+[node name="FlourSack" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(348, 718)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("66_tex")
+
+[node name="FryingPan" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(420, 718)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("67_tex")
+
+[node name="HoneyJar" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(492, 718)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("68_tex")
+
+[node name="JamJar" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(564, 718)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("69_tex")
+
+[node name="Kettle" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(636, 718)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("70_tex")
+
+[node name="OliveOil" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(708, 718)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("71_tex")
+
+[node name="Pot" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(60, 770)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("72_tex")
+
+[node name="SugarCubes" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(132, 770)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("73_tex")
+
+[node name="Teapot" type="Sprite2D" parent="KitchenAndStaples"]
+texture_filter = 1
+position = Vector2(204, 770)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("74_tex")
+

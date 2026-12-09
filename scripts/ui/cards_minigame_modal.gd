@@ -22,7 +22,18 @@ var _round_active: bool = false
 var _last_summary: String = ""
 
 func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	offset_left = -126.0
+	offset_top = -62.0
+	offset_right = 126.0
+	offset_bottom = 62.0
 	visible = false
+	PixelUITheme.apply_modern_panel(self, "panel", Vector4(8.0, 7.0, 8.0, 7.0))
+	PixelUITheme.apply_primary_button(deal_btn, Vector4(5.0, 2.0, 5.0, 2.0))
+	PixelUITheme.apply_primary_button(hit_btn, Vector4(5.0, 2.0, 5.0, 2.0))
+	PixelUITheme.apply_secondary_button(stand_btn, Vector4(5.0, 2.0, 5.0, 2.0))
+	PixelUITheme.apply_secondary_button(tea_btn, Vector4(5.0, 2.0, 5.0, 2.0))
+	PixelUITheme.apply_secondary_button(close_btn, Vector4(5.0, 2.0, 5.0, 2.0))
 	hit_btn.pressed.connect(_on_hit)
 	stand_btn.pressed.connect(_on_stand)
 	deal_btn.pressed.connect(_start_new_hand)

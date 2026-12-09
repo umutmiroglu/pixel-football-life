@@ -1,0 +1,307 @@
+{
+  "quest_id": "arc_barista_01",
+  "title": "Iki Dunya Arasinda",
+  "schema_version": "2.0",
+  "category": "character_arc",
+  "start_node": "ba_act1_quiet_table",
+  "triggers": {
+    "location": "cafe_interior",
+    "player_conditions": {
+      "min_weeks_at_club": 9,
+      "require_club_tier": "town"
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "barista": "{barista_name} (Gol Kafe)",
+    "tabloid_rep": "{tabloid_name} (Magazin)"
+  },
+  "scheduled_events": {
+    "ev_ba_leak_post": {
+      "delivery_channel": "home_pc_social_media",
+      "author": "@KasabaMagazin",
+      "trending_tag": "#GizemliMasa",
+      "text": "FLAS! {club_name} formasiyla dikkat ceken {player_name}, Gol Kafe'nin kose masasinda gizemli bir isimle goruntulendi!"
+    },
+    "ev_ba_rude_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "{player_name} Kameralara Tepki Gosterdi: 'Ozel Hayatima Dokunmayin!'",
+      "text": "Gol Kafe'de izinsiz fotograf ceken muhabire sert cikan {player_name}, basinda tartisma yaratti."
+    },
+    "ev_ba_couple_news": {
+      "delivery_channel": "home_pc_social_media",
+      "author": "@MagazinVitrin",
+      "trending_tag": "#YilinCifti",
+      "text": "{player_name} ve {barista_name} objektiflere gulumseyerek poz verdi! Kafe onunde merakli kalabalik eksik olmuyor."
+    }
+  },
+  "nodes": {
+    "ba_act1_quiet_table": {
+      "sequence": [
+        { "op": "place", "actor": "barista", "at": "cafe_quiet_barista", "face": "right" },
+        { "op": "place", "actor": "player", "at": "door", "face": "up" },
+        { "op": "camera", "to": "cafe_quiet_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "player", "to": "cafe_quiet_player", "speed": 54.0 },
+        { "op": "face", "actor": "player", "toward": "barista" },
+        { "op": "emote", "actor": "barista", "kind": "...", "dur": 0.8 },
+        { "op": "say", "speaker": "barista", "mood": "sakin", "text": "Tezgah kapali degil ama bugun siparisten cok su eski siyah-beyaz fotograflari ayikliyorum. Kahveni sade mi icersin?" },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Sade olur. Genelde kasabada herkes once gecen macin skorunu veya kacinci dakikada oyuna girdigimi sorar." },
+        { "op": "face", "actor": "barista", "toward": "player" },
+        { "op": "say", "speaker": "barista", "mood": "sakin", "text": "Kusura bakma, topun yuvarlak oldugu disinda futboldan zerre anlamiyorum. Dort yil buyuk sehirde reklam ajansinda sabah aksam vitrin ve reyting panolari tasarladim... Bir sabah metroda nefes alamadigimi fark edip bu kiyiya kactim." },
+        { "op": "say", "speaker": "barista", "mood": "dusunuyor", "text": "O yuzden bu masada kimsenin kac puan aldigi konusulmaz {player_name}. Isine gelirse otur." }
+      ],
+      "choices": [
+        {
+          "label": "\"Kasabada puanimin konusulmadigi tek masa burasiysa, abone olurum.\"",
+          "next": "ba_act1_sincere",
+          "effects": {
+            "barista_affection_delta": 12,
+            "stress_delta": -10,
+            "flags_add": ["ba_act1_done"],
+            "unlock_trigger": {
+              "node_id": "ba_act2_pier_walk",
+              "location": "waterfront_barista",
+              "delay_days": 2
+            }
+          }
+        },
+        {
+          "label": "\"Ben senin kactigin o buyuk sehir isiklarina ulasmak icin her gun ter dokuyorum ama.\"",
+          "next": "ba_act1_honest_clash",
+          "effects": {
+            "barista_affection_delta": 9,
+            "stress_delta": -6,
+            "sharpness_delta": 2,
+            "flags_add": ["ba_act1_done"],
+            "unlock_trigger": {
+              "node_id": "ba_act2_pier_walk",
+              "location": "waterfront_barista",
+              "delay_days": 2
+            }
+          }
+        }
+      ]
+    },
+    "ba_act1_sincere": {
+      "sequence": [
+        { "op": "emote", "actor": "barista", "kind": "heart", "dur": 0.75 },
+        { "op": "say", "speaker": "barista", "mood": "mutlu", "text": "Anlastik o zaman. Iki gun sonra aksamustu iskele tarafina inersen yeni banyo ettigim sahil fotograflarini da gosteririm." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "is_ending": false,
+      "next": null
+    },
+    "ba_act1_honest_clash": {
+      "sequence": [
+        { "op": "say", "speaker": "barista", "mood": "sakin", "text": "En azindan durustsun. Iki ters yone kosan iki insan... Iki gun sonra sahil iskelesine ugra da bakalim hangimiz hakli cikacak." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "is_ending": false,
+      "next": null
+    },
+    "ba_act2_pier_walk": {
+      "sequence": [
+        { "op": "place", "actor": "barista", "at": "wf_barista", "face": "down" },
+        { "op": "place", "actor": "player", "at": "wf_barista_player", "face": "right" },
+        { "op": "camera", "to": "wf_barista_cam", "dur": 0.45 },
+        { "op": "face", "actor": "barista", "toward": "player" },
+        { "op": "say", "speaker": "barista", "mood": "sakin", "text": "Suya bak {player_name}. Sehirdeyken telefonum bes dakika susmazdi; herkes bir sonraki lansmani, bir sonraki basamagi kovalardi. Kimse vardigi yerde duramiyordu." },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Futbolda da ayni cark var. Bir mac iyi oynuyorsun, ertesi sabah hemen 'daha ust lig, daha buyuk kontrat' fisiltisi basliyor." },
+        { "op": "say", "speaker": "barista", "mood": "dusunuyor", "text": "Yine de gozlerinin icine baktigimda sadece carki degil, oyunu gercekten seven birini goruyorum. Belki beni korkutan da bu — cunku sana alismaya basliyorum." }
+      ],
+      "choices": [
+        {
+          "label": "Elini tut: \"Nereye gidersem gideyim senin bu sessizligini bozmayacagima soz veriyorum.\"",
+          "next": "ba_act2_close",
+          "effects": {
+            "romance_status_set": "dating",
+            "barista_affection_delta": 16,
+            "stress_delta": -14,
+            "flags_add": ["ba_act2_done"],
+            "schedule_event": {
+              "event_id": "ev_ba_leak_post",
+              "delay_days": 3
+            },
+            "unlock_trigger": {
+              "node_id": "ba_act3_photo_leak",
+              "location": "cafe_interior",
+              "delay_days": 4
+            }
+          }
+        },
+        {
+          "label": "\"Sana buyuk sozler vermeyecegim {barista_name}, ama bugun yaninda olmak gercek geliyor.\"",
+          "next": "ba_act2_close",
+          "effects": {
+            "romance_status_set": "dating",
+            "barista_affection_delta": 14,
+            "stress_delta": -12,
+            "flags_add": ["ba_act2_done"],
+            "schedule_event": {
+              "event_id": "ev_ba_leak_post",
+              "delay_days": 3
+            },
+            "unlock_trigger": {
+              "node_id": "ba_act3_photo_leak",
+              "location": "cafe_interior",
+              "delay_days": 4
+            }
+          }
+        }
+      ]
+    },
+    "ba_act2_close": {
+      "sequence": [
+        { "op": "emote", "actor": "barista", "kind": "heart", "dur": 0.85 },
+        { "op": "say", "speaker": "barista", "mood": "mutlu", "text": "Bana buyuk laflardan cok bu yeter. Usudun, hadi iceri gecip su kahveleri tazeleyelim." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "is_ending": false,
+      "next": null
+    },
+    "ba_act3_photo_leak": {
+      "sequence": [
+        { "op": "place", "actor": "barista", "at": "cafe_quiet_barista", "face": "right" },
+        { "op": "place", "actor": "player", "at": "cafe_quiet_player", "face": "left" },
+        { "op": "spawn", "actor": "tabloid_rep", "at": "door", "face": "up" },
+        { "op": "camera", "to": "cafe_quiet_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "tabloid_rep", "to": "cafe_snapper", "speed": 64.0 },
+        { "op": "face", "actor": "tabloid_rep", "toward": "player" },
+        { "op": "flash", "color": "white", "in": 0.06, "hold": 0.08, "out": 0.22 },
+        { "op": "emote", "actor": "barista", "kind": "!!", "dur": 0.85 },
+        { "op": "say", "speaker": "tabloid_rep", "mood": "neseli", "text": "Harika kare! Sosyal medyada dun aksamdan beri herkes sizi konusuyor {player_name}! Bize cift olarak kisa bir poz ve manset demeci verir misiniz?" },
+        { "op": "face", "actor": "barista", "toward": "player" },
+        { "op": "say", "speaker": "barista", "mood": "uzgun", "text": "{player_name}... Sabahtan beri kafenin camindan iceri telefon tutuyorlar. Yine basliyor... Kactigim her sey kapiya dayandi." }
+      ],
+      "choices": [
+        {
+          "label": "Kameranin onune gec: \"O fotografi sil ve bu dukkana bir daha adim atma. Burasi senin malzemen degil!\"",
+          "next": "ba_act3_protected",
+          "effects": {
+            "media_reputation_delta": -12,
+            "barista_affection_delta": 20,
+            "stress_delta": -6,
+            "flags_add": ["barista_protected_refuge"],
+            "schedule_event": {
+              "event_id": "ev_ba_rude_news",
+              "delay_days": 1
+            },
+            "unlock_trigger": {
+              "node_id": "ba_act4_home_router",
+              "location": "home_interior",
+              "delay_days": 2
+            }
+          }
+        },
+        {
+          "label": "Kameraya gulumse: \"Sakin ol {barista_name}, tek bir poz verelim heveslerini alip dagilsinlar.\"",
+          "next": "ba_act3_vitrin",
+          "effects": {
+            "media_reputation_delta": 8,
+            "fan_reputation_delta": 6,
+            "barista_affection_delta": -14,
+            "stress_delta": 8,
+            "flags_add": ["barista_made_public_vitrin"],
+            "schedule_event": {
+              "event_id": "ev_ba_couple_news",
+              "delay_days": 1
+            },
+            "unlock_trigger": {
+              "node_id": "ba_act4_home_router",
+              "location": "home_interior",
+              "delay_days": 2
+            }
+          }
+        },
+        {
+          "label": "\"Bu gidisat hem senin huzurunu hem benim odagimi dagitiyor. Yol yakinken bitirelim.\"",
+          "next": "ba_act3_breakup",
+          "effects": {
+            "romance_status_set": "broken_up",
+            "barista_affection_delta": -30,
+            "stress_delta": 12,
+            "sharpness_delta": 3,
+            "flags_add": ["barista_ended_for_career"]
+          }
+        }
+      ]
+    },
+    "ba_act3_protected": {
+      "sequence": [
+        { "op": "emote", "actor": "tabloid_rep", "kind": "angry", "dur": 0.75 },
+        { "op": "say", "speaker": "tabloid_rep", "mood": "kizgin", "text": "Bu ters tavrini mansette aynen okuyacaksin {player_name}!" },
+        { "op": "walk", "actor": "tabloid_rep", "to": "door", "speed": 68.0 },
+        { "op": "despawn", "actor": "tabloid_rep" },
+        { "op": "face", "actor": "player", "toward": "barista" },
+        { "op": "say", "speaker": "barista", "mood": "sakin", "text": "Kendi basin puanini yaktin benim icin... Sag ol {player_name}. Birlestigimiz yer tam olarak bu sinirdi." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "is_ending": false,
+      "next": null
+    },
+    "ba_act3_vitrin": {
+      "sequence": [
+        { "op": "flash", "color": "white", "in": 0.06, "hold": 0.08, "out": 0.22 },
+        { "op": "say", "speaker": "tabloid_rep", "mood": "mutlu", "text": "Sahane! Okuyucular bu kareye bayilacak, tesekkurler!" },
+        { "op": "walk", "actor": "tabloid_rep", "to": "door", "speed": 64.0 },
+        { "op": "despawn", "actor": "tabloid_rep" },
+        { "op": "emote", "actor": "barista", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "barista", "mood": "uzgun", "text": "Heveslerini alip dagilmayacaklar {player_name}. Vitrine bir kez malzeme verirsen hep daha fazlasini isterler... Bunu en iyi ben biliyorum." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "is_ending": false,
+      "next": null
+    },
+    "ba_act3_breakup": {
+      "sequence": [
+        { "op": "walk", "actor": "tabloid_rep", "to": "door", "speed": 64.0 },
+        { "op": "despawn", "actor": "tabloid_rep" },
+        { "op": "face", "actor": "barista", "toward": "player" },
+        { "op": "say", "speaker": "barista", "mood": "sakin", "text": "Hic uzatmadan soyledigin icin tesekkur ederim. Yolun acik olsun {player_name}... Umarim aradigin o isiklar seni ulastiginda isitir." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "is_ending": true
+    },
+    "ba_act4_home_router": {
+      "redirect_by_flag": [
+        { "flag": "barista_protected_refuge", "node_id": "ba_act4_home_sanctuary" },
+        { "node_id": "ba_act4_home_fracture" }
+      ]
+    },
+    "ba_act4_home_sanctuary": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "home_player", "face": "left" },
+        { "op": "spawn", "actor": "barista", "at": "home_door_in", "face": "up" },
+        { "op": "walk", "actor": "barista", "to": "home_baba", "speed": 52.0 },
+        { "op": "face", "actor": "barista", "toward": "player" },
+        { "op": "emote", "actor": "barista", "kind": "heart", "dur": 0.85 },
+        { "op": "say", "speaker": "barista", "mood": "mutlu", "text": "Sana termosla filtre kahve ve iskelede cektigim o sessiz deniz fotografini getirdim. Masanin kenarina koyarsin." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Gazeteler hala gecen gunku cikisimi yaziyor ama umurumda degil. Evde nefes alabildigim tek an bu." },
+        { "op": "say", "speaker": "barista", "mood": "sakin", "text": "Yarin obur gun buyuk bir sehir kulubu kapini caldiginda da unutma: stadlar ne kadar bagirirsa bagirsin, bu kapi kapandiginda kendi dunyamizdayiz." }
+      ],
+      "effects": {
+        "stress_delta": -16,
+        "sharpness_delta": 4,
+        "barista_affection_delta": 10,
+        "flags_add": ["barista_arc_s1_complete"]
+      },
+      "is_ending": true
+    },
+    "ba_act4_home_fracture": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "home_player", "face": "left" },
+        { "op": "spawn", "actor": "barista", "at": "home_door_in", "face": "up" },
+        { "op": "walk", "actor": "barista", "to": "home_baba", "speed": 50.0 },
+        { "op": "face", "actor": "barista", "toward": "player" },
+        { "op": "emote", "actor": "barista", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "barista", "mood": "ciddi", "text": "Bugun sadece sinirimi net cizmek icin ugradim {player_name}. Seni hala seviyorum ama o gunku gibi kameralara malzeme olmaya devam edersek ben bu hikayede kalamam." },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Duydum seni {barista_name}. Bir daha seni o vitrine cekmeyecegim." }
+      ],
+      "effects": {
+        "stress_delta": 4,
+        "flags_add": ["barista_arc_s1_complete"]
+      },
+      "is_ending": true
+    }
+  }
+}

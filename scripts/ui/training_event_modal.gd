@@ -14,7 +14,14 @@ var _events: Array[Dictionary] = []
 var _last_summary: String = ""
 
 func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	offset_left = -132.0
+	offset_top = -68.0
+	offset_right = 132.0
+	offset_bottom = 68.0
 	visible = false
+	PixelUITheme.apply_modern_panel(self, "panel", Vector4(8.0, 7.0, 8.0, 7.0))
+	PixelUITheme.apply_primary_button(continue_btn, Vector4(6.0, 3.0, 6.0, 3.0))
 	_load_events()
 	continue_btn.pressed.connect(_on_continue_pressed)
 
@@ -68,6 +75,7 @@ func _present_event(ev: Dictionary) -> void:
 			btn.add_theme_font_size_override("font_size", 6)
 			# KATI KURAL: Seceneklerde asla parantez ici stat/odul spoileri gosterilmez!
 			btn.text = "> " + str(ch.get("label", "..."))
+			PixelUITheme.apply_choice_button(btn)
 			btn.pressed.connect(_on_choice_picked.bind(ch))
 			choices_box.add_child(btn)
 

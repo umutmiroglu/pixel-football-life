@@ -9,6 +9,14 @@ const FOOTBALL_ROLES: Array[StringName] = [
 	&"chairman"
 ]
 
+const CIVILIAN_BOT_ROLES: Array[StringName] = [
+	&"fan",
+	&"local",
+	&"student",
+	&"elder",
+	&"regular"
+]
+
 @export var id: StringName = &""
 @export var full_name: String = "NPC"
 @export var age: int = 24
@@ -26,6 +34,9 @@ const FOOTBALL_ROLES: Array[StringName] = [
 @export_range(0.0, 100.0) var affection: float = 50.0
 @export_range(0.0, 100.0) var pitch_trust: float = 55.0
 @export var is_romantic_partner: bool = false
+
+func is_procedural_bot() -> bool:
+	return role in CIVILIAN_BOT_ROLES
 
 func get_tag_list() -> Array[StringName]:
 	return [temperament, interest, philosophy, role]

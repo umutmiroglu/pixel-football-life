@@ -19,6 +19,7 @@ content_margin_right = 6.0
 content_margin_bottom = 5.0
 
 [node name="PCHubModal" type="PanelContainer"]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -43,7 +44,14 @@ theme_override_constants/separation = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 5
-text = "Mesajlar"
+text = "Mesaj"
+
+[node name="TabQuestBtn" type="Button" parent="VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.36, 1)
+theme_override_font_sizes/font_size = 5
+text = "Gorevler"
 
 [node name="TabSocialBtn" type="Button" parent="VBox/TopBar"]
 unique_name_in_owner = true
@@ -69,7 +77,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 1, 0.68, 1)
 theme_override_font_sizes/font_size = 5
-text = "RPG & Kariyer"
+text = "RPG"
 
 [node name="Spacer" type="Control" parent="VBox/TopBar"]
 layout_mode = 2

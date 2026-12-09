@@ -1,7 +1,7 @@
 {
   "quest_id": "sq_aldatan_es_01",
   "title": "Aldatan Eş",
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "category": "teammate_drama",
   "triggers": {
     "location": "cafe_interior",
@@ -15,7 +15,7 @@
       ]
     },
     "player_conditions": {
-      "min_weeks_at_club": 1,
+      "min_weeks_at_club": 2,
       "quest_not_started": "sq_aldatan_es_01"
     }
   },
@@ -25,19 +25,68 @@
     "wife": "{wife_name}",
     "ex_girlfriend": "{ex_gf_name}",
     "lover": "{lover_name}",
-    "bar_girl": "Kulüpteki Kadın",
-    "narrator": "SYSTEM"
+    "bar_girl": "Kulüpteki Kadın"
   },
   "nodes": {
     "act1_cafe_intro": {
       "act": 1,
       "location": "cafe_interior",
       "time_slot": "free_day",
-      "dialogue": [
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "table_left", "face": "right", "pose": "sit" },
+        { "op": "spawn", "actor": "wife", "at": "side_table", "face": "left", "pose": "sit" },
+        { "op": "wait", "sec": 0.35 },
+        { "op": "emote", "actor": "wife", "kind": "...", "dur": 0.7 },
+        { "op": "pose", "actor": "wife", "pose": "idle" },
+        { "op": "walk", "actor": "wife", "to": "side_walk", "speed": 54 },
+        { "op": "walk", "actor": "wife", "to": "table_right", "speed": 58 },
+        { "op": "face", "actor": "wife", "dir": "left" },
+        { "op": "pose", "actor": "wife", "pose": "sit" },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.7 },
         {
-          "speaker": "narrator",
-          "text": "Kafede otururken tanımadığın bir kadın yan masadan kalkıp tam karşına oturur."
+          "op": "say",
+          "speaker": "wife",
+          "mood": "anxious",
+          "text": "{teammate_name}... Onu gördün mü hiç? Dünden beri ulaşamıyorum."
         },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Dün beraber antrenmandaydık. Bir sorun mu var?"
+        },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "tense",
+          "text": "Onu tekrar görürsen beni aramasını söyle. Lütfen."
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "curious",
+          "text": "Kimden diye sorarsa ne diyeyim?"
+        },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "cold",
+          "text": "Eşinden dersin."
+        },
+        { "op": "pose", "actor": "wife", "pose": "idle" },
+        { "op": "walk", "actor": "wife", "to": "door", "speed": 74 },
+        { "op": "sfx", "name": "door" },
+        { "op": "despawn", "actor": "wife" },
+        { "op": "face", "actor": "player", "dir": "down" },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.8 },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "confused",
+          "text": "Bir saniye... {teammate_name} evli miydi?"
+        }
+      ],
+      "dialogue": [
         {
           "speaker": "wife",
           "mood": "anxious",
@@ -64,10 +113,6 @@
           "text": "Eşinden dersin."
         },
         {
-          "speaker": "narrator",
-          "text": "Kadın arkasına bakmadan kafeden çıkar."
-        },
-        {
           "speaker": "player",
           "mood": "confused",
           "text": "Bir saniye... {teammate_name} evli miydi?"
@@ -89,11 +134,45 @@
       "act": 2,
       "location": "training_ground_exit",
       "time_slot": "post_training",
-      "dialogue": [
+      "sequence": [
+        { "op": "place", "actor": "teammate", "at": "train_mate_start", "face": "left", "pose": "idle" },
+        { "op": "place", "actor": "player", "at": "train_player_start", "face": "left", "pose": "idle" },
+        { "op": "wait", "sec": 0.2 },
+        { "op": "walk", "actor": "teammate", "to": "train_mate_walk", "speed": 46, "wait": false },
+        { "op": "wait", "sec": 0.25 },
+        { "op": "walk", "actor": "player", "to": "train_player_catch", "speed": 74, "wait": true },
+        { "op": "face", "actor": "player", "toward": "teammate" },
+        { "op": "face", "actor": "teammate", "toward": "player" },
         {
-          "speaker": "narrator",
-          "text": "Antrenman çıkışında {teammate_name} çantasını sırtlamış tek başına kapıya yürürken yanına yetişirsin."
+          "op": "say",
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Selam. Dün kafede otururken eşin yanıma geldi. Sana ulaşamıyormuş, iletmemi istedi."
         },
+        { "op": "emote", "actor": "teammate", "kind": "angry", "dur": 0.75 },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "angry",
+          "text": "Ulaşamıyor, çünkü ulaşmasını istemiyorum. Bu işe burnunu sokma."
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "defensive",
+          "text": "Sakin ol, ben sadece bana söyleneni iletiyorum."
+        },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "irritated",
+          "text": "Ben de sana karışmamanı söylüyorum. Hadi yol al."
+        },
+        { "op": "walk", "actor": "teammate", "to": "train_bus_exit", "speed": 74 },
+        { "op": "despawn", "actor": "teammate" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.8 }
+      ],
+      "dialogue": [
         {
           "speaker": "player",
           "mood": "neutral",
@@ -129,11 +208,35 @@
       "act": 3,
       "location": "home_pc_messages",
       "time_slot": "night_pc",
-      "dialogue": [
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "pc_chair", "face": "up", "pose": "phone" },
+        { "op": "wait", "sec": 0.2 },
+        { "op": "sfx", "name": "notification" },
+        { "op": "wait", "sec": 0.22 },
+        { "op": "sfx", "name": "notification" },
+        { "op": "wait", "sec": 0.22 },
+        { "op": "sfx", "name": "notification" },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.75 },
         {
-          "speaker": "narrator",
-          "text": "Gece eve dönüp bilgisayarı açtığında Mesajlar sekmesinde tanımadığın bir hesaptan art arda 6 yeni mesaj görürsün."
+          "op": "say",
+          "speaker": "wife",
+          "mood": "desperate",
+          "text": "[23:12] {player_name}, lütfen mesajı gör."
         },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "desperate",
+          "text": "[23:14] Kime yazacağımı bilemedim. Kulübün sayfasından profilini buldum."
+        },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "crying",
+          "text": "[23:19] Yarın akşam kafenin arka sokağına gelir misin? Yalvarırım, kimse görmeden konuşmamız lazım."
+        }
+      ],
+      "dialogue": [
         {
           "speaker": "wife",
           "mood": "desperate",
@@ -165,7 +268,7 @@
         },
         {
           "id": "reply_ignore_block",
-          "label": "Kusura bakma, aile meselelerinize karışamam. (Mesajı kapat)",
+          "label": "Kusura bakma, aile meselelerinize karışamam.",
           "effects": {
             "flags_add": [
               "sq_aldatan_es_ignored_at_pc"
@@ -183,6 +286,19 @@
       "act": 3,
       "location": "home_pc_messages",
       "time_slot": "night_pc",
+      "sequence": [
+        { "op": "sfx", "name": "notification" },
+        { "op": "wait", "sec": 0.18 },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "relieved",
+          "text": "Çok teşekkür ederim. Lütfen kimseye söyleme."
+        },
+        { "op": "pose", "actor": "player", "pose": "idle" },
+        { "op": "face", "actor": "player", "dir": "down" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.7 }
+      ],
       "dialogue": [
         {
           "speaker": "wife",
@@ -196,11 +312,63 @@
       "act": 3,
       "location": "cafe_back_alley",
       "time_slot": "free_night",
-      "dialogue": [
+      "sequence": [
+        { "op": "spawn", "actor": "wife", "at": "alley_wife", "face": "right", "pose": "idle" },
+        { "op": "place", "actor": "player", "at": "alley_entry", "face": "up", "pose": "idle" },
+        { "op": "face", "actor": "wife", "dir": "left" },
+        { "op": "wait", "sec": 0.25 },
+        { "op": "face", "actor": "wife", "dir": "right" },
+        { "op": "wait", "sec": 0.22 },
+        { "op": "walk", "actor": "player", "to": "alley_player", "speed": 54 },
+        { "op": "face", "actor": "player", "toward": "wife" },
+        { "op": "face", "actor": "wife", "toward": "player" },
+        { "op": "emote", "actor": "wife", "kind": "!", "dur": 0.65 },
         {
-          "speaker": "narrator",
-          "text": "Kafenin arka sokağına girdiğinde loş lambanın altında bekleyen kadını görürsün. Tedirgin şekilde etrafı kolaçan eder."
+          "op": "say",
+          "speaker": "wife",
+          "mood": "anxious",
+          "text": "Geldiğin için sağ ol. Burada duralım, caddeden kimse bizi görmesin."
         },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "cautious",
+          "text": "Ne yapmak istiyorsun bilmiyorum ama açık konuşayım, bu işe dahil olmak istemiyorum."
+        },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "sad",
+          "text": "{teammate_name} beni aldatıyor ama bunu kanıtlayamıyorum."
+        },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.65 },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "skeptical",
+          "text": "Nasıl bu kadar eminsin?"
+        },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "sad",
+          "text": "Her gece eve başka bir kadının parfümüyle, sabaha karşı geliyor. Genelde kulüpte takılırdı, biz de orada tanıştık ama evlenince düzelir sanmıştım. Benim için kulübe gidip kiminle görüştüğüne bakar mısın?"
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "firm",
+          "text": "Bunu asla yapmam. Ben bir futbolcuyum, paparazzi değilim. Ne sen söyledin ne ben duydum."
+        },
+        { "op": "emote", "actor": "wife", "kind": "!!", "dur": 0.7 },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "crying",
+          "text": "Bak evliliğimiz buna bağlı ve ben... hamileyim. Bu çocuk babasız mı büyüsün istiyorsun? İstersen göbek adını bile senin adın koyarız, yeter ki yardım et!"
+        }
+      ],
+      "dialogue": [
         {
           "speaker": "wife",
           "mood": "anxious",
@@ -240,8 +408,7 @@
       "choices": [
         {
           "id": "accept_investigation",
-          "label": "*İç çekerek* Off... Tamam ama en fazla 2 gece. Yarın antrenman var, bu gece gidemem.",
-          "cost_preview": "Gelecek serbest akşamında kulüp ziyareti (Stamina ve Hangover riski)",
+          "label": "Off... Tamam ama en fazla 2 gece. Yarın antrenman var, bu gece gidemem.",
           "effects": {
             "flags_add": [
               "sq_aldatan_es_accepted"
@@ -257,7 +424,6 @@
         {
           "id": "refuse_investigation",
           "label": "Üzgünüm ama bu benim haddim değil. Takım arkadaşıma casusluk yapamam.",
-          "cost_preview": "Görev kapanır (Takım arkadaşının kariyerine uzun vadeli etkisi olur)",
           "effects": {
             "flags_add": [
               "sq_aldatan_es_refused"
@@ -275,6 +441,42 @@
       "act": 3,
       "location": "cafe_back_alley",
       "time_slot": "free_night",
+      "sequence": [
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "relieved",
+          "text": "Biliyordum yapacağını. Yufka yürekli birisin."
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "tired",
+          "text": "Sadece iki gece. Bir şey bulursam PC'den yazarım, fazlası yok."
+        },
+        { "op": "walk", "actor": "player", "to": "alley_far_away", "speed": 62 },
+        { "op": "wait", "sec": 0.35 },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.75 },
+        { "op": "face", "actor": "player", "toward": "wife" },
+        { "op": "walk", "actor": "player", "to": "alley_stealth_peek", "speed": 36 },
+        { "op": "face", "actor": "player", "toward": "wife" },
+        { "op": "camera", "to": "alley_cam", "dur": 0.6 },
+        { "op": "spawn", "actor": "lover", "at": "alley_lover_spawn", "face": "right", "pose": "idle" },
+        { "op": "walk", "actor": "lover", "to": "alley_lover", "speed": 48 },
+        { "op": "face", "actor": "wife", "toward": "lover" },
+        { "op": "face", "actor": "lover", "toward": "wife" },
+        { "op": "emote", "actor": "wife", "kind": "...", "dur": 0.7 },
+        { "op": "emote", "actor": "lover", "kind": "!", "dur": 0.7 },
+        { "op": "wait", "sec": 0.35 },
+        { "op": "camera_reset", "dur": 0.5 },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.75 },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "suspicious",
+          "text": "Kocasının yanına mı döndü? Yok... {teammate_name} değil o. Kimdi acaba?"
+        }
+      ],
       "dialogue": [
         {
           "speaker": "wife",
@@ -285,14 +487,6 @@
           "speaker": "player",
           "mood": "tired",
           "text": "Sadece iki gece. Bir şey bulursam PC'den yazarım, fazlası yok."
-        },
-        {
-          "speaker": "narrator",
-          "text": "Sokağın köşesini dönerken içine bir kurt düşer. 'Neden bu kadar gizli konuştu ki?' diye düşünüp geri bakarsın."
-        },
-        {
-          "speaker": "narrator",
-          "text": "Kadın köşede bekleyen koyu yeşil montlu bir adamın yanına yürüyüp hararetli şekilde bir şeyler anlatmaktadır."
         },
         {
           "speaker": "player",
@@ -311,11 +505,25 @@
       "act": 4,
       "location": "nightclub_interior",
       "time_slot": "free_night",
-      "dialogue": [
+      "sequence": [
+        { "op": "place", "actor": "teammate", "at": "club_corner", "face": "left", "pose": "sit" },
+        { "op": "spawn", "actor": "bar_girl", "at": "club_girls", "face": "right", "pose": "sit" },
+        { "op": "place", "actor": "player", "at": "door", "face": "up", "pose": "idle" },
+        { "op": "sfx", "name": "door" },
+        { "op": "walk", "actor": "player", "to": "club_player_watch", "speed": 52 },
+        { "op": "face", "actor": "player", "toward": "teammate" },
+        { "op": "camera", "to": "club_corner", "dur": 0.6 },
+        { "op": "emote", "actor": "teammate", "kind": "...", "dur": 0.85 },
+        { "op": "wait", "sec": 0.35 },
+        { "op": "camera_reset", "dur": 0.5 },
         {
-          "speaker": "narrator",
-          "text": "İlk müsait akşamda kulübe gidersin. Köşe masada {teammate_name} tek başına oturmuş içkisini yudumluyor. Yanına kimse yaklaşmıyor."
-        },
+          "op": "say",
+          "speaker": "player",
+          "mood": "thinking",
+          "text": "Saatlerdir kimseyle konuşmadı. Barmenle ya da etraftakilerle sohbet açıp ağzını aramam lazım. Nasıl yaklaşayım?"
+        }
+      ],
+      "dialogue": [
         {
           "speaker": "player",
           "mood": "thinking",
@@ -326,7 +534,6 @@
         {
           "id": "club_blend_in_drinks",
           "label": "Ortama karış, masadakilere ve kendine birer içki söyle.",
-          "cost_preview": "-150 Nakit, -35 Stamina, Ertesi gün Hangover (Akşamdan Kalma) riski",
           "effects": {
             "cash_delta": -150,
             "stamina_delta": -35,
@@ -340,7 +547,6 @@
         {
           "id": "club_stay_sober",
           "label": "Sade soda al, ayık kalıp etrafı gözlemle.",
-          "cost_preview": "-20 Stamina, Hangover yok",
           "effects": {
             "stamina_delta": -20
           },
@@ -352,11 +558,34 @@
       "act": 4,
       "location": "nightclub_interior",
       "time_slot": "free_night",
-      "dialogue": [
+      "sequence": [
+        { "op": "walk", "actor": "player", "to": "club_bar", "speed": 56 },
+        { "op": "sfx", "name": "click" },
+        { "op": "wait", "sec": 0.25 },
+        { "op": "walk", "actor": "player", "to": "club_player_girls", "speed": 54 },
+        { "op": "face", "actor": "player", "toward": "bar_girl" },
+        { "op": "emote", "actor": "bar_girl", "kind": "heart", "dur": 0.75 },
         {
-          "speaker": "narrator",
-          "text": "İki kadeh sonrası yan masadaki kızlarla sohbet açarsın. Yarınki antrenman biraz can yakacak ama dilleri hemen çözülür."
+          "op": "say",
+          "speaker": "player",
+          "mood": "casual",
+          "text": "Şu köşedeki adam benim takım arkadaşım. Bir süredir keyifsiz, burada kiminle takılıyor biliyor musunuz?"
         },
+        {
+          "op": "say",
+          "speaker": "bar_girl",
+          "mood": "amused",
+          "text": "Kimseyle takılmaz ki. Gelir, köşede içer, gece bitince kalkar gider. Ama geçen hafta dışarıda yeşil montlu bir adam bir kıza onu gösteriyordu, ilginçti."
+        },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.65 },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "alert",
+          "text": "Yeşil montlu bir adam mı? Teşekkürler..."
+        }
+      ],
+      "dialogue": [
         {
           "speaker": "player",
           "mood": "casual",
@@ -384,11 +613,24 @@
       "act": 4,
       "location": "nightclub_interior",
       "time_slot": "free_night",
-      "dialogue": [
+      "sequence": [
+        { "op": "walk", "actor": "player", "to": "club_player_girls", "speed": 54 },
+        { "op": "face", "actor": "player", "toward": "bar_girl" },
+        { "op": "wait", "sec": 0.2 },
         {
-          "speaker": "narrator",
-          "text": "Sodanı yudumlayarak yan masadaki kızlara yaklaşırsın."
+          "op": "say",
+          "speaker": "player",
+          "mood": "casual",
+          "text": "Pardon, şu köşedeki adam takım arkadaşım. Bir süredir durumundan şüpheliyiz. Burada kiminle görüşür biliyor musun?"
         },
+        {
+          "op": "say",
+          "speaker": "bar_girl",
+          "mood": "neutral",
+          "text": "Kimseyle görüşmez. Gelir, sadece içer, sonra gece olunca çıkar gider. Kendi halinde biri."
+        }
+      ],
+      "dialogue": [
         {
           "speaker": "player",
           "mood": "casual",
@@ -406,11 +648,111 @@
       "act": 4,
       "location": "nightclub_interior",
       "time_slot": "free_night",
-      "dialogue": [
+      "sequence": [
+        { "op": "pose", "actor": "teammate", "pose": "idle" },
+        { "op": "walk", "actor": "teammate", "to": "club_restroom", "speed": 46, "wait": false },
+        { "op": "wait", "sec": 0.35 },
+        { "op": "walk", "actor": "player", "to": "club_bar", "speed": 54 },
+        { "op": "spawn", "actor": "ex_girlfriend", "at": "club_ex_spawn", "face": "right", "pose": "idle" },
+        { "op": "walk", "actor": "ex_girlfriend", "to": "club_ex_wait", "speed": 62 },
+        { "op": "face", "actor": "ex_girlfriend", "toward": "player" },
+        { "op": "face", "actor": "player", "toward": "ex_girlfriend" },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.65 },
         {
-          "speaker": "narrator",
-          "text": "{teammate_name}'in masasından kalkıp lavaboya doğru gittiğini görünce barmene yönelirsin. Tam o sırada kenarda duran bir kadın önünü keser."
+          "op": "say",
+          "speaker": "ex_girlfriend",
+          "mood": "cautious",
+          "text": "Pardon... Deminden beri {teammate_name}'i sorup duruyorsun. Gazeteci falan mısın?"
         },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Hayır, takım arkadaşıyım. Son günlerde pek iyi görünmüyor, merak ettim. Sen kimsin?"
+        },
+        {
+          "op": "say",
+          "speaker": "ex_girlfriend",
+          "mood": "guilty",
+          "text": "Eski bir tanıdık diyelim... Eskiden bu kulübün en eğlenceli adamıydı. Şimdi köşede tek başına oturmasını görünce içim acıdı."
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "curious",
+          "text": "Eski bir tanıdık bayağı yakından takip ediyor gibi. Karısı da onun burada biriyle görüştüğünden şüpheleniyor."
+        },
+        {
+          "op": "say",
+          "speaker": "ex_girlfriend",
+          "mood": "surprised",
+          "text": "Ne? Yok öyle bir şey! Bak... biz onunla lisedeyken beraberdik. Yıllar önce büyük bir hata yaptım, onu aldattım ve ayrıldık. Zaten yüzüme bile bakmıyor."
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "suspicious",
+          "text": "Yıllar sonra nereden bildin her akşam tam bu kulüpte oturduğunu?"
+        },
+        {
+          "op": "say",
+          "speaker": "ex_girlfriend",
+          "mood": "confused",
+          "text": "Geçen hafta sosyal medyadan isimsiz bir hesap yazdı. 'Durumu çok kötü, hep bu kulüpte tek başına içiyor, belki seni görünce toparlanır' dedi. Vicdanım sızladı, geldim. Ama selamımı bile zor aldı."
+        },
+        { "op": "walk", "actor": "teammate", "to": "club_center", "speed": 54 },
+        { "op": "face", "actor": "teammate", "toward": "player" },
+        { "op": "face", "actor": "player", "toward": "teammate" },
+        { "op": "face", "actor": "ex_girlfriend", "toward": "teammate" },
+        { "op": "emote", "actor": "teammate", "kind": "angry", "dur": 0.75 },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "drunk_angry",
+          "text": "Hımm... Biri burnunu her şeye sokan takım arkadaşım, diğeri de beni aldatıp hayatımı karartan, şimdi param olunca bana yanaşan eski sevgilim. Harika ekip."
+        },
+        {
+          "op": "say",
+          "speaker": "ex_girlfriend",
+          "mood": "defensive",
+          "text": "Arkadaşın karın için burada! Senin onu aldattığını sanıyormuş."
+        },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "bitter",
+          "text": "Hah... Sen de onun yeni sevgilisi değilsin herhalde?"
+        },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.7 },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "shocked",
+          "text": "Nasıl yani? Karının sevgilisi mi var?"
+        },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "deadpan",
+          "text": "Telefonunda yakaladım. Genelde aldatılıyorum, alışkanlık oldu."
+        },
+        { "op": "walk", "actor": "ex_girlfriend", "to": "door", "speed": 78 },
+        { "op": "sfx", "name": "door" },
+        { "op": "despawn", "actor": "ex_girlfriend" },
+        { "op": "face", "actor": "player", "dir": "left" },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.7 },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "alert",
+          "text": "Bir saniye... Eski sevgilin nereye kayboldu?"
+        },
+        { "op": "face", "actor": "player", "dir": "down" },
+        { "op": "wait", "sec": 0.25 },
+        { "op": "face", "actor": "player", "toward": "teammate" },
+        { "op": "emote", "actor": "teammate", "kind": "...", "dur": 0.8 }
+      ],
+      "dialogue": [
         {
           "speaker": "ex_girlfriend",
           "mood": "cautious",
@@ -447,10 +789,6 @@
           "text": "Geçen hafta sosyal medyadan isimsiz bir hesap yazdı. 'Durumu çok kötü, hep bu kulüpte tek başına içiyor, belki seni görünce toparlanır' dedi. Vicdanım sızladı, geldim. Ama selamımı bile zor aldı."
         },
         {
-          "speaker": "narrator",
-          "text": "Tam o anda {teammate_name} ikinizin yanına gelir. Yüzü kıpkırmızı ve alaycıdır."
-        },
-        {
           "speaker": "teammate",
           "mood": "drunk_angry",
           "text": "Hımm... Biri burnunu her şeye sokan takım arkadaşım, diğeri de beni aldatıp hayatımı karartan, şimdi param olunca bana yanaşan eski sevgilim. Harika ekip."
@@ -479,28 +817,107 @@
           "speaker": "player",
           "mood": "alert",
           "text": "Bir saniye... Eski sevgilin nereye kayboldu?"
-        },
-        {
-          "speaker": "narrator",
-          "text": "Etrafına baktığında kadının kalabalığın içinde kaybolduğunu görürsün. {teammate_name} ise ayakta zor duruyordur."
         }
       ],
       "effects": {
         "flags_add": [
           "clue_anonymous_dm_to_ex"
-        ]
+        ],
+        "unlock_trigger": {
+          "node_id": "act5_street_walk",
+          "location": "waterfront_walk",
+          "delay_days": 0
+        },
+        "transfer_to_zone": "waterfront"
       },
-      "next": "act5_street_walk"
+      "next": null
     },
     "act5_street_walk": {
       "act": 5,
-      "location": "town_street_night",
+      "location": "waterfront_walk",
       "time_slot": "free_night",
-      "dialogue": [
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "wf_player", "face": "right", "pose": "sit" },
+        { "op": "spawn", "actor": "teammate", "at": "wf_baba", "face": "left", "pose": "sit" },
+        { "op": "camera", "to": "wf_cam", "dur": 0.45 },
+        { "op": "wait", "sec": 0.3 },
         {
-          "speaker": "narrator",
-          "text": "{teammate_name}'in koluna girip kulüpten çıkarırsın. Kasabanın boş sokağında yavaşça yürüyüp bir banka oturursunuz."
+          "op": "say",
+          "speaker": "player",
+          "mood": "sympathetic",
+          "text": "Dostum, senin hayatına giren kadınlar gerçekten çok sorunlu."
         },
+        { "op": "emote", "actor": "teammate", "kind": "...", "dur": 0.65 },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "dizzy",
+          "text": "Başım çok feci dönüyor..."
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "O kadar içersen böyle olur. Gel seni eve bırakayım."
+        },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "tired",
+          "text": "Eve gitmem. Annemin yanına gideceğim, şu ilerideki sokak. Yürürüm birazdan."
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "curious",
+          "text": "Bir şeyi anlamadım. Karının telefonunda gördüğün mesajların ekran görüntüsünü alıp kendine niye atmadın? Direkt boşanırdın."
+        },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "frustrated",
+          "text": "Avukatımla konuştum. KVKK gereği gizlice aldığım kayıt delil olarak kullanılamazmış, üstüne ben suçlu çıkarmışım."
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "angry",
+          "text": "Lanet olsun böyle kanunlara... Dur bir saniye."
+        },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "confused",
+          "text": "Ne oldu?"
+        },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.75 },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "realization",
+          "text": "Bunların hepsi planlı! Eski sevgiline sosyal medyadan 'hep burada tek başına' diye mesaj atan anonim hesap... Karının geçen gece arka sokakta konuştuğu o yeşil montlu adam... Önce eski sevgilini üstüne salıp seni kulüpte yakalatmaya çalışmışlar!"
+        },
+        { "op": "emote", "actor": "teammate", "kind": "!", "dur": 0.7 },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "stunned",
+          "text": "Nasıl yani? Ben eski sevgilime yüz vermeyince..."
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "determined",
+          "text": "Beni maşa olarak kulübe yolladı. Tazminat almak için senin kusurlu görünmene ihtiyacı var. Bak, karıştırmak yasa dışı ama kafede herkesin önünde sevgilisiyle yakalanırsa avukat bile bir şey diyemez."
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "serious",
+          "text": "Şu an kafan güzel. Yarın kafede buluşalım, planı konuşacağız."
+        }
+      ],
+      "dialogue": [
         {
           "speaker": "player",
           "mood": "sympathetic",
@@ -554,7 +971,7 @@
         {
           "speaker": "player",
           "mood": "determined",
-          "text": "Beni maşa olarak kulübe yolladı. Tazminat almak için senin kusurlu görünmene ihtiyacı var. Bak, telefonunu gizlice karıştırmak yasa dışı, ama kamuya açık kafede herkesin gözü önünde sevgilisiyle yakalanırsa avukat bile bir şey diyemez."
+          "text": "Beni maşa olarak kulübe yolladı. Tazminat almak için senin kusurlu görünmene ihtiyacı var. Bak, karıştırmak yasa dışı ama kafede herkesin önünde sevgilisiyle yakalanırsa avukat bile bir şey diyemez."
         },
         {
           "speaker": "player",
@@ -576,19 +993,26 @@
       "act": 6,
       "location": "cafe_interior",
       "time_slot": "free_day",
-      "dialogue": [
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "table_left", "face": "right", "pose": "sit" },
+        { "op": "spawn", "actor": "teammate", "at": "table_right", "face": "left", "pose": "sit" },
+        { "op": "wait", "sec": 0.3 },
         {
-          "speaker": "narrator",
-          "text": "Ertesi gün kafede {teammate_name} ile köşe masada oturursunuz."
-        },
-        {
+          "op": "say",
           "speaker": "player",
           "mood": "focused",
           "text": "Plan çok basit. Evdeki bilgisayardan eşine 'kimlerle konuştuğunu buldum, kafeye gel' diye yazdım. Telefon yok, mesajlaşma yok. Sen karşı köşede bekle; ben masadan kalkıp tuvalete geçtiğim an içeri giriyorsun."
         },
+        { "op": "pose", "actor": "teammate", "pose": "idle" },
+        { "op": "walk", "actor": "teammate", "to": "back_corridor", "speed": 58 },
+        { "op": "face", "actor": "teammate", "dir": "right" },
+        { "op": "flash", "color": "warm", "in": 0.28, "hold": 0.38, "out": 0.45 }
+      ],
+      "dialogue": [
         {
-          "speaker": "narrator",
-          "text": "[Ekran kısa süreliğine beyazlaşır, konuşma sesleri uğultuya karışır ve zaman ilerler.]"
+          "speaker": "player",
+          "mood": "focused",
+          "text": "Plan çok basit. Evdeki bilgisayardan eşine 'kimlerle konuştuğunu buldum, kafeye gel' diye yazdım. Telefon yok, mesajlaşma yok. Sen karşı köşede bekle; ben masadan kalkıp tuvalete geçtiğim an içeri giriyorsun."
         }
       ],
       "next": "act6_wife_confrontation"
@@ -597,11 +1021,56 @@
       "act": 6,
       "location": "cafe_interior",
       "time_slot": "free_day",
-      "dialogue": [
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "table_left", "face": "right", "pose": "sit" },
+        { "op": "place", "actor": "teammate", "at": "back_corridor", "face": "right", "pose": "idle" },
+        { "op": "wait", "sec": 0.2 },
+        { "op": "sfx", "name": "door" },
+        { "op": "spawn", "actor": "wife", "at": "door", "face": "up", "pose": "idle" },
+        { "op": "walk", "actor": "wife", "to": "table_right", "speed": 68 },
+        { "op": "face", "actor": "wife", "dir": "left" },
+        { "op": "pose", "actor": "wife", "pose": "sit" },
         {
-          "speaker": "narrator",
-          "text": "Bir saat sonra kafede tek başınasın. Kapı açılır ve {wife_name} hızla masana oturur."
+          "op": "say",
+          "speaker": "wife",
+          "mood": "eager",
+          "text": "Mesajını görür görmez geldim. Söyle, kulüpte kiminle konuşuyormuş?"
         },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "cold",
+          "text": "Kocanla boşanırken tüm parayı istiyorsun demek."
+        },
+        { "op": "emote", "actor": "wife", "kind": "!", "dur": 0.65 },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "defensive",
+          "text": "Ne saçmalıyorsun sen?"
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "confident",
+          "text": "Şaşırmana gerek yok. Eski sevgilisine kulübün adresini atan anonim hesap sizin işinizdi. Kafenin arka sokağında konuştuğun o yeşil montlu adamı da gördüm. Kocan eski sevgilisine yüz vermeyince maşa olarak beni seçtiniz. Bu kumpas mahkemede çıkarsa tek kuruş alamazsın."
+        },
+        { "op": "emote", "actor": "wife", "kind": "...", "dur": 0.95 },
+        { "op": "wait", "sec": 0.3 },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "bitter",
+          "text": "Hamile de değilim. Evet, yalan söyledim. Başka türlü yardım etmezdin. Ama madem her şeyi biliyorsun, neden gidip kocana anlatmak yerine beni buraya çağırdın?"
+        },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "vulnerable",
+          "text": "Üç yıldır aynı evin içinde hayalet gibiyim {player_name}. Beni hiçbir zaman sevmedi. Aklı hep o eski sevgilisindeydi. İlk kez biri bana yalnız olmadığımı hissettirdi. Yeni bir hayat kurmak için hakkım olanı istedim, hepsi bu."
+        }
+      ],
+      "dialogue": [
         {
           "speaker": "wife",
           "mood": "eager",
@@ -623,10 +1092,6 @@
           "text": "Şaşırmana gerek yok. Eski sevgilisine kulübün adresini atan anonim hesap sizin işinizdi. Kafenin arka sokağında konuştuğun o yeşil montlu adamı da gördüm. Kocan eski sevgilisine yüz vermeyince maşa olarak beni seçtiniz. Bu kumpas mahkemede çıkarsa tek kuruş alamazsın."
         },
         {
-          "speaker": "narrator",
-          "text": "Kadının yüzündeki panik yerini soğuk, yorgun bir sessizliğe bırakır."
-        },
-        {
           "speaker": "wife",
           "mood": "bitter",
           "text": "Hamile de değilim. Evet, yalan söyledim. Başka türlü yardım etmezdin. Ama madem her şeyi biliyorsun, neden gidip kocana anlatmak yerine beni buraya çağırdın?"
@@ -641,13 +1106,11 @@
         {
           "id": "choice_bluff_trap",
           "label": "[Blöf Yap] Zeki olduğum kadar çıkarıma da bakarım. Parayı bölüşeceksek varım, sevgilini çağır şartları konuşalım.",
-          "cost_preview": "Tuzak planını işlet (Arkadaşını kurtar — Saha İçi Güven tavan yapar)",
           "next": "act6_branch_bluff"
         },
         {
           "id": "choice_betray_teammate",
           "label": "[Gerçek İhanet] {teammate_name} zaten bitik. Bana 6.000 nakit ver, kulüpte onu eski sevgilisiyle gördüğüme şahitlik edeyim.",
-          "cost_preview": "+6.000 Nakit, ancak yakalanırsa Team Trust sıfırlanır ve PC'de skandal patlar!",
           "effects": {
             "cash_delta": 6000,
             "npc_closeness_delta": -40,
@@ -666,7 +1129,6 @@
         {
           "id": "choice_honest_walkout",
           "label": "[Dürüst Çıkış] Ne paranı istiyorum ne bu oyunun parçası olacağım. Her şeyi biliyor, mahkemede ne haliniz varsa görün.",
-          "cost_preview": "Tuzaksız temiz kapanış (Orta seviye ilişki bonusu)",
           "effects": {
             "npc_closeness_delta": 12,
             "npc_team_trust_delta": 12,
@@ -682,6 +1144,73 @@
       "act": 6,
       "location": "cafe_interior",
       "time_slot": "free_day",
+      "sequence": [
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "calculating",
+          "text": "Blöf yapmadığını nereden bileyim?"
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "smug",
+          "text": "Kocanın avukatına gitmek yerine karşında oturuyorum. Ayrıca kumpası kanıtlayacak barmen ve eski sevgili şahitliği elimde. Payımı verirsen susarım, yoksa yarın sabah dosyayı veririm. Karar senin."
+        },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "relieved",
+          "text": "Akıllı adamsın... Hem zeki hem mantıklı. Bu adamın ikimize de yetecek parası var. Merak etme, {lover_name} zaten köşede bekliyordu. Gelip el sıkışalım."
+        },
+        { "op": "face", "actor": "wife", "dir": "down" },
+        { "op": "wait", "sec": 0.25 },
+        { "op": "sfx", "name": "door" },
+        { "op": "spawn", "actor": "lover", "at": "door", "face": "up", "pose": "idle" },
+        { "op": "walk", "actor": "lover", "to": "table_lover", "speed": 56 },
+        { "op": "face", "actor": "lover", "dir": "left" },
+        { "op": "pose", "actor": "lover", "pose": "sit" },
+        { "op": "face", "actor": "wife", "dir": "left" },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "casual",
+          "text": "Hoş geldin. Başlamadan önce bir lavaboya uğrayayım, hemen geliyorum."
+        },
+        { "op": "pose", "actor": "player", "pose": "idle" },
+        { "op": "walk", "actor": "player", "to": "back_corridor_player", "speed": 58 },
+        { "op": "face", "actor": "player", "toward": "teammate" },
+        { "op": "face", "actor": "teammate", "toward": "player" },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "serious",
+          "text": "Ben kalktım. Rahatlayıp sarmaş dolaş olmuşlardır. Şimdi çıkıp herkesin içinde fotoğrafı çekebilirsin."
+        },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "melancholic",
+          "text": "Bunu ummalı mıyım, ummamalı mıyım... inan bilmiyorum."
+        },
+        { "op": "camera", "to": "table_right", "dur": 0.5 },
+        { "op": "face", "actor": "wife", "dir": "down" },
+        { "op": "face", "actor": "lover", "dir": "up" },
+        { "op": "emote", "actor": "wife", "kind": "heart", "dur": 0.8, "wait": false },
+        { "op": "emote", "actor": "lover", "kind": "heart", "dur": 0.8 },
+        { "op": "walk", "actor": "teammate", "to": "table_left", "speed": 66 },
+        { "op": "face", "actor": "teammate", "dir": "right" },
+        { "op": "pose", "actor": "teammate", "pose": "phone" },
+        { "op": "wait", "sec": 0.25 },
+        { "op": "sfx", "name": "camera" },
+        { "op": "flash", "color": "white", "in": 0.06, "hold": 0.08, "out": 0.28 },
+        { "op": "face", "actor": "wife", "dir": "left" },
+        { "op": "face", "actor": "lover", "dir": "left" },
+        { "op": "emote", "actor": "wife", "kind": "!!", "dur": 0.9, "wait": false },
+        { "op": "emote", "actor": "lover", "kind": "!!", "dur": 0.9 },
+        { "op": "wait", "sec": 0.55 },
+        { "op": "camera_reset", "dur": 0.45 }
+      ],
       "dialogue": [
         {
           "speaker": "wife",
@@ -699,17 +1228,9 @@
           "text": "Akıllı adamsın... Hem zeki hem mantıklı. Bu adamın ikimize de yetecek parası var. Merak etme, {lover_name} zaten köşede bekliyordu. Gelip el sıkışalım."
         },
         {
-          "speaker": "narrator",
-          "text": "Kadın camdan işaret verir. Koyu yeşil montlu adam kafeye girip yanına oturur. İkisi de rahatlamış görünmektedir."
-        },
-        {
           "speaker": "player",
           "mood": "casual",
           "text": "Hoş geldin. Başlamadan önce bir lavaboya uğrayayım, hemen geliyorum."
-        },
-        {
-          "speaker": "narrator",
-          "text": "Masadan kalkıp arka koridora yürürsün. Kapının kenarında bekleyen {teammate_name}'in yanına geçersin."
         },
         {
           "speaker": "player",
@@ -720,10 +1241,6 @@
           "speaker": "teammate",
           "mood": "melancholic",
           "text": "Bunu ummalı mıyım, ummamalı mıyım... inan bilmiyorum."
-        },
-        {
-          "speaker": "narrator",
-          "text": "Salona döndüğünüzde kadın ile yeşil montlu adam masada el ele, baş başa durmaktadır. Deklanşör sesiyle kadın başını kaldırır ve donakalır."
         }
       ],
       "effects": {
@@ -748,6 +1265,46 @@
       "act": 6,
       "location": "cafe_interior",
       "time_slot": "free_day",
+      "sequence": [
+        { "op": "emote", "actor": "wife", "kind": "!", "dur": 0.65 },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "surprised",
+          "text": "Ciddi misin? Altı bin nakit ve kulüp şahitliği..."
+        },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "cold",
+          "text": "Ciddiyim. Ama dışarıda {teammate_name} bekliyor. Şimdi kalkıp tuvalete gitmeden arka kapıdan çık, sevgilin içeri girmesin. Parayı akşam zarfla bırakırsın."
+        },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "grateful_cold",
+          "text": "Anlaştık. Futbol dünyasında herkes kendi gemisini kurtarıyor demek."
+        },
+        { "op": "pose", "actor": "wife", "pose": "idle" },
+        { "op": "walk", "actor": "wife", "to": "side_walk", "speed": 68 },
+        { "op": "walk", "actor": "wife", "to": "door", "speed": 74 },
+        { "op": "sfx", "name": "door" },
+        { "op": "despawn", "actor": "wife" },
+        { "op": "flash", "color": "warm", "in": 0.22, "hold": 0.26, "out": 0.34 },
+        { "op": "walk", "actor": "teammate", "to": "table_right", "speed": 58 },
+        { "op": "emote", "actor": "teammate", "kind": "?", "dur": 0.7 },
+        { "op": "face", "actor": "teammate", "toward": "player" },
+        { "op": "emote", "actor": "teammate", "kind": "angry", "dur": 0.7 },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "cold",
+          "text": "Gitmiş... Ve sen peşinden bile bakmamışsın. Anlaşıldı {player_name}."
+        },
+        { "op": "walk", "actor": "teammate", "to": "door", "speed": 76 },
+        { "op": "sfx", "name": "door" },
+        { "op": "despawn", "actor": "teammate" }
+      ],
       "dialogue": [
         {
           "speaker": "wife",
@@ -763,10 +1320,6 @@
           "speaker": "wife",
           "mood": "grateful_cold",
           "text": "Anlaştık. Futbol dünyasında herkes kendi gemisini kurtarıyor demek."
-        },
-        {
-          "speaker": "narrator",
-          "text": "Kadın sessizce arka kapıdan çıkar. On dakika sonra içeri giren {teammate_name} boş masayı ve senin sakin yüzünü görünce bir terslik olduğunu anlar."
         },
         {
           "speaker": "teammate",
@@ -787,15 +1340,29 @@
       "act": 6,
       "location": "cafe_interior",
       "time_slot": "free_day",
+      "sequence": [
+        { "op": "emote", "actor": "wife", "kind": "...", "dur": 0.75 },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "resigned",
+          "text": "Belki de en iyisi bu... Yoruldum zaten saklanmaktan."
+        },
+        { "op": "pose", "actor": "player", "pose": "idle" },
+        { "op": "walk", "actor": "player", "to": "back_corridor_player", "speed": 56 },
+        { "op": "face", "actor": "player", "toward": "teammate" },
+        { "op": "face", "actor": "teammate", "toward": "player" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.75 },
+        { "op": "emote", "actor": "teammate", "kind": "!", "dur": 0.7 },
+        { "op": "walk", "actor": "teammate", "to": "door", "speed": 58, "wait": false },
+        { "op": "walk", "actor": "player", "to": "door", "speed": 58, "wait": true },
+        { "op": "sfx", "name": "door" }
+      ],
       "dialogue": [
         {
           "speaker": "wife",
           "mood": "resigned",
           "text": "Belki de en iyisi bu... Yoruldum zaten saklanmaktan."
-        },
-        {
-          "speaker": "narrator",
-          "text": "Masadan kalkıp çıkarsın. Dışarıda bekleyen {teammate_name}'e her şeyi olduğu gibi anlatırsın. Boşanma davası uzayacak ama en azından kumpastan kurtulmuştur."
         }
       ],
       "effects": {
@@ -813,11 +1380,38 @@
       "time_slot": "pre_match",
       "is_ending": true,
       "ending_id": "saved_teammate",
-      "dialogue": [
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "bench_player", "face": "down", "pose": "sit" },
+        { "op": "place", "actor": "teammate", "at": "bench_mate_start", "face": "left", "pose": "idle" },
+        { "op": "wait", "sec": 0.25 },
+        { "op": "walk", "actor": "teammate", "to": "bench_mate_near", "speed": 48 },
+        { "op": "face", "actor": "teammate", "dir": "down" },
+        { "op": "pose", "actor": "teammate", "pose": "sit" },
+        { "op": "wait", "sec": 0.3 },
+        { "op": "face", "actor": "player", "dir": "right" },
         {
-          "speaker": "narrator",
-          "text": "Maç öncesi soyunma odasında kramponlarını bağlarken {teammate_name} yanına oturur. Gözleri yorgun ama zihni durulmuştur."
+          "op": "say",
+          "speaker": "player",
+          "mood": "quiet",
+          "text": "Ne yaptın... Boşadın mı?"
         },
+        { "op": "face", "actor": "teammate", "dir": "left" },
+        { "op": "emote", "actor": "teammate", "kind": "...", "dur": 0.7 },
+        {
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "melancholic",
+          "text": "Dilekçeyi verdim. Ama sanırım... o haklıydı."
+        },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.65, "wait": false },
+        { "op": "emote", "actor": "teammate", "kind": "!", "dur": 0.65 },
+        { "op": "pose", "actor": "player", "pose": "idle" },
+        { "op": "pose", "actor": "teammate", "pose": "idle" },
+        { "op": "walk", "actor": "teammate", "to": "tunnel_exit", "speed": 56, "wait": false },
+        { "op": "walk", "actor": "player", "to": "tunnel_exit_2", "speed": 54, "wait": true }
+      ],
+      "dialogue": [
         {
           "speaker": "player",
           "mood": "quiet",
@@ -827,10 +1421,6 @@
           "speaker": "teammate",
           "mood": "melancholic",
           "text": "Dilekçeyi verdim. Ama sanırım... o haklıydı."
-        },
-        {
-          "speaker": "narrator",
-          "text": "Hakemin düdüğü koridordan duyulur. İkiniz de sessizce sahaya çıkarsınız."
         }
       ],
       "effects": {
@@ -847,11 +1437,24 @@
       "time_slot": "pre_match",
       "is_ending": true,
       "ending_id": "betrayed_teammate",
-      "dialogue": [
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "bench_player", "face": "right", "pose": "sit" },
+        { "op": "place", "actor": "teammate", "at": "bench_mate_far", "face": "up", "pose": "idle" },
+        { "op": "wait", "sec": 0.45 },
+        { "op": "emote", "actor": "teammate", "kind": "angry", "dur": 0.75 },
         {
-          "speaker": "narrator",
-          "text": "Soyunma odasında {teammate_name} yüzüne bile bakmadan formasını giyer. Cebinde ağır bir 6.000 nakit var ama odadaki hava buz gibi."
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "cold",
+          "text": "Sahada benden pas bekleme."
         },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "walk", "actor": "teammate", "to": "tunnel_exit", "speed": 70 },
+        { "op": "despawn", "actor": "teammate" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.75 },
+        { "op": "wait", "sec": 0.25 }
+      ],
+      "dialogue": [
         {
           "speaker": "teammate",
           "mood": "cold",
@@ -872,11 +1475,26 @@
       "time_slot": "pre_match",
       "is_ending": true,
       "ending_id": "honest_resolution",
-      "dialogue": [
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "bench_player", "face": "down", "pose": "sit" },
+        { "op": "place", "actor": "teammate", "at": "bench_mate_start", "face": "left", "pose": "idle" },
+        { "op": "wait", "sec": 0.2 },
+        { "op": "walk", "actor": "teammate", "to": "bench_mate_near", "speed": 52 },
+        { "op": "face", "actor": "teammate", "toward": "player" },
+        { "op": "face", "actor": "player", "toward": "teammate" },
+        { "op": "emote", "actor": "teammate", "kind": "heart", "dur": 0.75 },
         {
-          "speaker": "narrator",
-          "text": "Soyunma odasında {teammate_name} omzuna hafifçe vurur."
+          "op": "say",
+          "speaker": "teammate",
+          "mood": "tired_grateful",
+          "text": "Avukatlar uğraşacak biraz ama en azından kimin ne olduğunu bildim. Sağ ol dostum. Haydi sahaya."
         },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "pose", "actor": "player", "pose": "idle" },
+        { "op": "walk", "actor": "teammate", "to": "tunnel_exit", "speed": 60, "wait": false },
+        { "op": "walk", "actor": "player", "to": "tunnel_exit_2", "speed": 58, "wait": true }
+      ],
+      "dialogue": [
         {
           "speaker": "teammate",
           "mood": "tired_grateful",
@@ -894,10 +1512,23 @@
       "time_slot": "night_pc",
       "is_ending": true,
       "ending_id": "ignored_at_pc",
+      "sequence": [
+        { "op": "sfx", "name": "click" },
+        { "op": "pose", "actor": "player", "pose": "idle" },
+        { "op": "face", "actor": "player", "dir": "down" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.75 },
+        {
+          "op": "say",
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Saha dışı drama benim işim değil."
+        }
+      ],
       "dialogue": [
         {
-          "speaker": "narrator",
-          "text": "Mesaj penceresini kapatırsın. Saha dışı drama senin işin değil."
+          "speaker": "player",
+          "mood": "neutral",
+          "text": "Saha dışı drama benim işim değil."
         }
       ],
       "next": null
@@ -908,15 +1539,23 @@
       "time_slot": "free_night",
       "is_ending": true,
       "ending_id": "refused_at_alley",
+      "sequence": [
+        { "op": "emote", "actor": "wife", "kind": "angry", "dur": 0.7 },
+        {
+          "op": "say",
+          "speaker": "wife",
+          "mood": "cold",
+          "text": "Anlaşıldı. Erkekler hep birbirini kollar zaten."
+        },
+        { "op": "walk", "actor": "player", "to": "alley_corner", "speed": 58, "wait": false },
+        { "op": "walk", "actor": "wife", "to": "alley_lover_spawn", "speed": 62, "wait": true },
+        { "op": "despawn", "actor": "wife" }
+      ],
       "dialogue": [
         {
           "speaker": "wife",
           "mood": "cold",
           "text": "Anlaşıldı. Erkekler hep birbirini kollar zaten."
-        },
-        {
-          "speaker": "narrator",
-          "text": "Arkanı dönüp sokağı terk edersin. Konu senin için kapanmıştır."
         }
       ],
       "next": null

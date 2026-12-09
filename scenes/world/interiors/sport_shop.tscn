@@ -1,0 +1,297 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d2xb0jtpm5fub" path="res://scripts/world/interior_room_scene.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://dyxaw7xndn1su" path="res://scripts/world/interior_interactable.gd" id="2_inter"]
+[ext_resource type="Texture2D" uid="uid://c8romtvnw7ar8" path="res://assets/sprites/interiors/sport_shop_bg.png" id="3_bg_day"]
+[ext_resource type="Texture2D" uid="uid://bkq4ds0kv1bue" path="res://assets/sprites/interiors/sport_shop_bg_night.png" id="4_bg_night"]
+[ext_resource type="Texture2D" uid="uid://bregvnnxusrng" path="res://assets/sprites/props/shop_rack.png" id="5_rack"]
+[ext_resource type="Texture2D" uid="uid://b3450nwnwgit5" path="res://assets/sprites/interiors/anim/vending_machine_f1.png" id="6_vending"]
+[ext_resource type="Texture2D" uid="uid://40o1u74uk8ed" path="res://assets/sprites/props/office_home/wall/ac_unit.png" id="d2_tex_1"]
+[ext_resource type="Texture2D" uid="uid://crg1ggy1y3lxr" path="res://assets/sprites/props/office_home/wall/exit_sign.png" id="d2_tex_2"]
+[ext_resource type="Texture2D" uid="uid://dse6patac473x" path="res://assets/sprites/props/office_home/wall/fire_extinguisher.png" id="d2_tex_3"]
+[ext_resource type="Texture2D" uid="uid://br7vlhem1c2fi" path="res://assets/sprites/interiors/anim/wall_clock_f1.png" id="d2_tex_4"]
+[ext_resource type="Texture2D" uid="uid://d2vtin1livpb6" path="res://assets/sprites/props/meins_export/wall_painting.png" id="d2_tex_5"]
+[ext_resource type="Texture2D" uid="uid://0thgl3trg8gq" path="res://assets/sprites/pixel16/rugs/doormat_blue_h.png" id="d2_tex_6"]
+[ext_resource type="Texture2D" uid="uid://284o30m6hggl" path="res://assets/sprites/props/meins_export/ball_small.png" id="d2_tex_7"]
+[ext_resource type="Texture2D" uid="uid://538r8cl6v47l" path="res://assets/sprites/props/meins_export/whistle.png" id="d2_tex_8"]
+[ext_resource type="Texture2D" uid="uid://dx0emvfojwe5g" path="res://assets/sprites/lights/anim/fluorescent_f1.png" id="d2_tex_9"]
+[ext_resource type="Texture2D" uid="uid://hwinjmdy4jaq" path="res://assets/sprites/pixel16/rugs/pouf_tan.png" id="d2_tex_10"]
+
+[sub_resource type="RectangleShape2D" id="Shape_rack"]
+size = Vector2(44, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_anim12x10"]
+size = Vector2(12, 10)
+
+[sub_resource type="CircleShape2D" id="Inter_24"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="Inter_26"]
+radius = 26.0
+
+[sub_resource type="CircleShape2D" id="Inter_28"]
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id="Inter_38"]
+radius = 38.0
+
+[sub_resource type="CanvasItemMaterial" id="Mat_d2_LightAdd"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="Shape_d2_10x8"]
+size = Vector2(10, 8)
+
+[node name="SportShop" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_room")
+interior_id = &"sport_shop"
+room_size = Vector2(384, 144)
+dividers = Array[Dictionary]([{
+"door_y0": 72.0,
+"door_y1": 118.0,
+"px": 228.0
+}])
+zones = Array[Dictionary]([{
+"name": "On Vitrin & Kasa",
+"x0": -112.0,
+"x1": 116.0
+}, {
+"name": "Krampon Deneme Alani",
+"x0": 116.0,
+"x1": 272.0
+}])
+day_bg_texture = ExtResource("3_bg_day")
+night_bg_texture = ExtResource("4_bg_night")
+
+[node name="Visuals" type="Node2D" parent="."]
+z_index = -5
+z_as_relative = false
+
+[node name="RoomBackground" type="Sprite2D" parent="Visuals"]
+texture_filter = 1
+position = Vector2(80, -6)
+texture = ExtResource("3_bg_day")
+metadata/_edit_lock_ = true
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="ShopRack" type="StaticBody2D" parent="Props"]
+position = Vector2(0, -28)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/ShopRack"]
+texture_filter = 1
+texture = ExtResource("5_rack")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/ShopRack"]
+shape = SubResource("Shape_rack")
+
+[node name="VendingMachine" type="StaticBody2D" parent="Props"]
+position = Vector2(252, -14)
+metadata/no_shadow = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/VendingMachine"]
+texture_filter = 1
+texture = ExtResource("6_vending")
+metadata/anim_prefix = "vending_machine"
+metadata/anim_frames = 2
+metadata/anim_fps = 2.2
+metadata/anim_source = "interiors"
+metadata/anim_tag = "vending_machine"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/VendingMachine"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_anim12x10")
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="door" type="Marker2D" parent="Markers"]
+position = Vector2(0, 50)
+
+[node name="center" type="Marker2D" parent="Markers"]
+position = Vector2(0, 10)
+
+[node name="player_spawn" type="Marker2D" parent="Markers"]
+position = Vector2(0, 38)
+
+[node name="npc_shop_owner" type="Marker2D" parent="Markers"]
+position = Vector2(46, -14)
+
+[node name="npc_regular_1" type="Marker2D" parent="Markers"]
+position = Vector2(148, -14)
+
+[node name="Interactables" type="Node2D" parent="."]
+visible = false
+
+[node name="ExitDoor" type="Area2D" parent="Interactables"]
+position = Vector2(0, 56)
+script = ExtResource("2_inter")
+action_id = &"exit"
+prompt_text = "[E] Kapidan Kasabaya Cik"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitDoor"]
+shape = SubResource("Inter_24")
+
+[node name="OpenShopRack" type="Area2D" parent="Interactables"]
+position = Vector2(0, -28)
+script = ExtResource("2_inter")
+action_id = &"open_shop"
+prompt_text = "[E] Krampon & Ekipman Vitrini"
+interact_radius = 38.0
+linked_prop = NodePath("../../Props/ShopRack")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/OpenShopRack"]
+shape = SubResource("Inter_38")
+
+[node name="SideJobShop" type="Area2D" parent="Interactables"]
+position = Vector2(174, -24)
+script = ExtResource("2_inter")
+action_id = &"side_job_shop"
+prompt_text = "[E] Yan Is: Spor Magazasi Depo Vardiyasi (13:00-18:00)"
+interact_radius = 26.0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/SideJobShop"]
+shape = SubResource("Inter_26")
+
+[node name="EnergyDrink" type="Area2D" parent="Interactables"]
+position = Vector2(244, -10)
+script = ExtResource("2_inter")
+action_id = &"energy_drink"
+prompt_text = "[E] Sporcu Enerji Icecegi Al (40 TL -> +15 Stamina)"
+interact_radius = 26.0
+linked_prop = NodePath("../../Props/VendingMachine")
+linked_offset = Vector2(-8, 4)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/EnergyDrink"]
+shape = SubResource("Inter_26")
+
+[node name="TryBootsTurf" type="Area2D" parent="Interactables"]
+position = Vector2(192, 8)
+script = ExtResource("2_inter")
+action_id = &"open_shop"
+prompt_text = "[E] Yapay Cimde Krampon Dene (Magaza)"
+interact_radius = 28.0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/TryBootsTurf"]
+shape = SubResource("Inter_28")
+
+[node name="ShopACUnit" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(51, -58)
+texture = ExtResource("d2_tex_1")
+metadata/no_shadow = true
+
+[node name="ExitSign" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-24, -58)
+texture = ExtResource("d2_tex_2")
+metadata/no_shadow = true
+
+[node name="FireExtinguisher" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-62, -56)
+texture = ExtResource("d2_tex_3")
+metadata/no_shadow = true
+
+[node name="WallClockShop" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(176, -58)
+texture = ExtResource("d2_tex_4")
+metadata/no_shadow = true
+metadata/anim_prefix = "wall_clock"
+metadata/anim_frames = 4
+metadata/anim_fps = 1.5
+metadata/anim_source = "interiors"
+metadata/anim_tag = "wall_clock"
+
+[node name="ShopTeamPainting" type="Sprite2D" parent="Visuals"]
+z_index = -2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(215, -58)
+texture = ExtResource("d2_tex_5")
+metadata/no_shadow = true
+
+[node name="EntranceMat" type="Sprite2D" parent="Visuals"]
+z_index = -3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0, 52)
+texture = ExtResource("d2_tex_6")
+metadata/no_shadow = true
+
+[node name="TurfBall" type="Sprite2D" parent="Visuals"]
+z_index = 0
+z_as_relative = false
+texture_filter = 1
+position = Vector2(212, 16)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("d2_tex_7")
+
+[node name="CounterWhistle" type="Sprite2D" parent="Visuals"]
+z_index = 3
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-16, -29)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("d2_tex_8")
+
+[node name="ShopFluorescentLeft" type="Sprite2D" parent="Visuals"]
+material = SubResource("Mat_d2_LightAdd")
+modulate = Color(0.9, 0.97, 1, 0.28)
+z_index = 6
+z_as_relative = false
+texture_filter = 2
+position = Vector2(0, -64)
+scale = Vector2(0.4, 0.28)
+texture = ExtResource("d2_tex_9")
+metadata/no_shadow = true
+metadata/anim_prefix = "fluorescent"
+metadata/anim_frames = 12
+metadata/anim_fps = 8
+metadata/anim_source = "lights"
+metadata/anim_tag = "fluorescent"
+
+[node name="ShopFluorescentRight" type="Sprite2D" parent="Visuals"]
+material = SubResource("Mat_d2_LightAdd")
+modulate = Color(0.9, 0.97, 1, 0.28)
+z_index = 6
+z_as_relative = false
+texture_filter = 2
+position = Vector2(194, -64)
+scale = Vector2(0.36, 0.28)
+texture = ExtResource("d2_tex_9")
+metadata/no_shadow = true
+metadata/anim_prefix = "fluorescent"
+metadata/anim_frames = 12
+metadata/anim_fps = 8
+metadata/anim_source = "lights"
+metadata/anim_tag = "fluorescent"
+
+[node name="ShopPouf" type="StaticBody2D" parent="Props"]
+position = Vector2(66, 44)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Props/ShopPouf"]
+texture_filter = 1
+texture = ExtResource("d2_tex_10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/ShopPouf"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_d2_10x8")

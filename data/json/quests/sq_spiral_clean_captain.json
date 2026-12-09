@@ -1,0 +1,115 @@
+{
+  "quest_id": "sq_spiral_clean_captain",
+  "title": "Temiz Kaptanin Sinavi",
+  "schema_version": "2.0",
+  "category": "side_story",
+  "start_node": "cc_act1_mentor_and_shadow",
+  "triggers": {
+    "location": "clubhouse",
+    "player_conditions": {
+      "required_flags": ["spiral_captain_threshold_hit"]
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "coach": "{coach_name}",
+    "shadow_fixer": "{fixer_name} (Ozel Araci)"
+  },
+  "scheduled_events": {
+    "ev_cc_pure_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "ORNEK LIDER: Kaptan {player_name} Disipliniyle Lige Damga Vuruyor!",
+      "text": "Haftalardir kusursuz profesyonelligiyle one cikan {club_name} kaptani {player_name}, buyuk kuluplerin de transfer listesine girdi."
+    },
+    "ev_cc_whisper": {
+      "delivery_channel": "home_pc_messages",
+      "sender": "Anonim",
+      "title": "O Zarfi Gordum",
+      "text": "Kulup lobisinde siyah takim elbiseli adamla ne konustugunuzu bilmiyorum ama pazubandina yakismadi {player_name}..."
+    }
+  },
+  "nodes": {
+    "cc_act1_mentor_and_shadow": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "lobi_player", "face": "left" },
+        { "op": "spawn", "actor": "coach", "at": "lobi_baba", "face": "right" },
+        { "op": "camera", "to": "lobi_cam", "dur": 0.45 },
+        { "op": "emote", "actor": "coach", "kind": "!", "dur": 0.8 },
+        { "op": "say", "speaker": "coach", "mood": "neseli", "text": "Haftalardir tek bir gec saatin yok, tek bir borcun yok, pazubandinin hakkini veriyorsun {player_name}. Sana eski liglerden kalma ozel pas ve oyun okuma notlarimi getirdim — oyunu artik iki hamle onceden goreceksin." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Sag olun hocam. Bu kulube borcumu sahada odemeye devam edecegim." },
+        { "op": "walk", "actor": "coach", "to": "lobi_door", "speed": 58.0 },
+        { "op": "despawn", "actor": "coach" },
+        { "op": "wait", "sec": 0.35 },
+        { "op": "spawn", "actor": "shadow_fixer", "at": "lobi_door", "face": "up" },
+        { "op": "walk", "actor": "shadow_fixer", "to": "lobi_baba", "speed": 54.0 },
+        { "op": "face", "actor": "shadow_fixer", "toward": "player" },
+        { "op": "face", "actor": "player", "toward": "shadow_fixer" },
+        { "op": "say", "speaker": "shadow_fixer", "mood": "sakin", "text": "Kaptan {player_name}... Kasabada herkes senin temiz ismine yemin ediyor. Biz de tam boyle bir isim ariyorduk." },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.8 },
+        { "op": "say", "speaker": "shadow_fixer", "mood": "ciddi", "text": "Su an en cok guvenilen adamsin, kimse senden suphelenmez. Sadece gelecek haftaki macin ilk yarisinda rakibe bir bosluk birak; karsiliginda uc bin bes yuz lira nakit ve buyuk sehir kuluplerine dogrudan referans hemen bugun senin." }
+      ],
+      "effects": {
+        "stat_deltas": {
+          "vision": 2,
+          "passing": 2
+        },
+        "sharpness_delta": 6,
+        "stress_delta": -6
+      },
+      "choices": [
+        {
+          "label": "\"Defol git bu binadan. Bu pazubandi parayla degil, terle aldim.\"",
+          "next": "cc_act2_pure",
+          "effects": {
+            "fan_reputation_delta": 12,
+            "manager_trust_delta": 8,
+            "locker_room_morale_delta": 12,
+            "stress_delta": -10,
+            "stat_deltas": {
+              "positioning": 2
+            },
+            "flags_add": ["cc_ended_pure_captain"],
+            "schedule_event": {
+              "event_id": "ev_cc_pure_news",
+              "delay_days": 1
+            }
+          }
+        },
+        {
+          "label": "\"Uc bin bes yuz lira... Kimse bilmeyecekse detaylari konusabiliriz.\"",
+          "next": "cc_act2_corrupt",
+          "effects": {
+            "cash_delta": 3500,
+            "stress_delta": 22,
+            "locker_room_morale_delta": -14,
+            "media_reputation_delta": -10,
+            "flags_add": ["cc_ended_corrupt_captain"],
+            "schedule_event": {
+              "event_id": "ev_cc_whisper",
+              "delay_days": 1
+            }
+          }
+        }
+      ]
+    },
+    "cc_act2_pure": {
+      "sequence": [
+        { "op": "emote", "actor": "shadow_fixer", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "shadow_fixer", "mood": "ciddi", "text": "Boyle adamlar hala kalmis demek... Iyi, yolun acik olsun kaptan." },
+        { "op": "walk", "actor": "shadow_fixer", "to": "lobi_door", "speed": 62.0 },
+        { "op": "despawn", "actor": "shadow_fixer" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "is_ending": true
+    },
+    "cc_act2_corrupt": {
+      "sequence": [
+        { "op": "say", "speaker": "shadow_fixer", "mood": "neseli", "text": "Zarf cebinde kaptan. Kimsenin ruhu duymayacak — sadece artik ayni masadayiz." },
+        { "op": "walk", "actor": "shadow_fixer", "to": "lobi_door", "speed": 62.0 },
+        { "op": "despawn", "actor": "shadow_fixer" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "is_ending": true
+    }
+  }
+}

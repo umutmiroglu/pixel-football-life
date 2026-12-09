@@ -28,6 +28,14 @@
     "chairman": { "label": "Kulup Baskani", "football_world": true },
     "shopkeeper": { "label": "Kasaba Esnafi", "football_world": false },
     "journalist": { "label": "Gazeteci", "football_world": false },
-    "barista": { "label": "Kafe Baristasi", "football_world": false }
+    "barista": { "label": "Kafe Baristasi", "football_world": false },
+    "secretary": { "label": "Kulup Sekreteri", "football_world": false },
+    "realtor": { "label": "Emlak Danismani", "football_world": false },
+    "fan": { "label": "Kasaba Taraftari", "football_world": false },
+    "local": { "label": "Mahalle Sakini", "football_world": false },
+    "student": { "label": "Ogrenci", "football_world": false },
+    "elder": { "label": "Eski Topcu", "football_world": false },
+    "regular": { "label": "Mekan Mudavimi", "football_world": false },
+    "father": { "label": "Baba", "football_world": false }
   }
 }

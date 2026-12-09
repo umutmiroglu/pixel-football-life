@@ -24,14 +24,34 @@ const STATS_META: Array[Dictionary] = [
 @onready var stats_grid: GridContainer = %NightStatsGrid
 @onready var wake_btn: Button = %WakeUpBtn
 
+const SHADER_PATH: String = "res://assets/shaders/transition_mask.gdshader"
+const EYELIDS_MASK_PATH: String = "res://assets/sprites/transitions/eyelids.png"
+
 var _busy: bool = false
 var _last_msg: String = ""
+var _eyelid_mat: ShaderMaterial = null
 
 func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	visible = false
 	night_card.visible = false
-	fade_rect.color = Color(0.01, 0.02, 0.05, 0.0)
+	if ResourceLoader.exists(SHADER_PATH) and ResourceLoader.exists(EYELIDS_MASK_PATH):
+		_eyelid_mat = ShaderMaterial.new()
+		_eyelid_mat.shader = load(SHADER_PATH) as Shader
+		_eyelid_mat.set_shader_parameter("mask_pixel", load(EYELIDS_MASK_PATH) as Texture2D)
+		_eyelid_mat.set_shader_parameter("smoothness", 0.04)
+		_eyelid_mat.set_shader_parameter("fill_color", Color(0.01, 0.02, 0.05, 1.0))
+		_eyelid_mat.set_shader_parameter("invert", false)
+		_eyelid_mat.set_shader_parameter("progress", 0.0)
+		fade_rect.material = _eyelid_mat
+		fade_rect.color = Color.WHITE
+	else:
+		fade_rect.color = Color(0.01, 0.02, 0.05, 0.0)
 	wake_btn.pressed.connect(_on_wake_pressed)
+
+func _set_eyelid_progress(v: float) -> void:
+	if _eyelid_mat != null:
+		_eyelid_mat.set_shader_parameter("progress", v)
 
 func trigger_sleep(passed_out: bool = false) -> void:
 	if _busy:
@@ -39,11 +59,16 @@ func trigger_sleep(passed_out: bool = false) -> void:
 	_busy = true
 	visible = true
 	night_card.visible = false
-	fade_rect.color = Color(0.01, 0.02, 0.05, 0.0)
 
-	# 1. Hava yumusakca kararsin (Geceye gecis)
+	# 1. Göz kapakları kapanır gibi ekran kararır (Gridwright eyelids 320x180 maskesi!)
 	var tw := create_tween()
-	tw.tween_property(fade_rect, "color:a", 1.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	if _eyelid_mat != null:
+		_eyelid_mat.set_shader_parameter("invert", false)
+		_eyelid_mat.set_shader_parameter("progress", 0.0)
+		tw.tween_method(_set_eyelid_progress, 0.0, 1.0, 0.52).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	else:
+		fade_rect.color = Color(0.01, 0.02, 0.05, 0.0)
+		tw.tween_property(fade_rect, "color:a", 1.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_callback(_on_darkness_reached.bind(passed_out))
 
 func _on_darkness_reached(passed_out: bool) -> void:
@@ -56,12 +81,17 @@ func _on_darkness_reached(passed_out: bool) -> void:
 
 	if GameState.free_stat_points > 0:
 		SoundFX.play_level_up()
+		MusicManager.play_jingle(&"level_complete")
 		title_label.text = "★ SEVIYE ATLADIN! (SEVIYE %d) ★" % GameState.career_level
 		title_label.modulate = Color(1.0, 0.9, 0.28, 1.0)
 		levelup_box.visible = true
 		_rebuild_levelup_grid()
 	else:
-		title_label.text = "GECE GECIYOR... (08:00)" if not passed_out else "GECE 02:00 — YORGUNLUKTAN BAYILDIN!"
+		MusicManager.play_jingle(&"inn_rest")
+		var pass_out_title: String = "GECE 02:00 — YORGUNLUKTAN BAYILDIN!"
+		if passed_out and not GameState.last_rescuer_name.is_empty():
+			pass_out_title = "GECE 02:00 — %s SENI EVE GETIRDI!" % GameState.last_rescuer_name.to_upper()
+		title_label.text = "GECE GECIYOR... (08:00)" if not passed_out else pass_out_title
 		title_label.modulate = Color(0.62, 0.88, 1.0, 1.0) if not passed_out else Color(1.0, 0.45, 0.38, 1.0)
 		levelup_box.visible = false
 		wake_btn.disabled = false
@@ -113,9 +143,13 @@ func _on_wake_pressed() -> void:
 		return
 	SoundFX.play_click()
 	night_card.visible = false
-	# 2. Sabaha yumusak aydinlanma!
+	# 2. Sabaha göz kapakları açılarak uyanma!
 	var tw := create_tween()
-	tw.tween_property(fade_rect, "color:a", 0.0, 0.65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if _eyelid_mat != null:
+		_eyelid_mat.set_shader_parameter("invert", false)
+		tw.tween_method(_set_eyelid_progress, 1.0, 0.0, 0.58).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	else:
+		tw.tween_property(fade_rect, "color:a", 0.0, 0.65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(_on_morning_complete)
 
 func _on_morning_complete() -> void:

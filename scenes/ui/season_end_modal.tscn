@@ -19,6 +19,7 @@ content_margin_right = 10.0
 content_margin_bottom = 8.0
 
 [node name="SeasonEndModal" type="PanelContainer"]
+layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

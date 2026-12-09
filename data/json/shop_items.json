@@ -4,28 +4,31 @@
       "id": "boots_power",
       "name": "Keskin Vurus Kramponu",
       "category": "equipment",
-      "price": 900,
+      "boot_slot": true,
+      "price": 850,
       "consumable": false,
-      "description": "Sert ve isabetli vuruslar icin ozel burun yapisi. (Sut +3)",
-      "effects": { "stat": "shooting", "stat_delta": 3 }
+      "description": "Ates kirmizisi taban! Kusanildiginda Sut +4, +%12 sut hizi, genis mukemmel bar ve alevli sut izi.",
+      "effects": { "stat": "shooting", "stat_delta": 4 }
     },
     {
       "id": "boots_curve",
       "name": "Falso Ustasi Kramponu",
       "category": "equipment",
+      "boot_slot": true,
       "price": 1150,
       "consumable": false,
-      "description": "Topa ekstra kavrama veren kabartmali dis yuzey. (Falso +5)",
-      "effects": { "stat": "curve", "stat_delta": 5 }
+      "description": "Safir mavisi ust yuzey! Kusanildiginda Falso +6, genis NSS kenar alani (%90) ve +%22 keskin kavis.",
+      "effects": { "stat": "curve", "stat_delta": 6 }
     },
     {
       "id": "boots_carbon",
       "name": "Hafif Karbon Krampon",
       "category": "equipment",
-      "price": 1400,
+      "boot_slot": true,
+      "price": 1550,
       "consumable": false,
-      "description": "Tuy gibi hafif taban ile patlayici hizlanma. (Hiz +4, Calim +2)",
-      "effects": { "stat": "speed", "stat_delta": 4, "stat2": "dribbling", "stat2_delta": 2 }
+      "description": "Altin karbon govde! Kusanildiginda Hiz +4, Calim +3, +%10 depar, -%25 depar yorgunlugu ve yavas kapanan baski halkasi.",
+      "effects": { "stat": "speed", "stat_delta": 4, "stat2": "dribbling", "stat2_delta": 3 }
     },
     {
       "id": "physio_session",
@@ -35,6 +38,24 @@
       "consumable": true,
       "description": "Kaslarini aninda toparlar, Stamina'yi doldurur ve Hangover'i siler.",
       "effects": { "full_recovery": true }
+    },
+    {
+      "id": "club_vip_card",
+      "name": "VIP Kulup Uyelik Karti",
+      "category": "lifestyle",
+      "price": 750,
+      "consumable": false,
+      "description": "Neon Club kapisinda 120 TL giris ucreti odemeden her gece VIP olarak girmeni saglar.",
+      "effects": { "fan_rep_delta": 2 }
+    },
+    {
+      "id": "personal_trainer",
+      "name": "Ozel Bireysel Antrenor",
+      "category": "service",
+      "price": 1450,
+      "consumable": false,
+      "description": "Sahadaki kullanim XP gelisimini 2x hizlandirir ve seviye atlayinca +2 serbest RPG puani acar! (Haftalik 180 TL bakim)",
+      "effects": { "sharpness_delta": 6 }
     },
     {
       "id": "ortho_bed",
@@ -107,6 +128,33 @@
       "consumable": false,
       "description": "Kasaba sokaklarinda bakislari uzerine ceker. (Taraftar +15, Medya +10)",
       "effects": { "fan_rep_delta": 15, "media_rep_delta": 10 }
+    },
+    {
+      "id": "home_upgrade_1",
+      "name": "Modern 2+1 Daire",
+      "category": "real_estate",
+      "price": 4500,
+      "consumable": false,
+      "description": "[Konut Mahallesi] Asil mahallende genis salon, mutfak, ayri yatak/PC odasi ve modern banyo! (Maks Stamina +6, Taraftar +8)",
+      "effects": { "max_stamina_delta": 6, "fan_rep_delta": 8 }
+    },
+    {
+      "id": "home_upgrade_garden",
+      "name": "Bahceli Mustakil Ev",
+      "category": "real_estate",
+      "price": 7800,
+      "consumable": false,
+      "description": "[Konut Mahallesi] Asil mahallende alt caddede ahsap salonlu, 3 odali bahceli mustakil ev! (Maks Stamina +8, Taraftar +12, Medya +5)",
+      "effects": { "max_stamina_delta": 8, "fan_rep_delta": 12, "media_rep_delta": 5 }
+    },
+    {
+      "id": "home_upgrade_2",
+      "name": "Luks Futbolcu Villasi",
+      "category": "real_estate",
+      "price": 12500,
+      "consumable": false,
+      "description": "[Kuzey Bulvari] Somineli dev salon, Master Suit ve Spa banyolu ruya villa! (Maks Stamina +10, Taraftar +16, Medya +10)",
+      "effects": { "max_stamina_delta": 10, "fan_rep_delta": 16, "media_rep_delta": 10 }
     }
   ]
 }

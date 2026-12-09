@@ -1,0 +1,708 @@
+{
+  "quest_id": "sq_ufak_kacamak_01",
+  "title": "Ufak Kacamak",
+  "category": "absurd_comedy_arc",
+  "start_node": "act1_card_table",
+  "triggers": {
+    "location": "cafe_card_table",
+    "player_conditions": {
+      "min_weeks_at_club": 11,
+      "require_not_injured": true
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "uncle": "{uncle_name} (Dayi)",
+    "eng_lover": "{eng_lover_name}",
+    "eng_2": "{eng_2_name}",
+    "eng_3": "{eng_3_name}",
+    "eng_4": "{eng_4_name}",
+    "hearse_girl": "{hearse_girl_name}",
+    "suited_1": "Siyah Takimli 1",
+    "suited_2": "Siyah Takimli 2",
+    "club_pal": "{club_pal_name}",
+    "shaman_uncle": "{shaman_uncle_name}",
+    "rock_aunty_1": "Rockci Teyze 1",
+    "rock_aunty_2": "Rockci Teyze 2",
+    "doctor": "{doctor_name} (Ortopedi)"
+  },
+  "nodes": {
+    "act1_card_table": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "card_player", "face": "right", "pose": "sit" },
+        { "op": "spawn", "actor": "uncle", "at": "card_uncle", "face": "left", "pose": "sit" },
+        { "op": "camera", "to": "card_cam", "dur": 0.45 },
+        { "op": "wait", "sec": 0.25 },
+        { "op": "say", "speaker": "uncle", "mood": "sakin", "text": "Bir sey sorabilir miyim?" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Sor abi." },
+        { "op": "say", "speaker": "uncle", "mood": "dusunuyor", "text": "Bizim alt sokaktaki gencleri her hafta hali sahada kevgire ceviriyorlarmis. Yedi-sifir, sekiz-bir... Sokaga cikacak yuzleri kalmadi cocuklarin. Nasil yapsinlar bu isi?" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Calissinlar abi. Pas yapsinlar, kondisyon kassinlar, zamanla gelisirler." },
+        { "op": "emote", "actor": "uncle", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "uncle", "mood": "sakin", "text": "Ya kardesim lafi kisa tutayim, gelisecek malzeme yok bunlarda. Carsamba aksami sen gizlice bunlarla maca ciksan olur mu?" },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.9 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Ne? Abi ben {club_name}'un sozlesmeli oyuncusuyum, hoca duysa bacagimi kirar!" },
+        { "op": "say", "speaker": "uncle", "mood": "neseli", "text": "Kim duyacak gece on birde sanayi arkasi hali sahada? Bere takariz kafana, boynuna da polar cekeriz, karanlikta baban gorse tanimaz. Cocuklar aralarinda para toplayip bir seyler de atesleyecek, esnafin da hayir duasini alirsin." }
+      ],
+      "choices": [
+        {
+          "label": "\"Abi iyi tamam, bir maclik gelirim ama yemin et kimsenin haberi olmayacak.\"",
+          "next": "act1_accept",
+          "effects": {
+            "flags_add": ["uk_accepted"]
+          }
+        },
+        {
+          "label": "\"Kusura bakma abi, hali saha zemininde bilegimi birakamam ben.\"",
+          "next": "act1_refuse",
+          "effects": {
+            "fan_reputation_delta": -3,
+            "flags_add": ["uk_refused"]
+          }
+        }
+      ]
+    },
+    "act1_accept": {
+      "sequence": [
+        { "op": "jump", "actor": "uncle", "height": 5.0 },
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "uncle", "mood": "neseli", "text": "Olmaz olmaz, mezara kadar sir! Carsamba aksami Kulup Kampusu'ndeki Gece Halisaha Arena'da cocuklar seni bekleyecek, bereyi unutma!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "halisaha_arena",
+          "node_id": "act2_halisaha_intro",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+    "act1_refuse": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "emote", "actor": "uncle", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "uncle", "mood": "soguk", "text": "Iyi bakalim. Iki gazete mansetine cikinca mahallenin cimi ayaginiza batar oldu tabii. Haydi rastgele." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+
+    "act2_halisaha_intro": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_p_warm", "face": "right" },
+        { "op": "spawn", "actor": "eng_lover", "at": "uk_eng1", "face": "left" },
+        { "op": "spawn", "actor": "eng_2", "at": "uk_eng2", "face": "left" },
+        { "op": "spawn", "actor": "eng_3", "at": "uk_eng3", "face": "left" },
+        { "op": "spawn", "actor": "eng_4", "at": "uk_eng4", "face": "left" },
+        { "op": "camera", "to": "uk_pitch_cam", "dur": 0.45 },
+        { "op": "jump", "actor": "eng_lover", "height": 6.0 },
+        { "op": "say", "speaker": "eng_lover", "mood": "neseli", "text": "Abi hos geldin, valla Hizir gibi yetistin! Taktik ne yapiyoruz simdi, dort-iki-uc-bir mi dizilelim?" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Hali sahada yedi kisiyiz olum, ne dort-iki-uc-biri?" },
+        { "op": "say", "speaker": "eng_2", "mood": "utangac", "text": "Biz paslasarak cikamiyoruz abi, heyecan yapinca taca atiyoruz genelde. Hem kulup taraftari seni burada gorurse diye isiklari da biraz kistik!" },
+        { "op": "say", "speaker": "player", "mood": "ciddi", "text": "Iyi yaptiniz, {club_name} yonetimi duyarsa yandim! Hic fantezi aramayin: top ayaginiza gelirse bana dogru vurun, ben gerisini hallederim. Haydi sahaya!" },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "wait", "sec": 0.35 }
+      ],
+      "effects": {
+        "halisaha_return_node": "act2_post_match_router"
+      },
+      "next": null
+    },
+
+    "act2_post_match_router": {
+      "redirect_by_flag": [
+        { "flag": "uk_match1_won", "node_id": "act2a_victory" },
+        { "flag": "", "node_id": "act2b_kasap_fight" }
+      ],
+      "sequence": [],
+      "next": null
+    },
+
+    "act2a_victory": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_post_p", "face": "right" },
+        { "op": "spawn", "actor": "eng_lover", "at": "uk_post_eng1", "face": "left" },
+        { "op": "spawn", "actor": "eng_2", "at": "uk_post_eng2", "face": "left" },
+        { "op": "camera", "to": "uk_post_cam", "dur": 0.45 },
+        { "op": "jump", "actor": "eng_lover", "height": 8.0 },
+        { "op": "emote", "actor": "eng_lover", "kind": "heart", "dur": 0.9 },
+        { "op": "say", "speaker": "eng_lover", "mood": "neseli", "text": "Abi sen nasil bir yaratiksin ya?! Adamlarin stoperi hala korner direginin orada belini tutuyor!" },
+        { "op": "say", "speaker": "player", "mood": "yorgun", "text": "Olum doksan dakikalik lig macinda bu kadar kosmadim ben! Bir tane olumlu pas atamadiniz, kendi takim arkadasimdan calim atarak top aldim!" },
+        { "op": "jump", "actor": "eng_2", "height": 6.0 },
+        { "op": "say", "speaker": "eng_2", "mood": "neseli", "text": "Olsun abi seytanin bacagini kirdik! Bak haftaya mahalleler arasi turnuva basliyor, bizi yari yolda birakma. Cuma aksami maca gecmeden bizim ogrenci evine gelsene, cay demleriz!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "fan_reputation_delta": 3,
+        "cash_delta": 150,
+        "flags_add": ["uk_act2_cleared"],
+        "unlock_trigger": {
+          "location": "student_flat",
+          "node_id": "act3_student_flat",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act2b_kasap_fight": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_post_p", "face": "right" },
+        { "op": "spawn", "actor": "eng_3", "at": "uk_post_eng3", "face": "left" },
+        { "op": "spawn", "actor": "eng_lover", "at": "uk_post_eng1", "face": "left" },
+        { "op": "camera", "to": "uk_post_cam", "dur": 0.45 },
+        { "op": "emote", "actor": "eng_3", "kind": "angry", "dur": 0.95 },
+        { "op": "say", "speaker": "eng_3", "mood": "kizgin", "text": "Sana nasil maas veriyorlar da oynatiyorlar o takimda, valla aklim almiyor!" },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Lan asil senin futbol oynamana kim izin veriyor?! Kasap gibisin, iki kere kendi kalemize rovasata denedin!" },
+        { "op": "say", "speaker": "eng_3", "mood": "kizgin", "text": "Duzgun konus, profesyonel mrofesyonel dinlemem bayiltirim seni burada!" },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Olum bak elimden bir kaza cikacak, bir tane koyarim sana simdi!" }
+      ],
+      "choices": [
+        {
+          "label": "Yumrugu cak.",
+          "next": "act2b_punch_end",
+          "effects": {
+            "manager_trust_delta": -12,
+            "media_reputation_delta": -12,
+            "locker_room_morale_delta": -8,
+            "stamina_delta": -25,
+            "flags_add": ["uk_ended_brawl"],
+            "schedule_events": [
+              { "event_id": "ev_uk_brawl_news", "delay_days": 1 },
+              { "event_id": "ev_uk_brawl_social", "delay_days": 1 }
+            ]
+          }
+        },
+        {
+          "label": "\"Kardesim hadi yoluna, bir daha da beni aramayin.\"",
+          "next": "act2b_walkout_end",
+          "effects": {
+            "manager_trust_delta": -8,
+            "media_reputation_delta": -5,
+            "flags_add": ["uk_ended_leaked"],
+            "schedule_event": { "event_id": "ev_uk_leak_news", "delay_days": 2 }
+          }
+        },
+        {
+          "label": "\"Olum sakin olun, bagirmayin. Bir dahaki maca toplariz, dagilmayin hemen.\"",
+          "next": "act2b_calm_continue",
+          "effects": {
+            "flags_add": ["uk_act2_cleared"]
+          }
+        }
+      ]
+    },
+
+    "act2b_punch_end": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "jump", "actor": "player", "height": 6.0 },
+        { "op": "sfx", "name": "error" },
+        { "op": "flash", "color": "white", "in": 0.08, "hold": 0.14, "out": 0.25 },
+        { "op": "emote", "actor": "eng_3", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "eng_3", "mood": "kizgin", "text": "VURDU LAN! YETISIN, KENDINI RONALDO SANAN TOPCU YUMRUK ATTI!" },
+        { "op": "say", "speaker": "eng_lover", "mood": "saskin", "text": "Abi karsi takim da ustumuze kosuyor, alti kisi geliyorlar, kac abi kac!" },
+        { "op": "sfx", "name": "error" },
+        { "op": "flash", "color": "black", "in": 0.15, "hold": 0.25, "out": 0.35 },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+
+    "act2b_walkout_end": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "face", "actor": "player", "dir": "left" },
+        { "op": "emote", "actor": "eng_3", "kind": "angry", "dur": 0.9 },
+        { "op": "say", "speaker": "eng_3", "mood": "kizgin", "text": "Git lan git! Senin bereli fotograflarin var telefonumda, bakalim hocan gorunce ne diyecek!" },
+        { "op": "say", "speaker": "eng_lover", "mood": "uzgun", "text": "Yapma olum, sus artik... Kusura bakma abi!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+
+    "act2b_calm_continue": {
+      "sequence": [
+        { "op": "emote", "actor": "eng_3", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "eng_3", "mood": "utangac", "text": "Tamam... Ben de biraz abarttim, ozur dilerim abi." },
+        { "op": "say", "speaker": "eng_lover", "mood": "sakin", "text": "Kusura bakma abi, yenilince salter atti bunda. Haftaya turnuva basliyor, telafi edecegiz! Mactan once bizim ogrenci evine gel de bir cayimizi ic, gonlunu alalim!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "student_flat",
+          "node_id": "act3_student_flat",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act3_student_flat": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "flat_door", "face": "up" },
+        { "op": "spawn", "actor": "eng_lover", "at": "flat_eng1", "face": "down" },
+        { "op": "camera", "to": "flat_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "player", "to": "flat_player", "speed": 52.0 },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Olum bu ne hal?! Bu evi tasindiginizdan beri hic mi havalandirmadiniz? Kac kisi yasiyorsunuz siz burada kanka?" },
+        { "op": "say", "speaker": "eng_lover", "mood": "sakin", "text": "Abi valla dort muhendis kaliyoruz." },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Ben bu evde hicbir yuzeye temas etmem, ayakta dururum. Boya badanaya da para vermiyorsunuz herhalde, duvar sararmis nemden." },
+        { "op": "say", "speaker": "eng_lover", "mood": "sakin", "text": "Neden verelim ki abi, kira zaten." },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Ne neden olum, hic kadin girdi mi lan bu eve?" },
+        { "op": "emote", "actor": "eng_lover", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "eng_lover", "mood": "dusunuyor", "text": "Yani... Bir kere kadin girdi, o da {eng_4_name}'in teyzesi. Kapinin agzina tursu bidonu birakip nefesini tutarak geri cikti." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Ya oyle bir sey degil kastim... Neyse, diger cocuklar nerede?" },
+        { "op": "say", "speaker": "eng_lover", "mood": "sakin", "text": "Odalarindalar, uyanmadilar daha." },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Saat aksam yedi olum! Ayrica siz nerede muhendislik okuyorsunuz, kasaba lan bura, universite mi var?" },
+        { "op": "say", "speaker": "eng_lover", "mood": "utangac", "text": "Iki yillik yuksekokulun ek binasi var ya sanayinin orada, kirec ve yapi malzemeleri bolumu... Puanimiz buna yetti." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Muhendislik bile degil yani. Hem sap, hem pasakli, hem salak." },
+        { "op": "sfx", "name": "ping" },
+        { "op": "jump", "actor": "eng_lover", "height": 8.0 },
+        { "op": "emote", "actor": "eng_lover", "kind": "!", "dur": 0.85 },
+        { "op": "say", "speaker": "eng_lover", "mood": "neseli", "text": "Alo? Efendim {hearse_girl_name} Hanim, ne guzel bir surpriz... Nasil yani, bizim sokagin basinda misiniz su an?!" },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.85 },
+        { "op": "say", "speaker": "eng_lover", "mood": "neseli", "text": "Sey... Tabii musait ev, buyurun! Arkadaslar mi? Yok ya, cikiyorlardi onlar da tam, ayakkabilarini bagliyorlar, isleri var zaten!" },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Ne isim var olum, maca kirk dakika kalmis, yagmurda disarida napicam ben, gitmem!" },
+        { "op": "say", "speaker": "eng_lover", "mood": "utangac", "text": "Evet evet, 'selam soyleyin' diyorlar cikarken, bekliyorum heyecanla!" },
+        { "op": "run", "actor": "eng_lover", "to": "flat_eng1_clean_a", "speed": 125.0 },
+        { "op": "run", "actor": "eng_lover", "to": "flat_eng1_clean_b", "speed": 125.0 },
+        { "op": "run", "actor": "eng_lover", "to": "flat_eng1", "speed": 120.0 },
+        { "op": "spawn", "actor": "eng_2", "at": "flat_bedroom_door", "face": "left" },
+        { "op": "spawn", "actor": "eng_3", "at": "flat_bedroom_door", "face": "left" },
+        { "op": "spawn", "actor": "eng_4", "at": "flat_bedroom_door", "face": "left" },
+        { "op": "walk", "actor": "eng_2", "to": "flat_eng2", "speed": 64.0, "wait": false },
+        { "op": "walk", "actor": "eng_3", "to": "flat_eng3", "speed": 62.0, "wait": false },
+        { "op": "walk", "actor": "eng_4", "to": "flat_eng4", "speed": 60.0 },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Kanka bosuna kosturma, ben bir yere gitmiyorum." },
+        { "op": "say", "speaker": "eng_2", "mood": "yorgun", "text": "Biz de cikmayiz lan, sortlayim ben zaten..." }
+      ],
+      "next": "act3_hearse_chaos"
+    },
+
+    "act3_hearse_chaos": {
+      "sequence": [
+        { "op": "sfx", "name": "door" },
+        { "op": "flash", "color": "black", "in": 0.14, "hold": 0.20, "out": 0.28 },
+        { "op": "spawn", "actor": "hearse_girl", "at": "flat_girl", "face": "right", "pose": "sit" },
+        { "op": "place", "actor": "player", "at": "flat_player", "face": "left" },
+        { "op": "face", "actor": "eng_lover", "toward": "hearse_girl" },
+        { "op": "face", "actor": "eng_2", "toward": "hearse_girl" },
+        { "op": "face", "actor": "eng_3", "toward": "hearse_girl" },
+        { "op": "face", "actor": "eng_4", "toward": "hearse_girl" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "player", "mood": "utangac", "text": "Ortam cok sessiz oldu ya... Naber, nasilsiniz bu arada?" },
+        { "op": "say", "speaker": "hearse_girl", "mood": "soguk", "text": "Iki dakika once sordunuz, iyiyim dedim." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Dogru... Hangi iste calisiyorsunuz peki, uniforma resmi duruyor?" },
+        { "op": "say", "speaker": "hearse_girl", "mood": "sakin", "text": "Belediyede cenaze nakil araci soforuyum ben kardesim." },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.9 },
+        { "op": "face", "actor": "player", "toward": "eng_lover" },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Nerden tanistin sen bizim yakisikliyla? Gasilhane onunde mi kesistiniz?" },
+        { "op": "sfx", "name": "door" },
+        { "op": "wait", "sec": 0.25 },
+        { "op": "sfx", "name": "door" },
+        { "op": "say", "speaker": "eng_4", "mood": "saskin", "text": "Kim gelecek ki bizim eve bu saatte? Kargonuz mu var kankalar?" },
+        { "op": "say", "speaker": "eng_3", "mood": "sakin", "text": "Ne kargosu olum, su faturasini bile odeyemedik." },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Olum acsaniza su kapiyi, hacize mi geldiler, kime ne borcunuz var sizin?!" },
+        { "op": "walk", "actor": "player", "to": "flat_door", "speed": 65.0 },
+        { "op": "sfx", "name": "door" },
+        { "op": "spawn", "actor": "suited_1", "at": "flat_mafia1", "face": "up" },
+        { "op": "spawn", "actor": "suited_2", "at": "flat_mafia2", "face": "up" },
+        { "op": "jump", "actor": "player", "height": 8.0 },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.9 },
+        { "op": "walk", "actor": "player", "to": "flat_player", "speed": 80.0 },
+        { "op": "face", "actor": "player", "toward": "suited_1" },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Hop! Kimsiniz siz abi?!" },
+        { "op": "say", "speaker": "suited_1", "mood": "kizgin", "text": "Nerede lan bizim cenaze?!" },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Cenaze... Cenaze mi?! Aaa bir saniye abi, yanlislik olmasin ama cenaze arabasinin soforu iceride! {hearse_girl_name} Hanim, abiler cenaze soruyor?!" },
+        { "op": "say", "speaker": "hearse_girl", "mood": "sakin", "text": "Asagida apartmanin onunde dortluleri yaniyor ya kardesim, kor musunuz?" },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "KIZIM SEN APARTMANIN ONUNE ICINDE RAHMETLI OLAN CENAZE ARABASIYLA MI CAYA GELDIN?!" },
+        { "op": "say", "speaker": "suited_1", "mood": "kizgin", "text": "Butun sulale mezarlikta imamla bekliyor, kiz dortluleri yakip ogrenci evine cikmis! Ver lan aracin anahtarini, kendimiz goturecegiz amcamizi!" },
+        { "op": "say", "speaker": "hearse_girl", "mood": "soguk", "text": "Veremem cenazeyi." },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Ne demek veremem olum, adamlarin gozu donmus dovecekler hepimizi!" },
+        { "op": "say", "speaker": "hearse_girl", "mood": "sakin", "text": "Sevk kagidinda muhtar muhru eksikti, zimmetli arac o. Tamam ya cok bagiriyorlarsa verelim bari... Yok ya, belediye sefi keser maasimdan, vermemeliyiz." },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Ya şu an dengesiz ruh halinin anlamsız yansımalarıyla uğraşamam, ver şu anahtarı!" },
+        { "op": "jump", "actor": "eng_lover", "height": 7.0 },
+        { "op": "say", "speaker": "eng_lover", "mood": "ciddi", "text": "Duydunuz lan, {hearse_girl_name} istemiyorsa cenazeyi falan vermiyoruz!" }
+      ],
+      "choices": [
+        {
+          "label": "\"Abi ben bunlarla yeni tanistim, bunlari rahat rahat dovebilirsiniz, ben maca gec kaliyorum musaadenizle.\"",
+          "next": "act3_couch_flip_a"
+        },
+        {
+          "label": "\"Abi cocuk muhendislik bile okumuyor kirec bolumu ogrencisi, vurursan elinde kalir, gelin konusarak cozelim!\"",
+          "next": "act3_couch_flip_b"
+        }
+      ]
+    },
+
+    "act3_couch_flip_a": {
+      "sequence": [
+        { "op": "say", "speaker": "suited_1", "mood": "kizgin", "text": "Sen dur hele bir yere gitmiyorsun! Su anahtari bulalim da hepinize sira gelecek!" }
+      ],
+      "next": "act3_couch_flip_resolve"
+    },
+
+    "act3_couch_flip_b": {
+      "sequence": [
+        { "op": "say", "speaker": "suited_1", "mood": "kizgin", "text": "Kirecini de harcini da simdi gorur o! Cekil aradan, su anahtari bulalim!" }
+      ],
+      "next": "act3_couch_flip_resolve"
+    },
+
+    "act3_couch_flip_resolve": {
+      "sequence": [
+        { "op": "run", "actor": "suited_2", "to": "flat_center", "speed": 100.0 },
+        { "op": "say", "speaker": "suited_2", "mood": "kizgin", "text": "Anahtari koltugun arasina mi attiniz lan?! Kaldiriyorum bunu!" },
+        { "op": "sfx", "name": "error" },
+        { "op": "flash", "color": "white", "in": 0.08, "hold": 0.10, "out": 0.22 },
+        { "op": "emote", "actor": "suited_2", "kind": "!!", "dur": 0.85 },
+        { "op": "emote", "actor": "suited_1", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "suited_1", "mood": "saskin", "text": "Ooogk! Lan Allah'in pislikleri sizi, kiz geliyor diye koltugun altina tencereyle kuflu makarna mi sakladiniz?!" },
+        { "op": "say", "speaker": "suited_2", "mood": "saskin", "text": "Abi cikalim nefes alamiyorum, rahmetli amcam asagida tabutta bunlardan daha temiz yatiyor yemin ederim!" },
+        { "op": "jump", "actor": "hearse_girl", "height": 7.0 },
+        { "op": "say", "speaker": "hearse_girl", "mood": "kizgin", "text": "Iyyy! Alin goturun be, ben bu evden cay bile icmem, midem kalkti!" },
+        { "op": "run", "actor": "suited_1", "to": "flat_door", "speed": 115.0, "wait": false },
+        { "op": "run", "actor": "suited_2", "to": "flat_door", "speed": 115.0, "wait": false },
+        { "op": "run", "actor": "hearse_girl", "to": "flat_door", "speed": 115.0 },
+        { "op": "sfx", "name": "door" },
+        { "op": "despawn", "actor": "suited_1" },
+        { "op": "despawn", "actor": "suited_2" },
+        { "op": "despawn", "actor": "hearse_girl" },
+        { "op": "wait", "sec": 0.45 },
+        { "op": "face", "actor": "eng_lover", "toward": "flat_door" },
+        { "op": "emote", "actor": "eng_lover", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "eng_lover", "mood": "uzgun", "text": "Gitti ya..." },
+        { "op": "face", "actor": "player", "toward": "eng_lover" },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Lan adamlar bizi komaya sokacakti, sizin pislikten tiksinip dayak atmaktan vazgectiler! Evde biyolojik silah uretmissiniz, hala kizin arkasindan mi bakiyorsun?!" },
+        { "op": "flash", "color": "black", "in": 0.14, "hold": 0.20, "out": 0.28 },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "flags_add": ["uk_act3_done"],
+        "unlock_trigger": {
+          "location": "training_ground_exit",
+          "node_id": "act4_kirli_dedi",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act4_kirli_dedi": {
+      "sequence": [
+        { "op": "spawn", "actor": "eng_lover", "at": "uk_eng1", "face": "down", "pose": "sit" },
+        { "op": "place", "actor": "player", "at": "uk_p_warm", "face": "right" },
+        { "op": "camera", "to": "uk_pitch_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Noldu, cenaze soforuyle sevgili oldunuz mu bari? Bak gecen hafta o rezillikten maca cikamadik, hukmen yenildik. Bundan sonraki maclari kazanmamiz sart." },
+        { "op": "pose", "actor": "eng_lover", "pose": "idle" },
+        { "op": "face", "actor": "eng_lover", "toward": "player" },
+        { "op": "say", "speaker": "eng_lover", "mood": "kizgin", "text": "Ya asil ben sizin yuzunuzden kizla olamadim abi! Kalabalik yaptiniz gerildi kiz!" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Sen kafayi siyirmissin. Emin olabilirsin bundan. Kanepenin altindan yesil kurklu makarna cikti olum, benim yuzumden mi oldu?" },
+        { "op": "say", "speaker": "eng_lover", "mood": "uzgun", "text": "Mesaj attim sabah, 'kirli' dedi bana engelledi abi..." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Ee kirlisin olum! Biraz temiz olun, camasir suyu diye bir icat var!" },
+        { "op": "emote", "actor": "eng_lover", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "eng_lover", "mood": "uzgun", "text": "Ya abi yirmi bir yasindayim, ben artik normal, medeni bir ortamda bir kadinla tanismak istiyorum ya!" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Tamam lan, kes aglamayi. Cuma aksami sizi kulube goturuyorum, muzisyen arkadasim var kapidan sokacak. Adam gibi yikanip gelin ama!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "flags_add": ["uk_act4_done"],
+        "unlock_trigger": {
+          "location": "nightclub_interior",
+          "node_id": "act5_rock_night",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act5_rock_night": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "club_uk_player", "face": "up" },
+        { "op": "spawn", "actor": "club_pal", "at": "club_uk_pal", "face": "down" },
+        { "op": "spawn", "actor": "eng_lover", "at": "club_uk_eng1", "face": "up" },
+        { "op": "spawn", "actor": "eng_2", "at": "club_uk_eng2", "face": "up" },
+        { "op": "spawn", "actor": "eng_3", "at": "club_uk_eng3", "face": "up" },
+        { "op": "spawn", "actor": "eng_4", "at": "club_uk_eng4", "face": "up" },
+        { "op": "camera", "to": "club_uk_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "player", "mood": "neseli", "text": "Bakin bu benim arkadasim {club_pal_name}, geceleri performans sahnesinde cikiyor. Bize davetiye ayarladi, bugun takilicaz." },
+        { "op": "say", "speaker": "club_pal", "mood": "utangac", "text": "Hos geldiniz de... Abi size biraz ters bir gune denk geldi yalniz. Bu gece 'Yetmisler Anadolu Rock Emekliler Dernegi'nin ozel anma gecesi var, eski sarkilari calacagiz." },
+        { "op": "face", "actor": "player", "toward": "eng_lover" },
+        { "op": "say", "speaker": "player", "mood": "neseli", "text": "Ee olsun olum, biz muzik dinlemeye gelmedik ki!" },
+        { "op": "sfx", "name": "door" },
+        { "op": "spawn", "actor": "rock_aunty_1", "at": "club_uk_door", "face": "up" },
+        { "op": "spawn", "actor": "rock_aunty_2", "at": "club_uk_door", "face": "up" },
+        { "op": "walk", "actor": "rock_aunty_1", "to": "club_uk_aunty1", "speed": 48.0, "wait": false },
+        { "op": "walk", "actor": "rock_aunty_2", "to": "club_uk_aunty2", "speed": 48.0 },
+        { "op": "emote", "actor": "eng_lover", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "eng_lover", "mood": "saskin", "text": "Abi bu nasil parti?! Kapiyi da kilitlediler etkinlik basladi diye, cikamiyoruz!" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Nerden bileyim olum ben emekliler gecesi oldugunu, getirdim iste sosyallesin diye!" },
+        { "op": "emote", "actor": "eng_3", "kind": "angry", "dur": 0.85 },
+        { "op": "say", "speaker": "eng_3", "mood": "kizgin", "text": "Abi ben berbere gittim bugun icin, yuz elli lira verip ense tirasi oldum ya!" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Olum normalde de gitmen lazim berbere, iki ayda bir tiras oldun diye bana niye hesap soruyorsun?!" },
+        { "op": "say", "speaker": "eng_2", "mood": "dusunuyor", "text": "Bari iclere dogru gidelim, ne yapalim..." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Bak simdi bana 'abi yas fark etmez, onemli olan ruh uyumu, konusacak birini bulursam yururum' gibi aptal saptal fikirlerini aktaracaksan ben duymamak adina tuvalete gidiyorum!" },
+        { "op": "say", "speaker": "eng_2", "mood": "sakin", "text": "Git abi, tutan yok." }
+      ],
+      "next": "act5_shaman_karam"
+    },
+
+    "act5_shaman_karam": {
+      "sequence": [
+        { "op": "walk", "actor": "player", "to": "club_uk_toilet_p", "speed": 62.0 },
+        { "op": "camera", "to": "club_uk_toilet_p", "dur": 0.45 },
+        { "op": "face", "actor": "player", "dir": "up" },
+        { "op": "spawn", "actor": "shaman_uncle", "at": "club_uk_shaman", "face": "right" },
+        { "op": "walk", "actor": "shaman_uncle", "to": "club_uk_toilet_s", "speed": 42.0 },
+        { "op": "face", "actor": "player", "toward": "shaman_uncle" },
+        { "op": "say", "speaker": "shaman_uncle", "mood": "dusunuyor", "text": "'Yorgun bir beden, uykusuz gözler ve hiç susmayan bir zehir... Bu cendereden yılmış, tükenmiş ruhum.'" },
+        { "op": "walk", "actor": "shaman_uncle", "to": "club_uk_shaman", "speed": 42.0 },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.9 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Noluyor olum bu mekanda..." },
+        { "op": "camera", "to": "club_uk_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "player", "to": "club_uk_player", "speed": 62.0 },
+        { "op": "emote", "actor": "eng_lover", "kind": "heart", "dur": 0.85, "wait": false },
+        { "op": "emote", "actor": "rock_aunty_1", "kind": "heart", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Allah sizi bildigi gibi yapsin, iki dakikada adapte olmuslar..." },
+        { "op": "walk", "actor": "eng_2", "to": "club_uk_corner_eng2", "speed": 76.0 },
+        { "op": "camera", "to": "club_uk_corner_eng2", "dur": 0.42 },
+        { "op": "face", "actor": "eng_2", "toward": "shaman_uncle" },
+        { "op": "emote", "actor": "eng_2", "kind": "angry", "dur": 0.9 },
+        { "op": "run", "actor": "player", "to": "club_uk_corner_p", "speed": 100.0 },
+        { "op": "face", "actor": "player", "toward": "eng_2" },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Aga noldu, ne bagiriyorsun adama?!" },
+        { "op": "say", "speaker": "eng_2", "mood": "kizgin", "text": "Abi buldum serefsizi! Bizim ust sokaktaki sozde sifaci bu! Gecen ay benim muhabbet kusumu yemisti, ayin diye yapmis!" },
+        { "op": "say", "speaker": "shaman_uncle", "mood": "sakin", "text": "Yemedim evladim, o boyuttan gecti. Ben onun ruhunu kendi bedenime sindirdim." },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.9 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Abi bir saniye... 'Ozumsemis' olman gerekmiyor mu? 'Sindirdim' mideyle yapilan bir sey, bu nasil bir sapiklik, yedin mi lan hayvani?!" },
+        { "op": "say", "speaker": "eng_2", "mood": "uzgun", "text": "Kusum... Ah benim simsiyah Karam'im!" },
+        { "op": "face", "actor": "player", "toward": "eng_2" },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Bir dakika... Olum siyah muhabbet kusu mu olur? Sen sokaktan yavru karga bulup muhabbet kusu diye mi besledin alti ay?!" },
+        { "op": "say", "speaker": "shaman_uncle", "mood": "sakin", "text": "Ruhu bana gecerken son kez 'babacik' diye bagirdi, artik icimde otuyor." },
+        { "op": "jump", "actor": "eng_2", "height": 8.0 },
+        { "op": "emote", "actor": "eng_2", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "eng_2", "mood": "kizgin", "text": "DUYDUN MU ABI, SINDIRIRKEN BABACIK DIYE BAGIRIYORDU DIYOR! Cig cig yutmus kusumu! Ben bunu dovucem abi, kimse tutamaz beni!" }
+      ],
+      "choices": [
+        {
+          "label": "\"Dur olum adam yetmis yasinda, kargayi balkonda sakliyordur o, elimizde kalacak tutun sunu!\"",
+          "next": "act5_brawl_outro",
+          "effects": { "flags_add": ["uk_club_stopped_fight"] }
+        },
+        {
+          "label": "\"Yuru be {eng_2_name}, Karam'in kani yerde kalmasin, ben teyzeleri tutarim!\"",
+          "next": "act5_brawl_outro",
+          "effects": { "flags_add": ["uk_club_backed_karam"] }
+        }
+      ]
+    },
+
+    "act5_brawl_outro": {
+      "sequence": [
+        { "op": "run", "actor": "eng_2", "to": "club_uk_shaman", "speed": 120.0, "wait": false },
+        { "op": "jump", "actor": "eng_2", "height": 10.0 },
+        { "op": "say", "speaker": "rock_aunty_1", "mood": "kizgin", "text": "Ay vurmayin kocama — yani arkadasimiza! Tutun sunlari, canta geliyor!" },
+        { "op": "sfx", "name": "error" },
+        { "op": "shake", "amp": 8.5, "dur": 0.42 },
+        { "op": "flash", "color": "white", "in": 0.05, "hold": 0.24, "out": 0.16 },
+        { "op": "sfx", "name": "knock" },
+        { "op": "shake", "amp": 9.5, "dur": 0.48 },
+        { "op": "flash", "color": "white", "in": 0.04, "hold": 0.28, "out": 0.22 },
+        { "op": "say", "speaker": "narrator", "mood": "kizgin", "text": "BIR ANDA ORTALIK BIRBIRINE GIRDI! Masalar devrildi, bardaklar kirildi; {eng_2_name} ile {shaman_uncle_name} amca yerde girtlak girtlaga yuvarlanirken teyzelerin cantalari havada ucustu!" },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "flash", "color": "black", "in": 0.14, "hold": 0.22, "out": 0.30 },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "flags_add": ["uk_act5_done"],
+        "unlock_trigger": {
+          "location": "halisaha_arena",
+          "node_id": "act6_final_tackle",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act6_final_tackle": {
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_p_warm", "face": "up" },
+        { "op": "spawn", "actor": "eng_lover", "at": "uk_eng1", "face": "left" },
+        { "op": "spawn", "actor": "eng_2", "at": "uk_eng2", "face": "left" },
+        { "op": "spawn", "actor": "rock_aunty_1", "at": "uk_aunty1", "face": "down" },
+        { "op": "spawn", "actor": "rock_aunty_2", "at": "uk_aunty2", "face": "down" },
+        { "op": "spawn", "actor": "shaman_uncle", "at": "uk_shaman_side", "face": "down" },
+        { "op": "camera", "to": "uk_pitch_cam", "dur": 0.45 },
+        { "op": "emote", "actor": "rock_aunty_1", "kind": "heart", "dur": 0.85, "wait": false },
+        { "op": "emote", "actor": "rock_aunty_2", "kind": "heart", "dur": 0.85 },
+        { "op": "say", "speaker": "rock_aunty_1", "mood": "neseli", "text": "Haydi cocuklar, bastirin aslanlarim! Devre arasi boregi hazirladik!" },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.9 },
+        { "op": "face", "actor": "player", "toward": "eng_lover" },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Lan Allah sizin belanizi versin, ben artik tek kelime etmiyorum! Teyzeleri tribune mi cagirdiniz?!" },
+        { "op": "say", "speaker": "eng_lover", "mood": "neseli", "text": "Abi rockci hatunlar iste, borek bile yapmislar devre arasi icin! Hem {shaman_uncle_name} amca da kargayi geri getirdi, baristik!" },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Olum ne hatunu lan, kadinlar emekli sandigindan maas aliyor! Sizi var ya civili kramponla doverim bak... Neyse, baglayin ayakkabilari, final maci basliyor!" },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "flash", "color": "white", "in": 0.08, "hold": 0.14, "out": 0.22 },
+        { "op": "run", "actor": "player", "to": "halisaha_center", "speed": 105.0, "wait": false },
+        { "op": "run", "actor": "eng_lover", "to": "uk_eng4", "speed": 96.0 },
+        { "op": "say", "speaker": "eng_2", "mood": "saskin", "text": "89. DAKIKA! Skor iki-iki! Abi orta sahadan soktun topu, arkadan o iki metrelik kasap stoper tabanla kayarak geliyor!" },
+        { "op": "jump", "actor": "eng_lover", "height": 7.0 },
+        { "op": "say", "speaker": "eng_lover", "mood": "neseli", "text": "ABI ONUM BOMBOOOOS! BIR TEK DOKUNSAN BOS KALEYE YUVARLIYORUM! AT ONUME!" }
+      ],
+      "choices": [
+        {
+          "label": "Ayagini cekme, bilegini riske atip topu onune durt.",
+          "next": "act6_choice_a_injured",
+          "effects": {
+            "injury_days": 14,
+            "manager_trust_delta": -15,
+            "fan_reputation_delta": 15,
+            "media_reputation_delta": -6,
+            "cash_delta": -250,
+            "flags_add": ["uk_ending_injured"],
+            "schedule_events": [
+              { "event_id": "ev_uk_injured_news", "delay_days": 1 },
+              { "event_id": "ev_uk_injured_social", "delay_days": 1 }
+            ],
+            "unlock_trigger": {
+              "location": "hospital",
+              "node_id": "act7a_tin_trophy",
+              "delay_days": 0
+            },
+            "transfer_to_interior": "hospital"
+          }
+        },
+        {
+          "label": "Profesyonel dusun, son anda ayagini yukari cek.",
+          "next": "act6_choice_b_safe",
+          "effects": {
+            "manager_trust_delta": 3,
+            "flags_add": ["uk_ending_pulled_leg"],
+            "unlock_trigger": {
+              "location": "waterfront_uk",
+              "node_id": "act7b_safe_ankle",
+              "delay_days": 1
+            }
+          }
+        }
+      ]
+    },
+
+    "act6_choice_a_injured": {
+      "sequence": [
+        { "op": "sfx", "name": "error" },
+        { "op": "shake", "amp": 9.0, "dur": 0.48 },
+        { "op": "flash", "color": "white", "in": 0.06, "hold": 0.20, "out": 0.28 },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "jump", "actor": "eng_lover", "height": 9.0 },
+        { "op": "say", "speaker": "eng_lover", "mood": "neseli", "text": "GOOOOOL! ATTIM ABI, HAYATIMIN GOLUNU ATTIM! SAMPIYONUZ!" },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.9 },
+        { "op": "pose", "actor": "player", "pose": "sit" },
+        { "op": "say", "speaker": "player", "mood": "uzgun", "text": "Ahh... Bilegim... KITIR diye ses geldi, stoperin tabani tam bilegime oturdu!" },
+        { "op": "run", "actor": "eng_lover", "to": "halisaha_center", "speed": 100.0 },
+        { "op": "emote", "actor": "eng_lover", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "eng_lover", "mood": "saskin", "text": "ABI BILEGIN KIRILDI GALIBA, FENA SISTI! Acil ambulans cagirin, HEMEN SEHIR HASTANESI'NE KALDIRIYORUZ!" },
+        { "op": "flash", "color": "black", "in": 0.22, "hold": 0.26, "out": 0.22 },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+
+    "act6_choice_b_safe": {
+      "sequence": [
+        { "op": "jump", "actor": "player", "height": 7.0 },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "emote", "actor": "eng_lover", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "eng_lover", "mood": "uzgun", "text": "Ah be... Topu sokuverdi herif, kontradan golu yedik... Turnuva bitti abi." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Tabanla geliyordu olum, cekmesem bacak gidiyordu." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+
+    "act7a_tin_trophy": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "hosp_bed", "face": "down", "pose": "sit" },
+        { "op": "spawn", "actor": "doctor", "at": "hosp_doctor", "face": "right" },
+        { "op": "camera", "to": "hosp_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "doctor", "mood": "ciddi", "text": "Gecmis olsun {player_name}. Bilek baglarinda agir yirtik ve ince catlak var — alciya aldik. En az iki hafta sahadan uzak kalacaksin, kulup doktorunuza raporu ilettik." },
+        { "op": "walk", "actor": "doctor", "to": "hosp_door", "speed": 58.0 },
+        { "op": "despawn", "actor": "doctor" },
+        { "op": "sfx", "name": "door" },
+        { "op": "spawn", "actor": "eng_lover", "at": "hosp_door", "face": "up" },
+        { "op": "spawn", "actor": "eng_2", "at": "hosp_door", "face": "up" },
+        { "op": "walk", "actor": "eng_lover", "to": "hosp_doctor", "speed": 54.0, "wait": false },
+        { "op": "walk", "actor": "eng_2", "to": "hosp_player", "speed": 52.0 },
+        { "op": "face", "actor": "eng_lover", "toward": "player" },
+        { "op": "face", "actor": "eng_2", "toward": "player" },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Hoca beni tesislerden kovdu, baskan maasimdan ceza kesti, hastane odasinda alcidayim... Hangi yuzle geldiniz lan?" },
+        { "op": "say", "speaker": "eng_lover", "mood": "utangac", "text": "Abi... Teyzeler sana kemik suyuna mercimek corbasi kaynatti, hastane kantininden gizlice iceri soktuk." },
+        { "op": "say", "speaker": "eng_2", "mood": "utangac", "text": "Kupayi da sana getirdik abi. Kutlarken dusurduk, kulpu koptu ama siyah bantla sardik, eskisinden saglam oldu." },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Birakin komodine, hemsire gelmeden cikin su odadan." },
+        { "op": "jump", "actor": "eng_lover", "height": 5.0 },
+        { "op": "say", "speaker": "eng_lover", "mood": "neseli", "text": "Alci cikinca Carsamba yine bekliyoruz ha!" },
+        { "op": "run", "actor": "eng_lover", "to": "hosp_door", "speed": 105.0, "wait": false },
+        { "op": "run", "actor": "eng_2", "to": "hosp_door", "speed": 105.0 },
+        { "op": "sfx", "name": "door" },
+        { "op": "despawn", "actor": "eng_lover" },
+        { "op": "despawn", "actor": "eng_2" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+
+    "act7b_safe_ankle": {
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "wf_uk_player", "face": "right" },
+        { "op": "place", "actor": "eng_lover", "at": "wf_uk_eng1", "face": "left" },
+        { "op": "camera", "to": "wf_uk_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Ne yaptiniz mactan sonra?" },
+        { "op": "say", "speaker": "eng_lover", "mood": "sakin", "text": "Dagildik abi, karsi mahalle aldi kupayi. Ama kimse sana kirilmadi valla, {eng_3_name} bile 'adamin ekmegi ayaginda, hakli cekmekte' dedi." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Dogrusu buydu olum. Pazar gunu lig macim var benim." },
+        { "op": "say", "speaker": "eng_lover", "mood": "sakin", "text": "Tabii abi, sen buyuk topcu olacaksin. Biz Carsamba yine kendi aramizda takiliriz. Hadi eyvallah." },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.9 },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    }
+  },
+  "scheduled_events": {
+    "ev_uk_brawl_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "SKANDAL: {club_name} OYUNCUSU GECE YARISI HALISAHA KAVGASINDA DAYAK YEDI!",
+      "text": "Gece yarisi sanayi arkasinda gizlice halisaha macina cikan {player_name}, yenilgi sonrasi cikan kavgada alti kisinin arasinda kaldi. Baskan {chairman_name} ve teknik direktor {coach_name} agir disiplin sorusturmasi baslatti."
+    },
+    "ev_uk_brawl_social": {
+      "delivery_channel": "home_pc_social_media",
+      "author": "@KasabaMagazin",
+      "trending_tag": "#HalisahaSkandali",
+      "text": "Koskoca profesyonel futbolcu {player_name} bere takip gece halisahaya gitmis, ustune bir de sanayicilerden dayak yemis... Kasaba kahveleri bundan baska bir sey konusmuyor!"
+    },
+    "ev_uk_leak_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "SOZLESME IHLALI: {player_name}'IN GIZLI HALISAHA FOTOGRAFLARI SIZDI!",
+      "text": "Yerel basina servis edilen karelerde {player_name}'in gece yarisi bereyle mahalle halisahasinda oynadigi goruldu. Hoca {coach_name} duruma cok sert tepki gosterdi."
+    },
+    "ev_uk_injured_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "KULUPTE KRIZ: {player_name} GIZLI HALISAHA FINALINDE 2 HAFTA SAKATLANDI!",
+      "text": "Mahalleler arasi halisaha turnuvasi finalinde bilegine sert darbe alan {player_name} iki hafta sahalardan uzak kalacak. Baskan {chairman_name} para cezasi kesti, hoca {coach_name} ise 'profesyonellik disi' diyerek tepki gosterdi."
+    },
+    "ev_uk_injured_social": {
+      "delivery_channel": "home_pc_social_media",
+      "author": "@MahalleTribunu",
+      "trending_tag": "#BantliKupa",
+      "text": "Yonetim kizsin dursun, {player_name} son dakikada bilegini birakip o pasla cocuklara hayatlarinin kupasini kaldirdi! Bizim gozumuzde mahallenin efsanesidir!"
+    }
+  }
+}
