@@ -1,6 +1,22 @@
 class_name TownZoneSpawner
 extends RefCounted
 
+const TRAFFIC_LIGHT_PATHS: PackedStringArray = [
+	"res://assets/sprites/props/town_modern/anim/traffic_light_f1.png",
+	"res://assets/sprites/props/town_modern/anim/traffic_light_f2.png",
+	"res://assets/sprites/props/town_modern/anim/traffic_light_f3.png"
+]
+const PIGEON_LEFT_PATHS: PackedStringArray = [
+	"res://assets/sprites/props/town_modern/anim/pigeon_left_f1.png",
+	"res://assets/sprites/props/town_modern/anim/pigeon_left_f2.png"
+]
+const PIGEON_RIGHT_PATHS: PackedStringArray = [
+	"res://assets/sprites/props/town_modern/anim/pigeon_right_f1.png",
+	"res://assets/sprites/props/town_modern/anim/pigeon_right_f2.png"
+]
+const WATER_DUCK_TEX_PATH: String = "res://assets/sprites/props/meins_export/sprite_0009.png"
+const ANIMAL_SHADOW_PATH: String = "res://assets/sprites/animals/shadow_small.png"
+
 # Kasaba bolge binalari, canli cevre proplari, tabelalar, hayvanlar, NPC'ler, siviller ve arka sokak sahne kurucusu
 static func build_zone_buildings_and_doors(host: Variant) -> void:
 	host._zone_markers.clear()
@@ -220,34 +236,71 @@ static func spawn_living_zone_props(host: Variant) -> void:
 			if host._world_shadow != null and bench_tex != null:
 				host._world_shadow.add_silhouette(bench_tex, bpos + Vector2(0.0, 5.0), 16.5, 4.0, 2.15, 3.5)
 
-	# 3. Ekstra cevre proplari
+	# 3. Ekstra cevre proplari (statik, ince taban carpisma, su/zemin ustu carpisma-siz dekor destegi)
 	for ep_v in (host._zone_spec.get("extra_props", []) as Array):
 		var ep: Dictionary = ep_v as Dictionary
 		var tp: String = str(ep["tex"])
 		if not ResourceLoader.exists(tp):
 			continue
 		var p_tex: Texture2D = load(tp) as Texture2D
+		if p_tex == null:
+			continue
 		var p_pos: Vector2 = ep["pos"] as Vector2
-		var ph: float = float(p_tex.get_height()) if p_tex != null else 16.0
+		var p_scale: Vector2 = ep.get("scale", Vector2.ONE) as Vector2
+		var pw: float = float(p_tex.get_width()) * p_scale.x
+		var ph: float = float(p_tex.get_height()) * p_scale.y
+		var cs: Vector2 = ep.get("col_size", Vector2.ZERO) as Vector2
+		var no_shadow: bool = bool(ep.get("no_shadow", false))
+		var foot_col: bool = bool(ep.get("foot_col", false))
+		var has_z: bool = ep.has("z_index")
+
+		if cs.x <= 0.0 or cs.y <= 0.0:
+			var d_spr := Sprite2D.new()
+			d_spr.texture = p_tex
+			d_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			d_spr.position = p_pos
+			d_spr.scale = p_scale
+			if has_z:
+				d_spr.z_as_relative = false
+				d_spr.z_index = int(ep["z_index"])
+			host.buildings_root.add_child(d_spr)
+			if not no_shadow and host._world_shadow != null:
+				var low_stretch_d: float = 2.0 if ph <= 20.0 else 1.2
+				host._world_shadow.add_silhouette(p_tex, p_pos + Vector2(0.0, ph * 0.36), clampf(pw * 0.48, 6.0, 16.5), 4.0, low_stretch_d, 3.0)
+			continue
+
 		var p_body := StaticBody2D.new()
-		p_body.position = p_pos + Vector2(0.0, ph * 0.35)
 		var p_spr := Sprite2D.new()
 		p_spr.texture = p_tex
-		p_spr.offset = Vector2(0.0, -ph * 0.35)
-		p_body.add_child(p_spr)
-		var cs: Vector2 = ep.get("col_size", Vector2.ZERO) as Vector2
-		if cs.x > 0.0 and cs.y > 0.0:
-			var p_col := CollisionShape2D.new()
-			var p_sh := RectangleShape2D.new()
-			p_sh.size = cs
-			p_col.shape = p_sh
+		p_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		p_spr.scale = p_scale
+		var p_col := CollisionShape2D.new()
+		var p_sh := RectangleShape2D.new()
+		p_sh.size = cs
+		p_col.shape = p_sh
+
+		if foot_col:
+			p_body.position = p_pos + Vector2(0.0, 4.0)
+			p_spr.offset = Vector2(0.0, -float(p_tex.get_height()) * 0.5 + 2.0)
+			p_col.position = Vector2(0.0, -2.0)
+		else:
+			p_body.position = p_pos + Vector2(0.0, ph * 0.35)
+			p_spr.offset = Vector2(0.0, -float(p_tex.get_height()) * 0.35)
 			p_col.position = Vector2(0.0, -ph * 0.35)
-			p_body.add_child(p_col)
+
+		if has_z:
+			p_body.z_as_relative = false
+			p_body.z_index = int(ep["z_index"])
+		p_body.add_child(p_spr)
+		p_body.add_child(p_col)
 		host.buildings_root.add_child(p_body)
-		if host._world_shadow != null and p_tex != null:
-			var pw: float = float(p_tex.get_width())
-			var low_stretch: float = 2.0 if ph <= 20.0 else 1.2
-			host._world_shadow.add_silhouette(p_tex, p_pos + Vector2(0.0, ph * 0.36), clampf(pw * 0.48, 6.0, 16.5), 4.0, low_stretch, 3.0)
+
+		if not no_shadow and host._world_shadow != null:
+			if foot_col:
+				host._world_shadow.add_silhouette(p_tex, p_pos + Vector2(0.0, 5.0), 4.5, 2.0, 1.05)
+			else:
+				var low_stretch: float = 2.0 if ph <= 20.0 else 1.2
+				host._world_shadow.add_silhouette(p_tex, p_pos + Vector2(0.0, ph * 0.36), clampf(pw * 0.48, 6.0, 16.5), 4.0, low_stretch, 3.0)
 
 	# 4. Evin onundeki kirmizi spor araba (residential)
 	if bool(host._zone_spec.get("has_car_spot", false)) and GameState.has_item(&"sport_coupe") and ResourceLoader.exists("res://assets/sprites/props/car_red_right.png"):
@@ -359,6 +412,125 @@ static func spawn_living_zone_props(host: Variant) -> void:
 		host.buildings_root.add_child(ng)
 		host._night_neon_glows.append(ng)
 
+	# 5b. Animasyonlu Sehir Trafik Isiklari (Yalnizca is_city haritalarinda)
+	host._traffic_lights.clear()
+	var tl_specs: Array = host._zone_spec.get("traffic_lights", []) as Array
+	if not tl_specs.is_empty():
+		var tl_frames: Array[Texture2D] = []
+		for tp_s in TRAFFIC_LIGHT_PATHS:
+			if ResourceLoader.exists(tp_s):
+				var t_loaded: Texture2D = load(tp_s) as Texture2D
+				if t_loaded != null:
+					tl_frames.append(t_loaded)
+		if tl_frames.size() >= 3:
+			var tl_sh := RectangleShape2D.new()
+			tl_sh.size = Vector2(6.0, 5.0)
+			for tl_v in tl_specs:
+				var tld: Dictionary = tl_v as Dictionary
+				var tpos: Vector2 = tld["pos"] as Vector2
+				var phase: float = float(tld.get("phase", 0.0))
+				var info: Dictionary = get_traffic_light_phase_info(phase)
+				var f_idx: int = int(info["index"])
+
+				var tl_body := StaticBody2D.new()
+				tl_body.position = tpos + Vector2(0.0, 4.0)
+				var tl_spr := Sprite2D.new()
+				tl_spr.texture = tl_frames[f_idx]
+				tl_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				tl_spr.offset = Vector2(0.0, -14.0)
+				tl_body.add_child(tl_spr)
+
+				var tl_col := CollisionShape2D.new()
+				tl_col.shape = tl_sh
+				tl_col.position = Vector2(0.0, -2.0)
+				tl_body.add_child(tl_col)
+
+				var tl_halo: Sprite2D = null
+				if halo_tex != null:
+					tl_halo = Sprite2D.new()
+					tl_halo.texture = halo_tex
+					tl_halo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+					tl_halo.material = halo_mat
+					tl_halo.position = Vector2(0.0, float(info["halo_y"]))
+					tl_halo.scale = Vector2(0.46, 0.46)
+					tl_halo.modulate = info["color"] as Color
+					tl_halo.z_index = 6
+					tl_halo.visible = false
+					tl_spr.add_child(tl_halo)
+
+				var tl_light: PointLight2D = null
+				if light_tex != null:
+					tl_light = PointLight2D.new()
+					tl_light.texture = light_tex
+					tl_light.position = Vector2(0.0, float(info["halo_y"]) + 4.0)
+					var lc: Color = info["color"] as Color
+					tl_light.color = Color(lc.r, lc.g, lc.b, 1.0)
+					tl_light.energy = 0.52
+					tl_light.texture_scale = 0.44
+					tl_light.blend_mode = Light2D.BLEND_MODE_ADD
+					tl_light.enabled = false
+					tl_spr.add_child(tl_light)
+
+				host.buildings_root.add_child(tl_body)
+				if host._world_shadow != null:
+					host._world_shadow.add_silhouette(tl_frames[0], tpos + Vector2(0.0, 5.0), 4.5, 2.0, 1.05)
+
+				host._traffic_lights.append({
+					"sprite": tl_spr,
+					"halo": tl_halo,
+					"light": tl_light,
+					"frames": tl_frames,
+					"t": phase,
+					"last_idx": f_idx
+				})
+
+	# 5c. Yuzen Meins Piksel Ordekleri (beach / river / marina)
+	host._water_ducks.clear()
+	var duck_specs: Array = host._zone_spec.get("water_ducks", []) as Array
+	if not duck_specs.is_empty() and ResourceLoader.exists(WATER_DUCK_TEX_PATH):
+		var duck_tex: Texture2D = load(WATER_DUCK_TEX_PATH) as Texture2D
+		if duck_tex != null:
+			for wd_v in duck_specs:
+				var wd: Dictionary = wd_v as Dictionary
+				var dpos: Vector2 = wd["pos"] as Vector2
+				var dir_x: float = float(wd.get("dir", 1.0))
+				var sc_f: float = float(wd.get("scale", 0.62))
+
+				var d_root := Node2D.new()
+				d_root.position = dpos
+				d_root.z_as_relative = false
+				d_root.z_index = -4
+
+				var ripple := Polygon2D.new()
+				var r_pts := PackedVector2Array()
+				for ri in 12:
+					var ang: float = TAU * float(ri) / 12.0
+					r_pts.append(Vector2(cos(ang) * 7.5, sin(ang) * 2.6))
+				ripple.polygon = r_pts
+				ripple.position = Vector2(0.0, 5.0)
+				ripple.color = Color(0.84, 0.96, 1.0, 0.34)
+				d_root.add_child(ripple)
+
+				var d_spr := Sprite2D.new()
+				d_spr.texture = duck_tex
+				d_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				d_spr.scale = Vector2(sc_f, sc_f)
+				d_spr.flip_h = (dir_x > 0.0)
+				d_root.add_child(d_spr)
+
+				host.buildings_root.add_child(d_root)
+				host._water_ducks.append({
+					"root": d_root,
+					"sprite": d_spr,
+					"ripple": ripple,
+					"base_y": dpos.y,
+					"min_x": float(wd.get("min_x", dpos.x - 32.0)),
+					"max_x": float(wd.get("max_x", dpos.x + 32.0)),
+					"speed": float(wd.get("speed", 10.5)),
+					"dir": dir_x,
+					"t": randf_range(0.0, TAU)
+				})
+
 	host._sync_daylight_color()
 
 static func spawn_exit_signposts(host: Variant) -> void:
@@ -436,6 +608,266 @@ static func spawn_zone_animals(host: Variant) -> void:
 		host.npcs_root.add_child(a)
 		a.setup(str(d["name"]), d["species"] as StringName, str(d["sheet"]), d["pos"] as Vector2, float(d["rad"]))
 		host._spawned_animals.append(a)
+
+	# Canli Meydan Guvercin Mini-Surusu (pigeon_left/right_f1..2)
+	host._ambient_pigeons.clear()
+	var pg_specs: Array = host._zone_spec.get("pigeons", []) as Array
+	if pg_specs.is_empty():
+		return
+	var left_frames: Array[Texture2D] = []
+	var right_frames: Array[Texture2D] = []
+	for lp in PIGEON_LEFT_PATHS:
+		if ResourceLoader.exists(lp):
+			var lt: Texture2D = load(lp) as Texture2D
+			if lt != null:
+				left_frames.append(lt)
+	for rp in PIGEON_RIGHT_PATHS:
+		if ResourceLoader.exists(rp):
+			var rt: Texture2D = load(rp) as Texture2D
+			if rt != null:
+				right_frames.append(rt)
+	if left_frames.size() < 2 or right_frames.size() < 2:
+		return
+	var sh_tex: Texture2D = load(ANIMAL_SHADOW_PATH) as Texture2D if ResourceLoader.exists(ANIMAL_SHADOW_PATH) else null
+	for idx in range(pg_specs.size()):
+		var pg: Dictionary = pg_specs[idx] as Dictionary
+		var ppos: Vector2 = pg["pos"] as Vector2
+		var fr: bool = bool(pg.get("facing_right", (idx % 2) == 0))
+		var p_root := Node2D.new()
+		p_root.position = ppos
+		host.npcs_root.add_child(p_root)
+
+		var p_shadow: Sprite2D = null
+		if sh_tex != null:
+			p_shadow = Sprite2D.new()
+			p_shadow.texture = sh_tex
+			p_shadow.position = Vector2(0.0, 2.0)
+			p_shadow.modulate = Color(1.0, 1.0, 1.0, 0.48)
+			p_root.add_child(p_shadow)
+
+		var p_spr := Sprite2D.new()
+		p_spr.texture = right_frames[0] if fr else left_frames[0]
+		p_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		p_spr.offset = Vector2(0.0, -5.0)
+		p_root.add_child(p_spr)
+
+		host._ambient_pigeons.append({
+			"root": p_root,
+			"sprite": p_spr,
+			"shadow": p_shadow,
+			"left_frames": left_frames,
+			"right_frames": right_frames,
+			"home_pos": ppos,
+			"rad": float(pg.get("rad", 14.0)),
+			"facing_right": fr,
+			"state": "peck" if (idx % 2 == 0) else "idle",
+			"state_t": randf_range(0.9, 2.2),
+			"anim_t": float(idx) * 0.65,
+			"move_dir": Vector2.ZERO,
+			"alt": 0.0,
+			"flight_target": ppos,
+			"returning": false
+		})
+
+static func get_traffic_light_phase_info(cycle_t: float) -> Dictionary:
+	const PERIOD: float = 10.6
+	var t_mod: float = fposmod(cycle_t, PERIOD)
+	if t_mod < 4.5:
+		return { "index": 0, "color": Color(1.0, 0.28, 0.22, 0.62), "halo_y": -24.0 }
+	if t_mod < 9.0:
+		return { "index": 1, "color": Color(0.24, 1.0, 0.48, 0.60), "halo_y": -16.0 }
+	return { "index": 2, "color": Color(1.0, 0.85, 0.22, 0.62), "halo_y": -20.0 }
+
+static func sync_night_prop_lights(host: Variant, is_night: bool) -> void:
+	for tl_v in (host._traffic_lights as Array):
+		var tl: Dictionary = tl_v as Dictionary
+		var info: Dictionary = get_traffic_light_phase_info(float(tl.get("t", 0.0)))
+		var base_col: Color = info["color"] as Color
+		var halo: Sprite2D = tl.get("halo") as Sprite2D
+		if halo != null and is_instance_valid(halo):
+			halo.visible = is_night
+			halo.position.y = float(info["halo_y"])
+			halo.modulate = base_col
+		var tl_light: PointLight2D = tl.get("light") as PointLight2D
+		if tl_light != null and is_instance_valid(tl_light):
+			tl_light.enabled = is_night
+			tl_light.position.y = float(info["halo_y"]) + 4.0
+			tl_light.color = Color(base_col.r, base_col.g, base_col.b, 1.0)
+
+static func update_living_props(host: Variant, delta: float) -> void:
+	var is_night: bool = (GameState.current_time_minutes >= 19 * 60 + 30)
+
+	# 1. Trafik isiklari (Kirmizi -> Yesil -> Sari + gece renkli halo & PointLight2D)
+	for tl_v in (host._traffic_lights as Array):
+		var tl: Dictionary = tl_v as Dictionary
+		var spr: Sprite2D = tl.get("sprite") as Sprite2D
+		if spr == null or not is_instance_valid(spr):
+			continue
+		var nt: float = float(tl["t"]) + delta
+		tl["t"] = nt
+		var info: Dictionary = get_traffic_light_phase_info(nt)
+		var f_idx: int = int(info["index"])
+		var base_col: Color = info["color"] as Color
+		var frames: Array = tl["frames"] as Array
+		if f_idx != int(tl["last_idx"]) and f_idx < frames.size():
+			tl["last_idx"] = f_idx
+			spr.texture = frames[f_idx] as Texture2D
+		var halo: Sprite2D = tl.get("halo") as Sprite2D
+		if halo != null and is_instance_valid(halo):
+			halo.visible = is_night
+			if is_night:
+				halo.position.y = float(info["halo_y"])
+				halo.modulate = Color(base_col.r, base_col.g, base_col.b, base_col.a + sin(nt * 3.4) * 0.06)
+		var tl_light: PointLight2D = tl.get("light") as PointLight2D
+		if tl_light != null and is_instance_valid(tl_light):
+			tl_light.enabled = is_night
+			if is_night:
+				tl_light.position.y = float(info["halo_y"]) + 4.0
+				tl_light.color = Color(base_col.r, base_col.g, base_col.b, 1.0)
+				tl_light.energy = 0.50 + sin(nt * 3.4) * 0.05
+
+	# 2. Suda suzulen Meins piksel ordekleri
+	for wd_v in (host._water_ducks as Array):
+		var wd: Dictionary = wd_v as Dictionary
+		var d_root: Node2D = wd.get("root") as Node2D
+		var d_spr: Sprite2D = wd.get("sprite") as Sprite2D
+		if d_root == null or not is_instance_valid(d_root) or d_spr == null or not is_instance_valid(d_spr):
+			continue
+		var dt_acc: float = float(wd["t"]) + delta
+		wd["t"] = dt_acc
+		var dir_x: float = float(wd["dir"])
+		var nx: float = d_root.position.x + dir_x * float(wd["speed"]) * delta
+		if nx >= float(wd["max_x"]):
+			nx = float(wd["max_x"])
+			dir_x = -1.0
+		elif nx <= float(wd["min_x"]):
+			nx = float(wd["min_x"])
+			dir_x = 1.0
+		wd["dir"] = dir_x
+		d_spr.flip_h = (dir_x > 0.0)
+		d_root.position.x = nx
+		d_root.position.y = float(wd["base_y"]) + sin(dt_acc * 2.4) * 1.15
+		var ripple: Polygon2D = wd.get("ripple") as Polygon2D
+		if ripple != null and is_instance_valid(ripple):
+			var rsc: float = 0.92 + 0.14 * (0.5 + 0.5 * sin(dt_acc * 3.1))
+			ripple.scale = Vector2(rsc, rsc)
+
+	# 3. Canli meydan guvercin surusu (gagala + kisa gezinti + yaklasinca pir diye havalanip don)
+	var has_player: bool = (host.player != null and is_instance_valid(host.player) and not CutsceneDirector.is_playing())
+	var p_world: Vector2 = (host.player as Node2D).global_position if has_player else Vector2(9999.0, 9999.0)
+	var bounds: Rect2 = WorldZoneBuilder.ZONE_RECT.grow(-18.0)
+
+	for pg_v in (host._ambient_pigeons as Array):
+		var pg: Dictionary = pg_v as Dictionary
+		var root_n: Node2D = pg.get("root") as Node2D
+		var spr_n: Sprite2D = pg.get("sprite") as Sprite2D
+		if root_n == null or not is_instance_valid(root_n) or spr_n == null or not is_instance_valid(spr_n):
+			continue
+		var sh_n: Sprite2D = pg.get("shadow") as Sprite2D
+		var state: String = str(pg["state"])
+		var home_pos: Vector2 = pg["home_pos"] as Vector2
+		pg["anim_t"] = float(pg["anim_t"]) + delta
+		var anim_t: float = float(pg["anim_t"])
+
+		if state != "flight" and has_player and root_n.global_position.distance_to(p_world) < 30.0:
+			state = "flight"
+			pg["state"] = state
+			pg["returning"] = false
+			var away: Vector2 = (root_n.global_position - p_world).normalized()
+			if away.length_squared() < 0.05:
+				away = Vector2(1.0, -0.5).normalized()
+			var tgt: Vector2 = home_pos + away * 54.0
+			tgt.x = clampf(tgt.x, bounds.position.x, bounds.end.x)
+			tgt.y = clampf(tgt.y, bounds.position.y, bounds.end.y)
+			pg["flight_target"] = tgt
+			pg["move_dir"] = away
+			pg["facing_right"] = (away.x >= 0.0)
+			pg["state_t"] = 2.1
+
+		if state == "flight":
+			var alt: float = float(pg["alt"])
+			if not bool(pg["returning"]):
+				alt = move_toward(alt, 24.0, 54.0 * delta)
+				var diff: Vector2 = (pg["flight_target"] as Vector2) - root_n.position
+				if diff.length() > 3.5:
+					var mdir: Vector2 = diff.normalized()
+					root_n.position += mdir * 66.0 * delta
+					pg["facing_right"] = (mdir.x >= 0.0)
+				pg["state_t"] = float(pg["state_t"]) - delta
+				if float(pg["state_t"]) <= 0.0:
+					if not has_player or p_world.distance_to(home_pos) >= 52.0:
+						pg["returning"] = true
+					else:
+						pg["state_t"] = 1.0
+			else:
+				var back: Vector2 = home_pos - root_n.position
+				var dist: float = back.length()
+				if dist > 3.5:
+					var bdir: Vector2 = back / dist
+					root_n.position += bdir * 52.0 * delta
+					pg["facing_right"] = (bdir.x >= 0.0)
+					alt = lerpf(0.0, 24.0, clampf(dist / 48.0, 0.0, 1.0))
+				else:
+					root_n.position = home_pos
+					alt = 0.0
+					state = "peck"
+					pg["state"] = state
+					pg["state_t"] = randf_range(1.2, 2.4)
+			pg["alt"] = alt
+			spr_n.position.y = -alt
+			if sh_n != null and is_instance_valid(sh_n):
+				var sc_sh: float = clampf(1.0 - alt / 40.0, 0.35, 1.0)
+				sh_n.scale = Vector2(sc_sh, sc_sh)
+				sh_n.modulate.a = 0.48 * sc_sh
+		else:
+			pg["state_t"] = float(pg["state_t"]) - delta
+			if float(pg["state_t"]) <= 0.0:
+				var roll: float = randf()
+				if roll < 0.44:
+					state = "peck"
+					pg["state_t"] = randf_range(1.1, 2.2)
+					pg["move_dir"] = Vector2.ZERO
+				elif roll < 0.78:
+					state = "walk"
+					pg["state_t"] = randf_range(0.9, 1.8)
+					var r_lim: float = float(pg["rad"])
+					var wtgt: Vector2 = home_pos + Vector2(randf_range(-r_lim, r_lim), randf_range(-r_lim, r_lim))
+					var wdir: Vector2 = (wtgt - root_n.position).normalized()
+					if wdir.length_squared() < 0.01:
+						wdir = Vector2.RIGHT
+					pg["move_dir"] = wdir
+					pg["facing_right"] = (wdir.x >= 0.0)
+				else:
+					state = "idle"
+					pg["state_t"] = randf_range(1.0, 2.2)
+					pg["move_dir"] = Vector2.ZERO
+					if randf() < 0.45:
+						pg["facing_right"] = not bool(pg["facing_right"])
+				pg["state"] = state
+
+			if state == "walk":
+				var mv: Vector2 = pg["move_dir"] as Vector2
+				root_n.position += mv * 18.0 * delta
+				if root_n.position.distance_to(home_pos) > float(pg["rad"]):
+					mv = (home_pos - root_n.position).normalized()
+					pg["move_dir"] = mv
+					pg["facing_right"] = (mv.x >= 0.0)
+				spr_n.position.y = -absf(sin(anim_t * 9.0)) * 1.4
+			else:
+				spr_n.position.y = 0.0
+			if sh_n != null and is_instance_valid(sh_n):
+				sh_n.scale = Vector2.ONE
+				sh_n.modulate.a = 0.48
+
+		var frames_dir: Array = (pg["right_frames"] as Array) if bool(pg["facing_right"]) else (pg["left_frames"] as Array)
+		var f_i: int = 0
+		if state == "flight":
+			f_i = int(anim_t * 12.0) % 2
+		elif state == "peck":
+			f_i = int(anim_t * 4.5) % 2
+		elif state == "walk":
+			f_i = int(anim_t * 6.0) % 2
+		spr_n.texture = frames_dir[f_i] as Texture2D
 
 static func spawn_zone_npcs(host: Variant) -> void:
 	host._spawned_npcs.clear()

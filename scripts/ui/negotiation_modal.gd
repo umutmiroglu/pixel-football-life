@@ -136,6 +136,16 @@ func _start_renewal_session() -> void:
 		speech_label.text = "\"Otur bakalim %s. Gecen mac benim lafimi cigneyip kendi sovunu yaptin ya, simdi sira benim kalemimde!\"" % GameState.player_name
 		_refresh_ui()
 		neg_portrait.set_expression(CharacterPortrait.EXPR_ANGRY, 1.25)
+	elif GameState.has_flag("car_bonus_chairman_favor"):
+		speech_label.modulate = Color(0.76, 0.98, 0.78, 1.0)
+		speech_label.text = "\"Otur bakalim %s. Arka sokaktaki o ufak meselede agzini sikica tuttun, bu masada kredin acik!\"" % GameState.player_name
+		_refresh_ui()
+		neg_portrait.set_expression(CharacterPortrait.EXPR_HAPPY, 1.2)
+	elif GameState.has_flag("car_bonus_defied_chairman"):
+		speech_label.modulate = Color(1.0, 0.78, 0.56, 1.0)
+		speech_label.text = "\"Otur bakalim %s. Prim meselesinde beni takim onunde koseye sikistirdin ya, simdi kalem benim elimde!\"" % GameState.player_name
+		_refresh_ui()
+		neg_portrait.set_expression(CharacterPortrait.EXPR_ANGRY, 1.25)
 	elif s_trophies >= 1:
 		speech_label.modulate = Color(1.0, 0.92, 0.48, 1.0)
 		speech_label.text = "\"Bu sezon kazandigin %d kupa ile masada elin cok guclu %s! Seni tutmak icin butceyi zorlayabiliriz.\"" % [s_trophies, GameState.player_name]
@@ -289,6 +299,12 @@ func _init_session_numbers(club_mult: float) -> void:
 		elif GameState.has_flag("nephew_defied_chairman"):
 			_patience_mult *= 0.70
 			personality_budget *= 0.88
+		if GameState.has_flag("car_bonus_chairman_favor"):
+			_patience_mult *= 1.25
+			personality_budget *= 1.08
+		elif GameState.has_flag("car_bonus_defied_chairman"):
+			_patience_mult *= 0.75
+			personality_budget *= 0.90
 
 	var base_wage: float = float(maxi(GameState.weekly_wage, 450))
 	_max_fair_wage = int(roundf((base_wage * club_mult * perf_bonus * personality_budget) / 50.0) * 50.0)
@@ -330,7 +346,8 @@ func _refresh_ui() -> void:
 		var meta: Dictionary = GameState.get_map_meta(_target_map_id)
 		var tier_lbl: String = "BUYUK SEHIR" if _target_club_tier == "city" else "KASABA"
 		club_label.text = "%s (%s) | [%s • %s]" % [_target_club_name, _target_country_code, tier_lbl, str(meta.get("short_label", ""))]
-		tags_label.text = "Kulup Baskani" if not _is_transfer else "Transfer Direktoru"
+		var base_role_lbl: String = "Kulup Baskani" if not _is_transfer else "Transfer Direktoru"
+		tags_label.text = (base_role_lbl + " · [BLOF HAZIR]") if GameState.has_flag("ghost_transfer_bluff_ready") else base_role_lbl
 		if neg_portrait != null and _counterparty.appearance != null:
 			neg_portrait.apply_appearance(_counterparty.appearance)
 
@@ -390,6 +407,17 @@ func _on_submit_offer() -> void:
 		else:
 			speech_label.text = "\"El sikistik! Yeni sozlesmen hayirli olsun %s. Haftalik %d TL maasla devam!\"" % [GameState.player_name, _offer_wage]
 			close_btn.text = "Imzala & Cik"
+		return
+
+	# Reddedildi -> Hayalet Transfer Dal C tek seferlik Blof Kalkani kontrolu!
+	if GameState.has_flag("ghost_transfer_bluff_ready"):
+		GameState.story_flags.erase("ghost_transfer_bluff_ready")
+		GameState.add_flag("ghost_transfer_bluff_used")
+		SoundFX.play_confirm()
+		speech_label.modulate = Color(0.68, 0.96, 1.0, 1.0)
+		speech_label.text = "[BLOF KALKANI] Dort saniye susup kaleme baktin — karsi taraf gerildi ama sabir barin hic dusmedi! Teklifini biraz daha makul yap."
+		neg_portrait.set_expression(CharacterPortrait.EXPR_THINKING, 1.2)
+		_refresh_ui()
 		return
 
 	# Reddedildi -> Sabır düşüşü!

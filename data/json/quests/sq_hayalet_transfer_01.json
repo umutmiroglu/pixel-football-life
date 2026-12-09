@@ -1,0 +1,381 @@
+{
+  "quest_id": "sq_hayalet_transfer_01",
+  "title": "Hayalet Transfer",
+  "schema_version": "2.0",
+  "category": "side_story",
+  "start_node": "act1_pitch_hamstring",
+  "triggers": {
+    "location": "training_ground_exit",
+    "player_conditions": {
+      "min_weeks_at_club": 3
+    },
+    "npc_binding": {
+      "role": "teammate",
+      "required_tags_all": [
+        "temperament:cheerful",
+        "philosophy:machiavellian"
+      ]
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "teammate": "{teammate_name}",
+    "captain": "{captain_name}",
+    "coach": "{coach_name}",
+    "chairman": "{chairman_name} (Baskan)",
+    "kit_man": "{kit_man_name} Abi (Malzemeci)",
+    "cafe_host": "{cafe_host_name} (Kose Kahve)"
+  },
+  "scheduled_events": {
+    "ev_ht_tape_scandal_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "480P KASET SKANDALI: {club_name}'UN TRANSFERI HALISAHA MONTAJI CIKTI!",
+      "text": "Haftalardir sakatlik raporuyla maca cikmayan {teammate_name}'in transfer videosunun on dort yas mahalle halisahasinda hizlandirilmis kayit oldugu ortaya cikti! Kulup icinde idmandaki sahte sakatlik tiyatrosuna goz yumuldugu iddialari yerel basinda buyuk alay konusu oldu.",
+      "effects": {
+        "media_reputation_delta": -6
+      }
+    },
+    "ev_ht_bluff_postcard_msg": {
+      "delivery_channel": "home_pc_messages",
+      "sender": "{teammate_name}",
+      "title": "Dort saniye kuralini unutma kanka",
+      "text": "Selam {player_name}, memlekete indim, dizimi de bir daha sahaya surmemek uzere dinlendirdim. Sozlesme masasina oturdugunda o ogrettigim dort saniyelik sessizlik blofunu sakla — karsi tarafin kalemi titredigi an sabir barini kurtarir. Kendine iyi bak!"
+    }
+  },
+  "nodes": {
+    "act1_pitch_hamstring": {
+      "act": 1,
+      "location": "training_ground_exit",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_p_warm", "face": "right" },
+        { "op": "place", "actor": "teammate", "at": "uk_eng1", "face": "left" },
+        { "op": "place", "actor": "captain", "at": "uk_eng2", "face": "left" },
+        { "op": "place", "actor": "coach", "at": "by_coach_spot", "face": "down" },
+        { "op": "spawn", "actor": "kit_man", "at": "uk_eng4", "face": "left" },
+        { "op": "camera", "to": "uk_pitch_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "Gencler sabah firindan sicak peynirli borek kaptim, {kit_man_name} Abi senin cayini da tazeledim! Cift kalede orta saha benden sorulur, rahat olun!" },
+        { "op": "say", "speaker": "captain", "mood": "mutlu", "text": "Helal olsun be {teammate_name}, iki haftadir tesise nesen geldi. Yalniz hoca cift kaleyi baslatiyor, gel su topu bir dondur bakalim, videodaki o uc kisiyi ipe dizdigin calimi gozumuzle gorelim." },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "say", "speaker": "coach", "mood": "ciddi", "text": "Hadi {teammate_name}, bos alana kos! {player_name}, yerden sert pas cikar!" },
+        { "op": "jump", "actor": "teammate", "height": 7.5 },
+        { "op": "emote", "actor": "teammate", "kind": "!!", "dur": 0.85 },
+        { "op": "pose", "actor": "teammate", "pose": "sit" },
+        { "op": "sfx", "name": "error" },
+        { "op": "say", "speaker": "teammate", "mood": "yorgun", "text": "AAAH! Hoca dur! Sol arka adalem tam isinirken yine cekti! Doktor 'katiyen riske atma, kucuk bir lif zorlanmasi' demisti..." },
+        { "op": "emote", "actor": "coach", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "coach", "mood": "yorgun", "text": "Gene mi arka adale?! Tamam kenara gec buz koy, {kit_man_name} getir su spreyi. Beyler biz kaleye geciyoruz, vakit kaybetmeyelim!" },
+        { "op": "walk", "actor": "coach", "to": "by_coach_pitch", "speed": 60.0, "wait": false },
+        { "op": "walk", "actor": "captain", "to": "by_capt_pitch", "speed": 60.0, "wait": false },
+        { "op": "walk", "actor": "kit_man", "to": "train_mate_start", "speed": 56.0, "wait": true },
+        { "op": "face", "actor": "player", "toward": "teammate" },
+        { "op": "say", "speaker": "player", "mood": "ciddi", "text": "Kalk lan yerden. Uc haftadir ne zaman top on metre yanina gelse ya bagcigin cozuluyor ya sol arka adalen cekiyor. Az once de top sana degmeden bagirdin." },
+        { "op": "pose", "actor": "teammate", "pose": "idle" },
+        { "op": "jump", "actor": "teammate", "height": 5.5 },
+        { "op": "face", "actor": "teammate", "toward": "player" },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "Valla gozunden hicbir sey kacmiyor kanka, bir tek sen uyandin! Hoca da kaptan da hala sicak peynirli boregin etkisinde." },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Olum sen kulubun buyuk umutlarla aldigi transfer degil misin? Gecen ay butun soyunma odasi senin YouTube klibini izledi, uc adami gecip doksana takiyordun!" },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "Hahaha o video mu? Dort yuz seksen piksel bulanik halisaha kaydi kanka... Menajerim diye Baskan'in onune cikardigim adam benim halanin oglu." },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "On dort yasindaki mahalle cocuklarina attigim uc golu hizlandirdi, arkaya telifsiz tekno muzikle 'WELCOME TO EUROPE' yazdi! Baskan otuz saniye izleyip sozlesmeyi uzatti!" },
+        { "op": "jump", "actor": "player", "height": 6.5 },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "LAN! Sen topa vurmadan bu kulupten maas mi aliyorsun?! Pazar gunu hoca seni zorla oyuna soksa ne yapacaksin?!" },
+        { "op": "say", "speaker": "teammate", "mood": "ciddi", "text": "Iste orada devreye sen giriyorsun. Surada iki uc ay daha doktor raporuyla idare etsem bonservisimi alip kacarim." },
+        { "op": "say", "speaker": "teammate", "mood": "ciddi", "text": "Yarin cift kalede bana sert girmis gibi yap, havada iki takla atip yigilirim, doktor uc hafta rapor yazar. Ilk maasimdan yuz elli lira elden nakit senin — ne dersin?" }
+      ],
+      "choices": [
+        {
+          "label": "\"Kira kapida kanka... Yarin cift kalede havaya kayarim, taklani guzel at, yuz elliyi hazirla.\"",
+          "next": "act1a_agree_foul",
+          "effects": {
+            "flags_add": ["ht_chose_fake_foul"]
+          }
+        },
+        {
+          "label": "\"Boregin hatrina sustum ama bu kadari da ayip. Yarin o bulanik kaseti Baskan'la Hoca'nin onune koyuyorum.\"",
+          "next": "act1b_refuse_snitch",
+          "effects": {
+            "flags_add": ["ht_chose_snitch"]
+          }
+        },
+        {
+          "label": "\"Paran cebinde kalsin. Ama otuz saniyelik kasetle Baskan'i nasil kafaladin, yarin Kose Kahve'de bana o pazarlik ve blof numaralarini ogreteceksin.\"",
+          "next": "act1c_ask_lesson",
+          "effects": {
+            "flags_add": ["ht_chose_bluff_lesson"]
+          }
+        }
+      ]
+    },
+
+    "act1a_agree_foul": {
+      "act": 1,
+      "location": "training_ground_exit",
+      "sequence": [
+        { "op": "sfx", "name": "confirm" },
+        { "op": "jump", "actor": "teammate", "height": 6.0 },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "Iste ticaret kafasi bu! Yarin cift kalede duduk calar calmaz ustume dogru kay, bagirmasi benden. Yuz elli lira cekmecede hazir!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "training_ground_exit",
+          "node_id": "act2a_fake_foul_theatre",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act1b_refuse_snitch": {
+      "act": 1,
+      "location": "training_ground_exit",
+      "sequence": [
+        { "op": "emote", "actor": "teammate", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "teammate", "mood": "soguk", "text": "Ciddi misin {player_name}? Hadi git anlat bakalim Baskan'a... Yalniz soyunma odasi kimi daha cok seviyor, onu da yarin gorursun." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "clubhouse",
+          "node_id": "act2b_clubhouse_snitch",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act1c_ask_lesson": {
+      "act": 1,
+      "location": "training_ground_exit",
+      "sequence": [
+        { "op": "sfx", "name": "confirm" },
+        { "op": "emote", "actor": "teammate", "kind": "!", "dur": 0.8 },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "Vay be, para yerine zanaat istiyor cocuk! Tamam kanka, yarin Kose Kahve'ye gel — kuzenle gelistirdigimiz pazarlik masasi blofunu sana kurusu kurusuna ogreteyim!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "corner_cafe",
+          "node_id": "act2c_cafe_bluff_lesson",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act2a_fake_foul_theatre": {
+      "act": 2,
+      "location": "training_ground_exit",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_p_warm", "face": "right" },
+        { "op": "place", "actor": "teammate", "at": "uk_eng1", "face": "left" },
+        { "op": "place", "actor": "captain", "at": "uk_eng2", "face": "left" },
+        { "op": "place", "actor": "coach", "at": "by_coach_spot", "face": "down" },
+        { "op": "spawn", "actor": "kit_man", "at": "uk_eng3", "face": "up" },
+        { "op": "camera", "to": "uk_pitch_cam", "dur": 0.45 },
+        { "op": "sfx", "name": "whistle" },
+        { "op": "run", "actor": "player", "to": "train_player_catch", "speed": 96.0 },
+        { "op": "jump", "actor": "teammate", "height": 8.0 },
+        { "op": "shake", "amp": 4.5, "dur": 0.3 },
+        { "op": "pose", "actor": "teammate", "pose": "sit" },
+        { "op": "emote", "actor": "teammate", "kind": "!!", "dur": 0.9 },
+        { "op": "sfx", "name": "error" },
+        { "op": "say", "speaker": "teammate", "mood": "uzgun", "text": "AAAH! HOCA BILEGIM! {player_name} KAVAL KEMIGIME BICTI, DOKTOR CAGIRIN!" },
+        { "op": "run", "actor": "coach", "to": "uk_eng4", "speed": 92.0 },
+        { "op": "face", "actor": "coach", "toward": "player" },
+        { "op": "emote", "actor": "coach", "kind": "angry", "dur": 0.95 },
+        { "op": "say", "speaker": "coach", "mood": "kizgin", "text": "{player_name}! Cift kalede takim arkadasina boyle kasap gibi girilir mi?! Cocuk daha yeni toparliyordu, simdi uc hafta doktor raporu alacak! Hafta sonu forma yuzunu zor gorursun!" },
+        { "op": "say", "speaker": "player", "mood": "utangac", "text": "Hocam valla bir metre onunde durdum, ruzgarindan dustu..." },
+        { "op": "say", "speaker": "coach", "mood": "kizgin", "text": "Sus bir de bahane uretme! {kit_man_name} buz getir, digerleri sahaya!" },
+        { "op": "walk", "actor": "coach", "to": "by_coach_pitch", "speed": 62.0, "wait": false },
+        { "op": "walk", "actor": "captain", "to": "by_capt_pitch", "speed": 60.0, "wait": false },
+        { "op": "walk", "actor": "kit_man", "to": "train_mate_start", "speed": 58.0, "wait": true },
+        { "op": "pose", "actor": "teammate", "pose": "idle" },
+        { "op": "face", "actor": "teammate", "toward": "player" },
+        { "op": "sfx", "name": "cash" },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "Oscar'likti kanka! Hoca biraz kopurdu ama uc haftalik rapor cepte. Al su yuz elli lirani. Uc gun sonra Kose Kahve'ye ugra, bir cay ismarlayip vedalasalim — kuzen yeni kulup buldu bile." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "cash_delta": 150,
+        "npc_closeness_delta": 25,
+        "manager_trust_delta": -12,
+        "flags_add": ["ht_faked_foul"],
+        "unlock_trigger": {
+          "location": "corner_cafe",
+          "node_id": "act3a_cafe_acl_truth",
+          "delay_days": 3
+        }
+      },
+      "next": null
+    },
+
+    "act2b_clubhouse_snitch": {
+      "act": 2,
+      "location": "clubhouse",
+      "sequence": [
+        { "op": "place", "actor": "chairman", "at": "ofis_baskan", "face": "down" },
+        { "op": "spawn", "actor": "coach", "at": "ofis_agent", "face": "left" },
+        { "op": "place", "actor": "player", "at": "ofis_door", "face": "right" },
+        { "op": "camera", "to": "ofis_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "player", "to": "ofis_player", "speed": 60.0 },
+        { "op": "face", "actor": "player", "toward": "chairman" },
+        { "op": "say", "speaker": "player", "mood": "ciddi", "text": "Baskanim, hocam... {teammate_name}'in transfer videosunu durdurup arka plandaki kaleciye bir bakin. On uc yasinda cocuk lan o, kalenin ust diregine boyu yetmiyor. Videoyu da halasinin oglu hizlandirip montajlamis." },
+        { "op": "jump", "actor": "chairman", "height": 7.0 },
+        { "op": "emote", "actor": "chairman", "kind": "!!", "dur": 0.9 },
+        { "op": "sfx", "name": "error" },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "NE?! Menajeri bana bunun ikinci lig deplasman maci oldugunu soyledi! Bir de videonun altinda 'WELCOME TO EUROPE' yaziyor, meger yan mahallenin halisahasiymis! Yarin ilk is fesih evragini masaya koyuyorum!" },
+        { "op": "emote", "actor": "coach", "kind": "!", "dur": 0.8 },
+        { "op": "say", "speaker": "coach", "mood": "ciddi", "text": "Demek o yuzden top her geldiginde arka adalesini tutuyordu... Herkes sabah boregini yiyip goz yumarken tek gercegi sen getirdin {player_name}. Kulube sadakatini unutmayacagim." },
+        { "op": "say", "speaker": "chairman", "mood": "sakin", "text": "Sag ol evlat, bizi buyuk rezillikten kurtardin. Iki gune tesisten ilisigini kesiyoruz." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "manager_trust_delta": 18,
+        "fan_reputation_delta": 4,
+        "chairman_affection_delta": 12,
+        "flags_add": ["ht_snitched_club"],
+        "unlock_trigger": {
+          "location": "training_ground_exit",
+          "node_id": "act3b_pitch_cold_shoulder",
+          "delay_days": 2
+        }
+      },
+      "next": null
+    },
+
+    "act2c_cafe_bluff_lesson": {
+      "act": 2,
+      "location": "corner_cafe",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "card_player", "face": "right", "pose": "sit" },
+        { "op": "spawn", "actor": "teammate", "at": "card_uncle", "face": "left", "pose": "sit" },
+        { "op": "spawn", "actor": "cafe_host", "at": "center", "face": "right" },
+        { "op": "camera", "to": "card_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "teammate", "mood": "ciddi", "text": "Kalemini cikar {player_name}, bedava ders degil bu, kuzenle uc sezonda gelistirdik. Birinci kural: sozlesme masasinda Baskan'in onune yuksek rakam koydugunda asla 'hocam cok mu oldu' diye goz kirpma." },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Ee, adam 'yok artik' deyip defteri kapatirsa ne olacak?" },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "Ikinci kural: hic konusma. Tam dort saniye gozunun icine bak, sonra masadaki kaleme bak." },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "Karsi taraf 'acaba baska kulupten teklif mi var' diye panikler, sabri dusmeden sana ikinci hak verir! O dort saniyeyi bir kere kullanirsin ama en kritik masada kurtarir." },
+        { "op": "emote", "actor": "cafe_host", "kind": "?", "dur": 0.85 },
+        { "op": "say", "speaker": "cafe_host", "mood": "sakin", "text": "Cocuklar iki saattir bos fincana bakip dort saniye sayiyorsunuz, taze cay koyayim mi?" },
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "Koy abla, benim son haftam zaten. Uc gun sonra idman cikisinda bir ugra kanka, valizimi toplarken son iki laf edelim." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "npc_closeness_delta": 15,
+        "flags_add": ["ht_learned_bluff", "ghost_transfer_bluff_ready"],
+        "unlock_trigger": {
+          "location": "training_ground_exit",
+          "node_id": "act3c_quiet_farewell",
+          "delay_days": 3
+        }
+      },
+      "next": null
+    },
+
+    "act3a_cafe_acl_truth": {
+      "act": 3,
+      "location": "corner_cafe",
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "card_player", "face": "right", "pose": "sit" },
+        { "op": "spawn", "actor": "teammate", "at": "card_uncle", "face": "left", "pose": "sit" },
+        { "op": "camera", "to": "card_cam", "dur": 0.45 },
+        { "op": "emote", "actor": "teammate", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "teammate", "mood": "utangac", "text": "Kanka kusura bakma, kuzen dun gece o 480p halisaha klibini yanlislikla kulubun resmi sayfasini etiketleyip paylasmis... Bir haftaya gazeteler koparir bunu. Ben bu aksam otobuse biniyorum." },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Ne?! Lan beni hocanin onunde kasap gibi gosterdin, simdi bir de gazete skandali mi cikacak?! Niye yaptin lan bunu, baska is mi yoktu?!" },
+        { "op": "emote", "actor": "teammate", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "teammate", "mood": "uzgun", "text": "Dort yil once alt ligde yirmi iki gol attigim sezonun son macinda sol capraz bagim koptu {player_name}." },
+        { "op": "say", "speaker": "teammate", "mood": "uzgun", "text": "Ertesi gun eski kulubum hastaneye cicek bile yollamadi, 'sozlesmen fesih, ameliyatini kendin hallet' deyip telefonumu engelledi. Dizim bir daha doksan dakika tutmadi." },
+        { "op": "say", "speaker": "teammate", "mood": "sakin", "text": "Futbol beni tek gunde sildi kanka. Ben de baktim kimse sahadaki emege bakmiyor, herkes parlak kasetle gulen surata para veriyor — ben de sistemin vitrinini sattim. Caylarin parasini tezgaha biraktim, kendine dikkat et." },
+        { "op": "pose", "actor": "teammate", "pose": "idle" },
+        { "op": "walk", "actor": "teammate", "to": "door", "speed": 58.0 },
+        { "op": "sfx", "name": "door" },
+        { "op": "despawn", "actor": "teammate" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "stress_delta": 6,
+        "flags_add": ["ht_ended_fake_foul"],
+        "schedule_event": {
+          "event_id": "ev_ht_tape_scandal_news",
+          "delay_days": 7
+        }
+      },
+      "next": null
+    },
+
+    "act3b_pitch_cold_shoulder": {
+      "act": 3,
+      "location": "training_ground_exit",
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_p_warm", "face": "right" },
+        { "op": "place", "actor": "captain", "at": "uk_eng1", "face": "left" },
+        { "op": "place", "actor": "teammate", "at": "uk_eng2", "face": "left" },
+        { "op": "spawn", "actor": "kit_man", "at": "uk_eng3", "face": "up" },
+        { "op": "camera", "to": "uk_pitch_cam", "dur": 0.45 },
+        { "op": "emote", "actor": "captain", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "captain", "mood": "soguk", "text": "Demek {teammate_name}'i Baskan'a sen sikayet etmissin {player_name}... Kaseti sahteymis, hakli olabilirsin ama cocuk her sabah herkese borek getirip derdimizi dinliyordu." },
+        { "op": "say", "speaker": "captain", "mood": "soguk", "text": "Once soyunma odasinda bizle konusaydin be kardesim, patrona ispiyonlamak yakismadi." },
+        { "op": "say", "speaker": "kit_man", "mood": "yorgun", "text": "Valla ben de sasirdim evlat, soyunma odasi buz gibi bugun." },
+        { "op": "walk", "actor": "captain", "to": "by_capt_pitch", "speed": 60.0, "wait": false },
+        { "op": "walk", "actor": "kit_man", "to": "train_mate_start", "speed": 56.0, "wait": true },
+        { "op": "walk", "actor": "teammate", "to": "uk_eng1", "speed": 54.0 },
+        { "op": "face", "actor": "teammate", "toward": "player" },
+        { "op": "say", "speaker": "teammate", "mood": "sakin", "text": "Kizma kendine kanka, isini yaptin. Sadece sunu bil: ben hayatimda hic top oynamamis bir sarlatan degilim." },
+        { "op": "say", "speaker": "teammate", "mood": "sakin", "text": "Dort yil once alt ligde capraz bagim koptugunda eski kulubum ameliyat parami bile vermeden kapinin onune koydu. Dizim bir daha eski haline donmedi." },
+        { "op": "say", "speaker": "teammate", "mood": "uzgun", "text": "Ben de futbolun bana attigi kazigi baska kuluplere geri sattim... Cunku bu duzen gercek oyuncuya degil, parlak kasete para veriyor. Umarim senin dizin hic donmez {player_name}. Hoscakal." },
+        { "op": "walk", "actor": "teammate", "to": "train_bus_exit", "speed": 56.0 },
+        { "op": "despawn", "actor": "teammate" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "all_team_trust_delta": -12,
+        "locker_room_morale_delta": -8,
+        "npc_closeness_delta": -35,
+        "flags_add": ["ht_ended_snitch"],
+        "social_post": {
+          "author": "@KasabaGundem",
+          "tag": "#HayaletTransfer",
+          "text": "{club_name}'un 'WELCOME TO EUROPE' kasetli yeni transferi {teammate_name}'in 480p halisaha montaji oldugu ortaya cikti! Kulup sozlesmeyi feshetti ama soyunma odasinda huzursuzluk konusuluyor."
+        }
+      },
+      "next": null
+    },
+
+    "act3c_quiet_farewell": {
+      "act": 3,
+      "location": "training_ground_exit",
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_p_warm", "face": "right" },
+        { "op": "place", "actor": "teammate", "at": "uk_eng1", "face": "left" },
+        { "op": "spawn", "actor": "kit_man", "at": "uk_eng3", "face": "up" },
+        { "op": "camera", "to": "uk_pitch_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "Valizi topladim kanka. Baskan'in karsisina cikip 'ailevi sebeplerle memlekete donuyorum, kalan alacagimdan vazgectim' dedim — adam neredeyse boynuma sarilip ugurlayacakti, tertemiz is!" },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Bir saniye lan... Harbi harbi tek kurus kavga etmeden mi gidiyorsun? Niye basta girdin ki bu ise o zaman?" },
+        { "op": "emote", "actor": "teammate", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "teammate", "mood": "uzgun", "text": "Dort yil once sol capraz bagim koptugunda eski kulubum beni tek gunde sildi {player_name}. Ameliyat borcunu kapatmak icin kuzenle o 480p halisaha kasetini yaptik." },
+        { "op": "say", "speaker": "teammate", "mood": "uzgun", "text": "Baktim ki herkes sahadaki adama degil, parlak vitrine inaniyor... Borcu kapattim, artik yeter." },
+        { "op": "emote", "actor": "teammate", "kind": "heart", "dur": 0.85 },
+        { "op": "say", "speaker": "teammate", "mood": "neseli", "text": "Sana ogrettigim o dort saniyelik blofu unutma ha! Bir gun baskanin ya da buyuk sehir direktorunun karsisina oturdugunda o sessizlik seni kurtaracak. Sahada benim yerime de bir gol at kanka, eyvallah!" },
+        { "op": "walk", "actor": "teammate", "to": "train_bus_exit", "speed": 58.0 },
+        { "op": "despawn", "actor": "teammate" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "stress_delta": -5,
+        "flags_add": ["ht_ended_bluff_mentor"],
+        "schedule_event": {
+          "event_id": "ev_ht_bluff_postcard_msg",
+          "delay_days": 5
+        }
+      },
+      "next": null
+    }
+  }
+}

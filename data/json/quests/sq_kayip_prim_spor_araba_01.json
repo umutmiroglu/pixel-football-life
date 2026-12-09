@@ -1,0 +1,354 @@
+{
+  "quest_id": "sq_kayip_prim_spor_araba_01",
+  "title": "Kayip Prim ve Spor Araba",
+  "schema_version": "2.0",
+  "category": "side_story",
+  "start_node": "act1_clubhouse_sugar",
+  "triggers": {
+    "location": "clubhouse",
+    "player_conditions": {
+      "min_weeks_at_club": 3
+    },
+    "npc_binding": {
+      "role": "chairman",
+      "npc_id": "chairman_main",
+      "required_tags_all": [
+        "interest:cars",
+        "philosophy:machiavellian"
+      ]
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "chairman": "{chairman_name} (Baskan)",
+    "striker": "{striker_name}",
+    "captain": "{captain_name}",
+    "kit_man": "{kit_man_name} Abi (Malzemeci)",
+    "journalist": "{journalist_name} (Gazeteci)"
+  },
+  "scheduled_events": {
+    "ev_kp_press_scandal": {
+      "delivery_channel": "home_pc_news",
+      "headline": "KASADA SEKER YOK, ARKA SOKAKTA KIRMIZI KUPA VAR!",
+      "text": "Iki haftadir 'kasada kurus yok' diyerek galibiyet primlerini yatirmayan {club_name} Baskani {chairman_name}, dun aksam Gol Kafe arka sokaginda kirmizi bir spor arabanin jantlarini kulubun kayip antrenman yelegiyle silerken goruntulendi. Haber sonrasi kulup primlerin hesaplara yatirilacagini duyurdu."
+    },
+    "ev_kp_hush_gossip_msg": {
+      "delivery_channel": "home_pc_messages",
+      "sender": "{striker_name}",
+      "title": "Iki kup sekerin hayrini gor",
+      "text": "Kanka tesisin copunden cikan cila kokulu yelek muhabbeti butun soyunma odasinda donuyor. Bizim primler hala yari yariya iceride, sen Baskan'la ozel cay iciyorsun. Sahada pas isterken biraz daha yuksek bagir artik."
+    }
+  },
+  "nodes": {
+    "act1_clubhouse_sugar": {
+      "act": 1,
+      "location": "clubhouse",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "lobi_door", "face": "up" },
+        { "op": "spawn", "actor": "striker", "at": "lobi_baba", "face": "right" },
+        { "op": "place", "actor": "chairman", "at": "ofis_door", "face": "left" },
+        { "op": "camera", "to": "lobi_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "player", "to": "center", "speed": 58.0 },
+        { "op": "face", "actor": "player", "toward": "striker" },
+        { "op": "emote", "actor": "striker", "kind": "angry", "dur": 0.85 },
+        { "op": "say", "speaker": "striker", "mood": "kizgin", "text": "Kanka iyi ki geldin, su tezgahin haline bak: cay ocagindaki sekerligi kaldirmislar, bardak basina tek kup sekeri zarfla veriyorlar artik." },
+        { "op": "say", "speaker": "striker", "mood": "kizgin", "text": "Iki haftadir galibiyet primi yatmiyor, bir de {kit_man_name} Abi'nin iki fosforlu antrenman yelegi kayip, herif tesisin ortasinda cinnet geciriyor." },
+        { "op": "say", "speaker": "player", "mood": "yorgun", "text": "Olum bana ne anlatiyorsun, benim de ev kirasi Pazartesi kapida. Sekreterden sorayim dedim, Baskan iceride muhasebe defterine kapanmis cikmiyormus." },
+        { "op": "say", "speaker": "striker", "mood": "neseli", "text": "Hah, bak kapi acildi! Sen konus {player_name}, seni seviyor bu adam — ben agzimi acsam 'gecen hafta kale dibinden kacirdin' diye maastan kesecek." },
+        { "op": "walk", "actor": "chairman", "to": "lobi_player", "speed": 54.0 },
+        { "op": "face", "actor": "player", "toward": "chairman" },
+        { "op": "face", "actor": "striker", "toward": "chairman" },
+        { "op": "face", "actor": "chairman", "toward": "player" },
+        { "op": "emote", "actor": "chairman", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "chairman", "mood": "yorgun", "text": "Cocuklar yuzume oyle alacakli gibi bakmayin, ben de insan evladiyim... Bak kalem kalem cikardim: tesisin elektrigi, saha kireci, federasyon odemesi de haftaya sarktigi icin kasada tek kurus nakit yok." },
+        { "op": "say", "speaker": "player", "mood": "ciddi", "text": "Baskanim iki galibiyetin primi hala iceride. Hani yuz lira falan ama kira gunu geldi, hepimiz ucu ucuna donuyoruz." },
+        { "op": "say", "speaker": "chairman", "mood": "uzgun", "text": "Ah evladim, bilmez miyim... Vallahi gecen gece soyunma odasinin su faturasini kendi cebimden yatirdim, cay ocagindaki sekeri bile iki kupten teke dusurdum ki kulup batmasin. Ben de on yillik yirtik ceketle geziyorum." },
+        { "op": "emote", "actor": "striker", "kind": "?", "dur": 0.8 },
+        { "op": "say", "speaker": "striker", "mood": "dusunuyor", "text": "Yalniz baskanim az once cebinden sustali anahtar ucu parladi gibi oldu, krom armali degil miydi o?" },
+        { "op": "jump", "actor": "chairman", "height": 5.5 },
+        { "op": "emote", "actor": "chairman", "kind": "!", "dur": 0.8 },
+        { "op": "say", "speaker": "chairman", "mood": "ciddi", "text": "Ne kromu canim, malzeme deposunun asma kilit anahtari o! Neyse cocuklar, aksam alti gibi kayinbiraderle acil vergi dairesi isim var, kactim ben. Allah'in izniyle haftaya herkesin hakki kurusu kurusuna yatacak!" },
+        { "op": "walk", "actor": "chairman", "to": "door", "speed": 68.0 },
+        { "op": "sfx", "name": "door" },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "face", "actor": "player", "toward": "striker" },
+        { "op": "face", "actor": "striker", "toward": "player" },
+        { "op": "say", "speaker": "striker", "mood": "sakin", "text": "Depo asma kilidinde sustali kumanda mi olur lan... Neyse, ben aksam Gol Kafe tarafina inecegim. Bakalim bizim 'tek kup sekerli' baskan hangi vergi dairesine gidiyor." },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Aksam altidan sonra Gol Kafe'nin arka sokagindan bir gecelim bakalim. Su depo anahtarinin kokusu cikar." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "flags_add": ["kp_act1_done"],
+        "unlock_trigger": {
+          "location": "cafe_back_alley",
+          "node_id": "act2_alley_red_handed",
+          "delay_days": 0
+        }
+      },
+      "next": null
+    },
+
+    "act2_alley_red_handed": {
+      "act": 2,
+      "location": "cafe_back_alley",
+      "sequence": [
+        { "op": "spawn_prop", "id": "sports_car", "tex": "res://assets/sprites/props/car_red_right.png", "at": "alley_lover", "offset": [6.0, -10.0], "scale": 1.0, "shadow": true },
+        { "op": "spawn", "actor": "chairman", "at": "alley_wife", "face": "up" },
+        { "op": "place", "actor": "player", "at": "alley_entry", "face": "up" },
+        { "op": "camera", "to": "alley_cam", "dur": 0.45 },
+        { "op": "emote", "actor": "chairman", "kind": "...", "dur": 0.8 },
+        { "op": "say", "speaker": "chairman", "mood": "ciddi", "text": "Suna bak ya... Cocuklarin yelek kumasi mikrofiber bezden iyi parlatiyor janti. Yalniz su arka camurluktaki kedi patisini kim yaptiysa..." },
+        { "op": "walk", "actor": "player", "to": "alley_player", "speed": 58.0 },
+        { "op": "face", "actor": "player", "toward": "chairman" },
+        { "op": "jump", "actor": "player", "height": 6.5 },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Baskanim?! Cop konteynerinin yaninda ne yapiyorsun sen... Ve elindeki o bez {kit_man_name} Abi'nin iki gundur aradigi fosforlu antrenman yelegi degil mi lan?!" },
+        { "op": "jump", "actor": "chairman", "height": 7.5 },
+        { "op": "emote", "actor": "chairman", "kind": "!!", "dur": 0.9 },
+        { "op": "face", "actor": "chairman", "toward": "player" },
+        { "op": "say", "speaker": "chairman", "mood": "utangac", "text": "Hoop, yavas ol {player_name}, hemen yanlis anlama! Yelek degil o... yani yelek ama yirtik olan, zayi defterine isledim. Bu araba da benim degil, kayinbiraderimin emaneti!" },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Baskanim uc saat once kulupte 'cay sekerini teke dusurdum, cebimde bes kurus yok' diye aglamadin mi sen? Kayinbiraderin kirmizi spor arabasini aksam saatinde Gol Kafe'nin arka sokaginda antrenman yelegiyle mi cilaliyorsun?!" },
+        { "op": "say", "speaker": "chairman", "mood": "sakin", "text": "Dinle evladim, akilli cocuksun. Kayinbirader sehir disina cikti, vergi borcuna mahsuben iki gun bana birakti." },
+        { "op": "say", "speaker": "chairman", "mood": "sakin", "text": "Kulup otoparkina ceksem simdi {striker_name} gibi gevezeler gorur, 'kasada para yoktu hani' diye ortaligi velveleye verir. Cizmesinler diye buraya cektim." },
+        { "op": "say", "speaker": "chairman", "mood": "ciddi", "text": "Bak ikimiz de yorulmayalim. Birikmis primin yuz elli lira degil mi? Elden zarfini simdi vereyim, burada gordugun kirmizi seyi de cop konteyneri say, anlastik mi?" }
+      ],
+      "choices": [
+        {
+          "label": "\"Kira Pazartesi kapida baskanim... Yuz elliyi elden ver, ben ne araba gordum ne yelek.\"",
+          "next": "act2a_take_hush",
+          "effects": {
+            "cash_delta": 150,
+            "npc_closeness_delta": 15,
+            "flags_add": ["kp_chose_hush", "car_bonus_chairman_favor"]
+          }
+        },
+        {
+          "label": "\"Olmaz baskanim. Ya iki gune butun takimin primi yatar, ya da yarin idmanda jant cila hikayesini herkese anlatirim.\"",
+          "next": "act2b_demand_all",
+          "effects": {
+            "npc_closeness_delta": -25,
+            "flags_add": ["kp_chose_stand_up", "car_bonus_defied_chairman"]
+          }
+        },
+        {
+          "label": "\"Iyi aksamlar baskanim, iyi cilalamalar.\" (Karanliktan fotografi cekip gazeteciye anonim at)",
+          "next": "act2c_leak_press",
+          "effects": {
+            "flags_add": ["kp_chose_leak"]
+          }
+        }
+      ]
+    },
+
+    "act2a_take_hush": {
+      "act": 2,
+      "location": "cafe_back_alley",
+      "sequence": [
+        { "op": "sfx", "name": "cash" },
+        { "op": "say", "speaker": "chairman", "mood": "neseli", "text": "Iste laftan anlayan adam! Al su yuz elliyi cebine koy, sezon sonu sozlesme masasina oturdugumuzda da bu efendiligini unutmam. Hadi iyi aksamlar!" },
+        { "op": "walk", "actor": "player", "to": "alley_entry", "speed": 58.0 },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Yuz elli lira cebimize girdi girmesine de... O fosforlu yelegin ustundeki cila kokusu icime sinmedi." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "training_ground_exit",
+          "node_id": "act3a_wax_bib_exposed",
+          "delay_days": 2
+        }
+      },
+      "next": null
+    },
+
+    "act2b_demand_all": {
+      "act": 2,
+      "location": "cafe_back_alley",
+      "sequence": [
+        { "op": "emote", "actor": "chairman", "kind": "angry", "dur": 0.9 },
+        { "op": "sfx", "name": "error" },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "Bana bak cocuk, ben bu kasabada yirmi yildir kulup donduruyorum, on dokuz yasinda topcudan tehdit mi yiyecegim?!" },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "...Iyi! Madem cok mertsin, iki gune herkesin hesabini yatiririm. Ama sezon sonu sozlesme masasinda bu gecenin faturasini kurusuna kadar onune koyarim!" },
+        { "op": "say", "speaker": "player", "mood": "ciddi", "text": "Faturayi o zaman konusuruz baskanim. Simdi o yelegi de {kit_man_name} Abi'ye geri birak." },
+        { "op": "walk", "actor": "player", "to": "alley_entry", "speed": 60.0 },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "training_ground_exit",
+          "node_id": "act3b_deducted_bonus",
+          "delay_days": 2
+        }
+      },
+      "next": null
+    },
+
+    "act2c_leak_press": {
+      "act": 2,
+      "location": "cafe_back_alley",
+      "sequence": [
+        { "op": "say", "speaker": "chairman", "mood": "saskin", "text": "Dur nereye gidiyorsun {player_name}, zarfini almadin— neyse, akilli cocuktur, konusmaz herhalde..." },
+        { "op": "face", "actor": "chairman", "dir": "up" },
+        { "op": "walk", "actor": "player", "to": "alley_stealth_peek", "speed": 58.0 },
+        { "op": "face", "actor": "player", "toward": "chairman" },
+        { "op": "sfx", "name": "camera" },
+        { "op": "flash", "color": "white", "in": 0.05, "hold": 0.08, "out": 0.2 },
+        { "op": "emote", "actor": "chairman", "kind": "?", "dur": 0.85 },
+        { "op": "say", "speaker": "chairman", "mood": "saskin", "text": "O neydi lan, simsek mi cakti? Bu acik havada simsek mi olur..." },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Fotograf tertemiz cikti. {journalist_name} sabaha kalmadan bunu mansete tasir, bakalim 'kayinbiraderin arabasi' gazetede nasil duracak." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "schedule_event": {
+          "event_id": "ev_kp_press_scandal",
+          "delay_days": 1
+        },
+        "unlock_trigger": {
+          "location": "training_ground_exit",
+          "node_id": "act3c_mole_hunt",
+          "delay_days": 2
+        }
+      },
+      "next": null
+    },
+
+    "act3a_wax_bib_exposed": {
+      "act": 3,
+      "location": "training_ground_exit",
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_p_warm", "face": "right" },
+        { "op": "place", "actor": "captain", "at": "uk_eng1", "face": "left" },
+        { "op": "place", "actor": "striker", "at": "uk_eng2", "face": "left" },
+        { "op": "spawn", "actor": "kit_man", "at": "uk_eng3", "face": "up" },
+        { "op": "spawn", "actor": "chairman", "at": "by_chair_spot", "face": "down" },
+        { "op": "camera", "to": "uk_pitch_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "chairman", "to": "uk_eng4", "speed": 58.0 },
+        { "op": "face", "actor": "chairman", "toward": "player" },
+        { "op": "say", "speaker": "chairman", "mood": "neseli", "text": "Kolay gelsin aslanim {player_name}, bu hafta gozlerin parliyor masallah! Cay ocagina soyledim, senin cayina iki kup seker atacaklar, afiyet olsun!" },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 64.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "emote", "actor": "kit_man", "kind": "!", "dur": 0.85 },
+        { "op": "say", "speaker": "kit_man", "mood": "saskin", "text": "Yav cocuklar benim kayip fosforlu yelek dun aksam kulubun copunden cikti, ustu buram buram oto cilasi ve LPG kokuyor! Ustune bir de Baskan az once sadece {player_name}'in omzunu oksuyor..." },
+        { "op": "emote", "actor": "striker", "kind": "angry", "dur": 0.9 },
+        { "op": "say", "speaker": "striker", "mood": "kizgin", "text": "Bir dakika lan... Hepimize 'kasada para yok' dedi, sana cift seker ismarliyor! {player_name}, gozume bakip soyle: sen primini aldin mi?!" },
+        { "op": "say", "speaker": "player", "mood": "utangac", "text": "Abi kira Pazartesi geliyordu, zaten yuz elli liraydi, ben—" },
+        { "op": "emote", "actor": "captain", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "captain", "mood": "soguk", "text": "Hepimizin kirasi var evlat. Biz burada bozuk dusta soguk suyla yikanirken sen arka sokakta kendi zarfini kapmissin. Paranin hayrini gor ama bundan sonra sahada yanina bakarken bir dusunursun artik." },
+        { "op": "walk", "actor": "captain", "to": "by_capt_pitch", "speed": 60.0, "wait": false },
+        { "op": "walk", "actor": "striker", "to": "by_coach_pitch", "speed": 60.0, "wait": true },
+        { "op": "face", "actor": "kit_man", "toward": "player" },
+        { "op": "say", "speaker": "kit_man", "mood": "yorgun", "text": "Isin acisi o kirmizi kupa da yeni degilmis ha {player_name}. Sanayideki motorcu enistem soyledi: otuz alti ay senetle, bagaji LPG tupulu ikinci el almis." },
+        { "op": "say", "speaker": "kit_man", "mood": "yorgun", "text": "Kasaba esrafina 'kulup batiyor' dedirtmemek icin girmis o borca. Senetle aldigi arabayi senin sus payinla korudu yani... Neyse, ben su yelegi yikayayim." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "all_team_trust_delta": -18,
+        "locker_room_morale_delta": -10,
+        "stress_delta": 6,
+        "flags_add": ["kp_ended_hush"],
+        "schedule_event": {
+          "event_id": "ev_kp_hush_gossip_msg",
+          "delay_days": 3
+        }
+      },
+      "next": null
+    },
+
+    "act3b_deducted_bonus": {
+      "act": 3,
+      "location": "training_ground_exit",
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_p_warm", "face": "right" },
+        { "op": "place", "actor": "captain", "at": "uk_eng1", "face": "left" },
+        { "op": "place", "actor": "striker", "at": "uk_eng2", "face": "left" },
+        { "op": "spawn", "actor": "kit_man", "at": "uk_eng3", "face": "up" },
+        { "op": "spawn", "actor": "chairman", "at": "by_chair_spot", "face": "down" },
+        { "op": "camera", "to": "uk_pitch_cam", "dur": 0.45 },
+        { "op": "jump", "actor": "striker", "height": 6.5 },
+        { "op": "emote", "actor": "striker", "kind": "heart", "dur": 0.85 },
+        { "op": "sfx", "name": "cash" },
+        { "op": "say", "speaker": "striker", "mood": "neseli", "text": "YATTI LAN! Primler hesaba dustu! Yalniz yuz elli yerine doksan bes lira yatirmis, aciklamaya da 'tesis cay-seker ve elektrik stopaji' yazmis inanilmaz adam!" },
+        { "op": "say", "speaker": "kit_man", "mood": "neseli", "text": "Benim kayip fosforlu yelek de sabah kapinin onunde yikanip utulenmis cikti! Bu kulupte mucize oldu valla!" },
+        { "op": "emote", "actor": "captain", "kind": "heart", "dur": 0.85 },
+        { "op": "say", "speaker": "captain", "mood": "mutlu", "text": "Kim bastirdiysa eline saglik {player_name}, Baskan durduk yere elini cebine atmaz. Helal olsun sana, soyunma odasinda agirligini koydun." },
+        { "op": "walk", "actor": "captain", "to": "by_capt_pitch", "speed": 60.0, "wait": false },
+        { "op": "walk", "actor": "striker", "to": "by_coach_pitch", "speed": 60.0, "wait": false },
+        { "op": "walk", "actor": "kit_man", "to": "train_mate_start", "speed": 54.0, "wait": true },
+        { "op": "walk", "actor": "chairman", "to": "uk_eng1", "speed": 56.0 },
+        { "op": "face", "actor": "chairman", "toward": "player" },
+        { "op": "face", "actor": "player", "toward": "chairman" },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "Aferin {player_name}, kahraman oldun. Herkesin doksan bes lirasini yatirdim, cay stopajini da hakkimla kestim. Ama o araba icin beni hokkabaz sandin ya, iki kelime dinle bari." },
+        { "op": "say", "speaker": "player", "mood": "ciddi", "text": "Dinliyorum baskanim. Kayinbiraderin vergi borcu nasil gidiyor?" },
+        { "op": "emote", "actor": "chairman", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "chairman", "mood": "uzgun", "text": "Kayinbirader falan yok evlat. Araba benim — ama sandigin gibi pesin para luks kupa degil. Sanayiden cikma, on bes yasinda, bagajinda LPG tupu olan, otuz alti ay senetli ikinci el araba." },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Ne?! Prim kasasini sanayiden cikma LPG'li arabanin pesinatina mi gomdun sen?!" },
+        { "op": "say", "speaker": "chairman", "mood": "ciddi", "text": "Gecen ay belediye baskaninin dugununde yan kasabanin baskani eski arabami gorup herkesin icinde 'senin kulup yakinda kilit vurur' diye guldu." },
+        { "op": "say", "speaker": "chairman", "mood": "ciddi", "text": "Bu kucuk kasabada altinda parlak araba yoksa ne esnaf reklam verir, ne hakem ciddiye alir! Senet gunu gelince primden kaydirdim... Utancimdan arka sokakta sildim." },
+        { "op": "say", "speaker": "chairman", "mood": "soguk", "text": "Aciyasin diye anlatmadim. Sen takimini korudun, ben de kulubun vitrinini. Ama beni koseye sikistirdigin icin sezon sonu sozlesme masasinda benden merhamet bekleme. Iyi idmanlar." },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 62.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "cash_delta": 95,
+        "all_team_trust_delta": 18,
+        "locker_room_morale_delta": 12,
+        "stress_delta": -6,
+        "flags_add": ["kp_ended_stand_up"]
+      },
+      "next": null
+    },
+
+    "act3c_mole_hunt": {
+      "act": 3,
+      "location": "training_ground_exit",
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_p_warm", "face": "right" },
+        { "op": "place", "actor": "captain", "at": "uk_eng1", "face": "right" },
+        { "op": "place", "actor": "striker", "at": "uk_eng2", "face": "right" },
+        { "op": "spawn", "actor": "kit_man", "at": "uk_eng3", "face": "right" },
+        { "op": "spawn", "actor": "chairman", "at": "uk_eng4", "face": "left" },
+        { "op": "camera", "to": "uk_pitch_cam", "dur": 0.45 },
+        { "op": "jump", "actor": "chairman", "height": 7.0 },
+        { "op": "emote", "actor": "chairman", "kind": "angry", "dur": 0.95 },
+        { "op": "sfx", "name": "error" },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "KIM CEKTI LAN O FOTOGRAFI?! Gazetenin ilk sayfasina 'Yirtik Ceketle Spor Araba Cilasi' diye basmislar! Telefonum susmuyor, belediye baskani bile arayip dalga gecti!" },
+        { "op": "sfx", "name": "cash" },
+        { "op": "say", "speaker": "striker", "mood": "neseli", "text": "Valla baskanim o fotografi kim cektiyse ellerinden operim, sabah haber cikar cikmaz bizim doksan bes liralik primler jet hiziyla hesaba dustu!" },
+        { "op": "emote", "actor": "kit_man", "kind": "!", "dur": 0.8 },
+        { "op": "say", "speaker": "kit_man", "mood": "saskin", "text": "Yalniz baskanim gazetedeki o fosforlu bez benim iki gundur aradigim dokuz numarali antrenman yelegi degil mi ya?!" },
+        { "op": "say", "speaker": "chairman", "mood": "kizgin", "text": "Sus {kit_man_name}! Aranizda bir kostebek var, basin mensubuna gizli bilgi sizdiriyor! Kim oldugunu bulana kadar bu tesiste kimseye guven yok, herkesin telefonu tek tek sorulacak!" },
+        { "op": "say", "speaker": "captain", "mood": "yorgun", "text": "Baskanim cocuklarin primini odedin, tamam, ama soyunma odasini polis karakoluna cevirmenin kime faydasi var? Kimse maca odaklanamiyor." },
+        { "op": "emote", "actor": "chairman", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "chairman", "mood": "uzgun", "text": "Odaklanamiyor musunuz?! O gazetede 'milyonluk luks araba' yazdiklari sey on bes yasinda, bagaji LPG'li, otuz alti ay senetli ikinci el hurda!" },
+        { "op": "say", "speaker": "chairman", "mood": "uzgun", "text": "Kasaba esrafi kulubu kucumsemesin diye borca girdim, simdi butun ilce beni dolandirici saniyor!" },
+        { "op": "emote", "actor": "striker", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "striker", "mood": "utangac", "text": "Hass... LPG'li miydi lan o araba..." },
+        { "op": "say", "speaker": "chairman", "mood": "soguk", "text": "Primlerinizi aldiniz, simdi ciminize donun. O fotografi ceken kimse de yakinda koku cikar, merak etmesin." },
+        { "op": "walk", "actor": "chairman", "to": "by_chair_exit", "speed": 64.0 },
+        { "op": "despawn", "actor": "chairman" },
+        { "op": "face", "actor": "captain", "toward": "player" },
+        { "op": "say", "speaker": "captain", "mood": "ciddi", "text": "Para yatti ama soyunma odasinin tadi fena kacti {player_name}. Baskan herkesi birbirine dusurmeden su firtina dinse bari." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "cash_delta": 95,
+        "media_reputation_delta": 14,
+        "fan_reputation_delta": 12,
+        "locker_room_morale_delta": -8,
+        "stress_delta": 8,
+        "flags_add": ["kp_ended_leak"],
+        "social_post": {
+          "author": "@TribunGeyigi",
+          "tag": "#ArkaSokakCilasi",
+          "text": "Kasada tek kup seker yoktu ama Gol Kafe arka sokaginda kirmizi kupa parliyordu! Manset sonrasi {club_name} primleri yatti, Baskan ise tesislerde kostebek ariyor!"
+        }
+      },
+      "next": null
+    }
+  }
+}

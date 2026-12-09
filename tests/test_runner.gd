@@ -53,7 +53,13 @@ func _run_all_tests() -> void:
 		"test_section1_ready_assets_and_editor_kits",
 		"test_dalga1_npc_character_layers",
 		"test_dalga2_interior_surgical_enrichment",
-		"test_phase2_paket_a_dynamic_cast_ui_and_timing"
+		"test_dalga3_exterior_town_city_enrichment",
+		"test_dalga4_ui_minigames_weather_vfx",
+		"test_phase2_paket_a_dynamic_cast_ui_and_timing",
+		"test_phase2_quest_mucize_iksir",
+		"test_phase2_quest_her_sey_iyilik_icin",
+		"test_phase2_quest_kayip_prim_spor_araba",
+		"test_phase2_quest_hayalet_transfer"
 	]
 	for t_name in suite:
 		print("\n[RUN] %s" % t_name)
@@ -3796,6 +3802,7 @@ func test_phase2_paket_a_dynamic_cast_ui_and_timing() -> bool:
 	var shop_pairs: Dictionary = {}
 	var aldatan_bound_ids: Dictionary = {}
 	var chair_phils: Dictionary = {}
+	var seen_live_quests: Dictionary = {}
 
 	for run_i in range(16):
 		udb.call("generate_town_cast_for_country", "TR", 51000 + run_i * 97)
@@ -3839,9 +3846,14 @@ func test_phase2_paket_a_dynamic_cast_ui_and_timing() -> bool:
 			chair_phils[String(ch.philosophy)] = true
 
 		var matched: PackedStringArray = udb.call("get_matched_dual_trait_quest_ids") as PackedStringArray
-		assert_true(matched.has("sq_aldatan_es_01"), "p2a_guaranteed_aldatan_es_%d" % run_i)
-		assert_true(matched.has("sq_baskanin_yegeni_01"), "p2a_guaranteed_baskanin_yegeni_%d" % run_i)
+		assert_true(matched.size() >= 2, "p2a_guaranteed_at_least_2_%d:%d" % [run_i, matched.size()])
+		for mqid in matched:
+			seen_live_quests[mqid] = true
 
+	assert_true(seen_live_quests.has("sq_aldatan_es_01"), "p2a_seen_live_aldatan_es")
+	assert_true(seen_live_quests.has("sq_baskanin_yegeni_01"), "p2a_seen_live_baskanin_yegeni")
+	assert_true(seen_live_quests.has("sq_mucize_iksir_01"), "p2a_seen_live_mucize_iksir")
+	assert_true(seen_live_quests.has("sq_her_sey_iyilik_icin_01"), "p2a_seen_live_her_sey_iyilik_icin")
 	assert_true(capt_pairs.size() >= 3, "p2a_captain_traits_vary:%d" % capt_pairs.size())
 	assert_true(agent_pairs.size() >= 3, "p2a_agent_traits_vary:%d" % agent_pairs.size())
 	assert_true(press_pairs.size() >= 3, "p2a_press_traits_vary:%d" % press_pairs.size())
@@ -4019,6 +4031,14 @@ func test_phase2_paket_a_dynamic_cast_ui_and_timing() -> bool:
 	# 23e. 2.4: Hafta 2-4 Demo penceresi erken tetikleme ve 3 gun / 6 gun bekleme zamanlamasi
 	gs.call("start_new_career", "PaketA Timing", FootballerStats.Position.CAM)
 	qd.call("reset_all")
+	var tm_timing: NPCProfile = udb.call("find_npc_by_id", &"mate_nightlife") as NPCProfile
+	var ch_timing: NPCProfile = udb.call("find_npc_by_id", &"chairman_main") as NPCProfile
+	if tm_timing != null:
+		tm_timing.temperament = &"introverted"
+		tm_timing.interest = &"nightlife"
+	if ch_timing != null:
+		ch_timing.temperament = &"aggressive"
+		ch_timing.interest = &"money"
 
 	# H1: Aldatan Es (H2) ve Baskanin Yegeni (H4) henuz acilmaz
 	gs.set("season", 1)
@@ -4056,6 +4076,1575 @@ func test_phase2_paket_a_dynamic_cast_ui_and_timing() -> bool:
 	assert_eq(bool(qd.call("has_available_trigger_at", "waterfront_wallet")), false, "p2a_w5_uses_standard_6_day_cooldown")
 	gs.set("total_days", 27) # 27 - 21 = 6 >= 6 -> acilir
 	assert_eq(bool(qd.call("has_available_trigger_at", "waterfront_wallet")), true, "p2a_w5_wallet_ready_after_6_days")
+
+	qd.call("reset_all")
+	gs.set("suppress_disk_save", false)
+	return true
+
+# ---------------------------------------------------------------------------
+# 24. Dalga 3 — Kasaba & Sehir Dis Mekani Zenginlestirmesi (30 Kombinasyon)
+# ---------------------------------------------------------------------------
+func _dist_point_to_segment(p: Vector2, a: Vector2, b: Vector2) -> float:
+	var ab: Vector2 = b - a
+	var len_sq: float = ab.length_squared()
+	if len_sq <= 0.0001:
+		return p.distance_to(a)
+	var t: float = clampf((p - a).dot(ab) / len_sq, 0.0, 1.0)
+	return p.distance_to(a + ab * t)
+
+func test_dalga3_exterior_town_city_enrichment() -> bool:
+	var gs: Node = root.get_node("GameState")
+	var wzb_script: Script = load("res://scripts/world/world_zone_builder.gd") as Script
+	var tzs_script: Script = load("res://scripts/world/town_zone_spawner.gd") as Script
+	assert_true(wzb_script != null and tzs_script != null, "d3_scripts_loaded")
+	if wzb_script == null or tzs_script == null:
+		return false
+
+	gs.set("suppress_disk_save", true)
+	gs.call("start_new_career", "Dalga3 Tester", FootballerStats.Position.CAM)
+
+	# 24a. Trafik isigi 3 fazli dongu dogrulamasi (f1 RED -> f2 GREEN -> f3 YELLOW)
+	var p_red: Dictionary = tzs_script.call("get_traffic_light_phase_info", 0.5) as Dictionary
+	var p_grn: Dictionary = tzs_script.call("get_traffic_light_phase_info", 5.0) as Dictionary
+	var p_yel: Dictionary = tzs_script.call("get_traffic_light_phase_info", 9.5) as Dictionary
+	var p_wrap: Dictionary = tzs_script.call("get_traffic_light_phase_info", 11.0) as Dictionary
+	assert_eq(int(p_red.get("index", -1)), 0, "d3_tl_phase_red")
+	assert_eq(int(p_grn.get("index", -1)), 1, "d3_tl_phase_green")
+	assert_eq(int(p_yel.get("index", -1)), 2, "d3_tl_phase_yellow")
+	assert_eq(int(p_wrap.get("index", -1)), 0, "d3_tl_phase_wraps_to_red")
+	assert_true((p_red["color"] as Color).r > 0.9 and (p_grn["color"] as Color).g > 0.9 and (p_yel["color"] as Color).g > 0.7, "d3_tl_phase_colors_match")
+
+	# 24b. 6 harita x 5 bolge = 30 kombinasyon tam varlik, kontrast ve koridor guvenligi taramasi
+	var maps: Array[String] = [
+		"town_coastal", "town_river", "town_inland",
+		"city_industrial", "city_boulevard", "city_metropolis"
+	]
+	var zones: Array[StringName] = [&"residential", &"north_avenue", &"square", &"club_campus", &"waterfront"]
+	var civ_routes: Dictionary = {
+		&"residential": [
+			[Vector2(-212.0, 10.0), Vector2(188.0, 10.0)],
+			[Vector2(-190.0, 138.0), Vector2(190.0, 138.0)],
+			[Vector2(18.0, 16.0), Vector2(18.0, 134.0)]
+		],
+		&"north_avenue": [
+			[Vector2(-196.0, 10.0), Vector2(196.0, 10.0)],
+			[Vector2(-184.0, 138.0), Vector2(184.0, 138.0)],
+			[Vector2(-18.0, 18.0), Vector2(-18.0, 130.0)]
+		],
+		&"square": [
+			[Vector2(-212.0, 32.0), Vector2(212.0, 32.0)],
+			[Vector2(-164.0, 86.0), Vector2(168.0, 86.0)],
+			[Vector2(-38.0, 26.0), Vector2(-38.0, 128.0)],
+			[Vector2(42.0, 28.0), Vector2(204.0, 28.0)],
+			[Vector2(-196.0, 74.0), Vector2(-56.0, 74.0)]
+		],
+		&"club_campus": [
+			[Vector2(-190.0, 44.0), Vector2(46.0, 44.0)],
+			[Vector2(-168.0, 122.0), Vector2(88.0, 122.0)],
+			[Vector2(-132.0, 32.0), Vector2(72.0, 32.0)]
+		],
+		&"waterfront": [
+			[Vector2(-178.0, 12.0), Vector2(182.0, 12.0)],
+			[Vector2(-120.0, 24.0), Vector2(146.0, 24.0)],
+			[Vector2(62.0, 16.0), Vector2(198.0, 16.0)],
+			[Vector2(-164.0, 34.0), Vector2(-24.0, 34.0)]
+		]
+	}
+	var wf_protected_pts: Array[Vector2] = [
+		Vector2(-214.0, -28.0), Vector2(174.0, 18.0), Vector2(56.0, 26.0),
+		Vector2(-84.0, 16.0), Vector2(-106.0, 22.0), Vector2(-46.0, 18.0),
+		Vector2(12.0, 22.0), Vector2(-12.0, 22.0), Vector2(96.0, 22.0)
+	]
+
+	for map_id in maps:
+		var is_city: bool = map_id.begins_with("city_")
+		for zid in zones:
+			var spec: Dictionary = wzb_script.call("build_zone_spec", map_id, zid) as Dictionary
+			var tag: String = "%s_%s" % [map_id, String(zid)]
+			var extra_props: Array = spec.get("extra_props", []) as Array
+			var tls: Array = spec.get("traffic_lights", []) as Array
+			var pigeons: Array = spec.get("pigeons", []) as Array
+			var ducks: Array = spec.get("water_ducks", []) as Array
+
+			var tex_set: Dictionary = {}
+			var solid_entries: Array[Dictionary] = []
+			for ep_v in extra_props:
+				var ep: Dictionary = ep_v as Dictionary
+				var tp: String = str(ep.get("tex", ""))
+				assert_true(ResourceLoader.exists(tp), "d3_tex_exists_%s_%s" % [tag, tp.get_file()])
+				tex_set[tp] = true
+				var cs: Vector2 = ep.get("col_size", Vector2.ZERO) as Vector2
+				if cs.x > 0.0 and cs.y > 0.0:
+					solid_entries.append({ "pos": ep["pos"] as Vector2, "cs": cs, "name": tp.get_file() })
+
+			for tl_v in tls:
+				var tld: Dictionary = tl_v as Dictionary
+				solid_entries.append({ "pos": tld["pos"] as Vector2, "cs": Vector2(6.0, 5.0), "name": "traffic_light" })
+
+			# Kasaba vs Sehir kontrast kurallari
+			if not is_city:
+				assert_eq(tls.size(), 0, "d3_town_has_no_traffic_lights_%s" % tag)
+				assert_true(not tex_set.has("res://assets/sprites/props/town_modern/parking_meter.png"), "d3_town_no_parking_meter_%s" % tag)
+				assert_true(not tex_set.has("res://assets/sprites/props/town_modern/recycling_bins.png"), "d3_town_no_recycling_%s" % tag)
+			else:
+				assert_true(tex_set.has("res://assets/sprites/props/town_modern/parking_meter.png"), "d3_city_has_parking_meter_%s" % tag)
+				assert_true(tex_set.has("res://assets/sprites/props/town_modern/recycling_bins.png"), "d3_city_has_recycling_%s" % tag)
+
+			# Bolgeye ozel zorunlu yerlesimler
+			match zid:
+				&"residential":
+					assert_true(tex_set.has("res://assets/sprites/props/town_modern/bicycle_right.png"), "d3_res_bike_%s" % tag)
+					assert_true(tex_set.has("res://assets/sprites/props/town_modern/mailbox.png"), "d3_res_mailbox_%s" % tag)
+				&"north_avenue":
+					assert_true(tex_set.has("res://assets/sprites/props/town_modern/bicycle_left.png"), "d3_na_bike_%s" % tag)
+					assert_true(tex_set.has("res://assets/sprites/props/town_modern/mailbox.png"), "d3_na_mailbox_%s" % tag)
+				&"square":
+					assert_true(tex_set.has("res://assets/sprites/props/town_modern/newspaper_box.png"), "d3_sq_press_newsbox_%s" % tag)
+					assert_eq(pigeons.size(), 4 if is_city else 3, "d3_sq_pigeon_count_%s" % tag)
+					assert_eq(tls.size(), 2 if is_city else 0, "d3_sq_tl_count_%s" % tag)
+				&"club_campus":
+					assert_true(tex_set.has("res://assets/sprites/props/town_modern/road_barrier.png"), "d3_cc_barrier_%s" % tag)
+					assert_true(tex_set.has("res://assets/sprites/props/town_modern/traffic_cone.png"), "d3_cc_cone_%s" % tag)
+					assert_eq(tls.size(), 1 if is_city else 0, "d3_cc_tl_count_%s" % tag)
+				&"waterfront":
+					var wf_k: String = str(spec.get("waterfront_kind", ""))
+					if wf_k in ["beach", "river", "marina"]:
+						assert_eq(ducks.size(), 1, "d3_wf_duck_present_%s" % tag)
+						var d0: Dictionary = ducks[0] as Dictionary
+						assert_true(float(d0.get("max_x", 0.0)) > float(d0.get("min_x", 0.0)) + 20.0, "d3_wf_duck_swim_span_%s" % tag)
+					else:
+						assert_eq(ducks.size(), 0, "d3_wf_no_duck_%s" % tag)
+					if wf_k == "neon_strip":
+						assert_eq(tls.size(), 2, "d3_neon_strip_2_traffic_lights")
+					else:
+						assert_eq(tls.size(), 0, "d3_non_neon_wf_no_tl_%s" % tag)
+					if wf_k == "river":
+						assert_true(tex_set.has("res://assets/sprites/pixel16/nature/lilypad_flower.png"), "d3_river_lilypads")
+					elif wf_k == "bazaar":
+						assert_true(tex_set.has("res://assets/sprites/pixel16/market/crates_tarp.png"), "d3_bazaar_crates")
+
+			# Tum kati proplar kapilari, spawn'lari, cikislari, cutscene noktalarini ve sivil rotalarini tikamaz!
+			var buildings: Array = spec.get("buildings", []) as Array
+			var spawns_d: Dictionary = spec.get("spawns", {}) as Dictionary
+			var exits_a: Array = spec.get("exits", []) as Array
+			var z_routes: Array = civ_routes.get(zid, []) as Array
+
+			for se in solid_entries:
+				var sp_pos: Vector2 = se["pos"] as Vector2
+				var sp_name: String = str(se["name"])
+				var half_r: float = maxf((se["cs"] as Vector2).x, (se["cs"] as Vector2).y) * 0.5
+				# Yeni Dalga 3 proplari icin kapi/spawn/rota guvenligi kontrolu (mevcut eski taksi/phone/crates haric)
+				if sp_name in ["taxi_right.png", "phone_booth.png", "shop_crates.png", "harbor_crates.png", "dumpster.png", "bike_rack.png", "for_sale_sign.png"]:
+					continue
+				if sp_name == "newspaper_box.png" and sp_pos.distance_to(Vector2(-144.0, -8.0)) < 2.0:
+					continue
+				for bd_v in buildings:
+					var bd: Dictionary = bd_v as Dictionary
+					var dpos: Vector2 = bd["door_pos"] as Vector2
+					assert_true(sp_pos.distance_to(dpos) >= 18.0, "d3_clear_door_%s_%s" % [tag, sp_name])
+				for sk in spawns_d.keys():
+					var spos: Vector2 = spawns_d[sk] as Vector2
+					assert_true(sp_pos.distance_to(spos) >= 16.0, "d3_clear_spawn_%s_%s" % [tag, sp_name])
+				for ex_v in exits_a:
+					var er: Rect2 = (ex_v as Dictionary)["rect"] as Rect2
+					assert_true(not er.has_point(sp_pos), "d3_clear_exit_%s_%s" % [tag, sp_name])
+				for r_v in z_routes:
+					var seg: Array = r_v as Array
+					var d_seg: float = _dist_point_to_segment(sp_pos, seg[0] as Vector2, seg[1] as Vector2)
+					assert_true(d_seg >= 11.0 + minf(half_r * 0.25, 3.0), "d3_clear_civ_route_%s_%s_d%.1f" % [tag, sp_name, d_seg])
+				if zid == &"waterfront":
+					for wp in wf_protected_pts:
+						assert_true(sp_pos.distance_to(wp) >= 16.0, "d3_clear_wf_anchor_%s_%s" % [tag, sp_name])
+
+	# 24c. Canli sahne testi 1: Kasaba Meydani (guvercin surusu urkme & donus + serce korunumu)
+	var town_scene: PackedScene = load("res://scenes/world/starter_town.tscn") as PackedScene
+	assert_true(town_scene != null, "d3_starter_town_scene_loaded")
+	if town_scene != null:
+		gs.set("current_map_id", "town_coastal")
+		gs.set("current_zone_id", &"square")
+		gs.set("current_time_minutes", 12 * 60)
+		var st_town: Node = town_scene.instantiate()
+		root.add_child(st_town)
+		await process_frame
+		await process_frame
+		var pg_arr: Array = st_town.get("_ambient_pigeons") as Array
+		var ani_arr: Array = st_town.get("_spawned_animals") as Array
+		var tl_town: Array = st_town.get("_traffic_lights") as Array
+		assert_eq(pg_arr.size(), 3, "d3_live_town_square_3_pigeons")
+		assert_eq(ani_arr.size(), 1, "d3_live_town_square_sparrow_preserved")
+		assert_eq(tl_town.size(), 0, "d3_live_town_square_no_tl")
+		# Oyuncuyu ilk guvercinin yanina cek -> flight durumuna gecmeli
+		var pl_node: Node2D = st_town.get("player") as Node2D
+		var p0: Dictionary = pg_arr[0] as Dictionary
+		var p0_root: Node2D = p0["root"] as Node2D
+		pl_node.global_position = p0_root.global_position + Vector2(6.0, 0.0)
+		tzs_script.call("update_living_props", st_town, 0.12)
+		assert_eq(str(p0["state"]), "flight", "d3_pigeon_startles_into_flight")
+		assert_true(float(p0["alt"]) > 0.0, "d3_pigeon_rises_altitude")
+		# Oyuncu uzaklasinca ve sure gecince geri donmeli
+		pl_node.global_position = Vector2(180.0, 20.0)
+		for _step in range(80):
+			tzs_script.call("update_living_props", st_town, 0.1)
+		assert_true(str(p0["state"]) != "flight" and float(p0["alt"]) <= 0.1, "d3_pigeon_lands_back_home")
+		st_town.queue_free()
+		await process_frame
+		await process_frame
+
+		# 24d. Canli sahne testi 2: Kasaba Sahili (Meins ordek yuzme + yon cevirme)
+		gs.set("current_map_id", "town_coastal")
+		gs.set("current_zone_id", &"waterfront")
+		gs.set("current_time_minutes", 12 * 60)
+		var st_beach: Node = town_scene.instantiate()
+		root.add_child(st_beach)
+		await process_frame
+		await process_frame
+		var ducks_b: Array = st_beach.get("_water_ducks") as Array
+		assert_eq(ducks_b.size(), 1, "d3_live_beach_1_duck")
+		if not ducks_b.is_empty():
+			var dk: Dictionary = ducks_b[0] as Dictionary
+			var d_root: Node2D = dk["root"] as Node2D
+			var start_x: float = d_root.position.x
+			for _di in range(15):
+				tzs_script.call("update_living_props", st_beach, 0.1)
+			assert_true(absf(d_root.position.x - start_x) > 4.0, "d3_live_beach_duck_swims")
+			assert_true(d_root.position.x >= float(dk["min_x"]) - 0.1 and d_root.position.x <= float(dk["max_x"]) + 0.1, "d3_live_beach_duck_stays_in_bounds")
+		st_beach.queue_free()
+		await process_frame
+		await process_frame
+
+		# 24e. Canli sahne testi 3: Sehir Meydani gunduz vs gece (trafik isigi + gece halo + 4 guvercin)
+		gs.set("current_map_id", "city_metropolis")
+		gs.set("current_zone_id", &"square")
+		gs.set("current_time_minutes", 12 * 60)
+		var st_city: Node = town_scene.instantiate()
+		root.add_child(st_city)
+		await process_frame
+		await process_frame
+		var tl_city: Array = st_city.get("_traffic_lights") as Array
+		var pg_city: Array = st_city.get("_ambient_pigeons") as Array
+		assert_eq(tl_city.size(), 2, "d3_live_city_square_2_traffic_lights")
+		assert_eq(pg_city.size(), 4, "d3_live_city_square_4_pigeons")
+		var tl0: Dictionary = tl_city[0] as Dictionary
+		var tl0_halo: Sprite2D = tl0["halo"] as Sprite2D
+		var tl0_light: PointLight2D = tl0["light"] as PointLight2D
+		assert_true(tl0_halo != null and not tl0_halo.visible, "d3_city_tl_halo_hidden_daytime")
+		assert_true(tl0_light != null and not tl0_light.enabled, "d3_city_tl_light_disabled_daytime")
+		# Gece 21:00 -> halo ve PointLight2D gorunur + faz degisimiyle renk degisir
+		gs.set("current_time_minutes", 21 * 60)
+		st_city.call("_sync_daylight_color")
+		assert_true(tl0_halo.visible, "d3_city_tl_halo_visible_night")
+		assert_true(tl0_light.enabled, "d3_city_tl_light_enabled_night")
+		var idx_before: int = int(tl0["last_idx"])
+		tzs_script.call("update_living_props", st_city, 4.6)
+		assert_true(int(tl0["last_idx"]) != idx_before, "d3_city_tl_cycles_frame")
+		st_city.queue_free()
+		await process_frame
+		await process_frame
+
+	gs.set("current_map_id", "town_coastal")
+	gs.set("current_zone_id", &"residential")
+	gs.set("current_time_minutes", 8 * 60)
+	gs.set("suppress_disk_save", false)
+	return true
+
+# ---------------------------------------------------------------------------
+# 25. Faz 2.3 — "Mucize Iksir" (sq_mucize_iksir_01) Ikili-Ozellik, Graf, Ekonomi & 4 Son Testi
+# ---------------------------------------------------------------------------
+func test_phase2_quest_mucize_iksir() -> bool:
+	var gs: Node = root.get_node_or_null("GameState")
+	var udb: Node = root.get_node_or_null("UniverseDB")
+	var qd: Node = root.get_node_or_null("QuestDirector")
+	var cd: Node = root.get_node_or_null("CutsceneDirector")
+	assert_true(gs != null and udb != null and qd != null and cd != null, "mi_autoloads_present")
+	if gs == null or udb == null or qd == null or cd == null:
+		return true
+
+	gs.set("suppress_disk_save", true)
+
+	# 25a. JSON yukleme, ikili-ozellik kaydi, konuk aktar gorunumu ve graf butunlugu
+	var q_defs: Dictionary = qd.get("quest_definitions") as Dictionary
+	assert_true(q_defs.has("sq_mucize_iksir_01"), "mi_quest_loaded_in_director")
+	if not q_defs.has("sq_mucize_iksir_01"):
+		gs.set("suppress_disk_save", false)
+		return true
+
+	var qd_def: Dictionary = q_defs["sq_mucize_iksir_01"] as Dictionary
+	var bindings: Array = udb.call("get_dual_trait_quest_bindings") as Array
+	var mi_binding_found: bool = false
+	for b_v in bindings:
+		if b_v is Dictionary and str((b_v as Dictionary).get("quest_id", "")) == "sq_mucize_iksir_01":
+			var bd: Dictionary = b_v as Dictionary
+			mi_binding_found = str(bd.get("role", "")) == "agent" and (bd.get("required_tags_all", []) as Array).size() == 2
+	assert_true(mi_binding_found, "mi_registered_in_universe_db_dual_trait_bindings")
+
+	var herb_app: CharacterAppearance = cd.call("resolve_speaker_appearance", "sq_mucize_iksir_01", "herbalist") as CharacterAppearance
+	assert_true(herb_app != null and herb_app.outfit_style == &"coach", "mi_herbalist_appearance_resolved")
+
+	# Sahne marker dogrulamasi (bistro_cafe, gol_cafe, locker_room)
+	var bistro_markers: Dictionary = {}
+	var bistro_sc: PackedScene = load("res://scenes/world/interiors/bistro_cafe.tscn") as PackedScene
+	if bistro_sc != null:
+		var b_inst: Node = bistro_sc.instantiate()
+		var bm_root: Node = b_inst.get_node_or_null("Markers")
+		if bm_root != null:
+			for c in bm_root.get_children():
+				bistro_markers[c.name] = true
+		b_inst.free()
+	var gol_markers: Dictionary = {}
+	var gol_sc: PackedScene = load("res://scenes/world/interiors/gol_cafe.tscn") as PackedScene
+	if gol_sc != null:
+		var g_inst: Node = gol_sc.instantiate()
+		var gm_root: Node = g_inst.get_node_or_null("Markers")
+		if gm_root != null:
+			for c in gm_root.get_children():
+				gol_markers[c.name] = true
+		g_inst.free()
+	var locker_markers: Dictionary = {
+		"center": true, "by_player_corner": true, "by_capt_walk_in": true, "locker_vet": true,
+		"by_chair_start": true, "locker_door": true, "by_cam_corner": true, "by_cam_center": true,
+		"by_chair_talk": true, "locker_baba": true, "by_capt_cheer": true, "by_chair_exit": true
+	}
+
+	var nodes_map: Dictionary = qd_def.get("nodes", {}) as Dictionary
+	var ev_map: Dictionary = qd_def.get("scheduled_events", {}) as Dictionary
+	assert_true(nodes_map.has(str(qd_def.get("start_node", ""))), "mi_start_node_exists")
+	var spoiler_tokens: PackedStringArray = PackedStringArray(["+160", "+150", "-45", "Stamina", "Samimiyet", "Hoca Uyumu"])
+	for nid_v in nodes_map.keys():
+		var nid: String = str(nid_v)
+		var nd: Dictionary = nodes_map[nid_v] as Dictionary
+		var loc: String = str(nd.get("location", ""))
+		var eff: Dictionary = nd.get("effects", {}) as Dictionary
+		var choices: Array = nd.get("choices", []) as Array
+		var has_exit: bool = bool(nd.get("is_ending", false)) or not choices.is_empty() or nd.get("next", null) != null or eff.has("unlock_trigger")
+		assert_true(has_exit, "mi_node_not_dead_end:%s" % nid)
+
+		# Ekonomi enflasyon koruma: tekil nakit odulu 1+0 haftalik kirayi (180 TL) asmaz
+		if eff.has("cash_delta"):
+			assert_true(int(eff["cash_delta"]) <= 180, "mi_node_cash_below_rent:%s:%d" % [nid, int(eff["cash_delta"])])
+		if eff.has("unlock_trigger") and eff["unlock_trigger"] is Dictionary:
+			var ut_nid: String = str((eff["unlock_trigger"] as Dictionary).get("node_id", ""))
+			assert_true(nodes_map.has(ut_nid), "mi_unlock_target_exists:%s->%s" % [nid, ut_nid])
+		if eff.has("schedule_event") and eff["schedule_event"] is Dictionary:
+			var se_id: String = str((eff["schedule_event"] as Dictionary).get("event_id", ""))
+			assert_true(ev_map.has(se_id), "mi_sched_event_exists:%s->%s" % [nid, se_id])
+		if eff.has("schedule_events") and eff["schedule_events"] is Array:
+			for sev_v in (eff["schedule_events"] as Array):
+				if sev_v is Dictionary:
+					var sev_id: String = str((sev_v as Dictionary).get("event_id", ""))
+					assert_true(ev_map.has(sev_id), "mi_sched_events_exists:%s->%s" % [nid, sev_id])
+
+		for ch_v in choices:
+			if ch_v is Dictionary:
+				var ch_d: Dictionary = ch_v as Dictionary
+				var ch_next: String = str(ch_d.get("next", ""))
+				assert_true(nodes_map.has(ch_next), "mi_choice_target_exists:%s->%s" % [nid, ch_next])
+				var ch_lbl: String = str(ch_d.get("label", ""))
+				for tok in spoiler_tokens:
+					assert_true(not ch_lbl.contains(tok), "mi_choice_no_stat_spoiler:%s:%s" % [nid, tok])
+				var ch_eff: Dictionary = ch_d.get("effects", {}) as Dictionary
+				if ch_eff.has("cash_delta"):
+					assert_true(int(ch_eff["cash_delta"]) <= 180, "mi_choice_cash_below_rent:%s:%d" % [nid, int(ch_eff["cash_delta"])])
+				if ch_eff.has("schedule_event") and ch_eff["schedule_event"] is Dictionary:
+					var cse_id: String = str((ch_eff["schedule_event"] as Dictionary).get("event_id", ""))
+					assert_true(ev_map.has(cse_id), "mi_choice_sched_event_exists:%s->%s" % [nid, cse_id])
+
+		var valid_m: Dictionary = bistro_markers if loc == "bistro_cafe" else (gol_markers if loc == "cafe_interior" else locker_markers)
+		for st_v in (nd.get("sequence", []) as Array):
+			if st_v is Dictionary:
+				var st: Dictionary = st_v as Dictionary
+				var op: String = str(st.get("op", ""))
+				if op in ["place", "spawn"] and st.has("at"):
+					assert_true(valid_m.has(str(st["at"])), "mi_marker_exists:%s:%s" % [nid, str(st["at"])])
+				elif op in ["walk", "run", "camera"] and st.has("to"):
+					assert_true(valid_m.has(str(st["to"])), "mi_marker_to_exists:%s:%s" % [nid, str(st["to"])])
+
+	# 25b. Etiket kapisi & Hafta 3 tetikleme + Dal C (Reddet + 4 gun sonra Rakip Forvet PC Haberi)
+	gs.call("start_new_career", "Mucize C", FootballerStats.Position.ST)
+	qd.call("reset_all")
+	var ag_c: NPCProfile = udb.call("find_npc_by_id", &"agent_main") as NPCProfile
+	ag_c.temperament = &"calm"
+	ag_c.interest = &"cars"
+	gs.set("weeks_at_club", 3)
+	gs.set("total_days", 15)
+	gs.set("last_quest_started_day", -10)
+	assert_eq(bool(qd.call("has_available_trigger_at", "bistro_cafe")), false, "mi_does_not_trigger_without_traits")
+
+	ag_c.temperament = &"cheerful"
+	ag_c.interest = &"money"
+	gs.set("weeks_at_club", 2)
+	assert_eq(bool(qd.call("has_available_trigger_at", "bistro_cafe")), false, "mi_does_not_trigger_week_2")
+	gs.set("weeks_at_club", 3)
+	assert_eq(bool(qd.call("has_available_trigger_at", "bistro_cafe")), true, "mi_triggers_week_3_at_bistro")
+
+	var pkt_c1: Dictionary = qd.call("check_location_trigger", "bistro_cafe", false) as Dictionary
+	assert_eq(str(pkt_c1.get("quest_id", "")), "sq_mucize_iksir_01", "mi_c_starts_correct_quest")
+	assert_eq(str(pkt_c1.get("node_id", "")), "act1_bistro_pitch", "mi_c_starts_at_act1")
+	var c1_choices: Array = pkt_c1.get("choices", []) as Array
+	assert_eq(c1_choices.size(), 3, "mi_act1_has_3_choices")
+	var ag_aff_before: float = ag_c.affection
+	var mt_before: float = float(gs.get("manager_trust"))
+	var ch_refuse: Dictionary = c1_choices[2] as Dictionary
+	qd.call("apply_node_or_choice_effects", "sq_mucize_iksir_01", ch_refuse.get("effects", {}))
+	assert_true(ag_c.affection < ag_aff_before, "mi_c_lowers_agent_affection")
+	assert_true(float(gs.get("manager_trust")) > mt_before, "mi_c_raises_manager_trust")
+	assert_true(bool(gs.call("has_flag", "mi_refused")), "mi_c_sets_refused_flag")
+	var pkt_c_end: Dictionary = qd.call("get_next_node_packet", "sq_mucize_iksir_01", str(ch_refuse.get("next", ""))) as Dictionary
+	assert_eq(bool(pkt_c_end.get("is_ending", false)), true, "mi_c_refuse_is_ending")
+	qd.call("mark_quest_finished", "sq_mucize_iksir_01")
+	# 4 gun sonra rakip forvet PC haberi dusmeli
+	qd.call("_on_day_advanced", 19, 3, 5)
+	var news_c: Array = gs.get("pc_news") as Array
+	var found_rival_news: bool = false
+	for nv in news_c:
+		if nv is Dictionary and str((nv as Dictionary).get("headline", "")).contains("Kudret Ozu") and str((nv as Dictionary).get("text", "")).contains("Damat Ozel"):
+			found_rival_news = true
+	assert_true(found_rival_news, "mi_c_delivers_rival_damat_news_after_4_days")
+
+	# 25c. Dal B (Suyla Degistir -> +160 TL, 0 stamina kaybi -> 10 gun sonra sizinti -140 TL & cirak mesaji)
+	gs.call("start_new_career", "Mucize B", FootballerStats.Position.ST)
+	qd.call("reset_all")
+	var ag_b: NPCProfile = udb.call("find_npc_by_id", &"agent_main") as NPCProfile
+	ag_b.temperament = &"cheerful"
+	ag_b.interest = &"money"
+	gs.set("weeks_at_club", 3)
+	gs.set("total_days", 15)
+	gs.set("last_quest_started_day", -10)
+	var pkt_b1: Dictionary = qd.call("check_location_trigger", "bistro_cafe", false) as Dictionary
+	var ch_swap: Dictionary = (pkt_b1.get("choices", []) as Array)[1] as Dictionary
+	qd.call("apply_node_or_choice_effects", "sq_mucize_iksir_01", ch_swap.get("effects", {}))
+	var pkt_b1_ack: Dictionary = qd.call("get_next_node_packet", "sq_mucize_iksir_01", str(ch_swap.get("next", ""))) as Dictionary
+	qd.call("apply_node_or_choice_effects", "sq_mucize_iksir_01", pkt_b1_ack.get("effects", {}))
+	gs.set("total_days", 16)
+	var pkt_b2: Dictionary = qd.call("check_location_trigger", "locker_room_pre_match", false) as Dictionary
+	assert_eq(str(pkt_b2.get("node_id", "")), "act2b_water_swap", "mi_b_triggers_water_swap_pre_match")
+	assert_eq(bool(pkt_b2.get("is_ending", false)), true, "mi_b_water_swap_is_ending")
+	var cash_b_before: int = int(gs.get("cash"))
+	var stam_b_before: float = float(gs.get("current_stamina"))
+	var fan_b_before: float = float(gs.get("fan_reputation"))
+	qd.call("apply_node_or_choice_effects", "sq_mucize_iksir_01", pkt_b2.get("effects", {}))
+	assert_eq(int(gs.get("cash")), cash_b_before + 160, "mi_b_pays_160_cash")
+	assert_eq(float(gs.get("current_stamina")), stam_b_before, "mi_b_preserves_stamina")
+	# 10 gun sonra sizinti (-140 TL, Taraftar -15) + cirak Damat Ozel mesaji
+	qd.call("_on_day_advanced", 26, 4, 5)
+	assert_eq(int(gs.get("cash")), cash_b_before + 20, "mi_b_leak_deducts_140_after_10_days")
+	assert_true(float(gs.get("fan_reputation")) < fan_b_before, "mi_b_leak_drops_fan_rep")
+	var found_cirak_msg: bool = false
+	for mv in (gs.get("pc_messages") as Array):
+		if mv is Dictionary and str((mv as Dictionary).get("sender", "")) == "Aktar Ciragi" and str((mv as Dictionary).get("text", "")).contains("Damat Ozel"):
+			found_cirak_msg = true
+	assert_true(found_cirak_msg, "mi_b_delivers_apprentice_damat_secret_message")
+
+	# 25d. Dal A -> Perde 2A (+160 TL, -45 Stamina) -> Perde 3 (Damat Ozel surprizi) -> 3A & 3B sonlari
+	for branch_idx in range(2):
+		gs.call("start_new_career", "Mucize A%d" % branch_idx, FootballerStats.Position.CAM)
+		qd.call("reset_all")
+		var ag_a: NPCProfile = udb.call("find_npc_by_id", &"agent_main") as NPCProfile
+		ag_a.temperament = &"cheerful"
+		ag_a.interest = &"money"
+		gs.set("weeks_at_club", 3)
+		gs.set("total_days", 15)
+		gs.set("last_quest_started_day", -10)
+		var pkt_a1: Dictionary = qd.call("check_location_trigger", "bistro_cafe", false) as Dictionary
+		var ch_drink: Dictionary = (pkt_a1.get("choices", []) as Array)[0] as Dictionary
+		qd.call("apply_node_or_choice_effects", "sq_mucize_iksir_01", ch_drink.get("effects", {}))
+		var pkt_a1_ack: Dictionary = qd.call("get_next_node_packet", "sq_mucize_iksir_01", str(ch_drink.get("next", ""))) as Dictionary
+		qd.call("apply_node_or_choice_effects", "sq_mucize_iksir_01", pkt_a1_ack.get("effects", {}))
+
+		# Perde 2A: Soyunma odasi tunelinde icis -> +160 TL, -45 stamina, #KudretOzu postu
+		gs.set("total_days", 16)
+		var pkt_a2: Dictionary = qd.call("check_location_trigger", "locker_room_pre_match", false) as Dictionary
+		assert_eq(str(pkt_a2.get("node_id", "")), "act2a_tunnel_shoot", "mi_a%d_triggers_act2a" % branch_idx)
+		var c2_before: int = int(gs.get("cash"))
+		var s2_before: float = float(gs.get("current_stamina"))
+		qd.call("apply_node_or_choice_effects", "sq_mucize_iksir_01", pkt_a2.get("effects", {}))
+		assert_eq(int(gs.get("cash")), c2_before + 160, "mi_a%d_act2_pays_160" % branch_idx)
+		assert_eq(float(gs.get("current_stamina")), maxf(s2_before - 45.0, 0.0), "mi_a%d_act2_drains_45_stamina" % branch_idx)
+		assert_true(bool(gs.call("has_flag", "mi_drank_real")), "mi_a%d_sets_drank_real" % branch_idx)
+
+		# Perde 3: Ertesi gun Gol Kafe'de Damat Ozel ifsa sahnesi!
+		gs.set("total_days", 17)
+		var pkt_a3: Dictionary = qd.call("check_location_trigger", "cafe_interior", false) as Dictionary
+		assert_eq(str(pkt_a3.get("node_id", "")), "act3_cafe_reveal", "mi_a%d_triggers_act3_at_gol_cafe" % branch_idx)
+		var a3_choices: Array = pkt_a3.get("choices", []) as Array
+		assert_eq(a3_choices.size(), 2, "mi_a%d_act3_has_2_choices" % branch_idx)
+		var picked: Dictionary = a3_choices[branch_idx] as Dictionary
+		var c3_before: int = int(gs.get("cash"))
+		var bar_before: float = (udb.call("find_npc_by_id", &"barista_main") as NPCProfile).affection
+		qd.call("apply_node_or_choice_effects", "sq_mucize_iksir_01", picked.get("effects", {}))
+		var pkt_end: Dictionary = qd.call("get_next_node_packet", "sq_mucize_iksir_01", str(picked.get("next", ""))) as Dictionary
+		assert_eq(bool(pkt_end.get("is_ending", false)), true, "mi_a%d_ending_marked_true" % branch_idx)
+		if branch_idx == 0:
+			assert_eq(int(gs.get("cash")), c3_before + 150, "mi_a0_double_down_pays_150")
+			assert_true(bool(gs.call("has_flag", "mi_ended_viral_king")), "mi_a0_sets_viral_king_flag")
+		else:
+			assert_eq(int(gs.get("cash")), c3_before, "mi_a1_walk_away_no_extra_cash")
+			assert_true((udb.call("find_npc_by_id", &"barista_main") as NPCProfile).affection > bar_before, "mi_a1_raises_barista_affection")
+			assert_true(bool(gs.call("has_flag", "mi_ended_dignity")), "mi_a1_sets_dignity_flag")
+
+	qd.call("reset_all")
+	gs.set("suppress_disk_save", false)
+	return true
+
+# ---------------------------------------------------------------------------
+# 26. Faz 2.3 — "Her Sey Iyilik Icin" (sq_her_sey_iyilik_icin_01) 5 Perde, Graf, Ekonomi & 5 Son Testi
+# ---------------------------------------------------------------------------
+func test_phase2_quest_her_sey_iyilik_icin() -> bool:
+	var gs: Node = root.get_node_or_null("GameState")
+	var udb: Node = root.get_node_or_null("UniverseDB")
+	var qd: Node = root.get_node_or_null("QuestDirector")
+	var cd: Node = root.get_node_or_null("CutsceneDirector")
+	assert_true(gs != null and udb != null and qd != null and cd != null, "hi_autoloads_present")
+	if gs == null or udb == null or qd == null or cd == null:
+		return true
+
+	gs.set("suppress_disk_save", true)
+
+	# 26a. JSON yukleme, ikili-ozellik kaydi ve konuk karakter gorunumleri
+	var q_defs: Dictionary = qd.get("quest_definitions") as Dictionary
+	assert_true(q_defs.has("sq_her_sey_iyilik_icin_01"), "hi_quest_loaded")
+	if not q_defs.has("sq_her_sey_iyilik_icin_01"):
+		gs.set("suppress_disk_save", false)
+		return true
+
+	var qd_def: Dictionary = q_defs["sq_her_sey_iyilik_icin_01"] as Dictionary
+	var bindings: Array = udb.call("get_dual_trait_quest_bindings") as Array
+	var hi_binding_ok: bool = false
+	for b_v in bindings:
+		if b_v is Dictionary and str((b_v as Dictionary).get("quest_id", "")) == "sq_her_sey_iyilik_icin_01":
+			var bd: Dictionary = b_v as Dictionary
+			hi_binding_ok = str(bd.get("role", "")) == "shopkeeper" and (bd.get("required_tags_all", []) as Array).size() == 2
+	assert_true(hi_binding_ok, "hi_registered_in_dual_trait_bindings")
+
+	var om_app: CharacterAppearance = cd.call("resolve_speaker_appearance", "sq_her_sey_iyilik_icin_01", "old_man") as CharacterAppearance
+	var omg_app: CharacterAppearance = cd.call("resolve_speaker_appearance", "sq_her_sey_iyilik_icin_01", "old_man_groom") as CharacterAppearance
+	var br_app: CharacterAppearance = cd.call("resolve_speaker_appearance", "sq_her_sey_iyilik_icin_01", "bride_aunty") as CharacterAppearance
+	assert_true(om_app != null and om_app.outfit_style == &"coach", "hi_old_man_appearance_ok")
+	assert_true(omg_app != null and omg_app.outfit_style == &"suit" and omg_app.skin_color_idx == om_app.skin_color_idx, "hi_old_man_groom_matches_face_and_suit")
+	assert_true(br_app != null and br_app.is_female and br_app.outfit_style == &"smart", "hi_bride_aunty_appearance_ok")
+
+	# 26b. Sahne markerlari, graf butunlugu, 180 TL kira alti ekonomi & stat spoiler yasagi
+	var markers_by_loc: Dictionary = {}
+	for pair in [
+		["hospital", "res://scenes/world/interiors/hospital.tscn"],
+		["corner_cafe", "res://scenes/world/interiors/corner_cafe.tscn"],
+		["bistro_cafe", "res://scenes/world/interiors/bistro_cafe.tscn"]
+	]:
+		var m_set: Dictionary = {}
+		var sc: PackedScene = load(pair[1]) as PackedScene
+		if sc != null:
+			var inst: Node = sc.instantiate()
+			var mr: Node = inst.get_node_or_null("Markers")
+			if mr != null:
+				for ch in mr.get_children():
+					m_set[ch.name] = true
+			inst.free()
+		markers_by_loc[pair[0]] = m_set
+	markers_by_loc["training_ground_exit"] = {
+		"uk_p_warm": true, "uk_eng1": true, "uk_eng2": true, "uk_pitch_cam": true,
+		"by_capt_pitch": true, "by_coach_pitch": true
+	}
+
+	var nodes_map: Dictionary = qd_def.get("nodes", {}) as Dictionary
+	var ev_map: Dictionary = qd_def.get("scheduled_events", {}) as Dictionary
+	assert_true(nodes_map.has(str(qd_def.get("start_node", ""))), "hi_start_node_exists")
+	var spoiler_tokens: PackedStringArray = PackedStringArray(["+140", "+80", "-80", "Stres", "Samimiyet", "Taraftar", "Medya"])
+	for nid_v in nodes_map.keys():
+		var nid: String = str(nid_v)
+		var nd: Dictionary = nodes_map[nid_v] as Dictionary
+		var loc: String = str(nd.get("location", ""))
+		var eff: Dictionary = nd.get("effects", {}) as Dictionary
+		var choices: Array = nd.get("choices", []) as Array
+		var redirs: Array = nd.get("redirect_by_flag", []) as Array
+		var has_exit: bool = bool(nd.get("is_ending", false)) or not choices.is_empty() or not redirs.is_empty() or nd.get("next", null) != null or eff.has("unlock_trigger")
+		assert_true(has_exit, "hi_node_not_dead_end:%s" % nid)
+
+		if eff.has("cash_delta"):
+			assert_true(int(eff["cash_delta"]) <= 180, "hi_node_cash_below_rent:%s:%d" % [nid, int(eff["cash_delta"])])
+		if eff.has("unlock_trigger") and eff["unlock_trigger"] is Dictionary:
+			assert_true(nodes_map.has(str((eff["unlock_trigger"] as Dictionary).get("node_id", ""))), "hi_unlock_target_exists:%s" % nid)
+		if eff.has("schedule_event") and eff["schedule_event"] is Dictionary:
+			assert_true(ev_map.has(str((eff["schedule_event"] as Dictionary).get("event_id", ""))), "hi_sched_event_exists:%s" % nid)
+		for rv in redirs:
+			if rv is Dictionary:
+				assert_true(nodes_map.has(str((rv as Dictionary).get("node_id", ""))), "hi_redirect_target_exists:%s" % nid)
+		for ch_v in choices:
+			if ch_v is Dictionary:
+				var ch_d: Dictionary = ch_v as Dictionary
+				assert_true(nodes_map.has(str(ch_d.get("next", ""))), "hi_choice_target_exists:%s" % nid)
+				var ch_lbl: String = str(ch_d.get("label", ""))
+				for tok in spoiler_tokens:
+					assert_true(not ch_lbl.contains(tok), "hi_choice_no_spoiler:%s:%s" % [nid, tok])
+				var ch_eff: Dictionary = ch_d.get("effects", {}) as Dictionary
+				if ch_eff.has("cash_delta"):
+					assert_true(int(ch_eff["cash_delta"]) <= 180, "hi_choice_cash_below_rent:%s:%d" % [nid, int(ch_eff["cash_delta"])])
+				if ch_eff.has("schedule_event") and ch_eff["schedule_event"] is Dictionary:
+					assert_true(ev_map.has(str((ch_eff["schedule_event"] as Dictionary).get("event_id", ""))), "hi_choice_sched_exists:%s" % nid)
+
+		var valid_m: Dictionary = markers_by_loc.get(loc, {}) as Dictionary
+		for st_v in (nd.get("sequence", []) as Array):
+			if st_v is Dictionary:
+				var st: Dictionary = st_v as Dictionary
+				var op: String = str(st.get("op", ""))
+				if op in ["place", "spawn"] and st.has("at"):
+					assert_true(valid_m.has(str(st["at"])), "hi_marker_at_exists:%s:%s" % [nid, str(st["at"])])
+				elif op in ["walk", "run", "camera"] and st.has("to"):
+					assert_true(valid_m.has(str(st["to"])), "hi_marker_to_exists:%s:%s" % [nid, str(st["to"])])
+
+	# 26c. Etiket & Hafta 4 kapisi + Dal 1C (Reddet -> 5 gun sonra #DumanliDugun sosyal postu)
+	gs.call("start_new_career", "Iyilik Refuse", FootballerStats.Position.CAM)
+	qd.call("reset_all")
+	var sh_r: NPCProfile = udb.call("find_npc_by_id", &"shop_owner") as NPCProfile
+	sh_r.temperament = &"calm"
+	sh_r.interest = &"cars"
+	gs.set("weeks_at_club", 4)
+	gs.set("total_days", 22)
+	gs.set("last_quest_started_day", -10)
+	assert_eq(bool(qd.call("has_available_trigger_at", "hospital")), false, "hi_blocked_without_traits")
+
+	sh_r.temperament = &"cheerful"
+	sh_r.interest = &"family"
+	gs.set("weeks_at_club", 3)
+	assert_eq(bool(qd.call("has_available_trigger_at", "hospital")), false, "hi_blocked_week_3")
+	gs.set("weeks_at_club", 4)
+	assert_eq(bool(qd.call("has_available_trigger_at", "hospital")), true, "hi_ready_week_4_at_hospital")
+
+	var pkt_r1: Dictionary = qd.call("check_location_trigger", "hospital", false) as Dictionary
+	assert_eq(str(pkt_r1.get("quest_id", "")), "sq_her_sey_iyilik_icin_01", "hi_r_starts_quest")
+	var ch_ref: Dictionary = (pkt_r1.get("choices", []) as Array)[2] as Dictionary
+	var sh_aff_r: float = sh_r.affection
+	qd.call("apply_node_or_choice_effects", "sq_her_sey_iyilik_icin_01", ch_ref.get("effects", {}))
+	assert_true(sh_r.affection < sh_aff_r, "hi_r_drops_shopkeeper_affection")
+	var pkt_r_end: Dictionary = qd.call("get_next_node_packet", "sq_her_sey_iyilik_icin_01", str(ch_ref.get("next", ""))) as Dictionary
+	assert_eq(bool(pkt_r_end.get("is_ending", false)), true, "hi_r_is_ending")
+	qd.call("_on_day_advanced", 27, 4, 6)
+	var saw_ref_social: bool = false
+	for spv in (gs.get("pc_social_posts") as Array):
+		if spv is Dictionary and str((spv as Dictionary).get("tag", "")) == "#DumanliDugun":
+			saw_ref_social = true
+	assert_true(saw_ref_social, "hi_r_delivers_dumanli_dugun_social_after_5_days")
+
+	# 26d. Tam 5 Perde — 4 yol: (1A->5A Sahit), (1A->5B 80 TL iade), (1B->5B 0 TL iade), (1B->5C +140 TL PR)
+	var routes: Array[Dictionary] = [
+		{ "name": "5A_witness", "act1_idx": 0, "act4_idx": 0 },
+		{ "name": "5B_paid_refund", "act1_idx": 0, "act4_idx": 1 },
+		{ "name": "5B_collect_refund", "act1_idx": 1, "act4_idx": 1 },
+		{ "name": "5C_pr_sponsor", "act1_idx": 1, "act4_idx": 2 }
+	]
+	for rt in routes:
+		var rname: String = str(rt["name"])
+		var a1_idx: int = int(rt["act1_idx"])
+		var a4_idx: int = int(rt["act4_idx"])
+		gs.call("start_new_career", "Iyilik " + rname, FootballerStats.Position.ST)
+		qd.call("reset_all")
+		var sh: NPCProfile = udb.call("find_npc_by_id", &"shop_owner") as NPCProfile
+		sh.temperament = &"cheerful"
+		sh.interest = &"family"
+		gs.set("weeks_at_club", 4)
+		gs.set("total_days", 22)
+		gs.set("last_quest_started_day", -10)
+
+		var c_start: int = int(gs.get("cash"))
+		var p1: Dictionary = qd.call("check_location_trigger", "hospital", false) as Dictionary
+		var c1: Dictionary = (p1.get("choices", []) as Array)[a1_idx] as Dictionary
+		qd.call("apply_node_or_choice_effects", "sq_her_sey_iyilik_icin_01", c1.get("effects", {}))
+		var p1_ack: Dictionary = qd.call("get_next_node_packet", "sq_her_sey_iyilik_icin_01", str(c1.get("next", ""))) as Dictionary
+		qd.call("apply_node_or_choice_effects", "sq_her_sey_iyilik_icin_01", p1_ack.get("effects", {}))
+		assert_eq(int(gs.get("cash")), c_start - (80 if a1_idx == 0 else 0), "hi_%s_act1_cash" % rname)
+
+		# Perde 2: Idman cikisi
+		gs.set("total_days", 23)
+		var p2: Dictionary = qd.call("check_location_trigger", "training_ground_exit", false) as Dictionary
+		assert_eq(str(p2.get("node_id", "")), "act2_locker_collection", "hi_%s_act2_node" % rname)
+		qd.call("apply_node_or_choice_effects", "sq_her_sey_iyilik_icin_01", p2.get("effects", {}))
+
+		# Perde 3: Kose Kahve teslimi + ertesi gun manset
+		gs.set("total_days", 24)
+		var p3: Dictionary = qd.call("check_location_trigger", "corner_cafe", false) as Dictionary
+		assert_eq(str(p3.get("node_id", "")), "act3_cafe_handover", "hi_%s_act3_node" % rname)
+		qd.call("apply_node_or_choice_effects", "sq_her_sey_iyilik_icin_01", p3.get("effects", {}))
+		qd.call("_on_day_advanced", 25, 4, 4)
+		var saw_angel: bool = false
+		for nv in (gs.get("pc_news") as Array):
+			if nv is Dictionary and str((nv as Dictionary).get("headline", "")).contains("MAHALLEDE MELEK"):
+				saw_angel = true
+		assert_true(saw_angel, "hi_%s_delivers_angel_headline" % rname)
+
+		# Perde 4: Bistro ifsa
+		gs.set("total_days", 26)
+		var p4: Dictionary = qd.call("check_location_trigger", "bistro_cafe", false) as Dictionary
+		assert_eq(str(p4.get("node_id", "")), "act4_bistro_reveal", "hi_%s_act4_node" % rname)
+		var c4: Dictionary = (p4.get("choices", []) as Array)[a4_idx] as Dictionary
+		var cash_before_a4: int = int(gs.get("cash"))
+		var stress_before_a4: float = float(gs.get("stress"))
+		qd.call("apply_node_or_choice_effects", "sq_her_sey_iyilik_icin_01", c4.get("effects", {}))
+		var p_next: Dictionary = qd.call("get_next_node_packet", "sq_her_sey_iyilik_icin_01", str(c4.get("next", ""))) as Dictionary
+		qd.call("apply_node_or_choice_effects", "sq_her_sey_iyilik_icin_01", p_next.get("effects", {}))
+
+		if rname == "5A_witness":
+			assert_eq(str(p_next.get("node_id", "")), "act4a_witness_promise", "hi_5a_promise_node")
+			gs.set("total_days", 27)
+			var p5a: Dictionary = qd.call("check_location_trigger", "corner_cafe", false) as Dictionary
+			assert_eq(str(p5a.get("node_id", "")), "act5a_wedding_tea", "hi_5a_wedding_tea_node")
+			assert_eq(bool(p5a.get("is_ending", false)), true, "hi_5a_is_ending")
+			qd.call("apply_node_or_choice_effects", "sq_her_sey_iyilik_icin_01", p5a.get("effects", {}))
+			assert_true(float(gs.get("stress")) < stress_before_a4, "hi_5a_lowers_stress")
+			assert_true(bool(gs.call("has_flag", "hi_ended_wedding_witness")), "hi_5a_flag_set")
+		elif rname == "5B_paid_refund":
+			assert_eq(str(p_next.get("node_id", "")), "act5b_refund_with_cash", "hi_5b_paid_routes_to_cash_refund")
+			assert_eq(bool(p_next.get("is_ending", false)), true, "hi_5b_paid_is_ending")
+			assert_eq(int(gs.get("cash")), cash_before_a4 + 80, "hi_5b_paid_refunds_exact_80")
+		elif rname == "5B_collect_refund":
+			assert_eq(str(p_next.get("node_id", "")), "act5b_refund_team_only", "hi_5b_collect_routes_to_zero_refund")
+			assert_eq(bool(p_next.get("is_ending", false)), true, "hi_5b_collect_is_ending")
+			assert_eq(int(gs.get("cash")), cash_before_a4, "hi_5b_collect_zero_personal_profit")
+		elif rname == "5C_pr_sponsor":
+			assert_eq(str(p_next.get("node_id", "")), "act5c_pr_show", "hi_5c_pr_node")
+			assert_eq(bool(p_next.get("is_ending", false)), true, "hi_5c_is_ending")
+			assert_eq(int(gs.get("cash")), cash_before_a4 + 140, "hi_5c_pays_140_below_rent")
+			assert_true(bool(gs.call("has_flag", "hi_ended_pr_sponsor")), "hi_5c_flag_set")
+
+	qd.call("reset_all")
+	gs.set("suppress_disk_save", false)
+	return true
+
+# ==============================================================================
+# 25. Dalga 4 — UI, Mini-Oyunlar, Hava & VFX (Kulvar 2 / 4)
+# ==============================================================================
+func test_dalga4_ui_minigames_weather_vfx() -> bool:
+	var gs: Node = root.get_node_or_null("GameState")
+	var sm: Node = root.get_node_or_null("SettingsManager")
+	assert_true(gs != null and sm != null, "d4_autoloads_present")
+	if gs == null or sm == null:
+		return false
+
+	gs.set("suppress_disk_save", true)
+	gs.call("start_new_career", "DalgaDort", FootballerStats.Position.CAM)
+	gs.set("cash", 1250)
+
+	# 25a. Dis mekan HUD 8 kare animasyonlu hava ikonu (WeatherOverlay + StarterTown)
+	var wx_cases: Array[Array] = [
+		["clear", 8 * 60, "icon_sunrise.png"],
+		["clear", 12 * 60, "icon_sunny.png"],
+		["clear", 17 * 60, "icon_sunset.png"],
+		["clear", 21 * 60, "icon_clear_night.png"],
+		["rain", 12 * 60, "icon_rain.png"],
+		["rain", 21 * 60, "icon_rainy_night.png"],
+		["leaves", 13 * 60, "icon_windy.png"]
+	]
+	for wc in wx_cases:
+		var p: String = WeatherOverlay.get_anim_icon_path_for(str(wc[0]), int(wc[1]))
+		assert_true(p.contains("icons_anim/") and p.ends_with(str(wc[2])), "d4_wx_anim_path:%s_%d" % [str(wc[0]), int(wc[1])])
+		assert_true(ResourceLoader.exists(p), "d4_wx_anim_exists:" + str(wc[2]))
+		var tex: Texture2D = load(p) as Texture2D
+		assert_true(tex != null and tex.get_width() == 256 and tex.get_height() == 32, "d4_wx_anim_256x32:" + str(wc[2]))
+
+	var town_scene: PackedScene = load("res://scenes/world/starter_town.tscn") as PackedScene
+	assert_true(town_scene != null, "d4_starter_town_loaded")
+	if town_scene != null:
+		gs.set("current_map_id", "town_coastal")
+		gs.set("current_zone_id", &"square")
+		gs.set("current_time_minutes", 12 * 60)
+		var vp_t := SubViewport.new()
+		vp_t.size = Vector2i(320, 180)
+		root.add_child(vp_t)
+		var st: Node = town_scene.instantiate()
+		vp_t.add_child(st)
+		await process_frame
+		await process_frame
+		var wx_ic: TextureRect = st.get("hud_weather_icon") as TextureRect
+		assert_true(wx_ic != null and wx_ic.texture is AtlasTexture, "d4_hud_weather_uses_atlas_texture")
+		assert_eq(int(st.get("_weather_icon_frames")), 8, "d4_hud_weather_has_8_frames")
+		if wx_ic != null and wx_ic.texture is AtlasTexture:
+			var at: AtlasTexture = wx_ic.texture as AtlasTexture
+			assert_eq(at.region.size, Vector2(32.0, 32.0), "d4_hud_weather_frame_size_32x32")
+			var x0: float = at.region.position.x
+			st.call("_process", 0.35)
+			assert_true(at.region.position.x != x0, "d4_hud_weather_advances_frame")
+		vp_t.free()
+		await process_frame
+
+	# 25b. 21 Masasi: deger yazili cipler + dealer pulu + mekana gore masa/kart arkasi varyanti
+	var cards_script: Script = load("res://scripts/minigames/cafe_cards_scene.gd") as Script
+	assert_true(cards_script != null, "d4_cafe_cards_script_loaded")
+	var theme_cases: Array[Array] = [
+		[&"corner_cafe", "TR", "town_coastal", "town_kahve", "felt_green.png", "back_lattice_blue.png"],
+		[&"corner_cafe", "UK", "town_coastal", "foreign_pub", "felt_red.png", "back_emblem_red.png"],
+		[&"corner_cafe", "TR", "city_metropolis", "city_lounge", "felt_blue.png", "back_emblem_blue.png"],
+		[&"nightclub", "TR", "city_metropolis", "nightclub_vip", "felt_charcoal.png", "back_emblem_purple.png"]
+	]
+	for tc in theme_cases:
+		var th: Dictionary = cards_script.call("resolve_venue_theme", tc[0], str(tc[1]), str(tc[2])) as Dictionary
+		assert_eq(str(th.get("theme_id", "")), str(tc[3]), "d4_cards_theme_id:" + str(tc[3]))
+		assert_true(str(th.get("felt_path", "")).ends_with(str(tc[4])) and ResourceLoader.exists(str(th.get("felt_path", ""))), "d4_cards_felt_exists:" + str(tc[3]))
+		assert_true(str(th.get("back_path", "")).ends_with(str(tc[5])) and ResourceLoader.exists(str(th.get("back_path", ""))), "d4_cards_back_exists:" + str(tc[3]))
+
+	var chip_50: Array = cards_script.call("pick_value_chip_paths", 50, 2) as Array
+	var chip_1500: Array = cards_script.call("pick_value_chip_paths", 1500, 3) as Array
+	assert_true(chip_50.size() == 1 and str(chip_50[0]).ends_with("chip_value_50_orange.png"), "d4_chip_50_orange")
+	assert_true(chip_1500.size() == 2 and str(chip_1500[0]).ends_with("chip_value_1K_yellow.png") and str(chip_1500[1]).ends_with("chip_value_500_purple.png"), "d4_chip_1500_1k_500")
+
+	var cards_scene: PackedScene = load("res://scenes/minigames/cafe_cards_scene.tscn") as PackedScene
+	assert_true(cards_scene != null, "d4_cafe_cards_scene_loaded")
+	if cards_scene != null:
+		gs.set("current_interior_id", &"corner_cafe")
+		gs.set("current_country_code", "UK")
+		gs.set("current_map_id", "town_coastal")
+		var vp_c := SubViewport.new()
+		vp_c.size = Vector2i(320, 180)
+		root.add_child(vp_c)
+		var cs_inst: Control = cards_scene.instantiate() as Control
+		vp_c.add_child(cs_inst)
+		await process_frame
+		await process_frame
+		var dealer_ic: TextureRect = cs_inst.find_child("DealerButtonIcon", true, false) as TextureRect
+		var pot_box: HBoxContainer = cs_inst.find_child("PotChipsBox", true, false) as HBoxContainer
+		var bank_box: HBoxContainer = cs_inst.find_child("BankrollChipsBox", true, false) as HBoxContainer
+		var felt_node: TextureRect = cs_inst.get_node_or_null("FeltTile") as TextureRect
+		assert_true(dealer_ic != null and dealer_ic.texture != null, "d4_cards_dealer_puck_present")
+		assert_true(pot_box != null and pot_box.get_child_count() >= 1, "d4_cards_pot_chips_present")
+		assert_true(bank_box != null and bank_box.get_child_count() >= 1, "d4_cards_bankroll_chips_present")
+		assert_true(felt_node != null and felt_node.texture != null and felt_node.texture.resource_path.ends_with("felt_red.png"), "d4_cards_pub_red_felt_applied")
+		cs_inst.call("_start_hand")
+		await process_frame
+		var screen_320 := Rect2(Vector2.ZERO, Vector2(320.0, 180.0))
+		assert_true(screen_320.encloses(dealer_ic.get_global_rect()), "d4_cards_dealer_inside_320x180")
+		assert_true(screen_320.encloses(pot_box.get_global_rect()), "d4_cards_pot_inside_320x180")
+		vp_c.free()
+		await process_frame
+		gs.set("current_country_code", "TR")
+
+	# 25c. Kartli Antrenman: nadirlik cerceveleri (epic/legendary + _plus) + kart FX
+	var deck_script: Script = load("res://scripts/minigames/training_deck_scene.gd") as Script
+	assert_true(deck_script != null, "d4_training_deck_script_loaded")
+	var deck_json: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/json/training_deck.json"))
+	assert_true(deck_json is Dictionary, "d4_training_deck_json_parsed")
+	var epic_count: int = 0
+	var legendary_count: int = 0
+	if deck_json is Dictionary:
+		for c_v in ((deck_json as Dictionary).get("cards", []) as Array):
+			if not (c_v is Dictionary):
+				continue
+			var card: Dictionary = c_v as Dictionary
+			var rar: String = str(deck_script.call("resolve_card_rarity", card))
+			if rar == "epic":
+				epic_count += 1
+			elif rar == "legendary":
+				legendary_count += 1
+			var fp_base: String = str(deck_script.call("resolve_card_frame_path", card, false))
+			var fp_plus: String = str(deck_script.call("resolve_card_frame_path", card, true))
+			assert_true(fp_base.contains("card_ui/frames/") and ResourceLoader.exists(fp_base), "d4_deck_frame_exists:" + str(card.get("id", "")))
+			assert_true(fp_plus.contains("_plus.png") and ResourceLoader.exists(fp_plus), "d4_deck_frame_plus_exists:" + str(card.get("id", "")))
+	assert_true(epic_count >= 3, "d4_deck_has_epic_cards:%d" % epic_count)
+	assert_true(legendary_count >= 3, "d4_deck_has_legendary_cards:%d" % legendary_count)
+
+	var deck_scene: PackedScene = load("res://scenes/minigames/training_deck_scene.tscn") as PackedScene
+	if deck_scene != null:
+		gs.set("training_deck_mode", &"team")
+		var vp_d := SubViewport.new()
+		vp_d.size = Vector2i(320, 180)
+		root.add_child(vp_d)
+		var td_inst: Control = deck_scene.instantiate() as Control
+		vp_d.add_child(td_inst)
+		await process_frame
+		await process_frame
+		await process_frame
+		var fx_ov: TextureRect = td_inst.find_child("CardFxOverlay", true, false) as TextureRect
+		var f_rect: TextureRect = td_inst.get("frame_card_rect") as TextureRect
+		var c_panel: Control = td_inst.get("card_panel") as Control
+		assert_true(fx_ov != null, "d4_deck_fx_overlay_exists")
+		assert_true(f_rect != null and f_rect.texture != null and f_rect.texture.resource_path.contains("card_ui/frames/"), "d4_deck_uses_rarity_frame")
+		td_inst.call("_play_card_fx", &"play", Color.WHITE)
+		assert_true(fx_ov.visible and fx_ov.texture != null and fx_ov.texture.resource_path.contains("card_play_01.png"), "d4_deck_play_fx_activates")
+		td_inst.call("_play_card_fx", &"exhaust", Color.WHITE)
+		assert_true(fx_ov.visible and fx_ov.texture != null and fx_ov.texture.resource_path.contains("card_exhaust_01.png"), "d4_deck_exhaust_fx_activates")
+		td_inst.call("_process", 0.50)
+		assert_true(not fx_ov.visible, "d4_deck_fx_completes_cleanly")
+		assert_true(Rect2(Vector2.ZERO, Vector2(320.0, 180.0)).encloses(c_panel.get_global_rect()), "d4_deck_panel_inside_320x180")
+		vp_d.free()
+		await process_frame
+
+	# 25d. Harita / Gorev Gunlugu / Ayarlar basliklarina Cozy UI ikonlari (320x180 sifir tasma)
+	var vp_ui := SubViewport.new()
+	vp_ui.size = Vector2i(320, 180)
+	root.add_child(vp_ui)
+	var map_script: Script = load("res://scripts/ui/town_map_modal.gd") as Script
+	var journal_script: Script = load("res://scripts/ui/quest_journal_modal.gd") as Script
+	var map_m: Control = map_script.new() as Control
+	var jrn_m: Control = journal_script.new() as Control
+	vp_ui.add_child(map_m)
+	vp_ui.add_child(jrn_m)
+	map_m.call("open_map", &"square", Vector2.ZERO, &"")
+	jrn_m.call("open_journal", &"daily")
+	await process_frame
+	await process_frame
+	var map_ic: TextureRect = map_m.find_child("HeaderIcon", true, false) as TextureRect
+	var jrn_ic: TextureRect = jrn_m.find_child("HeaderIcon", true, false) as TextureRect
+	var map_card: Control = map_m.get("_card") as Control
+	var jrn_card: Control = jrn_m.get("_card") as Control
+	var scr320 := Rect2(Vector2.ZERO, Vector2(320.0, 180.0))
+	assert_true(map_ic != null and map_ic.texture != null and map_ic.texture.resource_path.ends_with("ui_cozy/map.png"), "d4_map_cozy_icon")
+	assert_true(jrn_ic != null and jrn_ic.texture != null and jrn_ic.texture.resource_path.ends_with("ui_cozy/journal.png"), "d4_journal_cozy_icon")
+	assert_true(map_card != null and scr320.encloses(map_card.get_global_rect()), "d4_map_card_inside_320x180")
+	assert_true(jrn_card != null and scr320.encloses(jrn_card.get_global_rect()), "d4_journal_card_inside_320x180")
+	vp_ui.free()
+	await process_frame
+
+	sm.call("open_settings_only")
+	await process_frame
+	await process_frame
+	var sm_bd: Control = sm.call("get_overlay_root") as Control
+	var sm_card: Control = sm_bd.find_child("SettingsCard", true, false) as Control if sm_bd != null else null
+	var sm_ic: TextureRect = sm_card.find_child("SettingsHeaderIcon", true, false) as TextureRect if sm_card != null else null
+	var sm_snd_ic: TextureRect = sm_card.find_child("AudioHeaderIcon", true, false) as TextureRect if sm_card != null else null
+	assert_true(sm_ic != null and sm_ic.texture != null and sm_ic.texture.resource_path.ends_with("ui_cozy/settings.png"), "d4_settings_cozy_icon")
+	assert_true(sm_snd_ic != null and sm_snd_ic.texture != null and sm_snd_ic.texture.resource_path.ends_with("ui_cozy/sound.png"), "d4_settings_sound_cozy_icon")
+	if sm_card != null:
+		assert_true(scr320.encloses(sm_card.get_global_rect()), "d4_settings_card_inside_320x180")
+		for bname in ["SettingsResetBtn", "SettingsBackBtn"]:
+			var b_c: Control = sm_card.find_child(bname, true, false) as Control
+			assert_true(b_c != null and scr320.encloses(b_c.get_global_rect()), "d4_settings_btn_inside_320x180:" + bname)
+	sm.call("close_menu")
+
+	# 25e. 2D Mac Pixel VFX: sut/gol/yagmur (shockwave/sparkle/splash)
+	var md_script: Script = load("res://scripts/match/match_director.gd") as Script
+	assert_true(md_script != null, "d4_match_director_script_loaded")
+	var w_fire: String = str(md_script.call("pick_shot_vfx_path", &"shot", 0.85, 0.0, false))
+	var w_volley: String = str(md_script.call("pick_shot_vfx_path", &"volley", 0.45, 0.0, false))
+	var w_steel: String = str(md_script.call("pick_shot_vfx_path", &"shot", 0.55, 0.45, false))
+	var w_sand: String = str(md_script.call("pick_shot_vfx_path", &"shot", 0.50, 0.0, false))
+	assert_true(w_fire.ends_with("shockwave_fire.png") and ResourceLoader.exists(w_fire), "d4_vfx_power_shot_fire")
+	assert_true(w_volley.ends_with("shockwave_fire.png"), "d4_vfx_volley_fire")
+	assert_true(w_steel.ends_with("shockwave_steel.png") and ResourceLoader.exists(w_steel), "d4_vfx_curve_shot_steel")
+	assert_true(w_sand.ends_with("shockwave_sand.png") and ResourceLoader.exists(w_sand), "d4_vfx_std_shot_sand")
+	for vp_path in [
+		"res://assets/sprites/vfx/sparkle_holy.png",
+		"res://assets/sprites/vfx/sparkle_steel.png",
+		"res://assets/sprites/vfx/splash_ice.png",
+		"res://assets/sprites/vfx/splash_nature.png"
+	]:
+		assert_true(ResourceLoader.exists(vp_path), "d4_vfx_asset_exists:" + vp_path.get_file())
+
+	var match_scene: PackedScene = load("res://scenes/match/match_prototype.tscn") as PackedScene
+	assert_true(match_scene != null, "d4_match_scene_loaded")
+	if match_scene != null:
+		gs.call("add_flag", "match_tutorial_seen")
+		var m_inst: Node = match_scene.instantiate()
+		root.add_child(m_inst)
+		await process_frame
+		await process_frame
+		m_inst.call("set_match_rainy", true)
+		var ball_n: Node2D = m_inst.get("ball") as Node2D
+		var pw: Node2D = m_inst.get("pitch_world") as Node2D
+		assert_eq(bool(ball_n.get("is_wet_pitch")), true, "d4_match_rainy_sets_ball_wet")
+		var vfx_before: int = 0
+		for ch in pw.get_children():
+			if ch is PixelVFX:
+				vfx_before += 1
+		# Islak zeminde top sut + sekme + gol VFX testi
+		m_inst.call("_on_player_action_executed", &"shot", Vector2.RIGHT, 0.88, 0.40, null)
+		ball_n.set("height_z", 0.5)
+		ball_n.set("vel_z", -60.0)
+		ball_n.call("_physics_process", 0.05)
+		m_inst.set("current_state", 1)
+		m_inst.set("_scenario_goal_scored", false)
+		m_inst.set("_scenario_outcome_locked", false)
+		m_inst.call("_on_goal_entered", ball_n, 0)
+		var spawned_sheets: PackedStringArray = PackedStringArray()
+		for ch in pw.get_children():
+			if ch is PixelVFX:
+				var spr: Sprite2D = ch.get("_sprite") as Sprite2D
+				if spr != null and spr.texture != null:
+					spawned_sheets.append(spr.texture.resource_path.get_file())
+		assert_true(spawned_sheets.size() > vfx_before + 4, "d4_match_spawned_layered_vfx:%d" % spawned_sheets.size())
+		assert_true("shockwave_fire.png" in spawned_sheets, "d4_match_vfx_has_shockwave_fire")
+		assert_true("sparkle_steel.png" in spawned_sheets, "d4_match_vfx_has_sparkle_steel")
+		assert_true("sparkle_holy.png" in spawned_sheets, "d4_match_vfx_has_sparkle_holy")
+		assert_true("splash_ice.png" in spawned_sheets, "d4_match_vfx_has_splash_ice")
+		assert_true("splash_nature.png" in spawned_sheets, "d4_match_vfx_has_splash_nature")
+		m_inst.queue_free()
+		await process_frame
+		await process_frame
+
+	Engine.time_scale = 1.0
+	gs.set("suppress_disk_save", false)
+	return true
+
+# ==============================================================================
+# 27. Faz 2.3 — Ikili-Ozellik Yan Hikaye #5: "Kayip Prim ve Spor Araba"
+# ==============================================================================
+func test_phase2_quest_kayip_prim_spor_araba() -> bool:
+	var gs: Node = root.get_node_or_null("GameState")
+	var udb: Node = root.get_node_or_null("UniverseDB")
+	var qd: Node = root.get_node_or_null("QuestDirector")
+	var cd: Node = root.get_node_or_null("CutsceneDirector")
+	assert_true(gs != null and udb != null and qd != null and cd != null, "kp_autoloads_present")
+	if gs == null or udb == null or qd == null or cd == null:
+		return false
+
+	gs.set("suppress_disk_save", true)
+
+	# 27a. JSON yukleme, dual-trait binding, marker, mood, ekonomi (<= 180 TL) & spoiler kontrolu
+	var defs: Dictionary = qd.get("quest_definitions") as Dictionary
+	assert_true(defs.has("sq_kayip_prim_spor_araba_01"), "kp_quest_json_loaded")
+	var qd_def: Dictionary = defs.get("sq_kayip_prim_spor_araba_01", {}) as Dictionary
+	var bindings: Array = udb.call("get_dual_trait_quest_bindings") as Array
+	var found_binding: Dictionary = {}
+	for b_v in bindings:
+		if b_v is Dictionary and str((b_v as Dictionary).get("quest_id", "")) == "sq_kayip_prim_spor_araba_01":
+			found_binding = b_v as Dictionary
+			break
+	assert_true(not found_binding.is_empty(), "kp_registered_in_dual_trait_bindings")
+	assert_eq(str(found_binding.get("role", "")), "chairman", "kp_binding_role_chairman")
+	assert_eq(str(found_binding.get("npc_id", "")), "chairman_main", "kp_binding_npc_id_chairman_main")
+
+	var markers_by_loc: Dictionary = {}
+	var club_sc: PackedScene = load("res://scenes/world/interiors/clubhouse.tscn") as PackedScene
+	var club_m: Dictionary = {}
+	if club_sc != null:
+		var c_inst: Node = club_sc.instantiate()
+		var cm_root: Node = c_inst.get_node_or_null("Markers")
+		if cm_root != null:
+			for ch in cm_root.get_children():
+				club_m[ch.name] = true
+		c_inst.free()
+	markers_by_loc["clubhouse"] = club_m
+	markers_by_loc["cafe_back_alley"] = {
+		"alley_wife": true, "alley_entry": true, "alley_player": true,
+		"alley_corner": true, "alley_far_away": true, "alley_stealth_peek": true,
+		"alley_lover_spawn": true, "alley_lover": true, "alley_cam": true
+	}
+	markers_by_loc["training_ground_exit"] = {
+		"uk_p_warm": true, "uk_eng1": true, "uk_eng2": true, "uk_eng3": true, "uk_eng4": true,
+		"uk_pitch_cam": true, "by_chair_spot": true, "by_chair_exit": true,
+		"by_capt_pitch": true, "by_coach_pitch": true, "train_mate_start": true
+	}
+
+	var valid_moods: Dictionary = {
+		"mutlu": true, "neseli": true, "kizgin": true, "uzgun": true,
+		"saskin": true, "dusunuyor": true, "sakin": true, "utangac": true,
+		"yorgun": true, "ciddi": true, "soguk": true, "kibirli": true
+	}
+	var nodes_map: Dictionary = qd_def.get("nodes", {}) as Dictionary
+	var ev_map: Dictionary = qd_def.get("scheduled_events", {}) as Dictionary
+	assert_true(nodes_map.has(str(qd_def.get("start_node", ""))), "kp_start_node_exists")
+	var spoiler_tokens: PackedStringArray = PackedStringArray(["+150", "+95", "-25", "-18", "Samimiyet", "Guven", "Medya", "Taraftar", "Stres"])
+	for nid_v in nodes_map.keys():
+		var nid: String = str(nid_v)
+		var nd: Dictionary = nodes_map[nid_v] as Dictionary
+		var loc: String = str(nd.get("location", ""))
+		var eff: Dictionary = nd.get("effects", {}) as Dictionary
+		var choices: Array = nd.get("choices", []) as Array
+		var has_exit: bool = bool(nd.get("is_ending", false)) or not choices.is_empty() or nd.get("next", null) != null or eff.has("unlock_trigger")
+		assert_true(has_exit, "kp_node_not_dead_end:%s" % nid)
+
+		if eff.has("cash_delta"):
+			assert_true(int(eff["cash_delta"]) <= 180, "kp_node_cash_below_rent:%s:%d" % [nid, int(eff["cash_delta"])])
+		if eff.has("unlock_trigger") and eff["unlock_trigger"] is Dictionary:
+			assert_true(nodes_map.has(str((eff["unlock_trigger"] as Dictionary).get("node_id", ""))), "kp_unlock_target_exists:%s" % nid)
+		if eff.has("schedule_event") and eff["schedule_event"] is Dictionary:
+			assert_true(ev_map.has(str((eff["schedule_event"] as Dictionary).get("event_id", ""))), "kp_sched_event_exists:%s" % nid)
+
+		for ch_v in choices:
+			if ch_v is Dictionary:
+				var ch_d: Dictionary = ch_v as Dictionary
+				assert_true(nodes_map.has(str(ch_d.get("next", ""))), "kp_choice_target_exists:%s" % nid)
+				var ch_lbl: String = str(ch_d.get("label", ""))
+				for tok in spoiler_tokens:
+					assert_true(not ch_lbl.contains(tok), "kp_choice_no_spoiler:%s:%s" % [nid, tok])
+				var ch_eff: Dictionary = ch_d.get("effects", {}) as Dictionary
+				if ch_eff.has("cash_delta"):
+					assert_true(int(ch_eff["cash_delta"]) <= 180, "kp_choice_cash_below_rent:%s:%d" % [nid, int(ch_eff["cash_delta"])])
+				if ch_eff.has("unlock_trigger") and ch_eff["unlock_trigger"] is Dictionary:
+					assert_true(nodes_map.has(str((ch_eff["unlock_trigger"] as Dictionary).get("node_id", ""))), "kp_choice_unlock_target:%s" % nid)
+				if ch_eff.has("schedule_event") and ch_eff["schedule_event"] is Dictionary:
+					assert_true(ev_map.has(str((ch_eff["schedule_event"] as Dictionary).get("event_id", ""))), "kp_choice_sched_exists:%s" % nid)
+
+		var valid_m: Dictionary = markers_by_loc.get(loc, {}) as Dictionary
+		for st_v in (nd.get("sequence", []) as Array):
+			if st_v is Dictionary:
+				var st: Dictionary = st_v as Dictionary
+				var op: String = str(st.get("op", ""))
+				if op in ["place", "spawn", "spawn_prop"] and st.has("at"):
+					assert_true(valid_m.has(str(st["at"])), "kp_marker_at_exists:%s:%s" % [nid, str(st["at"])])
+				elif op in ["walk", "run", "camera"] and st.has("to"):
+					assert_true(valid_m.has(str(st["to"])), "kp_marker_to_exists:%s:%s" % [nid, str(st["to"])])
+				if op == "spawn_prop":
+					assert_true(ResourceLoader.exists(str(st.get("tex", ""))), "kp_prop_tex_exists:%s" % str(st.get("tex", "")))
+				if op == "say":
+					var m_str: String = str(st.get("mood", ""))
+					assert_true(valid_moods.has(m_str), "kp_valid_mood:%s:%s" % [nid, m_str])
+
+	# 27b. CutsceneDirector gecici prop spawn & otomatik temizlik dogrulamasi
+	var tmp_root := Node2D.new()
+	root.add_child(tmp_root)
+	cd.set("_active_ctx", { "actors_root": tmp_root, "anchors": { "alley_lover": Vector2(-228.0, -36.0) } })
+	cd.call("_spawn_cutscene_prop", {
+		"id": "sports_car",
+		"tex": "res://assets/sprites/props/car_red_right.png",
+		"at": "alley_lover",
+		"offset": [6.0, -10.0]
+	})
+	var active_p: Dictionary = cd.get("_active_props") as Dictionary
+	assert_true(active_p.has("sports_car"), "kp_cutscene_prop_spawned")
+	assert_eq(tmp_root.get_child_count(), 1, "kp_cutscene_prop_added_to_root")
+	cd.call("_clear_active_props")
+	await process_frame
+	assert_eq((cd.get("_active_props") as Dictionary).size(), 0, "kp_cutscene_prop_cleared")
+	assert_eq(tmp_root.get_child_count(), 0, "kp_cutscene_prop_freed_cleanly")
+	cd.set("_active_ctx", {})
+	tmp_root.queue_free()
+	await process_frame
+
+	# 27c. UniverseDB primary_cat (Spor Arabalar · Makyavelist) + kayit/yukleme geriye uyumluluk
+	gs.call("start_new_career", "Prim Badge", FootballerStats.Position.CAM)
+	var single_bind: Array[Dictionary] = [found_binding]
+	udb.call("ensure_guaranteed_dual_trait_coverage", null, single_bind)
+	var ch_b: NPCProfile = udb.call("find_npc_by_id", &"chairman_main") as NPCProfile
+	assert_true(ch_b != null, "kp_chairman_exists")
+	assert_eq(ch_b.interest, &"cars", "kp_chairman_gets_cars")
+	assert_eq(ch_b.philosophy, &"machiavellian", "kp_chairman_gets_machiavellian")
+	var b0: Dictionary = udb.call("get_npc_trait_badge_info", ch_b) as Dictionary
+	assert_eq(str(b0.get("primary_category", "")), "interest", "kp_badge_primary_is_interest")
+	assert_eq(str(b0.get("secondary_category", "")), "philosophy", "kp_badge_secondary_is_philosophy")
+	assert_eq(str(b0.get("summary_text", "")), "??? · ???", "kp_badge_stage0_masked")
+	udb.call("record_npc_interaction", &"chairman_main", 1)
+	var b1: Dictionary = udb.call("get_npc_trait_badge_info", ch_b) as Dictionary
+	assert_eq(str(b1.get("summary_text", "")), "Spor Arabalar · ???", "kp_badge_stage1_cars")
+	udb.call("record_npc_interaction", &"chairman_main", 1)
+	var b2: Dictionary = udb.call("get_npc_trait_badge_info", ch_b) as Dictionary
+	assert_eq(str(b2.get("summary_text", "")), "Spor Arabalar · Makyavelist", "kp_badge_stage2_cars_machiavellian")
+
+	var saved_udb: Dictionary = udb.call("to_save_dict") as Dictionary
+	udb.call("from_save_dict", saved_udb, "TR")
+	var ch_b_restored: NPCProfile = udb.call("find_npc_by_id", &"chairman_main") as NPCProfile
+	var b2_restored: Dictionary = udb.call("get_npc_trait_badge_info", ch_b_restored) as Dictionary
+	assert_eq(str(b2_restored.get("summary_text", "")), "Spor Arabalar · Makyavelist", "kp_badge_persists_after_save_load")
+
+	# Eski kayit (primary_cat anahtari olmayan) guvenli fallback kontrolu
+	var legacy_udb: Dictionary = saved_udb.duplicate(true)
+	var legacy_prog: Dictionary = legacy_udb.get("npc_trait_progress", {}) as Dictionary
+	if legacy_prog.has("chairman_main") and legacy_prog["chairman_main"] is Dictionary:
+		(legacy_prog["chairman_main"] as Dictionary).erase("primary_cat")
+	udb.call("from_save_dict", legacy_udb, "TR")
+	var ch_leg: NPCProfile = udb.call("find_npc_by_id", &"chairman_main") as NPCProfile
+	var b_leg: Dictionary = udb.call("get_npc_trait_badge_info", ch_leg) as Dictionary
+	assert_eq(str(b_leg.get("primary_category", "")), "temperament", "kp_legacy_save_primary_fallback_temperament")
+
+	# 27d. Etiket, Hafta 3 ve 18:00 arka sokak kapilari + 3 tam dal (A, B, C)
+	gs.call("start_new_career", "Prim Gate", FootballerStats.Position.CAM)
+	qd.call("reset_all")
+	var ch_g: NPCProfile = udb.call("find_npc_by_id", &"chairman_main") as NPCProfile
+	ch_g.interest = &"money"
+	ch_g.philosophy = &"stoic"
+	gs.set("weeks_at_club", 3)
+	gs.set("total_days", 16)
+	gs.set("last_quest_started_day", -10)
+	assert_eq(bool(qd.call("has_available_trigger_at", "clubhouse")), false, "kp_blocked_without_traits")
+	ch_g.interest = &"cars"
+	ch_g.philosophy = &"machiavellian"
+	gs.set("weeks_at_club", 2)
+	assert_eq(bool(qd.call("has_available_trigger_at", "clubhouse")), false, "kp_blocked_week_2")
+	gs.set("weeks_at_club", 3)
+	assert_eq(bool(qd.call("has_available_trigger_at", "clubhouse")), true, "kp_ready_week_3_at_clubhouse")
+
+	for branch_idx in range(3):
+		var b_tag: String = ["A_hush", "B_stand_up", "C_leak"][branch_idx]
+		gs.call("start_new_career", "Prim " + b_tag, FootballerStats.Position.ST)
+		qd.call("reset_all")
+		var ch_n: NPCProfile = udb.call("find_npc_by_id", &"chairman_main") as NPCProfile
+		ch_n.interest = &"cars"
+		ch_n.philosophy = &"machiavellian"
+		gs.set("weeks_at_club", 3)
+		gs.set("total_days", 16)
+		gs.set("last_quest_started_day", -10)
+		gs.set("current_time_minutes", 14 * 60)
+
+		# Perde 1: Kulup binasi
+		var p1: Dictionary = qd.call("check_location_trigger", "clubhouse", false) as Dictionary
+		assert_eq(str(p1.get("quest_id", "")), "sq_kayip_prim_spor_araba_01", "kp_%s_act1_qid" % b_tag)
+		assert_eq(str(p1.get("node_id", "")), "act1_clubhouse_sugar", "kp_%s_act1_node" % b_tag)
+		qd.call("apply_node_or_choice_effects", "sq_kayip_prim_spor_araba_01", p1.get("effects", {}))
+		assert_true(bool(gs.call("has_flag", "kp_act1_done")), "kp_%s_act1_flag" % b_tag)
+
+		# Perde 2: 14:00'te kilitli, 19:30'da acik (cafe_back_alley)
+		assert_eq(bool(qd.call("has_available_trigger_at", "cafe_back_alley")), false, "kp_%s_alley_blocked_daytime" % b_tag)
+		gs.set("current_time_minutes", 19 * 60 + 30)
+		assert_eq(bool(qd.call("has_available_trigger_at", "cafe_back_alley")), true, "kp_%s_alley_ready_evening" % b_tag)
+
+		var p2: Dictionary = qd.call("check_location_trigger", "cafe_back_alley", false) as Dictionary
+		assert_eq(str(p2.get("node_id", "")), "act2_alley_red_handed", "kp_%s_act2_node" % b_tag)
+		var chs2: Array = p2.get("choices", []) as Array
+		assert_eq(chs2.size(), 3, "kp_%s_act2_has_3_choices" % b_tag)
+
+		var cash_before: int = int(gs.get("cash"))
+		var ch_aff_before: float = ch_n.affection
+		var trust_before: int = int(udb.call("get_average_team_pitch_trust"))
+		var morale_before: float = float(gs.get("locker_room_morale"))
+		var stress_before: float = float(gs.get("stress"))
+		var media_before: float = float(gs.get("media_reputation"))
+		var fan_before: float = float(gs.get("fan_reputation"))
+
+		var picked: Dictionary = chs2[branch_idx] as Dictionary
+		qd.call("apply_node_or_choice_effects", "sq_kayip_prim_spor_araba_01", picked.get("effects", {}))
+		var p2_ack: Dictionary = qd.call("get_next_node_packet", "sq_kayip_prim_spor_araba_01", str(picked.get("next", ""))) as Dictionary
+		assert_true(not p2_ack.is_empty(), "kp_%s_act2_ack_exists" % b_tag)
+		qd.call("apply_node_or_choice_effects", "sq_kayip_prim_spor_araba_01", p2_ack.get("effects", {}))
+
+		if branch_idx == 2:
+			qd.call("_on_day_advanced", 17, 3, 3)
+			var saw_news: bool = false
+			for nv in (gs.get("pc_news") as Array):
+				if nv is Dictionary and str((nv as Dictionary).get("headline", "")).contains("KIRMIZI KUPA"):
+					saw_news = true
+			assert_true(saw_news, "kp_C_delivers_press_scandal_news")
+
+		# Perde 3: 2 gun sonra training_ground_exit
+		gs.set("total_days", 18)
+		var p3: Dictionary = qd.call("check_location_trigger", "training_ground_exit", false) as Dictionary
+		assert_eq(bool(p3.get("is_ending", false)), true, "kp_%s_act3_is_ending" % b_tag)
+		qd.call("apply_node_or_choice_effects", "sq_kayip_prim_spor_araba_01", p3.get("effects", {}))
+
+		if branch_idx == 0:
+			assert_eq(str(p3.get("node_id", "")), "act3a_wax_bib_exposed", "kp_A_act3_node")
+			assert_eq(int(gs.get("cash")), cash_before + 150, "kp_A_cash_150")
+			assert_true(ch_n.affection > ch_aff_before, "kp_A_chairman_aff_up")
+			assert_true(int(udb.call("get_average_team_pitch_trust")) < trust_before, "kp_A_team_trust_down")
+			assert_true(float(gs.get("locker_room_morale")) < morale_before, "kp_A_morale_down")
+			assert_true(float(gs.get("stress")) > stress_before, "kp_A_stress_up")
+			assert_true(bool(gs.call("has_flag", "car_bonus_chairman_favor")), "kp_A_favor_flag")
+			qd.call("_on_day_advanced", 21, 4, 0)
+			var saw_msg: bool = false
+			for mv in (gs.get("pc_messages") as Array):
+				if mv is Dictionary and str((mv as Dictionary).get("title", "")).contains("Iki kup seker"):
+					saw_msg = true
+			assert_true(saw_msg, "kp_A_delivers_gossip_message_after_3_days")
+		elif branch_idx == 1:
+			assert_eq(str(p3.get("node_id", "")), "act3b_deducted_bonus", "kp_B_act3_node")
+			assert_eq(int(gs.get("cash")), cash_before + 95, "kp_B_cash_95")
+			assert_true(ch_n.affection < ch_aff_before, "kp_B_chairman_aff_down")
+			assert_true(int(udb.call("get_average_team_pitch_trust")) > trust_before, "kp_B_team_trust_up")
+			assert_true(float(gs.get("locker_room_morale")) > morale_before, "kp_B_morale_up")
+			assert_true(float(gs.get("stress")) < stress_before, "kp_B_stress_down")
+			assert_true(bool(gs.call("has_flag", "car_bonus_defied_chairman")), "kp_B_defied_flag")
+		else:
+			assert_eq(str(p3.get("node_id", "")), "act3c_mole_hunt", "kp_C_act3_node")
+			assert_eq(int(gs.get("cash")), cash_before + 95, "kp_C_cash_95")
+			assert_true(float(gs.get("media_reputation")) > media_before, "kp_C_media_up")
+			assert_true(float(gs.get("fan_reputation")) > fan_before, "kp_C_fan_up")
+			assert_true(float(gs.get("locker_room_morale")) < morale_before, "kp_C_morale_down")
+			assert_true(float(gs.get("stress")) > stress_before, "kp_C_stress_up")
+			var saw_sp: bool = false
+			for spv in (gs.get("pc_social_posts") as Array):
+				if spv is Dictionary and str((spv as Dictionary).get("tag", "")) == "#ArkaSokakCilasi":
+					saw_sp = true
+			assert_true(saw_sp, "kp_C_posts_arka_sokak_social")
+
+	# 27e. NegotiationModal sozlesme masasi hafizasi (car_bonus_chairman_favor vs car_bonus_defied_chairman)
+	var neg_sc: PackedScene = load("res://scenes/ui/negotiation_modal.tscn") as PackedScene
+	assert_true(neg_sc != null, "kp_negotiation_scene_loaded")
+	if neg_sc != null:
+		var neg_vp := SubViewport.new()
+		neg_vp.size = Vector2i(320, 180)
+		root.add_child(neg_vp)
+		var neg_m: Control = neg_sc.instantiate() as Control
+		neg_vp.add_child(neg_m)
+		await process_frame
+
+		gs.call("start_new_career", "Prim Neg", FootballerStats.Position.CAM)
+		neg_m.call("open_negotiation")
+		var base_pat: float = float(neg_m.get("_patience_mult"))
+
+		gs.call("add_flag", "car_bonus_chairman_favor")
+		neg_m.call("open_negotiation")
+		var fav_pat: float = float(neg_m.get("_patience_mult"))
+		var fav_speech: String = str((neg_m.get("speech_label") as Label).text)
+		assert_true(fav_pat > base_pat, "kp_neg_favor_increases_patience")
+		assert_true(fav_speech.contains("Arka sokaktaki"), "kp_neg_favor_speech_matches")
+
+		(gs.get("story_flags") as Dictionary).erase("car_bonus_chairman_favor")
+		gs.call("add_flag", "car_bonus_defied_chairman")
+		neg_m.call("open_negotiation")
+		var def_pat: float = float(neg_m.get("_patience_mult"))
+		var def_speech: String = str((neg_m.get("speech_label") as Label).text)
+		assert_true(def_pat < base_pat, "kp_neg_defied_decreases_patience")
+		assert_true(def_speech.contains("Prim meselesinde"), "kp_neg_defied_speech_matches")
+
+		neg_vp.free()
+		await process_frame
+
+	qd.call("reset_all")
+	gs.set("suppress_disk_save", false)
+	return true
+
+# ==============================================================================
+# 28. Faz 2.3 — Ikili-Ozellik Yan Hikaye #6: "Hayalet Transfer"
+# ==============================================================================
+func test_phase2_quest_hayalet_transfer() -> bool:
+	var gs: Node = root.get_node_or_null("GameState")
+	var udb: Node = root.get_node_or_null("UniverseDB")
+	var qd: Node = root.get_node_or_null("QuestDirector")
+	assert_true(gs != null and udb != null and qd != null, "ht_autoloads_present")
+	if gs == null or udb == null or qd == null:
+		return false
+
+	gs.set("suppress_disk_save", true)
+
+	# 28a. JSON, dual-trait binding, marker, mood, ekonomi (<= 180 TL), spoiler & cast cakisma kontrolu
+	var defs: Dictionary = qd.get("quest_definitions") as Dictionary
+	assert_true(defs.has("sq_hayalet_transfer_01"), "ht_quest_json_loaded")
+	var qd_def: Dictionary = defs.get("sq_hayalet_transfer_01", {}) as Dictionary
+	var cast_def: Dictionary = qd_def.get("cast", {}) as Dictionary
+	assert_true(not cast_def.has("striker"), "ht_cast_avoids_teammate_striker_collision")
+
+	var bindings: Array = udb.call("get_dual_trait_quest_bindings") as Array
+	var found_binding: Dictionary = {}
+	for b_v in bindings:
+		if b_v is Dictionary and str((b_v as Dictionary).get("quest_id", "")) == "sq_hayalet_transfer_01":
+			found_binding = b_v as Dictionary
+			break
+	assert_true(not found_binding.is_empty(), "ht_registered_in_dual_trait_bindings")
+	assert_eq(str(found_binding.get("role", "")), "teammate", "ht_binding_role_teammate")
+
+	var markers_by_loc: Dictionary = {}
+	for pair in [
+		{ "loc": "clubhouse", "path": "res://scenes/world/interiors/clubhouse.tscn" },
+		{ "loc": "corner_cafe", "path": "res://scenes/world/interiors/corner_cafe.tscn" }
+	]:
+		var mset: Dictionary = {}
+		var psc: PackedScene = load(str(pair["path"])) as PackedScene
+		if psc != null:
+			var inst: Node = psc.instantiate()
+			var mr: Node = inst.get_node_or_null("Markers")
+			if mr != null:
+				for ch in mr.get_children():
+					mset[ch.name] = true
+			inst.free()
+		markers_by_loc[str(pair["loc"])] = mset
+	markers_by_loc["training_ground_exit"] = {
+		"uk_p_warm": true, "uk_eng1": true, "uk_eng2": true, "uk_eng3": true, "uk_eng4": true,
+		"uk_pitch_cam": true, "by_coach_spot": true, "by_coach_pitch": true, "by_capt_pitch": true,
+		"train_mate_start": true, "train_player_catch": true, "train_bus_exit": true
+	}
+
+	var valid_moods: Dictionary = {
+		"mutlu": true, "neseli": true, "kizgin": true, "uzgun": true,
+		"saskin": true, "dusunuyor": true, "sakin": true, "utangac": true,
+		"yorgun": true, "ciddi": true, "soguk": true, "kibirli": true
+	}
+	var nodes_map: Dictionary = qd_def.get("nodes", {}) as Dictionary
+	var ev_map: Dictionary = qd_def.get("scheduled_events", {}) as Dictionary
+	assert_true(nodes_map.has(str(qd_def.get("start_node", ""))), "ht_start_node_exists")
+	var spoiler_tokens: PackedStringArray = PackedStringArray(["+150", "-12", "+18", "+25", "Samimiyet", "Hoca Uyumu", "Stres", "Blof Kalkani"])
+	for nid_v in nodes_map.keys():
+		var nid: String = str(nid_v)
+		var nd: Dictionary = nodes_map[nid_v] as Dictionary
+		var loc: String = str(nd.get("location", ""))
+		var eff: Dictionary = nd.get("effects", {}) as Dictionary
+		var choices: Array = nd.get("choices", []) as Array
+		var has_exit: bool = bool(nd.get("is_ending", false)) or not choices.is_empty() or nd.get("next", null) != null or eff.has("unlock_trigger")
+		assert_true(has_exit, "ht_node_not_dead_end:%s" % nid)
+
+		if eff.has("cash_delta"):
+			assert_true(int(eff["cash_delta"]) <= 180, "ht_node_cash_below_rent:%s:%d" % [nid, int(eff["cash_delta"])])
+		if eff.has("unlock_trigger") and eff["unlock_trigger"] is Dictionary:
+			assert_true(nodes_map.has(str((eff["unlock_trigger"] as Dictionary).get("node_id", ""))), "ht_unlock_target_exists:%s" % nid)
+		if eff.has("schedule_event") and eff["schedule_event"] is Dictionary:
+			assert_true(ev_map.has(str((eff["schedule_event"] as Dictionary).get("event_id", ""))), "ht_sched_event_exists:%s" % nid)
+
+		for ch_v in choices:
+			if ch_v is Dictionary:
+				var ch_d: Dictionary = ch_v as Dictionary
+				assert_true(nodes_map.has(str(ch_d.get("next", ""))), "ht_choice_target_exists:%s" % nid)
+				var ch_lbl: String = str(ch_d.get("label", ""))
+				for tok in spoiler_tokens:
+					assert_true(not ch_lbl.contains(tok), "ht_choice_no_spoiler:%s:%s" % [nid, tok])
+				var ch_eff: Dictionary = ch_d.get("effects", {}) as Dictionary
+				if ch_eff.has("cash_delta"):
+					assert_true(int(ch_eff["cash_delta"]) <= 180, "ht_choice_cash_below_rent:%s:%d" % [nid, int(ch_eff["cash_delta"])])
+
+		var valid_m: Dictionary = markers_by_loc.get(loc, {}) as Dictionary
+		for st_v in (nd.get("sequence", []) as Array):
+			if st_v is Dictionary:
+				var st: Dictionary = st_v as Dictionary
+				var op: String = str(st.get("op", ""))
+				if op in ["place", "spawn"] and st.has("at"):
+					assert_true(valid_m.has(str(st["at"])), "ht_marker_at_exists:%s:%s" % [nid, str(st["at"])])
+				elif op in ["walk", "run", "camera"] and st.has("to"):
+					assert_true(valid_m.has(str(st["to"])), "ht_marker_to_exists:%s:%s" % [nid, str(st["to"])])
+				if op == "say":
+					assert_true(valid_moods.has(str(st.get("mood", ""))), "ht_valid_mood:%s:%s" % [nid, str(st.get("mood", ""))])
+
+	# 28b. UniverseDB dinamik teammate cekilisi & "Neseli · Makyavelist" etiketi
+	gs.call("start_new_career", "Hayalet Badge", FootballerStats.Position.CAM)
+	var one_ht: Array[Dictionary] = [found_binding]
+	udb.call("ensure_guaranteed_dual_trait_coverage", null, one_ht)
+	var matched_mate: NPCProfile = null
+	for mid in [&"mate_nightlife", &"mate_striker", &"mate_mid"]:
+		var mp: NPCProfile = udb.call("find_npc_by_id", mid) as NPCProfile
+		if mp != null and mp.temperament == &"cheerful" and mp.philosophy == &"machiavellian":
+			matched_mate = mp
+			break
+	assert_true(matched_mate != null, "ht_guaranteed_coverage_assigns_teammate")
+	if matched_mate != null:
+		udb.call("record_npc_interaction", matched_mate.id, 2)
+		var badge: Dictionary = udb.call("get_npc_trait_badge_info", matched_mate) as Dictionary
+		assert_eq(str(badge.get("summary_text", "")), "Neseli · Makyavelist", "ht_badge_shows_cheerful_machiavellian")
+
+	# 28c. Etiket & Hafta 3 kapisi + 3 tam dal (A: Sahte Faul, B: Ispiyon, C: Blof Dersi)
+	gs.call("start_new_career", "Hayalet Gate", FootballerStats.Position.CAM)
+	qd.call("reset_all")
+	(qd.get("started_quests") as Dictionary)["main_act1_01"] = { "cast_vars": {}, "bound_npc_id": "", "finished": true }
+	for mid in [&"mate_nightlife", &"mate_striker", &"mate_mid"]:
+		var mp_g: NPCProfile = udb.call("find_npc_by_id", mid) as NPCProfile
+		if mp_g != null:
+			mp_g.temperament = &"calm"
+			mp_g.philosophy = &"loyal"
+	gs.set("weeks_at_club", 3)
+	gs.set("total_days", 16)
+	gs.set("last_quest_started_day", -10)
+	assert_eq(bool(qd.call("has_available_trigger_at", "training_ground_exit")), false, "ht_blocked_without_traits")
+	var m8_g: NPCProfile = udb.call("find_npc_by_id", &"mate_mid") as NPCProfile
+	m8_g.temperament = &"cheerful"
+	m8_g.philosophy = &"machiavellian"
+	gs.set("weeks_at_club", 2)
+	assert_eq(bool(qd.call("has_available_trigger_at", "training_ground_exit")), false, "ht_blocked_week_2")
+	gs.set("weeks_at_club", 3)
+	assert_eq(bool(qd.call("has_available_trigger_at", "training_ground_exit")), true, "ht_ready_week_3_at_training")
+
+	for branch_idx in range(3):
+		var b_tag: String = ["A_foul", "B_snitch", "C_bluff"][branch_idx]
+		gs.call("start_new_career", "Hayalet " + b_tag, FootballerStats.Position.ST)
+		qd.call("reset_all")
+		(qd.get("started_quests") as Dictionary)["main_act1_01"] = { "cast_vars": {}, "bound_npc_id": "", "finished": true }
+		for mid in [&"mate_nightlife", &"mate_striker", &"mate_mid"]:
+			var mp_c: NPCProfile = udb.call("find_npc_by_id", mid) as NPCProfile
+			if mp_c != null:
+				mp_c.temperament = &"calm"
+				mp_c.philosophy = &"loyal"
+		var mate: NPCProfile = udb.call("find_npc_by_id", &"mate_mid") as NPCProfile
+		mate.temperament = &"cheerful"
+		mate.philosophy = &"machiavellian"
+		var chair: NPCProfile = udb.call("find_npc_by_id", &"chairman_main") as NPCProfile
+		gs.set("weeks_at_club", 3)
+		gs.set("total_days", 16)
+		gs.set("last_quest_started_day", -10)
+
+		var p1: Dictionary = qd.call("check_location_trigger", "training_ground_exit", false) as Dictionary
+		assert_eq(str(p1.get("quest_id", "")), "sq_hayalet_transfer_01", "ht_%s_act1_qid" % b_tag)
+		assert_eq(str(p1.get("node_id", "")), "act1_pitch_hamstring", "ht_%s_act1_node" % b_tag)
+		var chs1: Array = p1.get("choices", []) as Array
+		assert_eq(chs1.size(), 3, "ht_%s_act1_has_3_choices" % b_tag)
+
+		var cash_0: int = int(gs.get("cash"))
+		var mt_0: float = float(gs.get("manager_trust"))
+		var mate_aff_0: float = mate.affection
+		var chair_aff_0: float = chair.affection
+		var trust_0: int = int(udb.call("get_average_team_pitch_trust"))
+		var morale_0: float = float(gs.get("locker_room_morale"))
+		var stress_0: float = float(gs.get("stress"))
+		var media_0: float = float(gs.get("media_reputation"))
+
+		var pick1: Dictionary = chs1[branch_idx] as Dictionary
+		qd.call("apply_node_or_choice_effects", "sq_hayalet_transfer_01", pick1.get("effects", {}))
+		var p1_ack: Dictionary = qd.call("get_next_node_packet", "sq_hayalet_transfer_01", str(pick1.get("next", ""))) as Dictionary
+		qd.call("apply_node_or_choice_effects", "sq_hayalet_transfer_01", p1_ack.get("effects", {}))
+
+		gs.set("total_days", 17)
+		if branch_idx == 0:
+			var p2a: Dictionary = qd.call("check_location_trigger", "training_ground_exit", false) as Dictionary
+			assert_eq(str(p2a.get("node_id", "")), "act2a_fake_foul_theatre", "ht_A_act2_node")
+			qd.call("apply_node_or_choice_effects", "sq_hayalet_transfer_01", p2a.get("effects", {}))
+			assert_eq(int(gs.get("cash")), cash_0 + 150, "ht_A_cash_150_below_rent")
+			assert_true(mate.affection > mate_aff_0, "ht_A_mate_aff_up")
+			assert_true(float(gs.get("manager_trust")) < mt_0, "ht_A_manager_trust_down")
+
+			gs.set("total_days", 20)
+			var p3a: Dictionary = qd.call("check_location_trigger", "corner_cafe", false) as Dictionary
+			assert_eq(str(p3a.get("node_id", "")), "act3a_cafe_acl_truth", "ht_A_act3_node")
+			assert_eq(bool(p3a.get("is_ending", false)), true, "ht_A_act3_is_ending")
+			qd.call("apply_node_or_choice_effects", "sq_hayalet_transfer_01", p3a.get("effects", {}))
+			assert_true(float(gs.get("stress")) > stress_0, "ht_A_stress_up")
+			qd.call("_on_day_advanced", 27, 4, 6)
+			var saw_tape_news: bool = false
+			for nv in (gs.get("pc_news") as Array):
+				if nv is Dictionary and str((nv as Dictionary).get("headline", "")).contains("480P KASET SKANDALI"):
+					saw_tape_news = true
+			assert_true(saw_tape_news, "ht_A_delivers_480p_scandal_news_after_7_days")
+			assert_true(float(gs.get("media_reputation")) < media_0, "ht_A_scandal_drops_media_rep")
+		elif branch_idx == 1:
+			var p2b: Dictionary = qd.call("check_location_trigger", "clubhouse", false) as Dictionary
+			assert_eq(str(p2b.get("node_id", "")), "act2b_clubhouse_snitch", "ht_B_act2_node")
+			qd.call("apply_node_or_choice_effects", "sq_hayalet_transfer_01", p2b.get("effects", {}))
+			assert_eq(int(gs.get("cash")), cash_0, "ht_B_cash_zero")
+			assert_true(float(gs.get("manager_trust")) > mt_0, "ht_B_manager_trust_up")
+			assert_true(chair.affection > chair_aff_0, "ht_B_chairman_aff_up")
+
+			gs.set("total_days", 19)
+			var p3b: Dictionary = qd.call("check_location_trigger", "training_ground_exit", false) as Dictionary
+			assert_eq(str(p3b.get("node_id", "")), "act3b_pitch_cold_shoulder", "ht_B_act3_node")
+			assert_eq(bool(p3b.get("is_ending", false)), true, "ht_B_act3_is_ending")
+			qd.call("apply_node_or_choice_effects", "sq_hayalet_transfer_01", p3b.get("effects", {}))
+			assert_true(int(udb.call("get_average_team_pitch_trust")) < trust_0, "ht_B_team_trust_down")
+			assert_true(float(gs.get("locker_room_morale")) < morale_0, "ht_B_morale_down")
+			assert_true(mate.affection < mate_aff_0, "ht_B_mate_aff_down")
+			var saw_ht_sp: bool = false
+			for spv in (gs.get("pc_social_posts") as Array):
+				if spv is Dictionary and str((spv as Dictionary).get("tag", "")) == "#HayaletTransfer":
+					saw_ht_sp = true
+			assert_true(saw_ht_sp, "ht_B_posts_hayalet_transfer_social")
+		else:
+			var p2c: Dictionary = qd.call("check_location_trigger", "corner_cafe", false) as Dictionary
+			assert_eq(str(p2c.get("node_id", "")), "act2c_cafe_bluff_lesson", "ht_C_act2_node")
+			qd.call("apply_node_or_choice_effects", "sq_hayalet_transfer_01", p2c.get("effects", {}))
+			assert_eq(int(gs.get("cash")), cash_0, "ht_C_cash_zero")
+			assert_true(bool(gs.call("has_flag", "ghost_transfer_bluff_ready")), "ht_C_grants_bluff_shield_flag")
+
+			gs.set("total_days", 20)
+			var p3c: Dictionary = qd.call("check_location_trigger", "training_ground_exit", false) as Dictionary
+			assert_eq(str(p3c.get("node_id", "")), "act3c_quiet_farewell", "ht_C_act3_node")
+			assert_eq(bool(p3c.get("is_ending", false)), true, "ht_C_act3_is_ending")
+			qd.call("apply_node_or_choice_effects", "sq_hayalet_transfer_01", p3c.get("effects", {}))
+			assert_true(float(gs.get("stress")) < stress_0, "ht_C_stress_down")
+			qd.call("_on_day_advanced", 25, 4, 4)
+			var saw_pc_msg: bool = false
+			for mv in (gs.get("pc_messages") as Array):
+				if mv is Dictionary and str((mv as Dictionary).get("title", "")).contains("Dort saniye"):
+					saw_pc_msg = true
+			assert_true(saw_pc_msg, "ht_C_delivers_bluff_postcard_after_5_days")
+
+	# 28d. NegotiationModal tek seferlik Blof Kalkani dogrulamasi (1. rette sabir=100, 2. rette sabir duser!)
+	var neg_sc: PackedScene = load("res://scenes/ui/negotiation_modal.tscn") as PackedScene
+	assert_true(neg_sc != null, "ht_negotiation_scene_loaded")
+	if neg_sc != null:
+		var neg_vp := SubViewport.new()
+		neg_vp.size = Vector2i(320, 180)
+		root.add_child(neg_vp)
+		var neg_m: Control = neg_sc.instantiate() as Control
+		neg_vp.add_child(neg_m)
+		await process_frame
+
+		gs.call("start_new_career", "Hayalet Bluff", FootballerStats.Position.CAM)
+		gs.call("add_flag", "ghost_transfer_bluff_ready")
+		neg_m.call("open_negotiation")
+		var t_lbl: Label = neg_m.get("tags_label") as Label
+		assert_true(t_lbl != null and t_lbl.text.contains("[BLOF HAZIR]"), "ht_neg_shows_bluff_ready_tag")
+
+		# 1. Asiri yuksek teklif -> Blof Kalkani devreye girer, sabir %100 korunur ve bayrak tuketilir
+		neg_m.set("_offer_wage", 4500)
+		neg_m.set("_offer_bonus", 2000)
+		neg_m.call("_on_submit_offer")
+		assert_eq(float(neg_m.get("_patience")), 100.0, "ht_neg_bluff_protects_patience_first_reject")
+		assert_true(str((neg_m.get("speech_label") as Label).text).contains("[BLOF KALKANI]"), "ht_neg_bluff_feedback_shown")
+		assert_eq(bool(gs.call("has_flag", "ghost_transfer_bluff_ready")), false, "ht_neg_bluff_consumed_once")
+		assert_eq(bool(gs.call("has_flag", "ghost_transfer_bluff_used")), true, "ht_neg_bluff_used_flag_set")
+		assert_true(not t_lbl.text.contains("[BLOF HAZIR]"), "ht_neg_tag_cleared_after_use")
+
+		# 2. Ayni asiri teklif tekrar -> artik kalkan yok, sabir normal sekilde dusmeli!
+		neg_m.call("_on_submit_offer")
+		assert_true(float(neg_m.get("_patience")) < 100.0, "ht_neg_second_reject_drains_patience")
+
+		neg_vp.free()
+		await process_frame
 
 	qd.call("reset_all")
 	gs.set("suppress_disk_save", false)

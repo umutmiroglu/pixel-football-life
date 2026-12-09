@@ -5,6 +5,7 @@ signal closed()
 
 const MAP_W: int = 258
 const MAP_H: int = 116
+const COZY_MAP_ICON_PATH: String = "res://assets/sprites/icons/ui_cozy/map.png"
 
 # 5 bölgenin kuşbakışı haritadaki piksel dikdörtgenleri (+ şekli: Üst=Kuzey Bulvarı/Emlak, Sol=Mahalle, Orta=Meydan, Sağ=Kulüp, Alt=Sahil)
 const ZONE_RECTS: Dictionary = {
@@ -53,11 +54,26 @@ func _build_ui() -> void:
 
 	# Üst Başlık
 	var hdr := HBoxContainer.new()
+	hdr.name = "HeaderRow"
 	hdr.add_theme_constant_override("separation", 4)
 	vbox.add_child(hdr)
 
+	if ResourceLoader.exists(COZY_MAP_ICON_PATH):
+		var map_ic := TextureRect.new()
+		map_ic.name = "HeaderIcon"
+		map_ic.texture = load(COZY_MAP_ICON_PATH) as Texture2D
+		map_ic.custom_minimum_size = Vector2(12.0, 12.0)
+		map_ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		map_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		map_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		map_ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		map_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hdr.add_child(map_ic)
+
 	_title_lbl = Label.new()
 	_title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_title_lbl.clip_text = true
+	_title_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_title_lbl.add_theme_font_size_override("font_size", 6)
 	_title_lbl.add_theme_color_override("font_color", PixelUITheme.INK_TITLE)
 	_title_lbl.text = "KUSBAKISI HARITA"

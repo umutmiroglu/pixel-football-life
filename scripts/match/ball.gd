@@ -51,9 +51,14 @@ var _boot_trail_tint: Color = Color(0.0, 0.0, 0.0, 0.0)
 
 const MAX_TRAIL_POINTS: int = 13
 const BALL_SPRITE_PATH: String = "res://assets/sprites/match/soccer_ball_spin.png"
+const VFX_WET_SPLASH: String = "res://assets/sprites/vfx/splash_ice.png"
+const VFX_TURF_SPLASH: String = "res://assets/sprites/vfx/splash_nature.png"
+const VFX_GROUND_DUST: String = "res://assets/sprites/vfx/dust_nature.png"
 
 var _ball_sprite: Sprite2D = null
 var _spin_frame_accum: float = 0.0
+var is_wet_pitch: bool = false
+var _wet_spray_cd: float = 0.0
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -158,6 +163,37 @@ func _create_motion_trail() -> void:
 func set_boot_trail_tint(col: Color) -> void:
 	_boot_trail_tint = col
 
+func set_wet_pitch(wet: bool) -> void:
+	is_wet_pitch = wet
+	_wet_spray_cd = 0.0
+
+func _spawn_ball_vfx(
+	sheet_path: String,
+	hframes: int,
+	fps: float,
+	sc: float,
+	tint: Color,
+	z_ord: int,
+	drift: Vector2 = Vector2.ZERO
+) -> PixelVFX:
+	var p_node: Node = get_parent()
+	if p_node == null or not is_instance_valid(p_node) or not is_visible_in_tree():
+		return null
+	var fx: PixelVFX = PixelVFX.spawn_one_shot(
+		p_node,
+		sheet_path,
+		hframes,
+		fps,
+		global_position,
+		Vector2(sc, sc),
+		tint,
+		z_ord,
+		drift
+	)
+	if fx != null:
+		fx.rotation = MatchCamera.active_camera_rotation
+	return fx
+
 func _clear_trail() -> void:
 	_trail_points.clear()
 	_trail_sample_accum = 0.0
@@ -235,6 +271,8 @@ func _physics_process(delta: float) -> void:
 
 	if _feint_push_timer > 0.0:
 		_feint_push_timer = maxf(_feint_push_timer - delta, 0.0)
+	if _wet_spray_cd > 0.0:
+		_wet_spray_cd = maxf(_wet_spray_cd - delta, 0.0)
 
 	if is_instance_valid(holder):
 		if not collision_shape.disabled:
@@ -260,6 +298,11 @@ func _physics_process(delta: float) -> void:
 			if absf(vel_z) > 26.0:
 				vel_z = -vel_z * ground_bounce_z
 				velocity *= 0.86
+				if is_wet_pitch:
+					_spawn_ball_vfx(VFX_WET_SPLASH, 8, 18.0, 0.58, Color(0.84, 0.96, 1.0, 0.88), 3)
+					_spawn_ball_vfx(VFX_TURF_SPLASH, 8, 16.0, 0.42, Color(0.76, 1.0, 0.82, 0.72), 2)
+				else:
+					_spawn_ball_vfx(VFX_GROUND_DUST, 6, 16.0, 0.36, Color(0.86, 0.96, 0.78, 0.65), 2)
 			else:
 				vel_z = 0.0
 
@@ -278,6 +321,10 @@ func _physics_process(delta: float) -> void:
 		spin = move_toward(spin, 0.0, spin_decay * delta)
 
 		_advance_ball_spin(delta, current_speed, spin)
+		if is_wet_pitch and height_z <= 1.0 and current_speed > 130.0 and _wet_spray_cd <= 0.0:
+			_wet_spray_cd = 0.095
+			var sp_sc: float = lerpf(0.32, 0.54, clampf((current_speed - 130.0) / 220.0, 0.0, 1.0))
+			_spawn_ball_vfx(VFX_WET_SPLASH, 8, 20.0, sp_sc, Color(0.84, 0.96, 1.0, 0.76), 2, -velocity.normalized() * 14.0)
 
 		var collision: KinematicCollision2D = move_and_collide(velocity * delta)
 		if collision != null:
@@ -474,6 +521,8 @@ func kick(
 	spin = curve_spin
 	height_z = 1.0 if loft_velocity_z > 0.0 else 0.0
 	vel_z = loft_velocity_z
+	if is_wet_pitch:
+		_spawn_ball_vfx(VFX_WET_SPLASH, 8, 18.0, 0.52, Color(0.86, 0.96, 1.0, 0.85), 3)
 	owner_changed.emit(null, prev_holder)
 	kicked.emit(kicker, dir_norm, launch_speed, curve_spin, kick_kind)
 

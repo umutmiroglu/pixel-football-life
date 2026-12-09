@@ -168,6 +168,9 @@ static func build_zone_spec(map_id: String, zone_id: StringName) -> Dictionary:
 		"fountain_pos": Vector2.ZERO,
 		"has_fountain": false,
 		"extra_props": [],
+		"traffic_lights": [],
+		"pigeons": [],
+		"water_ducks": [],
 		"trees": [],
 		"npcs": [],
 		"animals": [],
@@ -264,16 +267,27 @@ static func _fill_residential_spec(spec: Dictionary, _map_id: String, is_city: b
 		}
 	]
 
-	var props: Array[Dictionary] = []
+	var props: Array[Dictionary] = [
+		{ "tex": "res://assets/sprites/props/town_modern/bicycle_right.png", "pos": Vector2(16.0, -54.0), "col_size": Vector2(22.0, 8.0) },
+		{ "tex": "res://assets/sprites/props/town_modern/mailbox.png", "pos": Vector2(-84.0, -24.0) if is_city else Vector2(164.0, -24.0), "col_size": Vector2(8.0, 6.0) }
+	]
 	if is_city:
 		props.append({ "tex": "res://assets/sprites/props/phone_booth.png", "pos": Vector2(196.0, -64.0), "col_size": Vector2(12.0, 10.0) })
 		props.append({ "tex": "res://assets/sprites/props/taxi_right.png", "pos": Vector2(-114.0, 22.0), "col_size": Vector2(28.0, 12.0) })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/parking_meter.png", "pos": Vector2(8.0, -24.0), "col_size": Vector2(6.0, 5.0) })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/sign_road_parking.png", "pos": Vector2(66.0, -24.0), "col_size": Vector2(6.0, 5.0), "foot_col": true })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/recycling_bins.png", "pos": Vector2(152.0, -24.0), "col_size": Vector2(24.0, 9.0) })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/drain.png", "pos": Vector2(-144.0, -14.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/drain.png", "pos": Vector2(128.0, -14.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
 		spec["trees"] = [
 			Vector2(-240.0, -118.0), Vector2(228.0, -118.0),
 			Vector2(-96.0, 62.0), Vector2(96.0, 62.0)
 		]
 	else:
 		props.append({ "tex": "res://assets/sprites/props/bike_rack.png", "pos": Vector2(192.0, -64.0), "col_size": Vector2(18.0, 10.0) })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/bicycle_left.png", "pos": Vector2(-68.0, 42.0), "col_size": Vector2(22.0, 8.0) })
+		props.append({ "tex": "res://assets/sprites/pixel16/nature/flowers_patch_yellow.png", "pos": Vector2(-82.0, 48.0), "col_size": Vector2.ZERO, "z_index": -3, "no_shadow": true })
+		props.append({ "tex": "res://assets/sprites/pixel16/nature/flowers_patch_red.png", "pos": Vector2(82.0, 46.0), "col_size": Vector2.ZERO, "z_index": -3, "no_shadow": true })
 		spec["trees"] = [
 			Vector2(-240.0, -120.0), Vector2(-114.0, -126.0),
 			Vector2(30.0, -124.0), Vector2(224.0, -116.0),
@@ -385,8 +399,20 @@ static func _fill_north_avenue_spec(spec: Dictionary, _map_id: String, is_city: 
 	]
 
 	var props: Array[Dictionary] = [
-		{ "tex": "res://assets/sprites/props/bike_rack.png", "pos": Vector2(-98.0, -40.0), "col_size": Vector2(18.0, 10.0) }
+		{ "tex": "res://assets/sprites/props/bike_rack.png", "pos": Vector2(-98.0, -40.0), "col_size": Vector2(18.0, 10.0) },
+		{ "tex": "res://assets/sprites/props/town_modern/bicycle_left.png", "pos": Vector2(42.0, -56.0), "col_size": Vector2(22.0, 8.0) },
+		{ "tex": "res://assets/sprites/props/town_modern/mailbox.png", "pos": Vector2(-134.0, -24.0), "col_size": Vector2(8.0, 6.0) },
+		{ "tex": "res://assets/sprites/pixel16/market/pot_outdoor_blue.png", "pos": Vector2(-64.0, -44.0), "col_size": Vector2(8.0, 6.0) },
+		{ "tex": "res://assets/sprites/pixel16/market/pot_outdoor_orange.png", "pos": Vector2(94.0, -44.0), "col_size": Vector2(8.0, 6.0) }
 	]
+	if is_city:
+		props.append({ "tex": "res://assets/sprites/props/town_modern/parking_meter.png", "pos": Vector2(-72.0, -24.0), "col_size": Vector2(6.0, 5.0) })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/parking_meter.png", "pos": Vector2(84.0, -24.0), "col_size": Vector2(6.0, 5.0) })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/recycling_bins.png", "pos": Vector2(206.0, -24.0), "col_size": Vector2(24.0, 9.0) })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/bollard.png", "pos": Vector2(-54.0, 38.0), "col_size": Vector2(6.0, 5.0) })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/bollard.png", "pos": Vector2(54.0, 38.0), "col_size": Vector2(6.0, 5.0) })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/drain.png", "pos": Vector2(-152.0, -14.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+		props.append({ "tex": "res://assets/sprites/props/town_modern/drain.png", "pos": Vector2(112.0, -14.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
 	if not owns_villa:
 		props.append({ "tex": "res://assets/sprites/props/for_sale_sign.png", "pos": Vector2(214.0, -44.0), "col_size": Vector2(10.0, 8.0) })
 	spec["extra_props"] = props
@@ -484,6 +510,7 @@ static func _fill_square_spec(spec: Dictionary, map_id: String, is_city: bool, w
 		Vector2(-68.0, 96.0), Vector2(68.0, 96.0)
 	]
 	spec["extra_props"] = [
+		{ "tex": "res://assets/sprites/props/town_modern/newspaper_box.png", "pos": Vector2(-226.0, -8.0), "col_size": Vector2(10.0, 8.0) },
 		{ "tex": "res://assets/sprites/props/newspaper_box.png", "pos": Vector2(-144.0, -8.0), "col_size": Vector2(12.0, 12.0) },
 		{ "tex": "res://assets/sprites/props/shop_crates.png", "pos": Vector2(-126.0, -6.0), "col_size": Vector2(20.0, 14.0) },
 		{ "tex": "res://assets/sprites/props/bike_rack.png", "pos": Vector2(160.0, -6.0), "col_size": Vector2(18.0, 10.0) }
@@ -497,9 +524,33 @@ static func _fill_square_spec(spec: Dictionary, map_id: String, is_city: bool, w
 		}
 	]
 	if is_city:
-		(spec["extra_props"] as Array).append({ "tex": "res://assets/sprites/props/phone_booth.png", "pos": Vector2(54.0, -8.0), "col_size": Vector2(12.0, 10.0) })
+		var sq_props: Array = spec["extra_props"] as Array
+		sq_props.append({ "tex": "res://assets/sprites/props/phone_booth.png", "pos": Vector2(54.0, -8.0), "col_size": Vector2(12.0, 10.0) })
+		sq_props.append({ "tex": "res://assets/sprites/props/town_modern/parking_meter.png", "pos": Vector2(-114.0, 14.0), "col_size": Vector2(6.0, 5.0) })
+		sq_props.append({ "tex": "res://assets/sprites/props/town_modern/parking_meter.png", "pos": Vector2(140.0, 12.0), "col_size": Vector2(6.0, 5.0) })
+		sq_props.append({ "tex": "res://assets/sprites/props/town_modern/recycling_bins.png", "pos": Vector2(150.0, 102.0), "col_size": Vector2(24.0, 9.0) })
+		sq_props.append({ "tex": "res://assets/sprites/props/town_modern/sign_road_crossing.png", "pos": Vector2(36.0, -34.0), "col_size": Vector2(6.0, 5.0), "foot_col": true })
+		sq_props.append({ "tex": "res://assets/sprites/props/town_modern/drain.png", "pos": Vector2(-88.0, 34.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+		sq_props.append({ "tex": "res://assets/sprites/props/town_modern/drain.png", "pos": Vector2(92.0, 34.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
 		if map_id == "city_metropolis" or map_id == "city_industrial":
-			(spec["extra_props"] as Array).append({ "tex": "res://assets/sprites/props/taxi_right.png", "pos": Vector2(168.0, 56.0), "col_size": Vector2(28.0, 12.0) })
+			sq_props.append({ "tex": "res://assets/sprites/props/taxi_right.png", "pos": Vector2(168.0, 56.0), "col_size": Vector2(28.0, 12.0) })
+		spec["traffic_lights"] = [
+			{ "pos": Vector2(-36.0, -6.0), "phase": 0.0 },
+			{ "pos": Vector2(52.0, 102.0), "phase": 4.5 }
+		]
+	else:
+		var sq_town_props: Array = spec["extra_props"] as Array
+		sq_town_props.append({ "tex": "res://assets/sprites/pixel16/nature/flowers_patch_yellow.png", "pos": Vector2(-164.0, 134.0), "col_size": Vector2.ZERO, "z_index": -3, "no_shadow": true })
+		sq_town_props.append({ "tex": "res://assets/sprites/pixel16/nature/flowers_patch_pink.png", "pos": Vector2(146.0, 134.0), "col_size": Vector2.ZERO, "z_index": -3, "no_shadow": true })
+
+	var sq_pigeons: Array[Dictionary] = [
+		{ "pos": Vector2(-146.0, 108.0), "rad": 14.0, "facing_right": true },
+		{ "pos": Vector2(-134.0, 134.0), "rad": 14.0, "facing_right": false },
+		{ "pos": Vector2(-94.0, 132.0), "rad": 14.0, "facing_right": false }
+	]
+	if is_city:
+		sq_pigeons.append({ "pos": Vector2(94.0, 130.0), "rad": 14.0, "facing_right": true })
+	spec["pigeons"] = sq_pigeons
 
 	spec["trees"] = [
 		Vector2(-244.0, -96.0), Vector2(246.0, -96.0),
@@ -614,6 +665,23 @@ static func _fill_club_campus_spec(spec: Dictionary, _map_id: String, is_city: b
 		spec["decor_buildings"] = [
 			{ "tex": "res://assets/sprites/buildings/city_decor_concrete.png", "pos": Vector2(204.0, -56.0), "col_size": Vector2(88.0, 86.0) }
 		]
+	var cc_props: Array[Dictionary] = [
+		{ "tex": "res://assets/sprites/props/town_modern/road_barrier.png", "pos": Vector2(214.0, 42.0), "col_size": Vector2(26.0, 8.0) },
+		{ "tex": "res://assets/sprites/props/town_modern/traffic_cone.png", "pos": Vector2(196.0, 26.0), "col_size": Vector2(8.0, 6.0) },
+		{ "tex": "res://assets/sprites/props/town_modern/bicycle_right.png", "pos": Vector2(-4.0, -34.0), "col_size": Vector2(22.0, 8.0) },
+		{ "tex": "res://assets/sprites/pixel16/market/water_bucket.png", "pos": Vector2(106.0, 128.0), "col_size": Vector2(8.0, 6.0) }
+	]
+	if is_city:
+		cc_props.append({ "tex": "res://assets/sprites/props/town_modern/parking_meter.png", "pos": Vector2(-42.0, 14.0), "col_size": Vector2(6.0, 5.0) })
+		cc_props.append({ "tex": "res://assets/sprites/props/town_modern/recycling_bins.png", "pos": Vector2(-184.0, 82.0), "col_size": Vector2(24.0, 9.0) })
+		cc_props.append({ "tex": "res://assets/sprites/props/town_modern/bollard.png", "pos": Vector2(28.0, 82.0), "col_size": Vector2(6.0, 5.0) })
+		cc_props.append({ "tex": "res://assets/sprites/props/town_modern/sign_road_crossing.png", "pos": Vector2(-152.0, 82.0), "col_size": Vector2(6.0, 5.0), "foot_col": true })
+		cc_props.append({ "tex": "res://assets/sprites/props/town_modern/drain.png", "pos": Vector2(-108.0, 36.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+		cc_props.append({ "tex": "res://assets/sprites/props/town_modern/drain.png", "pos": Vector2(16.0, 36.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+		spec["traffic_lights"] = [
+			{ "pos": Vector2(-26.0, 82.0), "phase": 1.8 }
+		]
+	spec["extra_props"] = cc_props
 	spec["benches"] = [Vector2(-96.0, 114.0), Vector2(42.0, 114.0)]
 	spec["lamps"] = [Vector2(-168.0, 14.0), Vector2(-8.0, 14.0), Vector2(174.0, 14.0), Vector2(0.0, 96.0)]
 	spec["trees"] = [
@@ -703,10 +771,29 @@ static func _fill_waterfront_spec(spec: Dictionary, _map_id: String, is_city: bo
 	spec["lamps"] = [Vector2(-60.0, 10.0), Vector2(56.0, 10.0), Vector2(-196.0, 10.0), Vector2(204.0, 10.0)]
 
 	# 6 Arketipe göre alt yarı özelleşmesi!
+	var wf_props: Array = spec["extra_props"] as Array
 	match wf_kind:
 		"beach":
 			# Güneyde kumsal (y=2..4) + animasyonlu deniz (y=5..9) + babayla oturulan gerçek sahil bankı (-95, 10)!
 			spec["benches"] = [Vector2(-95.0, 8.0), Vector2(-160.0, 36.0), Vector2(124.0, 18.0), Vector2(160.0, 38.0)]
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/barrel_closed.png", "pos": Vector2(48.0, 56.0), "col_size": Vector2(10.0, 8.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/fish_bucket.png", "pos": Vector2(64.0, 62.0), "col_size": Vector2(8.0, 6.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/barrel_water.png", "pos": Vector2(-48.0, 60.0), "col_size": Vector2(10.0, 8.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/grass_reeds_spring.png", "pos": Vector2(-202.0, 66.0), "col_size": Vector2.ZERO, "z_index": -3, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/grass_reeds_spring.png", "pos": Vector2(196.0, 66.0), "col_size": Vector2.ZERO, "z_index": -3, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_reeds.png", "pos": Vector2(-198.0, 92.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_cattails_1.png", "pos": Vector2(-214.0, 96.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_reeds.png", "pos": Vector2(-146.0, 86.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_cattails_2.png", "pos": Vector2(-132.0, 92.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_reeds.png", "pos": Vector2(156.0, 88.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_cattails_1.png", "pos": Vector2(194.0, 90.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_cattails_2.png", "pos": Vector2(140.0, 94.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_reeds.png", "pos": Vector2(210.0, 94.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_rock_small.png", "pos": Vector2(-172.0, 118.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_rock_small.png", "pos": Vector2(176.0, 126.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			spec["water_ducks"] = [
+				{ "pos": Vector2(88.0, 106.0), "min_x": 52.0, "max_x": 126.0, "speed": 10.5, "dir": 1.0, "scale": 0.62 }
+			]
 			spec["trees"] = [Vector2(-232.0, -104.0), Vector2(232.0, -104.0), Vector2(-224.0, 44.0), Vector2(224.0, 44.0)]
 			spec["animals"] = [
 				{ "name": "Pamuk Kedi", "species": &"cat", "sheet": "res://assets/sprites/animals/cat_calico.png", "pos": Vector2(-92.0, 52.0), "rad": 18.0 }
@@ -723,6 +810,22 @@ static func _fill_waterfront_spec(spec: Dictionary, _map_id: String, is_city: bo
 		"river":
 			# Ortadan akan animasyonlu nehir (y=2..5 -> 32..96px) + 2 yürüyebilir köprü (x=-9..-7 ve x=6..8) + güney parkı!
 			spec["benches"] = [Vector2(-4.0, 120.0), Vector2(-176.0, 124.0), Vector2(176.0, 124.0)]
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/barrel_water.png", "pos": Vector2(-146.0, 112.0), "col_size": Vector2(10.0, 8.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/water_bucket.png", "pos": Vector2(150.0, 112.0), "col_size": Vector2(8.0, 6.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_cattails_1.png", "pos": Vector2(-208.0, 52.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_cattails_2.png", "pos": Vector2(-188.0, 76.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_cattails_1.png", "pos": Vector2(184.0, 54.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_cattails_2.png", "pos": Vector2(206.0, 78.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_reeds.png", "pos": Vector2(-74.0, 48.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_reeds.png", "pos": Vector2(68.0, 82.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/lilypad_flower.png", "pos": Vector2(-42.0, 74.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/lilypad_flower.png", "pos": Vector2(44.0, 52.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/lilypad_pair.png", "pos": Vector2(-168.0, 62.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/lilypad_pair.png", "pos": Vector2(166.0, 68.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_rock_small.png", "pos": Vector2(0.0, 82.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			spec["water_ducks"] = [
+				{ "pos": Vector2(0.0, 60.0), "min_x": -58.0, "max_x": 56.0, "speed": 11.0, "dir": -1.0, "scale": 0.62 }
+			]
 			spec["trees"] = [
 				Vector2(-232.0, -104.0), Vector2(232.0, -104.0),
 				Vector2(-224.0, 128.0), Vector2(-80.0, 132.0), Vector2(76.0, 132.0), Vector2(224.0, 128.0)
@@ -742,6 +845,13 @@ static func _fill_waterfront_spec(spec: Dictionary, _map_id: String, is_city: bo
 		"bazaar":
 			# Tarihi taş pazar caddesi + güneyde çınaraltı parkı
 			spec["benches"] = [Vector2(-116.0, 64.0), Vector2(116.0, 64.0), Vector2(0.0, 122.0)]
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/crates_tarp.png", "pos": Vector2(-196.0, 68.0), "col_size": Vector2(36.0, 14.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/barrel_closed.png", "pos": Vector2(-164.0, 72.0), "col_size": Vector2(10.0, 8.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/crate_tomatoes.png", "pos": Vector2(172.0, 68.0), "col_size": Vector2(12.0, 8.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/crate_watermelons.png", "pos": Vector2(192.0, 68.0), "col_size": Vector2(12.0, 8.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/pot_outdoor_orange.png", "pos": Vector2(-42.0, 122.0), "col_size": Vector2(8.0, 6.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/pot_outdoor_blue.png", "pos": Vector2(42.0, 122.0), "col_size": Vector2(8.0, 6.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/bicycle_left.png", "pos": Vector2(-38.0, -20.0), "col_size": Vector2(22.0, 8.0) })
 			spec["trees"] = [
 				Vector2(-232.0, -104.0), Vector2(232.0, -104.0),
 				Vector2(-216.0, 122.0), Vector2(-124.0, 126.0), Vector2(124.0, 126.0), Vector2(216.0, 122.0)
@@ -755,8 +865,19 @@ static func _fill_waterfront_spec(spec: Dictionary, _map_id: String, is_city: bo
 		"docklands":
 			# Tuğla liman rıhtımı + demir korkuluklar + koyu kanal suyu (y >= 80)
 			spec["benches"] = [Vector2(-95.0, 8.0), Vector2(128.0, 38.0)]
-			(spec["extra_props"] as Array).append({ "tex": "res://assets/sprites/props/phone_booth.png", "pos": Vector2(-56.0, 14.0), "col_size": Vector2(12.0, 10.0) })
-			(spec["extra_props"] as Array).append({ "tex": "res://assets/sprites/props/taxi_right.png", "pos": Vector2(188.0, 36.0), "col_size": Vector2(28.0, 12.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/phone_booth.png", "pos": Vector2(-56.0, 14.0), "col_size": Vector2(12.0, 10.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/taxi_right.png", "pos": Vector2(188.0, 36.0), "col_size": Vector2(28.0, 12.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/crates_tarp.png", "pos": Vector2(-196.0, 52.0), "col_size": Vector2(36.0, 14.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/barrel_closed.png", "pos": Vector2(-164.0, 54.0), "col_size": Vector2(10.0, 8.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/fish_bucket.png", "pos": Vector2(-148.0, 56.0), "col_size": Vector2(8.0, 6.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/road_barrier.png", "pos": Vector2(224.0, 52.0), "col_size": Vector2(26.0, 8.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/traffic_cone.png", "pos": Vector2(204.0, 56.0), "col_size": Vector2(8.0, 6.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/recycling_bins.png", "pos": Vector2(-40.0, 52.0), "col_size": Vector2(24.0, 9.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/parking_meter.png", "pos": Vector2(84.0, 52.0), "col_size": Vector2(6.0, 5.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_reeds.png", "pos": Vector2(-218.0, 92.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_reeds.png", "pos": Vector2(216.0, 94.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_rock_wide.png", "pos": Vector2(-140.0, 108.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_rock_small.png", "pos": Vector2(110.0, 118.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
 			spec["trees"] = [Vector2(-232.0, -104.0), Vector2(232.0, -104.0)]
 			spec["water_blockers"] = [Rect2(-256.0, 72.0, 512.0, 88.0)]
 			spec["firefly_spots"] = []
@@ -765,6 +886,19 @@ static func _fill_waterfront_spec(spec: Dictionary, _map_id: String, is_city: bo
 		"marina":
 			# Mozaik Akdeniz marina kordonu + iskele (x=-2..1, y=4..7) + parlak deniz!
 			spec["benches"] = [Vector2(-95.0, 8.0), Vector2(128.0, 32.0)]
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/barrel_water.png", "pos": Vector2(-54.0, 54.0), "col_size": Vector2(10.0, 8.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/market/fish_bucket.png", "pos": Vector2(54.0, 54.0), "col_size": Vector2(8.0, 6.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/bollard.png", "pos": Vector2(-34.0, 56.0), "col_size": Vector2(6.0, 5.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/bollard.png", "pos": Vector2(34.0, 56.0), "col_size": Vector2(6.0, 5.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/parking_meter.png", "pos": Vector2(-146.0, 52.0), "col_size": Vector2(6.0, 5.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/recycling_bins.png", "pos": Vector2(160.0, 52.0), "col_size": Vector2(24.0, 9.0) })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_reeds.png", "pos": Vector2(-206.0, 94.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_reeds.png", "pos": Vector2(204.0, 92.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_rock_small.png", "pos": Vector2(-142.0, 114.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/pixel16/nature/water_rock_small.png", "pos": Vector2(158.0, 122.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			spec["water_ducks"] = [
+				{ "pos": Vector2(-84.0, 102.0), "min_x": -124.0, "max_x": -48.0, "speed": 10.0, "dir": 1.0, "scale": 0.62 }
+			]
 			spec["trees"] = [Vector2(-232.0, -104.0), Vector2(232.0, -104.0), Vector2(-196.0, 36.0), Vector2(196.0, 36.0)]
 			spec["animals"] = [
 				{ "name": "Pamuk Kedi", "species": &"cat", "sheet": "res://assets/sprites/animals/cat_calico.png", "pos": Vector2(-84.0, 44.0), "rad": 18.0 }
@@ -780,8 +914,20 @@ static func _fill_waterfront_spec(spec: Dictionary, _map_id: String, is_city: bo
 		"neon_strip":
 			# Yoğun metropol gece hayatı caddesi + çift sıra neon ışık + şehir taksisi!
 			spec["benches"] = [Vector2(-116.0, 112.0), Vector2(116.0, 112.0)]
-			(spec["extra_props"] as Array).append({ "tex": "res://assets/sprites/props/taxi_right.png", "pos": Vector2(-140.0, 64.0), "col_size": Vector2(28.0, 12.0) })
-			(spec["extra_props"] as Array).append({ "tex": "res://assets/sprites/props/phone_booth.png", "pos": Vector2(60.0, 112.0), "col_size": Vector2(12.0, 10.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/taxi_right.png", "pos": Vector2(-140.0, 64.0), "col_size": Vector2(28.0, 12.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/phone_booth.png", "pos": Vector2(60.0, 112.0), "col_size": Vector2(12.0, 10.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/bollard.png", "pos": Vector2(-40.0, 102.0), "col_size": Vector2(6.0, 5.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/bollard.png", "pos": Vector2(84.0, -4.0), "col_size": Vector2(6.0, 5.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/parking_meter.png", "pos": Vector2(-84.0, 102.0), "col_size": Vector2(6.0, 5.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/parking_meter.png", "pos": Vector2(144.0, 102.0), "col_size": Vector2(6.0, 5.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/recycling_bins.png", "pos": Vector2(-184.0, 104.0), "col_size": Vector2(24.0, 9.0) })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/sign_road_crossing.png", "pos": Vector2(38.0, -6.0), "col_size": Vector2(6.0, 5.0), "foot_col": true })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/drain.png", "pos": Vector2(-88.0, 38.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			wf_props.append({ "tex": "res://assets/sprites/props/town_modern/drain.png", "pos": Vector2(88.0, 38.0), "col_size": Vector2.ZERO, "z_index": -5, "no_shadow": true })
+			spec["traffic_lights"] = [
+				{ "pos": Vector2(-38.0, -6.0), "phase": 0.0 },
+				{ "pos": Vector2(38.0, 102.0), "phase": 4.5 }
+			]
 			(spec["lamps"] as Array).append_array([Vector2(-124.0, 96.0), Vector2(124.0, 96.0)])
 			(spec["neon_glows"] as Array).append({ "tex": "res://assets/sprites/lights/glow_violet_128.png", "pos": Vector2(0.0, 48.0), "col": Color(0.62, 0.34, 1.0, 0.24) })
 			spec["trees"] = [Vector2(-228.0, 116.0), Vector2(228.0, 116.0)]

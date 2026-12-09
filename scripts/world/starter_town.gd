@@ -43,6 +43,9 @@ var _lamp_lights: Array[PointLight2D] = []
 var _door_lights: Array[PointLight2D] = []
 var _lamp_glows: Array[Sprite2D] = []
 var _night_neon_glows: Array[Sprite2D] = []
+var _traffic_lights: Array[Dictionary] = []
+var _ambient_pigeons: Array[Dictionary] = []
+var _water_ducks: Array[Dictionary] = []
 const WATER_REFLECT_SHADER: String = "res://assets/shaders/water_reflect.gdshader"
 const PROCEDURAL_CHAR_SCENE: PackedScene = preload("res://scenes/character/procedural_character.tscn")
 const MARKER_QUEST_PATH: String = "res://assets/sprites/ui/emotes/marker_quest.png"
@@ -58,6 +61,12 @@ var _side_job_modal: SideJobMinigameModal = null
 var _active_side_job_zone: StringName = &""
 var _wallet_pickup_node: Node2D = null
 var _today_weather: String = "clear"
+var _weather_icon_atlas: AtlasTexture = null
+var _weather_icon_path: String = ""
+var _weather_icon_frames: int = 1
+var _weather_icon_frame_size: Vector2i = Vector2i(32, 32)
+var _weather_icon_t: float = 0.0
+var _weather_icon_frame_idx: int = -1
 var _lamp_day_tex: Texture2D = null
 var _lamp_night_tex: Texture2D = null
 var _lamp_pulse_t: float = 0.0
@@ -388,6 +397,7 @@ func _sync_daylight_color() -> void:
 	for ng in _night_neon_glows:
 		if is_instance_valid(ng):
 			ng.visible = is_night
+	TownZoneSpawner.sync_night_prop_lights(self, is_night)
 	if _weather_overlay != null:
 		_weather_overlay.update_time_of_day(GameState.current_time_minutes)
 	if _world_shadow != null:
@@ -622,6 +632,18 @@ func _process(delta: float) -> void:
 	if _fountain_sprite != null and not _fountain_frames.is_empty():
 		_fountain_t += delta
 		_fountain_sprite.texture = _fountain_frames[int(_fountain_t * 5.0) % _fountain_frames.size()]
+	if _weather_icon_atlas != null and _weather_icon_frames > 1:
+		_weather_icon_t += delta
+		var wx_frame: int = int(_weather_icon_t * 6.5) % _weather_icon_frames
+		if wx_frame != _weather_icon_frame_idx:
+			_weather_icon_frame_idx = wx_frame
+			_weather_icon_atlas.region = Rect2(
+				float(wx_frame * _weather_icon_frame_size.x),
+				0.0,
+				float(_weather_icon_frame_size.x),
+				float(_weather_icon_frame_size.y)
+			)
+	TownZoneSpawner.update_living_props(self, delta)
 	if _water_reflection != null and is_instance_valid(_water_reflection):
 		var found_ref: bool = false
 		var best_ref_pos: Vector2 = player.global_position + Vector2(0.0, 14.0)
@@ -1391,9 +1413,7 @@ func _refresh_hud() -> void:
 	else:
 		hud_stam_label.modulate = Color(0.4, 0.98, 0.52, 1.0)
 
-	var w_icon_path: String = WeatherOverlay.get_icon_path_for(_today_weather, GameState.current_time_minutes)
-	if hud_weather_icon != null and ResourceLoader.exists(w_icon_path):
-		hud_weather_icon.texture = load(w_icon_path) as Texture2D
+	_sync_weather_hud_icon()
 
 	if hud_status_icon != null:
 		if is_inj and ResourceLoader.exists("res://assets/sprites/icons/status/debuff_injured.png"):
@@ -1465,6 +1485,39 @@ func _refresh_zone_badges() -> void:
 		q_spr.visible = show_flag
 
 	_refresh_hud()
+
+func _sync_weather_hud_icon() -> void:
+	if hud_weather_icon == null:
+		return
+	var w_icon_path: String = WeatherOverlay.get_anim_icon_path_for(_today_weather, GameState.current_time_minutes)
+	if w_icon_path == _weather_icon_path and hud_weather_icon.texture != null:
+		return
+	if not ResourceLoader.exists(w_icon_path):
+		return
+	var tex: Texture2D = load(w_icon_path) as Texture2D
+	if tex == null:
+		return
+	_weather_icon_path = w_icon_path
+	hud_weather_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var th: int = tex.get_height()
+	var tw: int = tex.get_width()
+	if th > 0 and tw >= th * 2:
+		var frames: int = maxi(int(tw / th), 1)
+		_weather_icon_frames = frames
+		_weather_icon_frame_size = Vector2i(th, th)
+		_weather_icon_frame_idx = 0
+		_weather_icon_t = 0.0
+		if _weather_icon_atlas == null:
+			_weather_icon_atlas = AtlasTexture.new()
+			_weather_icon_atlas.filter_clip = true
+		_weather_icon_atlas.atlas = tex
+		_weather_icon_atlas.region = Rect2(0.0, 0.0, float(th), float(th))
+		hud_weather_icon.texture = _weather_icon_atlas
+	else:
+		_weather_icon_atlas = null
+		_weather_icon_frames = 1
+		_weather_icon_frame_idx = 0
+		hud_weather_icon.texture = tex
 
 func _show_toast(msg: String, col: Color) -> void:
 	_toast_tween = WorldUIHelpers.show_toast(self, toast_label, _toast_tween, msg, col)

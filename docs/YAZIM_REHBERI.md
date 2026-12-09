@@ -163,11 +163,19 @@ Sokakta yürüyen veya mekânlarda oturan botların üzerinde **`[?]`** işareti
 
 ---
 
-## 6. Altın Yazım Kuralları
+## 6. Altın Yazım Kuralları & Anlatı Anayasası
 
+### Teknik Yazım Kuralları
 1. **Seçeneklerde Stat Spoiler'ı Yok:** Diyalog butonlarına asla `"(+10 İtibar)"` veya `"(-100 TL)"` gibi parantez içi sayısal ipucu yazmayın. Oyuncu kararın bedelini sonuçta görmelidir.
-2. **Geçerli `mood` Değerleri:** `mutlu`, `kizgin`, `uzgun`, `saskin`, `dusunuyor`, `sakin` (portre yüz ifadesi buna göre değişir).
-3. **JSON Sözdizimi Kontrolü:** Yeni bir JSON yazdıktan sonra terminalde şu komutla virgül/parantez hatası olup olmadığını 1 saniyede test edebilirsiniz:
-   ```powershell
-   python -m json.tool data/json/bot_barks.json > $null
-   ```
+2. **Geçerli `mood` Değerleri:** `mutlu`, `neseli`, `kizgin`, `uzgun`, `saskin`, `dusunuyor`, `sakin`, `utangac`, `yorgun`, `ciddi`, `soguk`, `kibirli` (portre yüz ifadesi buna göre değişir).
+3. **JSON Sözdizimi Kontrolü:** Yeni bir JSON yazdıktan sonra terminalde sözdizimini ve ardından `tools/run_godot_tests.ps1` paketini koşun.
+
+### İmza Anlatı & Komedi Kuralları (`/grill-me` ile Kilitlenen Yazarlık DNA'sı)
+1. **Sıfır Göz Kırpma (Ölümüne Ciddi Absürtlük):** Hiçbir karakter komedi sahnesinde olduğunu bilmez. En uçuk saçmalığın ortasında bile kaparo, makbuz, mesai saati, muhtar/belediye prosedürü gibi ufak gündelik hesapları ölümüne ciddiye alırlar.
+2. **Ana Karakter "Siniri Bozuk Aklıselim"dir:** Kahramanımız iyilik meleği değil; `"olum"`, `"lan"`, `"abi"`, `"kanka"` diye konuşan, üşengeç ama vicdanlı, saçmalığın tam mantık hatasına parmak basan 19 yaşında bir gençtir.
+3. **Görsel Yanılgı + Utanç Kilidi (*Show, Don't Tell*):** Yanlış anlaşılmalar sadece sözden değil mekânın görüntüsünden doğar; karakterler kötü niyetli dolandırıcı oldukları için değil, yaşlarından/gururlarından utandıkları için gerçeği o an düzeltemezler.
+4. **Katalizör Yan Karakter:** Kahramanı belaya veya iyiliğe azizlikten değil, patavatsız ama iyi niyetli bir yan karakterin herkesin önünde gaz vermesiyle sok; kahramanın hem "hayır" diyemeyişi hem de alkıştan gizlice hoşlanması doğal görünsün.
+5. **Evrensel Küçük Kasaba Spesifikliği:** Yalnızca tek bir ülkede anlaşılan yerel folklor yerine, dünyanın her küçük kasabasında gülünecek somut, ezik ve spesifik detaylar kullan *(ör. plastik kuğulu üç katlı pasta, duman makinesi öksürten klavyeci, kanepenin altındaki küflü makarna)*.
+6. **Kahramanı Yanılgıya Ortak Etmek:** Büyük ifşadan önce karşı tarafa itiraf fırsatı ver ama bizim karakter kendi "alçakgönüllü kahraman" pozunu bozmamak için onun lafını ağzına tıkasın; böylece finalde tek suçlu karşı taraf kalmaz.
+7. **İkili Vuruş (Önce Kahkaha, Tam Öfke Zirvesinde İnsanî Tokat):** Okuru önce pişkin/normal yaşanan absürtlükle güldür; kahraman haklı öfkeyle patladığı saniyede alttaki gerçek yalnızlığı veya insanî yarayı gösterip sahneyi buz kestir.
+8. **Alt Metinle Yüzleşme (*Subtext*):** Mesajı uzun nutuklarla veya her yan görevde `[İÇ SES]` açarak bağırma (`[İÇ SES]` yalnızca büyük ana kırılmalara saklanır); amcanın kameraya zoraki gülümsemesi veya masaya bırakılan buruşuk zarf zaten oyuncunun vicdanına yeter.

@@ -153,6 +153,7 @@ func _load_dual_trait_quest_bindings() -> void:
 			_dual_trait_quest_bindings.append({
 				"quest_id": qid,
 				"role": str(nb.get("role", "")),
+				"npc_id": str(nb.get("npc_id", "")),
 				"required_tags_all": clean_tags
 			})
 
@@ -226,6 +227,9 @@ func _shuffle_bindings_deterministic(items: Array[Dictionary], rng: RandomNumber
 func _npc_matches_binding(npc: NPCProfile, binding: Dictionary) -> bool:
 	if npc == null:
 		return false
+	var req_npc_id: String = str(binding.get("npc_id", ""))
+	if not req_npc_id.is_empty() and String(npc.id) != req_npc_id:
+		return false
 	var req_role: String = str(binding.get("role", ""))
 	if not req_role.is_empty() and String(npc.role) != req_role:
 		return false
@@ -237,12 +241,36 @@ func _npc_matches_binding(npc: NPCProfile, binding: Dictionary) -> bool:
 			return false
 	return true
 
+func _sync_trait_badge_categories_for_binding(npc: NPCProfile, binding: Dictionary) -> void:
+	if npc == null:
+		return
+	var req_tags: Array = binding.get("required_tags_all", []) as Array
+	var touched_temp: bool = false
+	var touched_int: bool = false
+	var touched_phil: bool = false
+	for t_v in req_tags:
+		var cat_s: String = str(_resolve_tag_category_and_value(str(t_v)).get("category", ""))
+		if cat_s == "temperament":
+			touched_temp = true
+		elif cat_s == "interest":
+			touched_int = true
+		elif cat_s == "philosophy":
+			touched_phil = true
+	var entry: Dictionary = _ensure_trait_progress_entry(npc)
+	if touched_int and touched_phil and not touched_temp:
+		entry["primary_cat"] = "interest"
+		entry["secondary_cat"] = "philosophy"
+	elif touched_phil and not touched_int:
+		entry["primary_cat"] = "temperament"
+		entry["secondary_cat"] = "philosophy"
+	else:
+		entry["primary_cat"] = "temperament"
+		entry["secondary_cat"] = "interest"
+
 func _apply_binding_tags_to_npc(npc: NPCProfile, binding: Dictionary) -> void:
 	if npc == null or is_fixed_anchor(npc.id):
 		return
 	var req_tags: Array = binding.get("required_tags_all", []) as Array
-	var touched_interest: bool = false
-	var touched_philosophy: bool = false
 	for t_v in req_tags:
 		var parsed: Dictionary = _resolve_tag_category_and_value(str(t_v))
 		var cat: String = str(parsed.get("category", ""))
@@ -254,15 +282,9 @@ func _apply_binding_tags_to_npc(npc: NPCProfile, binding: Dictionary) -> void:
 				npc.temperament = val
 			"interest":
 				npc.interest = val
-				touched_interest = true
 			"philosophy":
 				npc.philosophy = val
-				touched_philosophy = true
-	var entry: Dictionary = _ensure_trait_progress_entry(npc)
-	if touched_philosophy and not touched_interest:
-		entry["secondary_cat"] = "philosophy"
-	else:
-		entry["secondary_cat"] = "interest"
+	_sync_trait_badge_categories_for_binding(npc, binding)
 
 func ensure_guaranteed_dual_trait_coverage(
 	rng: RandomNumberGenerator = null,
@@ -296,18 +318,7 @@ func ensure_guaranteed_dual_trait_coverage(
 			if _npc_matches_binding(npc, b):
 				covered_ids.append(qid)
 				locked_npc_ids[npc.id] = true
-				var req_tags: Array = b.get("required_tags_all", []) as Array
-				var has_int: bool = false
-				var has_phil: bool = false
-				for t_v in req_tags:
-					var cat_s: String = str(_resolve_tag_category_and_value(str(t_v)).get("category", ""))
-					if cat_s == "interest":
-						has_int = true
-					elif cat_s == "philosophy":
-						has_phil = true
-				if has_phil and not has_int:
-					var ent: Dictionary = _ensure_trait_progress_entry(npc)
-					ent["secondary_cat"] = "philosophy"
+				_sync_trait_badge_categories_for_binding(npc, b)
 				break
 
 	# 2. Eksik kalan garanti gorevlerini yalnizca dinamik kadro rollerine (sabit capalara dokunmadan) ata
@@ -318,11 +329,14 @@ func ensure_guaranteed_dual_trait_coverage(
 		if qid.is_empty() or covered_ids.has(qid):
 			continue
 		var req_role: String = str(b.get("role", ""))
+		var req_npc_id: String = str(b.get("npc_id", ""))
 		var candidates: Array[NPCProfile] = []
 		for npc in npcs:
 			if not is_dynamic_cast(npc.id) or is_fixed_anchor(npc.id):
 				continue
 			if locked_npc_ids.has(npc.id):
+				continue
+			if not req_npc_id.is_empty() and String(npc.id) != req_npc_id:
 				continue
 			if req_role.is_empty() or String(npc.role) == req_role:
 				candidates.append(npc)
@@ -332,6 +346,16 @@ func ensure_guaranteed_dual_trait_coverage(
 		_apply_binding_tags_to_npc(chosen, b)
 		locked_npc_ids[chosen.id] = true
 		covered_ids.append(qid)
+
+	# 2b. Garanti kotasi disinda dogal eslesen dinamik NPC'lerin etiket eksenlerini de hizala
+	for b in source_bindings:
+		for npc in npcs:
+			if locked_npc_ids.has(npc.id) or is_fixed_anchor(npc.id):
+				continue
+			if _npc_matches_binding(npc, b):
+				_sync_trait_badge_categories_for_binding(npc, b)
+				locked_npc_ids[npc.id] = true
+				break
 
 	# 3. Kilitsiz takim arkadaslarinda kopya (temperament, interest) cifti kaldiysa yeniden cek
 	var mate_pairs: Dictionary = {}
@@ -1043,6 +1067,15 @@ func is_fixed_anchor(npc_id: StringName) -> bool:
 func is_dynamic_cast(npc_id: StringName) -> bool:
 	return npc_id in DYNAMIC_CAST_IDS
 
+func _get_trait_value_for_cat(npc: NPCProfile, cat: String) -> StringName:
+	match cat:
+		"interest":
+			return npc.interest
+		"philosophy":
+			return npc.philosophy
+		_:
+			return npc.temperament
+
 func _ensure_trait_progress_entry(npc: NPCProfile) -> Dictionary:
 	var key: String = String(npc.id)
 	if not npc_trait_progress.has(key) or not (npc_trait_progress[key] is Dictionary):
@@ -1050,9 +1083,13 @@ func _ensure_trait_progress_entry(npc: NPCProfile) -> Dictionary:
 			"chats": 0,
 			"base_affection": npc.affection,
 			"stage": 0,
+			"primary_cat": "temperament",
 			"secondary_cat": "interest"
 		}
-	return npc_trait_progress[key] as Dictionary
+	var entry: Dictionary = npc_trait_progress[key] as Dictionary
+	if not entry.has("primary_cat"):
+		entry["primary_cat"] = "temperament"
+	return entry
 
 func get_npc_trait_reveal_stage(npc: NPCProfile) -> int:
 	if npc == null or npc.is_procedural_bot():
@@ -1084,11 +1121,15 @@ func record_npc_interaction(npc_id: StringName, weight: int = 1) -> Dictionary:
 
 	var newly_unlocked: PackedStringArray = PackedStringArray()
 	if prev_stage < 1 and new_stage >= 1:
-		newly_unlocked.append(get_tag_label("temperament", npc.temperament))
+		var prim_cat: String = str(entry.get("primary_cat", "temperament"))
+		if prim_cat not in ["temperament", "interest", "philosophy"]:
+			prim_cat = "temperament"
+		newly_unlocked.append(get_tag_label(prim_cat, _get_trait_value_for_cat(npc, prim_cat)))
 	if prev_stage < 2 and new_stage >= 2:
 		var sec_cat: String = str(entry.get("secondary_cat", "interest"))
-		var sec_tag: StringName = npc.philosophy if sec_cat == "philosophy" else npc.interest
-		newly_unlocked.append(get_tag_label(sec_cat, sec_tag))
+		if sec_cat != "philosophy":
+			sec_cat = "interest"
+		newly_unlocked.append(get_tag_label(sec_cat, _get_trait_value_for_cat(npc, sec_cat)))
 
 	if new_stage > prev_stage:
 		relationships_changed.emit()
@@ -1109,6 +1150,7 @@ func get_npc_trait_badge_info(npc: NPCProfile) -> Dictionary:
 			"trait2_label": "???",
 			"trait1_raw": "",
 			"trait2_raw": "",
+			"primary_category": "temperament",
 			"secondary_category": "interest",
 			"summary_text": "??? · ???",
 			"is_anchor": false,
@@ -1116,12 +1158,14 @@ func get_npc_trait_badge_info(npc: NPCProfile) -> Dictionary:
 		}
 	var entry: Dictionary = _ensure_trait_progress_entry(npc)
 	var stage: int = get_npc_trait_reveal_stage(npc)
+	var prim_cat: String = str(entry.get("primary_cat", "temperament"))
+	if prim_cat not in ["temperament", "interest", "philosophy"]:
+		prim_cat = "temperament"
 	var sec_cat: String = str(entry.get("secondary_cat", "interest"))
 	if sec_cat != "philosophy":
 		sec_cat = "interest"
-	var t1_raw: String = get_tag_label("temperament", npc.temperament)
-	var sec_tag: StringName = npc.philosophy if sec_cat == "philosophy" else npc.interest
-	var t2_raw: String = get_tag_label(sec_cat, sec_tag)
+	var t1_raw: String = get_tag_label(prim_cat, _get_trait_value_for_cat(npc, prim_cat))
+	var t2_raw: String = get_tag_label(sec_cat, _get_trait_value_for_cat(npc, sec_cat))
 	var t1_lbl: String = t1_raw if stage >= 1 else "???"
 	var t2_lbl: String = t2_raw if stage >= 2 else "???"
 	return {
@@ -1132,6 +1176,7 @@ func get_npc_trait_badge_info(npc: NPCProfile) -> Dictionary:
 		"trait2_label": t2_lbl,
 		"trait1_raw": t1_raw,
 		"trait2_raw": t2_raw,
+		"primary_category": prim_cat,
 		"secondary_category": sec_cat,
 		"summary_text": "%s · %s" % [t1_lbl, t2_lbl],
 		"is_anchor": is_fixed_anchor(npc.id),
@@ -1226,6 +1271,7 @@ func to_save_dict() -> Dictionary:
 				"chats": int(ed.get("chats", 0)),
 				"base_affection": float(ed.get("base_affection", 50.0)),
 				"stage": clampi(int(ed.get("stage", 0)), 0, 2),
+				"primary_cat": str(ed.get("primary_cat", "temperament")),
 				"secondary_cat": str(ed.get("secondary_cat", "interest"))
 			}
 	var gq_arr: Array[String] = []
@@ -1279,6 +1325,7 @@ func from_save_dict(d: Dictionary, country_code: String = "") -> bool:
 					"chats": int(ed.get("chats", 0)),
 					"base_affection": float(ed.get("base_affection", 50.0)),
 					"stage": clampi(int(ed.get("stage", 0)), 0, 2),
+					"primary_cat": str(ed.get("primary_cat", "temperament")),
 					"secondary_cat": str(ed.get("secondary_cat", "interest"))
 				}
 

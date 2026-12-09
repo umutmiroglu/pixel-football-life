@@ -130,9 +130,17 @@ var _absurd_day_scenario_active: bool = false
 
 const VFX_KICK_DUST: String = "res://assets/sprites/vfx/dust_nature.png"
 const VFX_SHOT_WAVE: String = "res://assets/sprites/vfx/shockwave_sand.png"
+const VFX_SHOT_FIRE: String = "res://assets/sprites/vfx/shockwave_fire.png"
+const VFX_SHOT_STEEL: String = "res://assets/sprites/vfx/shockwave_steel.png"
 const VFX_POST_SPARK: String = "res://assets/sprites/vfx/hit_fire.png"
 const VFX_GOAL_SPARKLE: String = "res://assets/sprites/vfx/sparkle_holy.png"
+const VFX_SPARKLE_STEEL: String = "res://assets/sprites/vfx/sparkle_steel.png"
+const VFX_RAIN_SPLASH: String = "res://assets/sprites/vfx/splash_ice.png"
+const VFX_TURF_SPLASH: String = "res://assets/sprites/vfx/splash_nature.png"
 const VFX_FEINT_DUST: String = "res://assets/sprites/vfx/dust_smoke.png"
+
+var _is_rainy_match: bool = false
+var _rain_splash_accum: float = 0.0
 
 const SIM_EVENTS_NEUTRAL: PackedStringArray = [
 	"Orta sahada dengeli mucadele suruyor.",
@@ -182,6 +190,19 @@ func _setup_stadium_visuals() -> void:
 		Color(0.90, 0.24, 0.24, 1.0)
 	)
 
+static func pick_shot_vfx_path(kind: StringName, power_ratio: float, spin_ratio: float, on_fire: bool = false) -> String:
+	if on_fire or kind == &"volley" or power_ratio >= 0.72:
+		return VFX_SHOT_FIRE
+	if absf(spin_ratio) >= 0.25 or kind == &"shot_lob":
+		return VFX_SHOT_STEEL
+	return VFX_SHOT_WAVE
+
+func set_match_rainy(rainy: bool) -> void:
+	_is_rainy_match = rainy
+	_rain_splash_accum = 0.0
+	if ball != null:
+		ball.set_wet_pitch(rainy)
+
 func _spawn_pitch_vfx(
 	sheet_path: String,
 	hframes: int,
@@ -190,7 +211,7 @@ func _spawn_pitch_vfx(
 	sc: float,
 	tint: Color,
 	z_ord: int
-) -> void:
+) -> PixelVFX:
 	var fx: PixelVFX = PixelVFX.spawn_one_shot(
 		pitch_world,
 		sheet_path,
@@ -203,6 +224,7 @@ func _spawn_pitch_vfx(
 	)
 	if fx != null:
 		fx.rotation = MatchCamera.active_camera_rotation
+	return fx
 
 func _wire_signals() -> void:
 	ball.owner_changed.connect(_on_ball_owner_changed)
@@ -301,6 +323,7 @@ func _start_new_match() -> void:
 	_loan_shark_penalty_active = false
 	_absurd_day_event_done = false
 	_absurd_day_scenario_active = false
+	set_match_rainy(GameState.get_today_weather() == "rain")
 	if _absurd_day_mode:
 		GameState.story_flags.erase("absurd_day_82_triggered")
 	if _loan_shark_fix_mode:
@@ -393,6 +416,17 @@ func _process(delta: float) -> void:
 		Engine.time_scale = lerpf(Engine.time_scale, _target_time_scale, t)
 
 	# 2. Durum Makinesi Akışı
+	if _is_rainy_match and (current_state == MatchState.PLAYER_TURN or current_state == MatchState.RESOLVE):
+		_rain_splash_accum += delta
+		if _rain_splash_accum >= 0.28:
+			_rain_splash_accum = 0.0
+			var focus_p: Vector2 = camera.global_position if camera != null else ball.global_position
+			var drop_pos := Vector2(
+				clampf(focus_p.x + randf_range(-145.0, 145.0), -TacticsHelper.PITCH_HALF_W + 18.0, TacticsHelper.PITCH_HALF_W - 18.0),
+				clampf(focus_p.y + randf_range(-80.0, 80.0), -TacticsHelper.PITCH_HALF_H + 18.0, TacticsHelper.PITCH_HALF_H - 18.0)
+			)
+			_spawn_pitch_vfx(VFX_RAIN_SPLASH, 8, 15.0, drop_pos, randf_range(0.28, 0.42), Color(0.82, 0.94, 1.0, 0.48), 2)
+
 	match current_state:
 		MatchState.SIMULATION:
 			_tick_fm_simulation(delta)
@@ -1367,6 +1401,8 @@ func _on_player_action_executed(
 		_enter_state(MatchState.RESOLVE, 1.65)
 		return
 	_spawn_pitch_vfx(VFX_KICK_DUST, 6, 16.0, ball.global_position, 0.48, Color(0.84, 0.96, 0.78, 0.82), 2)
+	if _is_rainy_match:
+		_spawn_pitch_vfx(VFX_TURF_SPLASH, 8, 18.0, ball.global_position, 0.50, Color(0.76, 1.0, 0.84, 0.82), 3)
 	var is_long_pass_nss: bool = ((kind == &"shot" or kind == &"shot_lob") and target_mate != null and player.global_position.x < 245.0)
 	if (kind == &"shot" or kind == &"shot_lob" or kind == &"volley") and not is_long_pass_nss:
 		_entry_read_timer = 0.0
@@ -1381,9 +1417,16 @@ func _on_player_action_executed(
 		var freeze_dur: float = lerpf(0.050, 0.095, power_ratio)
 		SoundFX.play_kick()
 		camera.add_trauma(trauma_amt)
-		if power_ratio >= 0.42 or kind == &"volley":
-			var wave_sc: float = lerpf(0.46, 0.78, power_ratio)
-			_spawn_pitch_vfx(VFX_SHOT_WAVE, 6, 18.0, ball.global_position, wave_sc, Color(1.0, 0.90, 0.45, 0.88), 3)
+		if power_ratio >= 0.35 or kind == &"volley" or absf(spin_ratio) >= 0.25 or _action_streak >= 3:
+			var wave_sc: float = lerpf(0.50, 0.86, power_ratio)
+			var wave_path: String = pick_shot_vfx_path(kind, power_ratio, spin_ratio, _action_streak >= 3)
+			var wave_tint: Color = Color(1.0, 0.94, 0.82, 0.94) if wave_path == VFX_SHOT_FIRE else (Color(0.76, 0.96, 1.0, 0.92) if wave_path == VFX_SHOT_STEEL else Color(1.0, 0.90, 0.45, 0.88))
+			_spawn_pitch_vfx(wave_path, 6, 18.0, ball.global_position, wave_sc, wave_tint, 4)
+		if absf(spin_ratio) >= 0.25 or kind == &"shot_lob" or kind == &"volley" or _action_streak >= 3:
+			var sp_tint: Color = Color(0.68, 0.96, 1.0, 0.92) if absf(spin_ratio) >= 0.25 else Color(1.0, 0.94, 0.62, 0.92)
+			_spawn_pitch_vfx(VFX_SPARKLE_STEEL, 8, 17.0, ball.global_position, 0.56, sp_tint, 5)
+		if _is_rainy_match:
+			_spawn_pitch_vfx(VFX_RAIN_SPLASH, 8, 18.0, ball.global_position, 0.66, Color(0.86, 0.97, 1.0, 0.92), 4)
 		_trigger_hit_stop(freeze_dur, 0.025)
 		var shot_msg: String = "MUTHIS TEK DOKUNUS VOLE! Top fuze gibi kaleye gidiyor!" if kind == &"volley" else ("Klas bir asirtma denemesi! Kalecinin ustunden suzuluyor!" if kind == &"shot_lob" else "Sert bir vurus cikti! Top kaleye gidiyor!")
 		_log_commentary(shot_msg, Color(1.0, 0.72, 0.3, 1.0))
@@ -1411,6 +1454,8 @@ func _on_player_feint_executed(beat_defender: bool, is_perfect_timing: bool, _de
 		evaluator.record_dribble_burst_success()
 		_add_action_streak(1)
 		_spawn_pitch_vfx(VFX_FEINT_DUST, 6, 18.0, player.global_position, 0.50, Color(0.76, 0.98, 1.0, 0.78), 2)
+		if _is_rainy_match:
+			_spawn_pitch_vfx(VFX_RAIN_SPLASH, 8, 18.0, player.global_position, 0.46, Color(0.84, 0.96, 1.0, 0.82), 3)
 		if is_perfect_timing:
 			camera.add_trauma(0.36)
 			camera.punch_zoom(0.10)
@@ -1508,7 +1553,10 @@ func _on_ball_gk_parried(_gk_node: Node2D, rebound_pos: Vector2) -> void:
 		return
 	SoundFX.play_kick()
 	SoundFX.play_crowd_gasp()
-	_spawn_pitch_vfx(VFX_SHOT_WAVE, 6, 18.0, rebound_pos, 0.50, Color(0.55, 0.95, 1.0, 0.90), 8)
+	_spawn_pitch_vfx(VFX_SHOT_STEEL, 6, 18.0, rebound_pos, 0.56, Color(0.74, 0.96, 1.0, 0.94), 8)
+	_spawn_pitch_vfx(VFX_SPARKLE_STEEL, 8, 17.0, rebound_pos, 0.50, Color(0.88, 0.97, 1.0, 0.90), 9)
+	if _is_rainy_match:
+		_spawn_pitch_vfx(VFX_RAIN_SPLASH, 8, 18.0, rebound_pos, 0.56, Color(0.84, 0.96, 1.0, 0.86), 8)
 	camera.add_trauma(0.36)
 	# Kaleciden seken top! Süreyi uzat, oyuncu zaten canlı koşuyor!
 	_shot_live_timer = maxf(_shot_live_timer, 3.0)
@@ -1565,9 +1613,14 @@ func _on_goal_entered(body: Node2D, scoring_team: int) -> void:
 
 	if _stadium_visuals != null:
 		_stadium_visuals.trigger_goal_celebration(scoring_team, scorer_node.global_position)
-	_spawn_pitch_vfx(VFX_GOAL_SPARKLE, 8, 14.0, ball.global_position, 0.78, Color(1.0, 0.94, 0.42, 0.96), 10)
-	_spawn_pitch_vfx(VFX_GOAL_SPARKLE, 8, 13.0, ball.global_position + Vector2(-8.0, -24.0), 0.58, Color(0.42, 1.0, 0.68, 0.90), 10)
-	_spawn_pitch_vfx(VFX_GOAL_SPARKLE, 8, 13.0, ball.global_position + Vector2(-8.0, 24.0), 0.58, Color(0.45, 0.88, 1.0, 0.90), 10)
+	var goal_wave_path: String = VFX_SHOT_FIRE if scoring_team == 0 else VFX_SHOT_STEEL
+	var goal_wave_tint: Color = Color(1.0, 0.92, 0.72, 0.96) if scoring_team == 0 else Color(0.84, 0.92, 1.0, 0.92)
+	_spawn_pitch_vfx(goal_wave_path, 6, 16.0, ball.global_position, 0.94, goal_wave_tint, 9)
+	_spawn_pitch_vfx(VFX_GOAL_SPARKLE, 8, 14.0, ball.global_position, 0.82, Color(1.0, 0.94, 0.42, 0.96), 10)
+	_spawn_pitch_vfx(VFX_SPARKLE_STEEL, 8, 15.0, ball.global_position + Vector2(-8.0, -24.0), 0.64, Color(0.72, 0.96, 1.0, 0.92), 10)
+	_spawn_pitch_vfx(VFX_SPARKLE_STEEL, 8, 15.0, ball.global_position + Vector2(-8.0, 24.0), 0.64, Color(1.0, 0.96, 0.74, 0.92), 10)
+	if _is_rainy_match:
+		_spawn_pitch_vfx(VFX_RAIN_SPLASH, 8, 16.0, ball.global_position, 0.76, Color(0.86, 0.97, 1.0, 0.90), 9)
 
 	var bc_headline: String = "GOOOOOOOL!!"
 	var bc_subline: String = ""
@@ -1655,11 +1708,15 @@ func _on_player_celebration_emote(kind: StringName, world_pos: Vector2) -> void:
 	match kind:
 		&"slide":
 			_spawn_pitch_vfx(VFX_KICK_DUST, 6, 16.0, world_pos, 0.56, Color(0.84, 0.96, 0.72, 0.90), 8)
+			if _is_rainy_match:
+				_spawn_pitch_vfx(VFX_RAIN_SPLASH, 8, 17.0, world_pos, 0.70, Color(0.84, 0.96, 1.0, 0.92), 9)
+				_spawn_pitch_vfx(VFX_TURF_SPLASH, 8, 16.0, world_pos, 0.58, Color(0.72, 1.0, 0.82, 0.85), 8)
 			camera.punch_zoom(0.06)
 			_log_commentary("Kose bayragina efsane DIZ USTU KAYMA!", Color(0.38, 1.0, 0.58, 1.0))
 		&"siuu":
 			SoundFX.play_crowd_roar()
-			_spawn_pitch_vfx(VFX_SHOT_WAVE, 6, 18.0, world_pos, 0.74, Color(1.0, 0.90, 0.32, 0.95), 9)
+			_spawn_pitch_vfx(VFX_SHOT_FIRE, 6, 17.0, world_pos, 0.82, Color(1.0, 0.92, 0.70, 0.96), 9)
+			_spawn_pitch_vfx(VFX_SPARKLE_STEEL, 8, 16.0, world_pos, 0.66, Color(1.0, 0.95, 0.72, 0.92), 10)
 			camera.add_trauma(0.32)
 			camera.punch_zoom(0.10)
 			_log_commentary("SIUUU!! Stadyum ayakta inliyor!", Color(1.0, 0.90, 0.25, 1.0))

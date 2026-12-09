@@ -514,6 +514,11 @@ func apply_node_or_choice_effects(quest_id: String, effects: Dictionary) -> Dict
 		if b_npc != null:
 			b_npc.modify_affection(float(effects["barista_affection_delta"]))
 			UniverseDB.record_npc_interaction(&"barista_main", 1)
+	if effects.has("chairman_affection_delta"):
+		var ch_npc_eff: NPCProfile = UniverseDB.find_npc_by_id(&"chairman_main")
+		if ch_npc_eff != null:
+			ch_npc_eff.modify_affection(float(effects["chairman_affection_delta"]))
+			UniverseDB.record_npc_interaction(&"chairman_main", 1)
 	if effects.has("romance_status_set"):
 		var rst := StringName(str(effects["romance_status_set"]))
 		GameState.romance_status = rst
@@ -665,6 +670,9 @@ func _initialize_quest_cast(quest_id: String, bound_npc: NPCProfile, extra_vars:
 	var co_npc: NPCProfile = UniverseDB.find_npc_by_id(&"coach_main")
 	var cp_npc: NPCProfile = UniverseDB.find_npc_by_id(&"capt_main")
 	var ba_npc: NPCProfile = UniverseDB.find_npc_by_id(&"barista_main")
+	var sh_npc: NPCProfile = UniverseDB.find_npc_by_id(&"shop_owner")
+	var pr_npc: NPCProfile = UniverseDB.find_npc_by_id(&"press_main")
+	var st_npc: NPCProfile = UniverseDB.find_npc_by_id(&"mate_striker")
 	var cf_npc: NPCProfile = UniverseDB.find_npc_by_id(&"cafe2_host")
 	var cf_clean: String = NameGenerator.generate_male_name(cc, false)
 	if cf_npc != null:
@@ -708,7 +716,14 @@ func _initialize_quest_cast(quest_id: String, bound_npc: NPCProfile, extra_vars:
 		"fixer_name": NameGenerator.generate_male_name(cc, false),
 		"secretary_name": NameGenerator.generate_female_name(cc, false),
 		"doctor_name": "Dr. " + NameGenerator.generate_male_name(cc, false),
-		"wallet_owner_name": NameGenerator.generate_male_name(cc, false)
+		"wallet_owner_name": NameGenerator.generate_male_name(cc, false),
+		"herbalist_name": NameGenerator.generate_male_name(cc, false),
+		"shopkeeper_name": (sh_npc.full_name.split(" (")[0]) if sh_npc != null else NameGenerator.generate_male_name(cc, false),
+		"journalist_name": (pr_npc.full_name.split(" (")[0]) if pr_npc != null else NameGenerator.generate_female_name(cc, false),
+		"striker_name": (st_npc.full_name.split(" (")[0]) if st_npc != null else NameGenerator.generate_male_name(cc, false),
+		"old_man_name": NameGenerator.generate_male_name(cc, false),
+		"bride_name": NameGenerator.generate_female_name(cc, false),
+		"kit_man_name": NameGenerator.generate_male_name(cc, false)
 	}
 	for ek in extra_vars.keys():
 		vars[str(ek)] = str(extra_vars[ek])
@@ -810,9 +825,12 @@ func _build_node_packet(quest_id: String, node_id: String) -> Dictionary:
 func _find_matching_npc_for_binding(binding: Dictionary) -> NPCProfile:
 	if binding.is_empty():
 		return null
+	var req_npc_id: String = str(binding.get("npc_id", ""))
 	var req_role: String = str(binding.get("role", ""))
 	var req_tags: Array = binding.get("required_tags_all", [])
 	for npc in UniverseDB.npcs:
+		if not req_npc_id.is_empty() and String(npc.id) != req_npc_id:
+			continue
 		if not req_role.is_empty() and String(npc.role) != req_role:
 			continue
 		var ok: bool = true
@@ -851,6 +869,7 @@ func _localize_location(loc: String) -> String:
 		"training_ground_nephew": return "Antrenman Tesisleri — Kenar Banki (#99)"
 		"bistro_cafe": return "Bulvar Bistro & Kafe (Kuzey Bulvari)"
 		"press_center": return "Basin Merkezi (Meydan)"
+		"sport_shop": return "Spor Magazasi (Meydan)"
 		"home_pc_messages": return "Evdeki Bilgisayar (Mesajlar)"
 		"nightclub_interior": return "Gece Kulubu"
 		"hospital": return "Sehir Hastanesi (Meydan)"

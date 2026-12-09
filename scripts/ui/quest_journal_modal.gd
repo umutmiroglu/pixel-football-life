@@ -3,6 +3,9 @@ extends Control
 
 signal closed()
 
+const COZY_JOURNAL_ICON_PATH: String = "res://assets/sprites/icons/ui_cozy/journal.png"
+const FALLBACK_JOURNAL_ICON_PATH: String = "res://assets/sprites/icons/hud/quest_book.png"
+
 var _card: PanelContainer = null
 var _tab_daily_btn: Button = null
 var _tab_active_btn: Button = null
@@ -39,17 +42,21 @@ func _build_ui() -> void:
 
 	# Üst başlık
 	var hdr := HBoxContainer.new()
+	hdr.name = "HeaderRow"
 	hdr.add_theme_constant_override("separation", 4)
 	vbox.add_child(hdr)
 
-	if ResourceLoader.exists("res://assets/sprites/icons/hud/quest_book.png"):
+	var icon_path: String = COZY_JOURNAL_ICON_PATH if ResourceLoader.exists(COZY_JOURNAL_ICON_PATH) else FALLBACK_JOURNAL_ICON_PATH
+	if ResourceLoader.exists(icon_path):
 		var book_ic := TextureRect.new()
-		book_ic.texture = load("res://assets/sprites/icons/hud/quest_book.png") as Texture2D
+		book_ic.name = "HeaderIcon"
+		book_ic.texture = load(icon_path) as Texture2D
 		book_ic.custom_minimum_size = Vector2(12.0, 12.0)
 		book_ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		book_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		book_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		book_ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		book_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hdr.add_child(book_ic)
 
 	var title_lbl := Label.new()

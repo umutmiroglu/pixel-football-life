@@ -4,6 +4,11 @@ extends Control
 const DECK_PATH: String = "res://data/json/training_deck.json"
 const CARDS_ART_DIR: String = "res://assets/sprites/cards/"
 const CARD_UI_DIR: String = "res://assets/sprites/card_ui/"
+const CARD_FRAMES_DIR: String = "res://assets/sprites/card_ui/frames/"
+const CARD_FX_DIR: String = "res://assets/sprites/card_ui/fx/"
+const GLOW_PLAYABLE_PATH: String = "res://assets/sprites/card_ui/fx/glow_playable.png"
+const GLOW_SELECTED_PATH: String = "res://assets/sprites/card_ui/fx/glow_selected.png"
+const GLOW_TARGET_PATH: String = "res://assets/sprites/card_ui/fx/glow_target.png"
 const PARALLAX_ROOT: String = "res://assets/sprites/parallax/"
 const TRAINING_GROUND_PATH: String = "res://scenes/world/training_ground.tscn"
 
@@ -44,6 +49,16 @@ var _focused_choice_idx: int = -1
 var _dragging_card: bool = false
 var _drag_start_x: float = 0.0
 var _drag_dx: float = 0.0
+var _card_fx_rect: TextureRect = null
+var _card_fx_add_mat: CanvasItemMaterial = null
+var _card_fx_frames: Array[Texture2D] = []
+var _card_fx_t: float = 0.0
+var _card_fx_fps: float = 22.0
+var _card_fx_hide_early: bool = false
+var _card_fx_hide_all: bool = false
+var _card_fx_kind: StringName = &""
+var _current_card_is_curse: bool = false
+var _current_card_rarity: String = "common"
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -51,11 +66,96 @@ func _ready() -> void:
 	MusicManager.play_track(&"arcade", 0.5)
 	_build_parallax_backdrop()
 	_build_reigns_hud()
+	_setup_card_fx_overlay()
 	_is_shooting_mode = (GameState.training_deck_mode == &"shooting")
 	next_btn.pressed.connect(_on_next_pressed)
 	PixelUITheme.apply_primary_button(next_btn, Vector4(6.0, 2.0, 6.0, 2.0))
 	_build_session_deck()
 	call_deferred("_init_card_layout_and_start")
+
+func _setup_card_fx_overlay() -> void:
+	frame_card_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	frame_glow_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	art_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_card_fx_add_mat = CanvasItemMaterial.new()
+	_card_fx_add_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_card_fx_rect = TextureRect.new()
+	_card_fx_rect.name = "CardFxOverlay"
+	_card_fx_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_card_fx_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_card_fx_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_card_fx_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_card_fx_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card_fx_rect.visible = false
+	deck_card_visual.add_child(_card_fx_rect)
+
+func _set_glow_visual(glow_path: String, tint: Color) -> void:
+	if frame_glow_rect == null:
+		return
+	if ResourceLoader.exists(glow_path):
+		frame_glow_rect.texture = load(glow_path) as Texture2D
+	frame_glow_rect.modulate = tint
+
+func _play_card_fx(kind: StringName, tint: Color = Color.WHITE) -> void:
+	if _card_fx_rect == null:
+		return
+	var prefix: String = ""
+	var fps: float = 22.0
+	var hide_early: bool = false
+	var hide_all: bool = false
+	var use_add: bool = false
+	match kind:
+		&"draw_flip":
+			prefix = "card_draw_flip_"
+			fps = 24.0
+			hide_early = true
+		&"exhaust":
+			prefix = "card_exhaust_"
+			fps = 20.0
+			hide_all = true
+		_:
+			prefix = "card_play_"
+			fps = 22.0
+			use_add = true
+	var frames: Array[Texture2D] = []
+	for i in range(1, 7):
+		var p: String = "%s%s%02d.png" % [CARD_FX_DIR, prefix, i]
+		if ResourceLoader.exists(p):
+			var tex: Texture2D = load(p) as Texture2D
+			if tex != null:
+				frames.append(tex)
+	if frames.is_empty():
+		_stop_card_fx()
+		return
+	_card_fx_kind = kind
+	_card_fx_frames = frames
+	_card_fx_t = 0.0
+	_card_fx_fps = fps
+	_card_fx_hide_early = hide_early
+	_card_fx_hide_all = hide_all
+	_card_fx_rect.material = _card_fx_add_mat if use_add else null
+	_card_fx_rect.texture = frames[0]
+	_card_fx_rect.modulate = tint
+	_card_fx_rect.visible = true
+	if hide_early or hide_all:
+		frame_card_rect.visible = false
+		art_rect.visible = false
+	else:
+		frame_card_rect.visible = true
+		art_rect.visible = true
+
+func _stop_card_fx() -> void:
+	_card_fx_frames.clear()
+	_card_fx_kind = &""
+	_card_fx_hide_early = false
+	_card_fx_hide_all = false
+	if _card_fx_rect != null:
+		_card_fx_rect.visible = false
+		_card_fx_rect.material = null
+	if frame_card_rect != null:
+		frame_card_rect.visible = true
+	if art_rect != null:
+		art_rect.visible = true
 
 func _init_card_layout_and_start() -> void:
 	card_panel.rotation = 0.0
@@ -271,6 +371,16 @@ func _process(delta: float) -> void:
 
 	# Choice of Life / Reigns canlı kart eğim fiziği — YALNIZCA sol kart görseli eğilir, metin/seçenek paneli hep düz kalır!
 	card_panel.rotation = 0.0
+	if not _card_fx_frames.is_empty() and _card_fx_rect != null:
+		_card_fx_t += delta
+		var fx_idx: int = int(floor(_card_fx_t * _card_fx_fps))
+		if fx_idx >= _card_fx_frames.size():
+			_stop_card_fx()
+		else:
+			_card_fx_rect.texture = _card_fx_frames[fx_idx]
+			if _card_fx_hide_early and fx_idx >= 3:
+				frame_card_rect.visible = true
+				art_rect.visible = true
 	if _awaiting_choice and not _is_animating_swipe:
 		var target_dx: float = 0.0
 		var target_dy: float = 0.0
@@ -329,15 +439,82 @@ func _build_session_deck() -> void:
 			break
 		_session_cards.append(c)
 
-func _pick_card_frame_path(card: Dictionary) -> String:
+static func resolve_card_type(card: Dictionary) -> String:
 	if bool(card.get("requires_hangover", false)):
-		return CARD_UI_DIR + "card_curse_common.png"
+		return "curse"
 	var cat: String = str(card.get("category", "")).to_upper()
 	if cat.contains("VURUS") or cat.contains("BITIR") or cat.contains("CIFT") or cat.contains("SUT"):
-		return CARD_UI_DIR + "card_attack_rare.png"
+		return "attack"
 	if cat.contains("FIZIK") or cat.contains("KONDISYON"):
+		return "power"
+	return "skill"
+
+static func resolve_card_rarity(card: Dictionary) -> String:
+	var explicit: String = str(card.get("rarity", "")).to_lower()
+	if explicit in ["common", "uncommon", "rare", "epic", "legendary"]:
+		return explicit
+	if bool(card.get("requires_hangover", false)):
+		return "epic"
+	var cid: String = str(card.get("id", ""))
+	if cid in ["card_scrimmage_final", "card_freekick_far", "card_volley_cross"]:
+		return "legendary"
+	if cid in ["card_freekick_wall", "card_gk_one_on_one", "card_tactical_rondo", "card_sprint_ladder"]:
+		return "epic"
+	var max_crit_xp: int = 0
+	var max_thresh: int = 0
+	var has_check: bool = false
+	for ch_v in (card.get("choices", []) as Array):
+		if not (ch_v is Dictionary):
+			continue
+		var ch: Dictionary = ch_v as Dictionary
+		if not str(ch.get("check_stat", "")).is_empty():
+			has_check = true
+		max_thresh = maxi(max_thresh, int(ch.get("check_threshold", 0)))
+		var ceff: Dictionary = ch.get("crit_effects", {}) as Dictionary
+		max_crit_xp = maxi(max_crit_xp, int(ceff.get("xp", 0)))
+	if max_crit_xp >= 34 or max_thresh >= 78:
+		return "legendary"
+	if max_crit_xp >= 32 or max_thresh >= 75:
+		return "epic"
+	if has_check:
+		return "rare"
+	return "uncommon"
+
+static func get_rarity_badge(rarity: String, is_curse: bool = false) -> Dictionary:
+	if is_curse:
+		return { "label": "KRIZ", "color": Color(1.0, 0.42, 0.40, 1.0) }
+	match rarity:
+		"legendary":
+			return { "label": "EFSANEVI", "color": Color(1.0, 0.86, 0.30, 1.0) }
+		"epic":
+			return { "label": "EPIK", "color": Color(0.84, 0.56, 1.0, 1.0) }
+		"rare":
+			return { "label": "NADIR", "color": Color(0.45, 0.90, 1.0, 1.0) }
+		"uncommon":
+			return { "label": "OZEL", "color": Color(0.48, 0.96, 0.64, 1.0) }
+		_:
+			return { "label": "STANDART", "color": Color(0.82, 0.90, 0.98, 1.0) }
+
+static func resolve_card_frame_path(card: Dictionary, upgraded: bool = false) -> String:
+	var ctype: String = resolve_card_type(card)
+	var rarity: String = resolve_card_rarity(card)
+	var plus_suffix: String = "_plus" if upgraded else ""
+	var primary: String = "%scard_%s_%s%s.png" % [CARD_FRAMES_DIR, ctype, rarity, plus_suffix]
+	if ResourceLoader.exists(primary):
+		return primary
+	var base_path: String = "%scard_%s_%s.png" % [CARD_FRAMES_DIR, ctype, rarity]
+	if ResourceLoader.exists(base_path):
+		return base_path
+	if ctype == "curse":
+		return CARD_UI_DIR + "card_curse_common.png"
+	if ctype == "attack":
+		return CARD_UI_DIR + "card_attack_rare.png"
+	if ctype == "power":
 		return CARD_UI_DIR + "card_power_common.png"
 	return CARD_UI_DIR + "card_skill_common.png"
+
+func _pick_card_frame_path(card: Dictionary, upgraded: bool = false) -> String:
+	return resolve_card_frame_path(card, upgraded)
 
 func _show_current_card() -> void:
 	_refresh_top_bar()
@@ -359,16 +536,29 @@ func _show_current_card() -> void:
 		_swipe_stamp_lbl.visible = false
 
 	var is_curse: bool = bool(card.get("requires_hangover", false))
-	cat_label.text = "[ %s ]  (A / D kaydir veya tikla)" % str(card.get("category", "ANTRENMAN"))
-	cat_label.modulate = Color(1.0, 0.45, 0.4, 1.0) if is_curse else Color(0.55, 0.94, 1.0, 1.0)
+	var rarity: String = resolve_card_rarity(card)
+	_current_card_is_curse = is_curse
+	_current_card_rarity = rarity
+	var badge_info: Dictionary = get_rarity_badge(rarity, is_curse)
+	var rarity_tag: String = str(badge_info.get("label", ""))
+	cat_label.text = "[ %s · %s ]  (A / D)" % [rarity_tag, str(card.get("category", "ANTRENMAN"))]
+	cat_label.modulate = Color.WHITE
+	cat_label.add_theme_color_override("font_color", badge_info.get("color", Color(0.55, 0.94, 1.0, 1.0)) as Color)
 	title_label.text = str(card.get("title", "Idman Karti"))
 	desc_label.text = str(card.get("description", ""))
 	desc_label.modulate = Color(0.92, 0.96, 1.0, 1.0)
 
-	var frame_path: String = _pick_card_frame_path(card)
+	var frame_path: String = _pick_card_frame_path(card, false)
 	if ResourceLoader.exists(frame_path):
 		frame_card_rect.texture = load(frame_path) as Texture2D
-	frame_glow_rect.modulate = Color(1.0, 0.35, 0.35, 0.85) if is_curse else Color(0.45, 0.95, 1.0, 0.72)
+	if is_curse:
+		_set_glow_visual(GLOW_TARGET_PATH, Color(1.0, 1.0, 1.0, 0.92))
+	elif rarity == "legendary":
+		_set_glow_visual(GLOW_SELECTED_PATH, Color(1.0, 0.98, 0.85, 0.95))
+	elif rarity == "epic":
+		_set_glow_visual(GLOW_PLAYABLE_PATH, Color(0.88, 0.65, 1.0, 0.90))
+	else:
+		_set_glow_visual(GLOW_PLAYABLE_PATH, Color(1.0, 1.0, 1.0, 0.84))
 
 	var art_name: String = str(card.get("art", "card_default.png"))
 	var art_path: String = CARDS_ART_DIR + art_name
@@ -422,17 +612,17 @@ func _preview_choice_lean(idx: int) -> void:
 		if idx == 0:
 			_swipe_stamp_lbl.text = "<< SOL KARAR (ONAY: SPACE / TIKLA)"
 			_swipe_stamp_lbl.modulate = Color(0.45, 0.96, 0.82, 1.0)
-			frame_glow_rect.modulate = Color(0.42, 0.95, 0.80, 0.88)
+			_set_glow_visual(GLOW_TARGET_PATH if _current_card_is_curse else GLOW_PLAYABLE_PATH, Color(1.0, 1.0, 1.0, 0.92))
 		elif idx == 1:
 			_swipe_stamp_lbl.text = "SAG KARAR (ONAY: SPACE / TIKLA) >>"
 			_swipe_stamp_lbl.modulate = Color(1.0, 0.88, 0.36, 1.0)
-			frame_glow_rect.modulate = Color(1.0, 0.84, 0.32, 0.88)
+			_set_glow_visual(GLOW_SELECTED_PATH, Color(1.0, 1.0, 1.0, 0.94))
 		else:
 			_swipe_stamp_lbl.text = "^ ALTERNATIF HAMLE (ONAY: SPACE / TIKLA) ^"
 			_swipe_stamp_lbl.modulate = Color(0.76, 0.66, 1.0, 1.0)
-			frame_glow_rect.modulate = Color(0.72, 0.60, 1.0, 0.88)
+			_set_glow_visual(GLOW_TARGET_PATH, Color(0.92, 0.72, 1.0, 0.92))
 
-func _animate_card_entrance() -> void:
+func _animate_card_entrance(play_flip_fx: bool = true) -> void:
 	SoundFX.play_card()
 	card_panel.rotation = 0.0
 	deck_card_visual.pivot_offset = deck_card_visual.size * 0.5
@@ -444,6 +634,8 @@ func _animate_card_entrance() -> void:
 	tw.tween_property(deck_card_visual, "position", _base_visual_pos, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(deck_card_visual, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(deck_card_visual, "modulate:a", 1.0, 0.16)
+	if play_flip_fx:
+		_play_card_fx(&"draw_flip", Color.WHITE)
 
 func _commit_choice_with_swipe(idx: int) -> void:
 	if not _awaiting_choice or _is_animating_swipe:
@@ -458,6 +650,10 @@ func _commit_choice_with_swipe(idx: int) -> void:
 	if _swipe_stamp_lbl != null:
 		_swipe_stamp_lbl.visible = false
 	SoundFX.play_card()
+	if _current_card_is_curse:
+		_play_card_fx(&"exhaust", Color(1.0, 0.92, 0.86, 0.95))
+	else:
+		_play_card_fx(&"play", Color(1.0, 0.96, 0.82, 0.86))
 
 	# Choice of Life / Reigns fırlatma animasyonu — yalnızca sol kart görseli fırlar!
 	var fling_x: float = -34.0 if idx == 0 else (34.0 if idx == 1 else 0.0)
@@ -563,10 +759,14 @@ func _on_choice_picked(choice: Dictionary) -> void:
 
 	if is_crit:
 		SoundFX.play_level_up()
-		frame_glow_rect.modulate = Color(1.0, 0.92, 0.28, 1.0)
+		if _current_idx >= 0 and _current_idx < _session_cards.size():
+			var up_path: String = _pick_card_frame_path(_session_cards[_current_idx], true)
+			if ResourceLoader.exists(up_path):
+				frame_card_rect.texture = load(up_path) as Texture2D
+		_set_glow_visual(GLOW_SELECTED_PATH, Color(1.0, 1.0, 1.0, 1.0))
 	else:
 		SoundFX.play_confirm()
-		frame_glow_rect.modulate = Color(0.45, 1.0, 0.58, 0.85)
+		_set_glow_visual(GLOW_PLAYABLE_PATH, Color(1.0, 1.0, 1.0, 0.90))
 
 	var badge: String = "★ KRITIK BASARI! ★\n" if is_crit else ""
 	desc_label.modulate = Color(1.0, 0.92, 0.35, 1.0) if is_crit else Color(0.65, 0.98, 0.72, 1.0)
@@ -578,7 +778,9 @@ func _on_choice_picked(choice: Dictionary) -> void:
 	next_btn.visible = true
 	next_btn.text = "Sonraki Kart -> [Space]" if (_current_idx + 1 < _session_cards.size()) else "Seans Ozetini Gor [Space]"
 	next_btn.grab_focus()
-	_animate_card_entrance()
+	_animate_card_entrance(false)
+	if is_crit:
+		_play_card_fx(&"play", Color(1.0, 0.94, 0.56, 0.90))
 
 func _apply_effects(eff: Dictionary, check_stat: String = "", is_crit: bool = false) -> PackedStringArray:
 	var notes := PackedStringArray()
@@ -660,9 +862,13 @@ func _show_session_summary() -> void:
 
 	_clear_choices()
 	cat_label.text = "[ SEANS TAMAMLANDI (+%d SAAT) ]" % hours_spent
-	cat_label.modulate = Color(0.45, 1.0, 0.58, 1.0)
+	cat_label.modulate = Color.WHITE
+	cat_label.add_theme_color_override("font_color", Color(1.0, 0.88, 0.34, 1.0))
 	title_label.text = "OZEL SERBEST VURUS OZETI" if _is_shooting_mode else "GUNUN IDMAN OZETI"
-	frame_glow_rect.modulate = Color(1.0, 0.92, 0.35, 0.95)
+	var sum_frame: String = CARD_FRAMES_DIR + "card_power_legendary_plus.png"
+	if ResourceLoader.exists(sum_frame):
+		frame_card_rect.texture = load(sum_frame) as Texture2D
+	_set_glow_visual(GLOW_SELECTED_PATH, Color(1.0, 1.0, 1.0, 1.0))
 	var level_hint: String = "\n\n★ Yeterli XP doldu! Gece uyudugunda +%d RPG puani dagitacaksin! ★" % GameState.free_stat_points if GameState.free_stat_points > 0 else ""
 	desc_label.modulate = Color(0.92, 0.96, 1.0, 1.0)
 	var drill_bonus: String = "Form +3 | Stres +3" if _is_shooting_mode else "Form +7.5 | Hoca Guveni +3 | Stres +6"
@@ -679,7 +885,8 @@ func _show_session_summary() -> void:
 	next_btn.visible = true
 	next_btn.text = "Antrenman Tesisleri'ne Don [Space]"
 	next_btn.grab_focus()
-	_animate_card_entrance()
+	_animate_card_entrance(false)
+	_play_card_fx(&"play", Color(1.0, 0.94, 0.56, 0.88))
 
 func _on_next_pressed() -> void:
 	if _session_finished:

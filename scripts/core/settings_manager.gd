@@ -5,6 +5,8 @@ signal pause_menu_toggled(is_open: bool)
 
 const SETTINGS_PATH: String = "user://settings.cfg"
 const MAIN_MENU_SCENE_PATH: String = "res://scenes/ui/main_menu.tscn"
+const COZY_SETTINGS_ICON_PATH: String = "res://assets/sprites/icons/ui_cozy/settings.png"
+const COZY_SOUND_ICON_PATH: String = "res://assets/sprites/icons/ui_cozy/sound.png"
 const DISPLAY_MODES: PackedStringArray = ["windowed", "borderless", "fullscreen"]
 const TEXT_SPEEDS: PackedStringArray = ["slow", "normal", "fast", "instant"]
 const DUCK_TARGET_DB: float = -10.5
@@ -439,12 +441,30 @@ func _build_settings_card() -> void:
 	root_vbox.add_theme_constant_override("separation", 4)
 	_settings_card.add_child(root_vbox)
 
+	var title_row := HBoxContainer.new()
+	title_row.name = "SettingsHeaderRow"
+	title_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	title_row.add_theme_constant_override("separation", 4)
+	root_vbox.add_child(title_row)
+
+	if ResourceLoader.exists(COZY_SETTINGS_ICON_PATH):
+		var set_ic := TextureRect.new()
+		set_ic.name = "SettingsHeaderIcon"
+		set_ic.texture = load(COZY_SETTINGS_ICON_PATH) as Texture2D
+		set_ic.custom_minimum_size = Vector2(11.0, 11.0)
+		set_ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		set_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		set_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		set_ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		set_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		title_row.add_child(set_ic)
+
 	var title := Label.new()
 	title.text = "AYARLAR"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 7)
 	title.add_theme_color_override("font_color", Color(1.0, 0.92, 0.45, 1.0))
-	root_vbox.add_child(title)
+	title_row.add_child(title)
 
 	# 2 kolonlu duzen: 320x180 ekranda en alt butonlar dahil %100 sigar!
 	var cols := HBoxContainer.new()
@@ -459,11 +479,28 @@ func _build_settings_card() -> void:
 	audio_col.add_theme_constant_override("separation", 2)
 	cols.add_child(audio_col)
 
+	var audio_hdr_row := HBoxContainer.new()
+	audio_hdr_row.name = "AudioHeaderRow"
+	audio_hdr_row.add_theme_constant_override("separation", 3)
+	audio_col.add_child(audio_hdr_row)
+
+	if ResourceLoader.exists(COZY_SOUND_ICON_PATH):
+		var snd_ic := TextureRect.new()
+		snd_ic.name = "AudioHeaderIcon"
+		snd_ic.texture = load(COZY_SOUND_ICON_PATH) as Texture2D
+		snd_ic.custom_minimum_size = Vector2(9.0, 9.0)
+		snd_ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		snd_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		snd_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		snd_ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		snd_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		audio_hdr_row.add_child(snd_ic)
+
 	var audio_hdr := Label.new()
 	audio_hdr.text = "SES SEVIYELERI"
 	audio_hdr.add_theme_font_size_override("font_size", 5)
 	audio_hdr.add_theme_color_override("font_color", Color(0.68, 0.88, 1.0, 0.95))
-	audio_col.add_child(audio_hdr)
+	audio_hdr_row.add_child(audio_hdr)
 
 	_slider_map.clear()
 	_pct_label_map.clear()

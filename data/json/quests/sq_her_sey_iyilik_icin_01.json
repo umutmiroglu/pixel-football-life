@@ -1,0 +1,485 @@
+{
+  "quest_id": "sq_her_sey_iyilik_icin_01",
+  "title": "Her Sey Iyilik Icin",
+  "schema_version": "2.0",
+  "category": "side_story",
+  "start_node": "act1_hospital_misunderstanding",
+  "triggers": {
+    "location": "hospital",
+    "player_conditions": {
+      "min_weeks_at_club": 4
+    },
+    "npc_binding": {
+      "role": "shopkeeper",
+      "npc_id": "shop_owner",
+      "required_tags_all": [
+        "temperament:cheerful",
+        "interest:family"
+      ]
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "shopkeeper": "{shopkeeper_name} (Esnaf)",
+    "doctor": "{doctor_name}",
+    "captain": "{captain_name}",
+    "striker": "{striker_name}",
+    "journalist": "{journalist_name} (Gazeteci)",
+    "bistro_host": "{bistro_host_name} (Bulvar Bistro)",
+    "old_man": "{old_man_name} Amca",
+    "old_man_groom": "{old_man_name} Amca",
+    "bride_aunty": "{bride_name} Hanim"
+  },
+  "scheduled_events": {
+    "ev_hi_refused_wedding_social": {
+      "delivery_channel": "home_pc_social_media",
+      "author": "@KasabaGundem",
+      "trending_tag": "#DumanliDugun",
+      "text": "Esnaf {shopkeeper_name}'in 'yurume cihazi' diye kasabadan topladigi parayla 68 yasindaki {old_man_name} Amca dun aksam nikah kiyip uc katli pasta kestirdi! Esnaf hala sokta, mahalle gulmekten kiriliyor!"
+    },
+    "ev_hi_headline_angel": {
+      "delivery_channel": "home_pc_news",
+      "headline": "SAHADA GOLCU, MAHALLEDE MELEK: {player_name} YASLI AMCAYI AYAGA KALDIRIYOR!",
+      "text": "{club_name}'un genc yildizi {player_name}, hastanede karsilastigi yalniz bir kasaba sakini icin soyunma odasinda seferberlik baslatti. Kose Kahve'deki teslimde kameralara konusmayan oyuncu alcakgonulluluguyle herkesin takdirini topladi."
+    },
+    "ev_hi_wedding_tea_social": {
+      "delivery_channel": "home_pc_social_media",
+      "author": "@TribunGeyigi",
+      "trending_tag": "#BosSandalyeKalmasin",
+      "text": "Yanlis anlasilma yilin en guzel dugunune donustu! {player_name} ve takim arkadaslari, cocuklarinin gelmedigi 68 yasindaki {old_man_name} Amca'nin nikah sahidi olup Kose Kahve'de bozuk duman makinesi altinda pasta kesti!"
+    },
+    "ev_hi_refund_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "BAGIS KRIZI: {player_name} 'YANLIS ANLASILMA' DEYIP PARAYI GERI ALDI",
+      "text": "Gecen gun 'mahallede melek' mansetiyle gundem olan yardim zarfinin dugun kaparosu oldugu ortaya cikinca {player_name} parayi geri istedi. Kasaba ikiye bolundu: kimisi 'hakli' diyor, kimisi 'iki yasli insanin hevesini kirdi' diye tepkili."
+    },
+    "ev_hi_pr_sponsor_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "ALTIN KALPLI SPONSOR: {player_name} KIMSESIZ CIFTE MASAL GIBI DUGUN HEDIYE ETTI!",
+      "text": "Bulvar Bistro'da kameralara poz veren {player_name}, cocuklarinin yalniz biraktigi yasli ciftin nikah masraflarini ustlendigini acikladi. Bistro ile ortak tanitim kampanyasi sosyal medyada binlerce begeni aldi."
+    }
+  },
+  "nodes": {
+    "act1_hospital_misunderstanding": {
+      "act": 1,
+      "location": "hospital",
+      "sequence": [
+        { "op": "place", "actor": "old_man", "at": "hosp_bed", "face": "left", "pose": "sit" },
+        { "op": "spawn", "actor": "doctor", "at": "hosp_doctor", "face": "right" },
+        { "op": "spawn", "actor": "shopkeeper", "at": "npc_regular_103", "face": "right" },
+        { "op": "place", "actor": "player", "at": "center", "face": "right" },
+        { "op": "camera", "to": "hosp_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "doctor", "mood": "sakin", "text": "Tahlillerin tertemiz {old_man_name} Amca, raporu kaseledim. O baldirindaki agri da yasliliktan degil, dun gece evde tek basina kendini fazla zorlamissin. Kremi sur, iki gune gecer." },
+        { "op": "walk", "actor": "doctor", "to": "hosp_door", "speed": 62.0 },
+        { "op": "despawn", "actor": "doctor" },
+        { "op": "walk", "actor": "shopkeeper", "to": "hosp_doctor", "speed": 58.0, "wait": false },
+        { "op": "walk", "actor": "player", "to": "hosp_player", "speed": 58.0, "wait": true },
+        { "op": "face", "actor": "player", "toward": "old_man" },
+        { "op": "face", "actor": "shopkeeper", "toward": "old_man" },
+        { "op": "emote", "actor": "old_man", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "old_man", "mood": "uzgun", "text": "Kremle gececek is degil bu evlat... Uc yuz lira daha denklestiremezsem butun hazirlik yanacak. Doktor da dedi 'bu yastan sonra tek basina zor' diye." },
+        { "op": "say", "speaker": "old_man", "mood": "uzgun", "text": "Yillardir aksamlari evde sirf insan sesi gelsin diye televizyonu acik birakip uyuyorum. Bu firsat da kacarsa omrumun sonuna kadar o dort duvar arasinda tek basima kalacagim." },
+        { "op": "jump", "actor": "shopkeeper", "height": 6.5 },
+        { "op": "emote", "actor": "shopkeeper", "kind": "!", "dur": 0.85 },
+        { "op": "face", "actor": "shopkeeper", "toward": "player" },
+        { "op": "say", "speaker": "shopkeeper", "mood": "neseli", "text": "{player_name}! Gel aslanim gel, Allah seni gonderdi! Duydun mu amcami? Bacagi tutmuyor garibanin, yurume cihazi icin uc yuz lira eksigi kalmis, odeyemezse eve hapsolacakmis!" },
+        { "op": "emote", "actor": "old_man", "kind": "!!", "dur": 0.85 },
+        { "op": "say", "speaker": "old_man", "mood": "utangac", "text": "Yok oglum, yanlis anladin, cihaz mihaz degil—" },
+        { "op": "say", "speaker": "shopkeeper", "mood": "ciddi", "text": "Sus amcam sus, hastalikta gurur olmaz! Bak bu cocuk {club_name}'un gozbebegi, pirlanta gibidir! Benden yuz lira calisir {player_name}, sen de el at, yarin soyunma odasindan uc bes topladin mi amcami ayaga kaldiriyoruz!" },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.85 },
+        { "op": "face", "actor": "player", "toward": "shopkeeper" },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Abi bir saniye, doktor az once 'kremi sur gecer' demedi mi? Hangi cihaz uc yuz lira lan, koltuk degnegi mi aliyoruz?" },
+        { "op": "say", "speaker": "shopkeeper", "mood": "ciddi", "text": "Olum adam utancindan doktora bile soyleyememis iste, gormuyor musun yuzu kipkirmizi oldu! Hadi koridordaki herkes bize bakiyor, kirma garibani!" },
+        { "op": "face", "actor": "player", "toward": "old_man" },
+        { "op": "say", "speaker": "old_man", "mood": "utangac", "text": "Evladim ben sizden para mara istemedim... Yasim altmis sekiz, bu saatten sonra kimseden bir sey beklemem. Basimin caresine bakarim." }
+      ],
+      "choices": [
+        {
+          "label": "\"Tamam amca boynunu bukme... Abi benden seksen lira calisir, ustunu de yarin idman cikisinda takimdan toplarim.\"",
+          "next": "act1_accept_paid",
+          "effects": {
+            "cash_delta": -80,
+            "flags_add": ["hi_started", "hi_paid_own_cash"]
+          }
+        },
+        {
+          "label": "\"Abi kira yeni cikti cebim kupkuru, nakit koyamam ama yarin idman cikisinda takimdan toplayip getiririm, soz.\"",
+          "next": "act1_accept_collect",
+          "effects": {
+            "flags_add": ["hi_started", "hi_collected_only"]
+          }
+        },
+        {
+          "label": "\"Abi doktor temiz dedi, amca da istemiyorum diyor, zorla hayir mi islenir? Ben karismayayim.\"",
+          "next": "act1_refuse",
+          "effects": {
+            "npc_closeness_delta": -8,
+            "flags_add": ["hi_refused"],
+            "schedule_event": {
+              "event_id": "ev_hi_refused_wedding_social",
+              "delay_days": 5
+            }
+          }
+        }
+      ]
+    },
+
+    "act1_accept_paid": {
+      "act": 1,
+      "location": "hospital",
+      "sequence": [
+        { "op": "sfx", "name": "confirm" },
+        { "op": "jump", "actor": "shopkeeper", "height": 6.0 },
+        { "op": "say", "speaker": "shopkeeper", "mood": "neseli", "text": "Iste benim altin kalpli kardesim! Yarin idman cikisinda takimi kafala, ertesi gun Kose Kahve'de amcamin zarfini teslim ediyoruz!" },
+        { "op": "emote", "actor": "old_man", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "old_man", "mood": "utangac", "text": "Siz bilirsiniz evlat... Kose Kahve'de otururum, ama valla oturup konusmamiz lazim." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "training_ground_exit",
+          "node_id": "act2_locker_collection",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act1_accept_collect": {
+      "act": 1,
+      "location": "hospital",
+      "sequence": [
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "shopkeeper", "mood": "neseli", "text": "Canin sag olsun, elini tasin altina koydun ya o yeter! Yarin idman cikisinda takimdan ustunu topla, sonra Kose Kahve'de teslim edelim!" },
+        { "op": "emote", "actor": "old_man", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "old_man", "mood": "utangac", "text": "Zahmet etmeseydiniz oglum... Neyse, Kose Kahve'de denk gelince aciklarim ben." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "training_ground_exit",
+          "node_id": "act2_locker_collection",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act1_refuse": {
+      "act": 1,
+      "location": "hospital",
+      "is_ending": true,
+      "sequence": [
+        { "op": "emote", "actor": "shopkeeper", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "shopkeeper", "mood": "soguk", "text": "Iyi bakalim {player_name}. Iki maca cikinca mahallenin buyugunu gormez oldun herhalde. Ben tek basima toplarim!" },
+        { "op": "say", "speaker": "old_man", "mood": "sakin", "text": "Kizma cocuga esnaf kardesim, ben zaten para istemedim... Hadi eyvallah evlat." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+
+    "act2_locker_collection": {
+      "act": 2,
+      "location": "training_ground_exit",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "uk_p_warm", "face": "right" },
+        { "op": "place", "actor": "captain", "at": "uk_eng1", "face": "left" },
+        { "op": "place", "actor": "striker", "at": "uk_eng2", "face": "left" },
+        { "op": "camera", "to": "uk_pitch_cam", "dur": 0.45 },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Beyler iki dakika kacmayin. Dun hastanede yasli bir amcaya denk geldik, bacagi tutmuyormus, eve kapanmasin diye uc yuz lira topluyoruz. Adam basi kirkar elliser atesleyin de kapatalim su isi." },
+        { "op": "emote", "actor": "striker", "kind": "?", "dur": 0.85 },
+        { "op": "say", "speaker": "striker", "mood": "ciddi", "text": "Bir dakika kanka... Hangi hastane, raporun fotografi var mi? Gecen sezon alt ligde kalecinin teki 'teyzemin katarakt ameliyati' diye tum takimdan para topladi, aksamina internet kafede sag bek ararken yakaladik herifi." },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.8 },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Olum ben o kaleci miyim, gozumle gordum diyorum! Adam sedyede baldirini tutuyordu, evde televizyonu acik birakip uyuyormus yalnizliktan, icim parcalandi lan." },
+        { "op": "say", "speaker": "captain", "mood": "sakin", "text": "Kes geyigi {striker_name}. Al {player_name}, ustunu de ben tamamladim. Sahada bazen pas atmayi unutuyorsun ama saha disinda adamligin varmis, helal olsun." },
+        { "op": "sfx", "name": "cash" },
+        { "op": "say", "speaker": "striker", "mood": "yorgun", "text": "Iyi al benden de kirk lira... Ama bak faturasini getirmezsen kornerde on direge kosmam haberin olsun." },
+        { "op": "walk", "actor": "captain", "to": "by_capt_pitch", "speed": 60.0, "wait": false },
+        { "op": "walk", "actor": "striker", "to": "by_coach_pitch", "speed": 58.0, "wait": true },
+        { "op": "emote", "actor": "player", "kind": "heart", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "neseli", "text": "Kaptan 'adamligin varmis' dedi lan... Arada boyle sevap islemek lazimmis, takimda agirligimiz artti valla. Hadi Kose Kahve'ye gidip zarfi verelim." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "locker_room_morale_delta": 4,
+        "flags_add": ["hi_act2_collected"],
+        "unlock_trigger": {
+          "location": "corner_cafe",
+          "node_id": "act3_cafe_handover",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act3_cafe_handover": {
+      "act": 3,
+      "location": "corner_cafe",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "card_player", "face": "right", "pose": "sit" },
+        { "op": "spawn", "actor": "old_man", "at": "card_uncle", "face": "left", "pose": "sit" },
+        { "op": "spawn", "actor": "shopkeeper", "at": "center", "face": "right" },
+        { "op": "spawn", "actor": "journalist", "at": "kahve_entry", "face": "left" },
+        { "op": "camera", "to": "card_cam", "dur": 0.45 },
+        { "op": "jump", "actor": "shopkeeper", "height": 5.5 },
+        { "op": "say", "speaker": "shopkeeper", "mood": "neseli", "text": "Iste {old_man_name} Amcam, sozumuz soz! Bizim altin kalpli golcumuz soyunma odasinda butun takimi seferber etti, kurusu kurusuna uc yuz liran hazir!" },
+        { "op": "emote", "actor": "journalist", "kind": "!", "dur": 0.85 },
+        { "op": "say", "speaker": "journalist", "mood": "neseli", "text": "Bir saniye... {player_name}? Mac primini mahalledeki hasta amcanin tedavisine mi bagisliyorsun? Harika bir hikaye bu!" },
+        { "op": "emote", "actor": "old_man", "kind": "...", "dur": 0.9 },
+        { "op": "say", "speaker": "old_man", "mood": "utangac", "text": "Evlat... Bak vicdanim elvermiyor, yanlis yapiyoruz. Bu para hastane icin degil, ben dun sana soyleyecektim, yuvam olsun derken—" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Sss amcam, hic yorma kendini! Ne onemi var detayin, ha hastane ha ev, yeter ki sen artik kimseye muhtac olmadan iki ayaginin ustunde dur! Biz buyuklerimiz icin variz." },
+        { "op": "sfx", "name": "camera" },
+        { "op": "flash", "color": "white", "in": 0.06, "hold": 0.08, "out": 0.2 },
+        { "op": "say", "speaker": "journalist", "mood": "neseli", "text": "Vay be... Alcakgonulluluge bak, konusturmadi bile adami! Yarin spor sayfasinin manseti hazir: 'SAHADA GOLCU, MAHALLEDE MELEK'!" },
+        { "op": "emote", "actor": "old_man", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "old_man", "mood": "uzgun", "text": "Peki evlat... Madem 'detayin onemi yok' diyorsun... Allah ne muradin varsa versin." },
+        { "op": "walk", "actor": "journalist", "to": "door", "speed": 64.0, "wait": false },
+        { "op": "walk", "actor": "shopkeeper", "to": "door", "speed": 58.0, "wait": true },
+        { "op": "despawn", "actor": "journalist" },
+        { "op": "despawn", "actor": "shopkeeper" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "fan_reputation_delta": 6,
+        "media_reputation_delta": 4,
+        "flags_add": ["hi_act3_delivered"],
+        "schedule_event": {
+          "event_id": "ev_hi_headline_angel",
+          "delay_days": 1
+        },
+        "unlock_trigger": {
+          "location": "bistro_cafe",
+          "node_id": "act4_bistro_reveal",
+          "delay_days": 2
+        }
+      },
+      "next": null
+    },
+
+    "act4_bistro_reveal": {
+      "act": 4,
+      "location": "bistro_cafe",
+      "sequence": [
+        { "op": "spawn", "actor": "old_man_groom", "at": "bistro_nephew", "face": "left" },
+        { "op": "spawn", "actor": "bride_aunty", "at": "training_clash_spot", "face": "left" },
+        { "op": "place", "actor": "bistro_host", "at": "bistro_host", "face": "right" },
+        { "op": "place", "actor": "player", "at": "bistro_door", "face": "up" },
+        { "op": "spawn", "actor": "shopkeeper", "at": "bistro_door", "face": "up" },
+        { "op": "camera", "to": "bistro_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "player", "to": "bistro_player", "speed": 56.0, "wait": false },
+        { "op": "walk", "actor": "shopkeeper", "to": "player_spawn", "speed": 52.0, "wait": true },
+        { "op": "face", "actor": "player", "toward": "old_man_groom" },
+        { "op": "face", "actor": "shopkeeper", "toward": "old_man_groom" },
+        { "op": "say", "speaker": "old_man_groom", "mood": "ciddi", "text": "Kardesim bak uc yuz lira kaparoyu pesin verdim, pastanin ustundeki iki plastik kugu icin benden ekstra kirk lira isteyemezsin! Kugusuz dugun pastasi mi olur, belediye yemekhanesi mi burasi?" },
+        { "op": "say", "speaker": "bistro_host", "mood": "yorgun", "text": "Amca kugu ithal geliyor, ben ne yapayim..." },
+        { "op": "say", "speaker": "bride_aunty", "mood": "sakin", "text": "Sekerim kuguyu bos ver, sen klavyeci cocuga soyle duman makinesini cok acmasin, benim bronsitim var oksuruk tutuyor ilk dansta." },
+        { "op": "jump", "actor": "shopkeeper", "height": 7.5 },
+        { "op": "emote", "actor": "shopkeeper", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "shopkeeper", "mood": "saskin", "text": "AMCA?! SEN YURUYORSUN?! HEM DE SMOKINLE?!" },
+        { "op": "face", "actor": "old_man_groom", "toward": "player" },
+        { "op": "face", "actor": "bride_aunty", "toward": "player" },
+        { "op": "say", "speaker": "old_man_groom", "mood": "neseli", "text": "Hah! Iyi ki geldiniz cocuklar! Gel {player_name}, sen sporcusun bogazdan anlarsin: Dugun pastasi vanilyali mi olur kestaneli mi? Bir de aksam altida kimligin yaninda olsun, nikah memuru iki sahit sart dedi." },
+        { "op": "jump", "actor": "player", "height": 7.5 },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.9 },
+        { "op": "sfx", "name": "error" },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "NE KESTANESI LAN?! Amca sen sakat degil miydin?! Ben senin icin soyunma odasinda sapkayla dilendim, takim arkadasima 'fis getirecegim' diye yemin ettim lan!" },
+        { "op": "say", "speaker": "old_man_groom", "mood": "sakin", "text": "Evladim ben sana ne zaman sakatim dedim? O gece evde otuz yil sonra tek basima vals provasi yaparken baldirima kramp girdi, doktor da krem verdi gozunun onunde! Kahvede tam 'evleniyorum' diyecektim, gazetecinin onunde agzimi kapattin 'detayin onemi yok' diye!" },
+        { "op": "say", "speaker": "bride_aunty", "mood": "neseli", "text": "Aaa bu o gazetedeki melek cocuk mu? Oglum sag olasin, senin parayla duman makinesini kiraladik, bulutlarin ustunde dans edecegiz!" },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "Lan ben gazeteye 'engelli amcayi ayaga kaldirdi' diye manset oldum! Butun kasaba beni aziz saniyor, herif bizim parayla duman makinesi kiralamis! Cocuklarin yok mu senin amca, onlar niye vermiyor dugun parani?!" },
+        { "op": "emote", "actor": "old_man_groom", "kind": "...", "dur": 1.0 },
+        { "op": "wait", "sec": 0.35 },
+        { "op": "say", "speaker": "old_man_groom", "mood": "uzgun", "text": "Var iki oglum, buyuk sehirde... Az once aradim 'aksam altida nikahim var, bir saatinizi ayirip gelin' diye. Buyuk olan 'Baba altmis sekiz yasinda bizi ele gune rezil etme, ne nikahina geliriz ne telefonunu acariz' dedi kapatti." },
+        { "op": "say", "speaker": "bride_aunty", "mood": "uzgun", "text": "Benim kiz da yurtdisindan mesaj atmis, 'miras icin mi evleniyorsunuz' diye... Masada bizden baska kimse yok yani evladim. Sahidi de o yuzden sorduk." },
+        { "op": "say", "speaker": "old_man_groom", "mood": "sakin", "text": "Kizmakta haklisin cocuk. Kahvede o gazeteci seni ovunce oyle mutlu oldun ki bozamadim, benim de isime geldi... Duman makinesinin kaparosunu geri isteriz simdi, paranizi cikarip vereyim." },
+        { "op": "sfx", "name": "door" },
+        { "op": "spawn", "actor": "journalist", "at": "door", "face": "up" },
+        { "op": "walk", "actor": "journalist", "to": "bistro_door", "speed": 64.0 },
+        { "op": "emote", "actor": "journalist", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "journalist", "mood": "saskin", "text": "Bir dakika... 'Hasta amca' ayakta dugun pastasi mi seciyor?! {player_name}, ne donuyor burada?!" }
+      ],
+      "choices": [
+        {
+          "label": "\"Kestaneli olsun pasta amca... Koy o zarfi cebine. Kimligimle sahidinim, takimdan da adam getiriyorum o masa bos kalmayacak.\"",
+          "next": "act4a_witness_promise",
+          "effects": {
+            "flags_add": ["hi_chose_witness"]
+          }
+        },
+        {
+          "label": "\"Cocuklarin gelmediyse uzuldum amca ama ben takim arkadaslarima yalan soylemis oldum. Bizim parayi geri ver, sahidi baskasindan bulursunuz.\"",
+          "next": "act4b_refund_router",
+          "effects": {
+            "flags_add": ["hi_chose_refund"]
+          }
+        },
+        {
+          "label": "\"Mansetin devami burada! Cocuklari yalniz birakmis ama {club_name} ailesi birakmaz — dugunun sponsoru benim, cek fotografimizi!\"",
+          "next": "act5c_pr_show",
+          "effects": {
+            "cash_delta": 140,
+            "media_reputation_delta": 14,
+            "fan_reputation_delta": 10,
+            "npc_closeness_delta": -8,
+            "stress_delta": 6,
+            "flags_add": ["hi_ended_pr_sponsor"],
+            "schedule_event": {
+              "event_id": "ev_hi_pr_sponsor_news",
+              "delay_days": 1
+            }
+          }
+        }
+      ]
+    },
+
+    "act4a_witness_promise": {
+      "act": 4,
+      "location": "bistro_cafe",
+      "sequence": [
+        { "op": "emote", "actor": "old_man_groom", "kind": "heart", "dur": 0.9 },
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "old_man_groom", "mood": "neseli", "text": "Saka mi yapiyorsun oglum... Gercekten gelecek misin?" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Gelicem amca. Hem {striker_name} faturasini gormezse beni rahat birakmaz, pastayi gozuyle gorsun bari. Yarin Kose Kahve'de toplanalim, duman makinesini de getir." },
+        { "op": "say", "speaker": "journalist", "mood": "neseli", "text": "Valla bu hikaye eskisinden on kat daha gercek. Gelip cekecegim!" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "corner_cafe",
+          "node_id": "act5a_wedding_tea",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act5a_wedding_tea": {
+      "act": 5,
+      "location": "corner_cafe",
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "card_player", "face": "right", "pose": "sit" },
+        { "op": "spawn", "actor": "old_man_groom", "at": "card_uncle", "face": "left", "pose": "sit" },
+        { "op": "spawn", "actor": "bride_aunty", "at": "kahve_entry", "face": "left" },
+        { "op": "spawn", "actor": "shopkeeper", "at": "center", "face": "right" },
+        { "op": "spawn", "actor": "striker", "at": "npc_regular_2", "face": "right" },
+        { "op": "camera", "to": "card_cam", "dur": 0.45 },
+        { "op": "flash", "color": "white", "in": 0.14, "hold": 0.18, "out": 0.35 },
+        { "op": "emote", "actor": "striker", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "striker", "mood": "saskin", "text": "Ohooo! Amca bu duman makinesi mazot mu yakiyor, gozum yasardi lan! Bir de biz protez bacak parasi verdik, kestaneli pasta yiyoruz... Neyse, tadi guzelmis helal olsun." },
+        { "op": "say", "speaker": "bride_aunty", "mood": "neseli", "text": "Ben dedim klavyeci cocuga az ac diye! Ama bak plastik kugunun boynu yamuk da olsa ilk defa bu kahve boyle senlendi." },
+        { "op": "say", "speaker": "shopkeeper", "mood": "neseli", "text": "Bana ne, ben yine de amcami ayaga kaldirdim sayiyorum! Baksana yuzune renk geldi adamin!" },
+        { "op": "emote", "actor": "old_man_groom", "kind": "heart", "dur": 0.9 },
+        { "op": "say", "speaker": "old_man_groom", "mood": "neseli", "text": "Ogullarim gelmedi ama bugun masam doldu evlat. Televizyonu da artik aksamlari kapaticam... Pazar gunu tribunde en onde bagiracagiz senin icin." },
+        { "op": "say", "speaker": "player", "mood": "neseli", "text": "Eyvallah amca. Hadi cok konusma da pastayi kes, idmandan ciktim acim ben." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "stress_delta": -12,
+        "locker_room_morale_delta": 8,
+        "npc_closeness_delta": 20,
+        "fan_reputation_delta": 10,
+        "flags_add": ["hi_ended_wedding_witness"],
+        "schedule_event": {
+          "event_id": "ev_hi_wedding_tea_social",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act4b_refund_router": {
+      "act": 4,
+      "location": "bistro_cafe",
+      "redirect_by_flag": [
+        { "flag": "hi_paid_own_cash", "node_id": "act5b_refund_with_cash" },
+        { "flag": "", "node_id": "act5b_refund_team_only" }
+      ],
+      "sequence": [],
+      "next": null
+    },
+
+    "act5b_refund_with_cash": {
+      "act": 5,
+      "location": "bistro_cafe",
+      "is_ending": true,
+      "sequence": [
+        { "op": "sfx", "name": "cash" },
+        { "op": "emote", "actor": "old_man_groom", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "old_man_groom", "mood": "uzgun", "text": "Haklisin evlat. Al zarfini, senin seksen liran da icinde, takiminkini de dagitirsin. Kusura bakma, bizi rezil ettik sana." },
+        { "op": "say", "speaker": "shopkeeper", "mood": "soguk", "text": "Oglum parani aldin da... Su iki adamin haline bak, icim burkuldu yeminle." },
+        { "op": "walk", "actor": "shopkeeper", "to": "door", "speed": 58.0, "wait": false },
+        { "op": "walk", "actor": "journalist", "to": "door", "speed": 64.0, "wait": true },
+        { "op": "despawn", "actor": "shopkeeper" },
+        { "op": "despawn", "actor": "journalist" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "player", "mood": "yorgun", "text": "Seksen lirayi kurtardik, kimse de bizi kandiramadi... Peki niye hic kazanmis gibi hissetmiyorum lan ben." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "cash_delta": 80,
+        "fan_reputation_delta": -6,
+        "media_reputation_delta": -8,
+        "npc_closeness_delta": -10,
+        "stress_delta": 8,
+        "flags_add": ["hi_ended_refund"],
+        "schedule_event": {
+          "event_id": "ev_hi_refund_news",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act5b_refund_team_only": {
+      "act": 5,
+      "location": "bistro_cafe",
+      "is_ending": true,
+      "sequence": [
+        { "op": "sfx", "name": "cash" },
+        { "op": "emote", "actor": "old_man_groom", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "old_man_groom", "mood": "uzgun", "text": "Haklisin evlat. Al takim arkadaslarinin zarfini, kurusuna dokunmadim. Kusura bakma, mahcup ettik seni." },
+        { "op": "say", "speaker": "shopkeeper", "mood": "soguk", "text": "Oglum haklisin hakli olmasina da... Su iki adamin haline bak, icim burkuldu yeminle." },
+        { "op": "walk", "actor": "shopkeeper", "to": "door", "speed": 58.0, "wait": false },
+        { "op": "walk", "actor": "journalist", "to": "door", "speed": 64.0, "wait": true },
+        { "op": "despawn", "actor": "shopkeeper" },
+        { "op": "despawn", "actor": "journalist" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "player", "mood": "yorgun", "text": "Cocuklarin parasini kurtardik, kimse de bizi kandiramadi... Peki niye hic kazanmis gibi hissetmiyorum lan ben." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "fan_reputation_delta": -6,
+        "media_reputation_delta": -8,
+        "npc_closeness_delta": -10,
+        "stress_delta": 8,
+        "flags_add": ["hi_ended_refund"],
+        "schedule_event": {
+          "event_id": "ev_hi_refund_news",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act5c_pr_show": {
+      "act": 5,
+      "location": "bistro_cafe",
+      "is_ending": true,
+      "sequence": [
+        { "op": "sfx", "name": "camera" },
+        { "op": "flash", "color": "white", "in": 0.06, "hold": 0.10, "out": 0.22 },
+        { "op": "say", "speaker": "journalist", "mood": "neseli", "text": "Muhtesem kare! Amca biraz daha gulumse, {player_name} elini amcanin omzuna at! Bistroyla ortak tanitim butcesinden sana da yuz kirk lira jest cikaririz!" },
+        { "op": "sfx", "name": "cash" },
+        { "op": "say", "speaker": "shopkeeper", "mood": "soguk", "text": "Sen iyilikten ne ara reklam isine gectin {player_name}... Neyse, kolay gelsin." },
+        { "op": "walk", "actor": "shopkeeper", "to": "door", "speed": 58.0 },
+        { "op": "despawn", "actor": "shopkeeper" },
+        { "op": "emote", "actor": "old_man_groom", "kind": "...", "dur": 0.95 },
+        { "op": "say", "speaker": "old_man_groom", "mood": "uzgun", "text": "Sag ol evlat... Yalniz su flasi biraz kissa olur mu, gozlerim yandi." },
+        { "op": "sfx", "name": "camera" },
+        { "op": "flash", "color": "white", "in": 0.05, "hold": 0.08, "out": 0.22 },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    }
+  }
+}

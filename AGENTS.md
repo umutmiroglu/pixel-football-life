@@ -12,7 +12,7 @@ Bu dosya her yeni sohbet ve agent tarafından otomatik yüklenir. Projede yapıl
 - **İmza Özgünlük:** Ana hikâye 3 perdede vurucu kırılma anlarıyla akarken, aradaki haftalarda oyuncu 5 kaynaklı özgür sandbox yaşar ve her yeni kariyerde prosedürel kadronun çektiği **İkili-Özellik × İsim Yan Hikâye Motoru** (`personalities.json` / `required_tags_all`) sayesinde kendine özgü olaylarla karşılaşır.
 - **Yayın Rotası (`docs/ROADMAP_2027_2028.md`):**
   1. **Faz 1 (Mevcut):** Gerçek playtest, görsel/UI temizlik ve hata kapatma (`docs/V1_BOARD.md`).
-  2. **Faz 2:** İkili-Özellik İmza Motoru (garantili özellik çekilişi, UI etiketleri, `6–8` ikili-özellik yan hikâye) + `4–5` haftalık Türkçe **Steam Demo** kilidi.
+  2. **Faz 2:** İkili-Özellik İmza Motoru (garantili özellik çekilişi, UI etiketleri, `6–8` ikili-özellik yan hikâye), hissedilir stat eşikleri (`60/75`), yeni ses/müzik & gerçek Türkçe piksel font + **`9` haftalık İlk Devre Türkçe Steam Demo** kilidi.
   3. **Faz 3–4:** TR + EN çift dil altyapısı, mağaza sayfası ve **Ekim 2027 Steam Next Fest**.
   4. **Faz 5:** **Perde 3 Finali** (`main_act3` + birikimli 3 bedelli son), tam EN çeviri, Steam Cloud/Başarımlar → **Mart–Nisan 2028 Tam Sürüm v1.0 Çıkış**.
 
@@ -28,8 +28,8 @@ Bu dosya her yeni sohbet ve agent tarafından otomatik yüklenir. Projede yapıl
 1. **Sıradan Dünya (`S1 H1–H3`, 1+0 Ev & Köşe Kahve):** 19 yaşında kasaba kulübünün yedeği; geciken kira, yan iş gerilimi. Köşe Kahve'de **Baba** ile soğuk masa (`arc_baba_01` Akt 1: *"İmza atmakla topçu olunsa noter kâtipleri milli takımda oynardı"*).
 2. **Maceraya Çağrı (`S1 H1–H2`, Antrenman — `main_act1_01` mevcut):** Yağmurlu zeminde yedek kulübesinden acil fırsat. Hoca'nın sert ültimatomu + Kaptan'ın uyarısı (*"İlk golünde değil, ilk hatanda kimin yanında kaldığına bak"*).
 3. **İlk Kuşku & `[İÇ SES]` #1 (`S1 H2–H5`, Kulüp Evi & Gece Aynası — `main_act1_01` mevcut):** Menajer'in ilk kartviziti (*Sahte Açlık* tohumu) + gece aynasında ilk çatlak.
-   - *Steam Next Fest Demo Sınırı (`H4–H5`):* Baba'nın ilk masası + ilk ikili-özellik yan hikâyesi + `[İÇ SES]` #1 + ilk maç/idman/After Hours döngüsüyle kesilir.
 4. **Akıl Hocası & İlk Yarı Derbisi (`S1 H8–H10`, Soyunma Odası/Kulüp — genişletilecek):** O anki kulübün Kaptanı sistemin ve yönetimin gerçek yüzünü açar; ilk yarı derbisinde vitrin baskısı ile saha gerçekliği çarpışır. Paralelde **Barista** (`arc_barista_01`, `H9+`) puanın konuşulmadığı tek masayı açar; **Baba** (`arc_baba_01` Akt 3–6) Başkan'ın aynı kirli tezgâhını ve kendi 25 yıllık yarasını yüzeye çıkarır.
+   - *Steam Next Fest Demo Sınırı (`S1 H9` İlk Devre Sonu):* 9 maçlık ilk devre + İlk Yarı Derbisi + **Devre Arası Ön Transfer / Gözlemci Masası** (üst lig kulüpleri ön şartları koyar ancak gelişim/sözleşme barajı nedeniyle ara transferde ayrılık olmaz) + `[İÇ SES]` yüzleşmesiyle kesilir; kayıt `v1.0`'a (`H10`) devreder.
 5. **Eşiği Geçiş (`S1 H16–H18`, Sezon Finali & Transfer Masası — genişletilecek):** Sezon kırılma haftalarında Büyük Şehir Kulübü masaya oturur. Kasabayı, Baba'yı ve Barista'yı geride bırakma eşiği — **zorlama yoktur**; oyuncu S1 sonunda kasabada kalabilir.
 
 #### PERDE 2 — ŞEHİR: "SAHTE AÇLIK VE TEK BİR SAÇMA GÜN" *(İlk Şehir / Üst Lig Sezonu)*

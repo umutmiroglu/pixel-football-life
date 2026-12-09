@@ -14,6 +14,7 @@ var _playing: bool = false
 
 var _guest_appearances: Dictionary = {}
 var _active_actors: Dictionary = {}       # alias -> { "node": Node2D, "visual": ProceduralCharacter, "is_temp": bool, "orig_pos": Vector2 }
+var _active_props: Dictionary = {}        # prop_id -> Node2D (sahne sonunda otomatik silinen gecici prop'lar)
 var _active_camera: Camera2D = null
 var _orig_cam_offset: Vector2 = Vector2.ZERO
 var _active_player: TownPlayer = null
@@ -79,6 +80,7 @@ func resolve_speaker_appearance(quest_id: String, spk_key: String, bound_npc_id:
 		"agent": &"agent_main",
 		"chairman": &"chairman_main",
 		"shopkeeper": &"shop_owner",
+		"striker": &"mate_striker",
 		"cafe_host": &"cafe2_host",
 		"bistro_host": &"bistro_host",
 		"father": &"father_main",
@@ -198,6 +200,33 @@ func resolve_speaker_appearance(quest_id: String, spk_key: String, bound_npc_id:
 	elif k == "tabloid_rep":
 		guest = CharacterAppearance.create_random(Color(0.76, 0.26, 0.42, 1.0), Color(0.18, 0.20, 0.28, 1.0), seed_v, true, &"smart", true)
 		guest.hair_idx = 4
+	elif k == "herbalist":
+		# Kasaba aktari ("Kudret Ozu" ureticisi): zumrut yesili yelek, gozluk ve neseli biyik
+		guest = CharacterAppearance.create_random(Color(0.16, 0.56, 0.30, 1.0), Color(0.20, 0.22, 0.26, 1.0), seed_v, false, &"coach", true)
+		guest.hair_idx = 2
+		guest.beard_idx = 3
+		guest.accessory_idx = 1
+	elif k == "old_man":
+		# 68 yasinda yalniz mahalle amcasi: sade toprak tonu hirka, kir sac ve kisa biyik
+		guest = CharacterAppearance.create_random(Color(0.48, 0.42, 0.34, 1.0), Color(0.24, 0.24, 0.28, 1.0), seed_v, false, &"coach", false)
+		guest.hair_idx = 0
+		guest.hair_color_idx = 5
+		guest.beard_idx = 2
+		guest.accessory_idx = 0
+	elif k == "old_man_groom":
+		# Ayni amcanin Perde 4-5'teki lacivert damatlik hali (birebir yuz/ten tohumu!)
+		var base_om_seed: int = absi(("%s:old_man" % quest_id).hash()) % 999999
+		guest = CharacterAppearance.create_random(Color(0.14, 0.24, 0.46, 1.0), Color(0.10, 0.14, 0.24, 1.0), base_om_seed, false, &"suit", false)
+		guest.hair_idx = 0
+		guest.hair_color_idx = 5
+		guest.beard_idx = 2
+		guest.accessory_idx = 0
+	elif k == "bride_aunty":
+		# 65 yasinda neseli gelin hanim: krem/fildisi zarif ceket, kir kut sac ve altin kupe
+		guest = CharacterAppearance.create_random(Color(0.92, 0.86, 0.88, 1.0), Color(0.28, 0.24, 0.30, 1.0), seed_v, true, &"smart", false)
+		guest.hair_idx = 5
+		guest.hair_color_idx = 5
+		guest.accessory_idx = 5
 	else:
 		var is_fem: bool = (k.contains("wife") or k.contains("gf") or k.contains("girl") or k.contains("woman") or k.contains("sister") or k.contains("aunty"))
 		var style: StringName = &"smart" if (k.contains("lawyer") or k.contains("doctor")) else &"casual"
@@ -213,6 +242,7 @@ func play_street_event_cutscene(event_data: Dictionary, bot_npc: NPCProfile, ctx
 	_pending_match_transition = false
 	_active_ctx = ctx
 	_active_actors.clear()
+	_clear_active_props()
 
 	var eid: String = str(event_data.get("id", "se_event"))
 	var qid: String = "se_" + eid
@@ -441,6 +471,17 @@ func _resolve_mini_pos(val: Variant, origin: Vector2) -> Vector2:
 func _execute_mini_step(step: Dictionary, qid: String, origin: Vector2) -> void:
 	var op: String = str(step.get("op", ""))
 	match op:
+		"spawn_prop":
+			_spawn_cutscene_prop(step)
+
+		"despawn_prop":
+			var pid: String = str(step.get("id", "prop"))
+			if _active_props.has(pid):
+				var pnd: Node = _active_props[pid] as Node
+				if is_instance_valid(pnd):
+					pnd.queue_free()
+				_active_props.erase(pid)
+
 		"spawn":
 			var alias: String = str(step.get("actor", "guest"))
 			var pos: Vector2 = _resolve_mini_pos(step.get("at", "origin"), origin)
@@ -514,6 +555,7 @@ func play_quest_cutscene(packet: Dictionary, ctx: Dictionary) -> void:
 	_pending_match_transition = false
 	_active_ctx = ctx
 	_active_actors.clear()
+	_clear_active_props()
 
 	_active_player = ctx.get("player", null) as TownPlayer
 	_active_camera = ctx.get("camera", null) as Camera2D
@@ -546,7 +588,9 @@ func play_quest_cutscene(packet: Dictionary, ctx: Dictionary) -> void:
 		&"eng_lover_temp": ["eng_lover"],
 		&"nephew_temp": ["nephew"],
 		&"nephew_bistro_npc": ["nephew_baker"],
-		&"press_main": ["press", "journalist"]
+		&"press_main": ["press", "journalist"],
+		&"shop_owner": ["shopkeeper"],
+		&"mate_striker": ["striker"]
 	}
 	for n_v in scene_npcs:
 		if not (n_v is TownNPC):
@@ -597,7 +641,10 @@ func _prestage_opening_actors(packet: Dictionary) -> int:
 			break
 		var step: Dictionary = step_v as Dictionary
 		var op: String = str(step.get("op", ""))
-		if op == "place" or op == "spawn":
+		if op == "spawn_prop":
+			_spawn_cutscene_prop(step)
+			count += 1
+		elif op == "place" or op == "spawn":
 			var alias: String = str(step.get("actor", "player" if op == "place" else "guest"))
 			var pos: Vector2 = _resolve_anchor(str(step.get("at", "center")))
 			var a: Dictionary = _ensure_actor(alias, qid, bound_id, pos)
@@ -712,6 +759,17 @@ func _run_packet_chain(start_packet: Dictionary, skip_first_steps: int = 0) -> v
 func _execute_action(step: Dictionary, quest_id: String, bound_id: StringName) -> void:
 	var op: String = str(step.get("op", ""))
 	match op:
+		"spawn_prop":
+			_spawn_cutscene_prop(step)
+
+		"despawn_prop":
+			var pid: String = str(step.get("id", "prop"))
+			if _active_props.has(pid):
+				var pnd: Node = _active_props[pid] as Node
+				if is_instance_valid(pnd):
+					pnd.queue_free()
+				_active_props.erase(pid)
+
 		"spawn":
 			var alias: String = str(step.get("actor", "guest"))
 			var pos: Vector2 = _resolve_anchor(str(step.get("at", "center")))
@@ -826,6 +884,69 @@ func _execute_action(step: Dictionary, quest_id: String, bound_id: StringName) -
 					var nd2: Node2D = info["node"] as Node2D
 					if is_instance_valid(nd2):
 						nd2.visible = false
+
+func _clear_active_props() -> void:
+	for pid in _active_props.keys():
+		var pnd: Node = _active_props[pid] as Node
+		if is_instance_valid(pnd):
+			pnd.queue_free()
+	_active_props.clear()
+
+func _spawn_cutscene_prop(step: Dictionary) -> void:
+	var pid: String = str(step.get("id", "prop"))
+	var tex_path: String = str(step.get("tex", ""))
+	if tex_path.is_empty() or not ResourceLoader.exists(tex_path):
+		return
+	var parent_root: Node2D = _active_ctx.get("actors_root", null) as Node2D
+	if parent_root == null:
+		return
+	if _active_props.has(pid):
+		var old_nd: Node = _active_props[pid] as Node
+		if is_instance_valid(old_nd):
+			old_nd.queue_free()
+		_active_props.erase(pid)
+
+	var pos: Vector2 = _resolve_anchor(str(step.get("at", "center")))
+	var off_v: Variant = step.get("offset", null)
+	if off_v is Array and (off_v as Array).size() >= 2:
+		pos += Vector2(float((off_v as Array)[0]), float((off_v as Array)[1]))
+
+	var holder := Node2D.new()
+	holder.name = "CutsceneProp_" + pid
+	if step.has("z_index"):
+		holder.z_as_relative = false
+		holder.z_index = int(step["z_index"])
+	parent_root.add_child(holder)
+	holder.global_position = pos
+	holder.reset_physics_interpolation()
+
+	var tex: Texture2D = load(tex_path) as Texture2D
+	var spr := Sprite2D.new()
+	spr.texture = tex
+	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	spr.flip_h = bool(step.get("flip_h", false))
+	var sc_v: Variant = step.get("scale", 1.0)
+	var sc_vec := Vector2.ONE
+	if sc_v is Array and (sc_v as Array).size() >= 2:
+		sc_vec = Vector2(float((sc_v as Array)[0]), float((sc_v as Array)[1]))
+	elif sc_v is float or sc_v is int:
+		var sf: float = float(sc_v)
+		sc_vec = Vector2(sf, sf)
+	spr.scale = sc_vec
+	if tex != null:
+		var th: float = float(tex.get_height()) * sc_vec.y
+		spr.offset = Vector2(0.0, -th * 0.25)
+		if bool(step.get("shadow", true)):
+			var tw: float = float(tex.get_width()) * sc_vec.x
+			var sh := ColorRect.new()
+			sh.size = Vector2(maxf(tw * 0.86, 8.0), 4.0)
+			sh.position = Vector2(-sh.size.x * 0.5, th * 0.22)
+			sh.color = Color(0.03, 0.04, 0.08, 0.36)
+			sh.z_index = -1
+			sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			holder.add_child(sh)
+	holder.add_child(spr)
+	_active_props[pid] = holder
 
 func _ensure_actor(alias: String, quest_id: String, bound_id: StringName, pos: Vector2) -> Dictionary:
 	if _active_actors.has(alias):
@@ -1014,6 +1135,7 @@ func _teardown_cutscene() -> void:
 				vis.set_pose(&"idle")
 
 	_active_actors.clear()
+	_clear_active_props()
 	await _animate_letterbox(false)
 
 	if _active_player != null and is_instance_valid(_active_player):

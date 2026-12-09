@@ -315,6 +315,8 @@ Herhangi bir iç mekan sahnesini (`scenes/world/interiors/*.tscn`) düzenlerken 
 
 ### Kartlı Antrenman, Yan İş Mini-Oyunları & Demo Bitiş Kartpostalı
 
+> **Önemli Denetim Notu (Mevcut 9 Kart PNG'si):** `assets/sprites/cards/` altındaki mevcut 9 dosya (`card_1v1`, `card_default`, `card_freekick`, `card_gk_duel`, `card_hangover`, `card_rondo`, `card_scrimmage`, `card_sprint`, `card_weights` — `96x44`) şu an diskte `~250 byte` düz geometrik kutu placeholder'ıdır; `A120–A122` çizilirken bu 9 temel kart görseli de aynı piksel vinyet stiliyle yenilenmelidir.
+
 | Durum | ID | Varlık Adı | Boyut (px) | Kare | Hedef Yol (`assets/sprites/...`) | Kullanım & Not | Entegrasyon |
 | :---: | :---: | :--- | :---: | :---: | :--- | :--- | :---: |
 | `[ ]` | `A120` | Antrenman Kartı: Vole / Orta (`card_volley_cross`) | `96x44` | `1f` | `cards/card_volley_cross.png` | Şu an `card_freekick.png` tekrarlanıyor! | `Sahneye Tak` |
@@ -439,6 +441,8 @@ Herhangi bir iç mekan sahnesini (`scenes/world/interiors/*.tscn`) düzenlerken 
 ---
 
 ## 3. Önerilen Çizim Başlangıç Sprintleri *(Tükenmeden Maksimum Etki)*
+
+> **`/grill-me` Demo Kapsam Kararı:** Haftada 6–8 saatlik sürdürülebilir tempoyu korumak için Faz A'daki **220 görselin tamamı Steam Demo'ya ön şart koşulmaz**. Ekranda görsel kimliği hemen yukarı taşıyan **~25–30 parçalık "Çekirdek Ruh Paketi"** (9 dış mekan tabelası `A026–A034`, kasaba 2D maç saha kenarı kulübe/pano/çamur `A111–A112/A117`, antrenman kartı piksel çizimleri `card_*.png` + `A120–A122` ve 1+0 ev / Köşe Kahve futbol-çay imzaları `A039–A043`, `A049–A051`) ilk Demo hedefidir; kalan çizimler geldikçe kademeli takılır.
 
 Uzun çizim modunda motivasyonu en yüksek tutacak sıra:
 1. **Sprint 1 — Hemen Gözle Görünür Fark (15–20 çizim):** `A001–A019` (Halısaha tel/skor + Gece Kulübü DJ/neon + Spor Mağazası vitrinleri) + `A026–A034` (dış cephe tabelaları). Bir akşamda tüm kasaba ve özel mekanlar bambaşka görünür.

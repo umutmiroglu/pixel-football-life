@@ -2,6 +2,8 @@ class_name WeatherOverlay
 extends Node2D
 
 const WX_DIR: String = "res://assets/sprites/weather/"
+const WX_ANIM_ICON_FRAMES: int = 8
+const WX_ANIM_ICON_FRAME_SIZE: int = 32
 const VIGNETTE_PATH: String = "res://assets/sprites/lights/vignette_320x180.png"
 const GODRAY_SOFT_PATH: String = "res://assets/sprites/lights/godrays_soft_256.png"
 const CLOUD_SCATTERED_PATH: String = "res://assets/sprites/weather/clouds/cloud_shadows_scattered_00.png"
@@ -319,6 +321,42 @@ static func get_icon_path_for(weather_kind: String, time_minutes: int) -> String
 	if weather_kind == "leaves":
 		return WX_DIR + "icons/icon_windy.png"
 	return WX_DIR + "icons/icon_sunny.png"
+
+static func get_anim_icon_path_for(weather_kind: String, time_minutes: int) -> String:
+	var is_night: bool = (time_minutes >= 19 * 60 + 30)
+	var is_sunset: bool = (time_minutes >= 16 * 60 + 30 and not is_night)
+	var is_sunrise: bool = (time_minutes < 8 * 60 + 30)
+	var file_name: String = "icon_sunny.png"
+	match weather_kind:
+		"rain":
+			file_name = "icon_rainy_night.png" if is_night else "icon_rain.png"
+		"heavy_rain":
+			file_name = "icon_rainy_night.png" if is_night else "icon_heavy_rain.png"
+		"drizzle":
+			file_name = "icon_rainy_night.png" if is_night else "icon_drizzle.png"
+		"thunderstorm", "storm":
+			file_name = "icon_thunderstorm.png"
+		"fog":
+			file_name = "icon_fog.png"
+		"snow":
+			file_name = "icon_snow.png"
+		"cloudy", "overcast":
+			file_name = "icon_cloudy_night.png" if is_night else "icon_cloudy.png"
+		"leaves", "windy":
+			file_name = "icon_clear_night.png" if is_night else "icon_windy.png"
+		_:
+			if is_night:
+				file_name = "icon_clear_night.png"
+			elif is_sunset:
+				file_name = "icon_sunset.png"
+			elif is_sunrise:
+				file_name = "icon_sunrise.png"
+			else:
+				file_name = "icon_sunny.png"
+	var anim_path: String = WX_DIR + "icons_anim/" + file_name
+	if ResourceLoader.exists(anim_path):
+		return anim_path
+	return get_icon_path_for(weather_kind, time_minutes)
 
 static func _load_loop(folder: String, count: int) -> Array[Texture2D]:
 	var arr: Array[Texture2D] = []

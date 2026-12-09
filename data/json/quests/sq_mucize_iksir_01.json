@@ -1,0 +1,394 @@
+{
+  "quest_id": "sq_mucize_iksir_01",
+  "title": "Mucize Iksir",
+  "schema_version": "2.0",
+  "category": "side_story",
+  "start_node": "act1_bistro_pitch",
+  "triggers": {
+    "location": "bistro_cafe",
+    "player_conditions": {
+      "min_weeks_at_club": 3
+    },
+    "npc_binding": {
+      "role": "agent",
+      "required_tags_all": [
+        "temperament:cheerful",
+        "interest:money"
+      ]
+    }
+  },
+  "cast": {
+    "player": "{player_name}",
+    "agent": "{agent_name} (Menajer)",
+    "herbalist": "{herbalist_name} Usta (Aktar)",
+    "captain": "{captain_name}",
+    "coach": "{coach_name}",
+    "barista": "{barista_name} (Gol Kafe)"
+  },
+  "scheduled_events": {
+    "ev_mi_rival_news": {
+      "delivery_channel": "home_pc_news",
+      "headline": "Rakip Forvet 'Kudret Ozu' Icip Hakemin Elini Optu!",
+      "text": "{player_name}'in reddettigi yerel icecek reklamini kabul eden rakip forvet, mac oncesi kameraya gulumseyip bir yudum aldi. Bes dakika sonra yanaklari alev alan oyuncu hakemin elini opup tribune opucuk atti! Aktar {herbalist_name} Usta, 'Cirak sporcu cayi yerine Damat Ozel kazanini siselemis, affedin' diyerek aciklama yapti."
+    },
+    "ev_mi_swap_leak_social": {
+      "delivery_channel": "home_pc_social_media",
+      "author": "@TribunGeyigi",
+      "trending_tag": "#MuslukSuyuSponsor",
+      "text": "REZALET! {player_name}'in 'Kudret Ozu' reklaminda soyunma odasi sebilinden musluk suyuyla elma sodasi doldurdugu fotograflar sizdi! Uretici firma 140 TL tazminat kesti, taraftar fena dalga geciyor!",
+      "effects": {
+        "cash_delta": -140,
+        "fan_reputation_delta": -15
+      }
+    },
+    "ev_mi_swap_apprentice_msg": {
+      "delivery_channel": "home_pc_messages",
+      "sender": "Aktar Ciragi",
+      "title": "Abi kusura bakma ama iyi yirttin...",
+      "text": "Abi valla patron yakaladi diye o fotografi ben sizdirmak zorunda kaldim, hakkini helal et. Ama sana bir sir vereyim: Iyi ki o siseyi icmemissin! O sabah depoda etiketleri karistirip sporcu cayi yerine 'Damat Ozel' kazanindan doldurmusum. Onu icsen sahada hakeme siir okurdun valla!"
+    }
+  },
+  "nodes": {
+    "act1_bistro_pitch": {
+      "act": 1,
+      "location": "bistro_cafe",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "bistro_player", "face": "right" },
+        { "op": "spawn", "actor": "agent", "at": "bistro_door", "face": "up" },
+        { "op": "spawn", "actor": "herbalist", "at": "bistro_door", "face": "up" },
+        { "op": "camera", "to": "bistro_cam", "dur": 0.45 },
+        { "op": "walk", "actor": "agent", "to": "training_clash_spot", "speed": 64.0, "wait": false },
+        { "op": "walk", "actor": "herbalist", "to": "bistro_nephew", "speed": 54.0, "wait": true },
+        { "op": "face", "actor": "agent", "toward": "player" },
+        { "op": "face", "actor": "herbalist", "toward": "player" },
+        { "op": "jump", "actor": "agent", "height": 5.5 },
+        { "op": "say", "speaker": "agent", "mood": "neseli", "text": "Yakala bakayim evlat, sana bu haftaki kira derdini unutturacak tertemiz bir is getirdim! Tanistirayim, kasabanin en eski aktari {herbalist_name} Usta." },
+        { "op": "say", "speaker": "herbalist", "mood": "neseli", "text": "Hos bulduk aslanim. Yillardir kasabaya sifa dagitiyorum, dedim bir de bizim gencler icin yuzde yuz dogal sporcu icecegi cikaralim: Kudret Ozu!" },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Abi bunun rengi karanlikta elektrik kesilse odayi aydinlatir. Icinde ne var bunun, radyatorden antifriz mi cektiniz?" },
+        { "op": "emote", "actor": "herbalist", "kind": "!", "dur": 0.75 },
+        { "op": "say", "speaker": "herbalist", "mood": "ciddi", "text": "Tovbe de oglum ne antifrizi! Dag kekigi, keci boynuzu, zencefil... Gerisi dedemden kalma aile sirri. Bir yudum aliyorsun, sahada doksan degil yuz seksen dakika kosuyorsun!" },
+        { "op": "say", "speaker": "agent", "mood": "neseli", "text": "Olay cok basit {player_name}: Hafta sonu mac oncesi soyunma odasi tunelinde kameraya bakip bir yudum aliyorsun, 'Kudret Ozuyle sahadayim' diyorsun. Yuz altmis lira nakit aninda cebinde!" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "dusunuyor", "text": "Tek yuduma yuz altmis lira ha... Usta emin misin bunun icinde yasakli madde, doping moping olmadigina?" },
+        { "op": "say", "speaker": "herbalist", "mood": "neseli", "text": "Allah korusun evlat, tamamen bitkisel! Bizim cirak bu sabah taze kazandan kendi elleriyle doldurup etiketledi. Ilk parti senin kismetin!" }
+      ],
+      "choices": [
+        {
+          "label": "\"Yuz altmis lira neredeyse haftalik kirami cikariyor abi. Ver elini, mac oncesi kameranin onunde icerim.\"",
+          "next": "act1_accept_drink",
+          "effects": {
+            "flags_add": ["mi_plan_drink"]
+          }
+        },
+        {
+          "label": "\"Anlastik ama siseyi simdiden bana birak usta, mactan once tadina biraz alisayim.\"",
+          "next": "act1_accept_swap",
+          "effects": {
+            "flags_add": ["mi_plan_swap"]
+          }
+        },
+        {
+          "label": "\"Abi su yesili gorunce midem simdiden kelime-i sehadet getirdi. Ben topcuyum, kobay degil.\"",
+          "next": "act1_refuse",
+          "effects": {
+            "npc_closeness_delta": -10,
+            "manager_trust_delta": 5,
+            "flags_add": ["mi_refused"],
+            "schedule_event": {
+              "event_id": "ev_mi_rival_news",
+              "delay_days": 4
+            }
+          }
+        }
+      ]
+    },
+
+    "act1_accept_drink": {
+      "act": 1,
+      "location": "bistro_cafe",
+      "sequence": [
+        { "op": "jump", "actor": "agent", "height": 6.5 },
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "agent", "mood": "neseli", "text": "Iste benim vizyoner topcum be! Mac gunu soyunma odasi kosesinde kamera hazir olacak, parani da cekim biter bitmez elden sayiyorum!" },
+        { "op": "say", "speaker": "herbalist", "mood": "neseli", "text": "Sifa olsun aslanim, mac gunu gorusuruz! Aman ac karnina dikme, carpinti yapmasin ha!" },
+        { "op": "walk", "actor": "agent", "to": "bistro_door", "speed": 64.0, "wait": false },
+        { "op": "walk", "actor": "herbalist", "to": "bistro_door", "speed": 54.0, "wait": true },
+        { "op": "despawn", "actor": "agent" },
+        { "op": "despawn", "actor": "herbalist" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "locker_room_pre_match",
+          "node_id": "act2a_tunnel_shoot",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act1_accept_swap": {
+      "act": 1,
+      "location": "bistro_cafe",
+      "sequence": [
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "herbalist", "mood": "neseli", "text": "Al bakalim evlat, soguk icince bogazi daha guzel yakar! Mac gunu tunelde yeni sise acmis gibi poz verirsin." },
+        { "op": "say", "speaker": "agent", "mood": "neseli", "text": "Helal olsun, isi profesyonelce hazirliyor! Mac oncesi soyunma odasinda gorusuruz aslanim!" },
+        { "op": "walk", "actor": "agent", "to": "bistro_door", "speed": 64.0, "wait": false },
+        { "op": "walk", "actor": "herbalist", "to": "bistro_door", "speed": 54.0, "wait": true },
+        { "op": "despawn", "actor": "agent" },
+        { "op": "despawn", "actor": "herbalist" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Kusura bakma usta ama bunu icersem ilk yarida hastaneye giderim... Soyunma odasinda sebilden suyla yesil elma sodasi doldururum, kim anlayacak?" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "unlock_trigger": {
+          "location": "locker_room_pre_match",
+          "node_id": "act2b_water_swap",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act1_refuse": {
+      "act": 1,
+      "location": "bistro_cafe",
+      "is_ending": true,
+      "sequence": [
+        { "op": "emote", "actor": "agent", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "agent", "mood": "soguk", "text": "Ayip ettin {player_name}, ayagina gelen parayi elinin tersiyle ittin. Neyse, kasabada reklam parasi isteyen baska forvet bol." },
+        { "op": "say", "speaker": "herbalist", "mood": "uzgun", "text": "Dedemin tarifine antifriz dedin ya, gonlum kirildi oglum... Haydi rastgele." },
+        { "op": "walk", "actor": "agent", "to": "bistro_door", "speed": 64.0, "wait": false },
+        { "op": "walk", "actor": "herbalist", "to": "bistro_door", "speed": 54.0, "wait": true },
+        { "op": "despawn", "actor": "agent" },
+        { "op": "despawn", "actor": "herbalist" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Icimden bir ses o siseyi icen adamin basina is gelecegini soyluyor. Iyi yirttik." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+
+    "act2a_tunnel_shoot": {
+      "act": 2,
+      "location": "locker_room_pre_match",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_player_corner", "face": "left" },
+        { "op": "place", "actor": "captain", "at": "by_capt_walk_in", "face": "left" },
+        { "op": "place", "actor": "coach", "at": "locker_vet", "face": "left" },
+        { "op": "spawn", "actor": "agent", "at": "by_chair_start", "face": "right" },
+        { "op": "spawn", "actor": "herbalist", "at": "locker_door", "face": "right" },
+        { "op": "camera", "to": "by_cam_corner", "dur": 0.45 },
+        { "op": "walk", "actor": "agent", "to": "by_chair_talk", "speed": 62.0, "wait": false },
+        { "op": "walk", "actor": "herbalist", "to": "locker_baba", "speed": 56.0, "wait": true },
+        { "op": "face", "actor": "agent", "toward": "player" },
+        { "op": "face", "actor": "herbalist", "toward": "player" },
+        { "op": "say", "speaker": "agent", "mood": "neseli", "text": "Kayit acik {player_name}! Hoca gormeden hizlica halledelim: siseyi kaldir, gulumse, guzel bir yudum cek!" },
+        { "op": "sfx", "name": "confirm" },
+        { "op": "wait", "sec": 0.35 },
+        { "op": "jump", "actor": "player", "height": 6.5 },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "yorgun", "text": "Ogh... Usta bu ne bicim tat lan?! Aci biberle keci boynuzunu tinerde mi kaynattiniz?!" },
+        { "op": "say", "speaker": "agent", "mood": "ciddi", "text": "Sus sus, kamera kayitta! Bozma, gulumse!" },
+        { "op": "flash", "color": "white", "in": 0.1, "hold": 0.12, "out": 0.28 },
+        { "op": "emote", "actor": "player", "kind": "heart", "dur": 0.9 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Bir saniye... Soyunma odasi mi cok sicak oldu ya? Kalbim niye yuz seksenle atiyor, kulaklarim alev aldi!" },
+        { "op": "camera", "to": "by_cam_center", "dur": 0.35 },
+        { "op": "walk", "actor": "captain", "to": "by_capt_cheer", "speed": 64.0 },
+        { "op": "face", "actor": "captain", "toward": "player" },
+        { "op": "face", "actor": "player", "toward": "captain" },
+        { "op": "say", "speaker": "captain", "mood": "ciddi", "text": "Hadi {player_name}, hakem birazdan duduk calacak, ne oyalaniyorsun kosede—" },
+        { "op": "emote", "actor": "player", "kind": "heart", "dur": 0.9 },
+        { "op": "say", "speaker": "player", "mood": "neseli", "text": "Kaptan... Sana daha once soyleyen oldu mu bilmem ama... Bu forma rengi senin gozlerine bugun ne kadar yakismis ya..." },
+        { "op": "jump", "actor": "captain", "height": 8.0 },
+        { "op": "emote", "actor": "captain", "kind": "!!", "dur": 0.95 },
+        { "op": "sfx", "name": "error" },
+        { "op": "run", "actor": "captain", "to": "by_capt_walk_in", "speed": 110.0 },
+        { "op": "face", "actor": "captain", "toward": "player" },
+        { "op": "say", "speaker": "captain", "mood": "saskin", "text": "NE?! Oglum ne icirdiniz lan cocuga?! Uzak dur benden, saha su tarafta, yuru!" },
+        { "op": "emote", "actor": "player", "kind": "!", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "utangac", "text": "Kaptan valla ben demedim, agzimdan kendisi cikti! Bana ne oluyor lan, ellerim terliyor!" },
+        { "op": "emote", "actor": "coach", "kind": "!", "dur": 0.75 },
+        { "op": "say", "speaker": "coach", "mood": "neseli", "text": "Gozler alev alev, yanaklar kipkirmizi! Iste aradigim mac hirsi bu! Cik sahaya {player_name}, bugun onde pres yapiyoruz!" },
+        { "op": "sfx", "name": "cash" },
+        { "op": "say", "speaker": "agent", "mood": "neseli", "text": "Muhtesem dogallik, yilin klibi oldu bu! Al su yuz altmis lirani, aksam internete yukluyorum!" },
+        { "op": "walk", "actor": "agent", "to": "by_chair_exit", "speed": 68.0, "wait": false },
+        { "op": "walk", "actor": "herbalist", "to": "locker_door", "speed": 60.0, "wait": true },
+        { "op": "despawn", "actor": "agent" },
+        { "op": "despawn", "actor": "herbalist" },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "cash_delta": 160,
+        "stamina_delta": -45,
+        "fan_reputation_delta": 8,
+        "media_reputation_delta": -4,
+        "flags_add": ["mi_drank_real"],
+        "social_post": {
+          "author": "@TribunGeyigi",
+          "tag": "#KudretOzu",
+          "text": "{player_name} mac oncesi tunelde yesil bir siseden icer icmez Kaptan {captain_name}'a 'bu forma gozlerine ne yakismis' dedi! Kaptan iki metre geri sicradi, video kasabayi yikiyor!"
+        },
+        "unlock_trigger": {
+          "location": "cafe_interior",
+          "node_id": "act3_cafe_reveal",
+          "delay_days": 1
+        }
+      },
+      "next": null
+    },
+
+    "act2b_water_swap": {
+      "act": 2,
+      "location": "locker_room_pre_match",
+      "is_ending": true,
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "by_chair_start", "face": "up" },
+        { "op": "camera", "to": "by_cam_corner", "dur": 0.4 },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.85 },
+        { "op": "sfx", "name": "click" },
+        { "op": "say", "speaker": "player", "mood": "sakin", "text": "Guzel... O radyoaktif yesili gidere doktum, ustune sebilden buz gibi suyla yesil elma sodasi. Rengi birebir tuttu valla." },
+        { "op": "walk", "actor": "player", "to": "by_player_corner", "speed": 60.0 },
+        { "op": "face", "actor": "player", "dir": "left" },
+        { "op": "spawn", "actor": "agent", "at": "by_chair_start", "face": "right" },
+        { "op": "spawn", "actor": "herbalist", "at": "locker_door", "face": "right" },
+        { "op": "walk", "actor": "agent", "to": "by_chair_talk", "speed": 62.0, "wait": false },
+        { "op": "walk", "actor": "herbalist", "to": "locker_baba", "speed": 56.0, "wait": true },
+        { "op": "face", "actor": "agent", "toward": "player" },
+        { "op": "face", "actor": "herbalist", "toward": "player" },
+        { "op": "say", "speaker": "agent", "mood": "neseli", "text": "Kayittayiz {player_name}! Ver coskuyu, cek yudumu!" },
+        { "op": "sfx", "name": "confirm" },
+        { "op": "say", "speaker": "player", "mood": "neseli", "text": "Oh be, ferah ferah! Kudret Ozuyle doksan dakika sahadayim!" },
+        { "op": "emote", "actor": "herbalist", "kind": "?", "dur": 0.85 },
+        { "op": "say", "speaker": "herbalist", "mood": "saskin", "text": "Masallah oglum, yuzun bile eksimedi, ne terledin ne kizardin! Celik gibi mide varmis sende!" },
+        { "op": "sfx", "name": "cash" },
+        { "op": "say", "speaker": "agent", "mood": "neseli", "text": "Tereyagindan kil ceker gibi! Al su yuz altmis lirani, hadi maca basarilar!" },
+        { "op": "walk", "actor": "agent", "to": "by_chair_exit", "speed": 66.0, "wait": false },
+        { "op": "walk", "actor": "herbalist", "to": "locker_door", "speed": 58.0, "wait": true },
+        { "op": "despawn", "actor": "agent" },
+        { "op": "despawn", "actor": "herbalist" },
+        { "op": "say", "speaker": "player", "mood": "neseli", "text": "Yuz altmis lira cepte, mide sapasaglam... Umarim kimse sebilin orada gormemistir." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "effects": {
+        "cash_delta": 160,
+        "flags_add": ["mi_swapped_water"],
+        "schedule_events": [
+          { "event_id": "ev_mi_swap_leak_social", "delay_days": 10 },
+          { "event_id": "ev_mi_swap_apprentice_msg", "delay_days": 10 }
+        ]
+      },
+      "next": null
+    },
+
+    "act3_cafe_reveal": {
+      "act": 3,
+      "location": "cafe_interior",
+      "sequence": [
+        { "op": "place", "actor": "player", "at": "table_left", "face": "right", "pose": "sit" },
+        { "op": "place", "actor": "barista", "at": "cafe_counter_barista", "face": "down" },
+        { "op": "camera", "to": "center", "dur": 0.45 },
+        { "op": "walk", "actor": "barista", "to": "table_right", "speed": 56.0 },
+        { "op": "face", "actor": "barista", "toward": "player" },
+        { "op": "say", "speaker": "barista", "mood": "neseli", "text": "Buyur 'Kudret Bey', dun aksamki videonun serefine muesseseden buzlu nane-limon. Kaptan hala telefonlarini acmiyormus, dogru mu?" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "utangac", "text": "Gozunu seveyim {barista_name}, sen bari yapma... Hala aklim almiyor, bir yudum aldim kafamda davul zurna calmaya basladi!" },
+        { "op": "walk", "actor": "barista", "to": "cafe_counter_barista", "speed": 58.0 },
+        { "op": "face", "actor": "barista", "dir": "down" },
+        { "op": "sfx", "name": "door" },
+        { "op": "spawn", "actor": "herbalist", "at": "door", "face": "up" },
+        { "op": "spawn", "actor": "agent", "at": "door", "face": "up" },
+        { "op": "run", "actor": "herbalist", "to": "table_right", "speed": 102.0, "wait": false },
+        { "op": "walk", "actor": "agent", "to": "table_lover", "speed": 64.0, "wait": true },
+        { "op": "face", "actor": "herbalist", "toward": "player" },
+        { "op": "face", "actor": "agent", "toward": "player" },
+        { "op": "jump", "actor": "herbalist", "height": 6.5 },
+        { "op": "emote", "actor": "herbalist", "kind": "!!", "dur": 0.9 },
+        { "op": "say", "speaker": "herbalist", "mood": "utangac", "text": "Evlat! Kurban olayim kusura bakma, az once depoyu sayarken fark ettik... Bizim sakar cirak etiketleri karistirmis!" },
+        { "op": "emote", "actor": "player", "kind": "?", "dur": 0.8 },
+        { "op": "say", "speaker": "player", "mood": "saskin", "text": "Neyi karistirmis usta?!" },
+        { "op": "say", "speaker": "herbalist", "mood": "utangac", "text": "Sana sporcu cayi yerine bizim... sey... 'Damat Ozel Kudret Ozu' kazanindan doldurmus!" },
+        { "op": "pose", "actor": "player", "pose": "idle" },
+        { "op": "jump", "actor": "player", "height": 8.0 },
+        { "op": "emote", "actor": "player", "kind": "!!", "dur": 0.95 },
+        { "op": "sfx", "name": "error" },
+        { "op": "say", "speaker": "player", "mood": "kizgin", "text": "NE?! Usta ben mac oncesi tunelde DAMAT MACUNU mu ictim?! Kaptan'in yuzune bakamiyorum lan!" },
+        { "op": "jump", "actor": "agent", "height": 6.0 },
+        { "op": "say", "speaker": "agent", "mood": "neseli", "text": "Bos ver ne ictigini oglum, telefonum susmuyor! Video iki gunde kasabayi yikti, aktarda tek sise kalmadi! Gel ikinci cekimi yapalim, yuz elli lira daha nakit aninda cebinde!" },
+        { "op": "say", "speaker": "barista", "mood": "sakin", "text": "Yuz elli liraya bir de hakeme evlenme teklif edersin artik." }
+      ],
+      "choices": [
+        {
+          "label": "\"Rezil olduysak tam olalim bari abi... Yuz elliyi uzat, ama bu sefer bos siseyle poz veririm!\"",
+          "next": "act3a_double_down",
+          "effects": {
+            "cash_delta": 150,
+            "fan_reputation_delta": 10,
+            "media_reputation_delta": -6,
+            "stress_delta": 5,
+            "npc_closeness_delta": 12,
+            "flags_add": ["mi_ended_viral_king"],
+            "social_post": {
+              "author": "@TribunGeyigi",
+              "tag": "#KudretKrali",
+              "text": "{player_name} hic bozuntuya vermeden 'Kudret Ozu' ikinci reklamini cekti! Kasabada sise karaborsaya dustu, soyunma odasi artik ona sadece 'Damat' diyor!"
+            }
+          }
+        },
+        {
+          "label": "\"Bir daha o yesil siseyi onume koyma abi. Al parani da damat kazanini da git!\"",
+          "next": "act3b_walk_away",
+          "effects": {
+            "manager_trust_delta": 6,
+            "fan_reputation_delta": 6,
+            "stress_delta": -5,
+            "barista_affection_delta": 5,
+            "npc_closeness_delta": -6,
+            "flags_add": ["mi_ended_dignity"]
+          }
+        }
+      ]
+    },
+
+    "act3a_double_down": {
+      "act": 3,
+      "location": "cafe_interior",
+      "is_ending": true,
+      "sequence": [
+        { "op": "sfx", "name": "cash" },
+        { "op": "jump", "actor": "agent", "height": 6.0 },
+        { "op": "say", "speaker": "agent", "mood": "neseli", "text": "Iste ticaret kafasi bu! Bos sise olsun, yeter ki o meshur bakisi kameraya bir daha at!" },
+        { "op": "say", "speaker": "herbalist", "mood": "neseli", "text": "Allah senden razi olsun evlat, ciragi da bu sefer etiketlerin basina yaklastirmayacagim soz!" },
+        { "op": "walk", "actor": "agent", "to": "door", "speed": 64.0, "wait": false },
+        { "op": "walk", "actor": "herbalist", "to": "door", "speed": 58.0, "wait": true },
+        { "op": "despawn", "actor": "agent" },
+        { "op": "despawn", "actor": "herbalist" },
+        { "op": "emote", "actor": "player", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "player", "mood": "yorgun", "text": "Kira cikti cikmasina da... Artik uc hafta boyunca soyunma odasinda kimse bana adimla seslenmez." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    },
+
+    "act3b_walk_away": {
+      "act": 3,
+      "location": "cafe_interior",
+      "is_ending": true,
+      "sequence": [
+        { "op": "emote", "actor": "agent", "kind": "...", "dur": 0.85 },
+        { "op": "say", "speaker": "agent", "mood": "soguk", "text": "Iyi bakalim, ayagina gelen ruzgari kestin. Bir daha boyle firsat zor cikar." },
+        { "op": "say", "speaker": "herbalist", "mood": "utangac", "text": "Haklisin evlat, kusura bakma... Bari bir kavanoz gercek ihlamur birakayim masaya, sesin acilsin." },
+        { "op": "walk", "actor": "agent", "to": "door", "speed": 64.0, "wait": false },
+        { "op": "walk", "actor": "herbalist", "to": "door", "speed": 56.0, "wait": true },
+        { "op": "despawn", "actor": "agent" },
+        { "op": "despawn", "actor": "herbalist" },
+        { "op": "emote", "actor": "barista", "kind": "heart", "dur": 0.8 },
+        { "op": "say", "speaker": "barista", "mood": "neseli", "text": "Aferin. Kasabada iki hafta daha dalga gecerler ama en azindan kendi adinla hatirlanirsin." },
+        { "op": "camera_reset", "dur": 0.4 }
+      ],
+      "next": null
+    }
+  }
+}
